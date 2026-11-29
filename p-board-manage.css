@@ -125,3 +125,11 @@ select, input[type=date], input[type=time] { width:100%; min-height:52px; font:i
 fieldset { border:1px solid var(--line); border-radius:12px; margin:14px 0; padding:10px 14px; }
 legend { font-weight:800; }
 h4, h5 { margin:18px 0 6px; font-weight:800; }
+
+/* Loading, error and Try again line (ihcc-load.js) */
+.ihcc-status { margin: 14px 0; padding: 12px 14px; border-left: 6px solid var(--brand); background: var(--brand-soft, var(--soft, transparent)); border-radius: 10px; font-weight: 700; }
+.ihcc-status:empty { display: none; }
+.ihcc-status:focus { outline: 3px solid var(--focus); outline-offset: 2px; }
+.ihcc-status.err { border-left-color: var(--error); color: var(--error); }
+.ihcc-retry { display: block; font: inherit; font-weight: 700; min-height: 48px; padding: 10px 20px; margin: 10px 0 0; border: 2px solid var(--brand); background: var(--brand); color: var(--brand-fg); border-radius: 12px; cursor: pointer; }
+.ihcc-retry:focus-visible { outline: 3px solid var(--focus); outline-offset: 3px; }

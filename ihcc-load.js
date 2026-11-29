@@ -104,7 +104,8 @@
   // After a retry worked, put the focus on the first heading of the opened part (the line that held it is gone)
   function focusHeading(scope) {
     var root = (typeof scope === "string" ? document.querySelector(scope) : scope) || document.getElementById("main") || document.body;
-    var h = root.querySelector("h1, h2") || root;
+    var h = root, all = root.querySelectorAll("h1, h2");
+    for (var i = 0; i < all.length; i++) { if (all[i].getClientRects().length) { h = all[i]; break; } }
     if (!h.hasAttribute("tabindex")) h.setAttribute("tabindex", "-1");
     try { h.focus(); } catch (e) {}
   }

@@ -112,6 +112,7 @@
     var s = await sb.auth.getSession();
     if (!s.data.session) { me = null; return "login"; }
     var r = await sb.rpc("board_my_role", { p_board: data.code });
+    if (r.error && isNet(r.error)) { me = null; return "network"; }
     if (r.error) { me = null; $("signMsg").dataset.err = errText(r.error); return "error"; }
     me = r.data;
     if (!me.role) return "notleader";
@@ -257,10 +258,19 @@
   });
 
   // ---- start ----
+  var clearFail = null, afterRetry = false;
+  function netFail(retry) {
+    if (clearFail) clearFail();
+    clearFail = window.IHCCLoad.failure($("status"), "The board page could not be loaded.", "loading the board page", function () { afterRetry = true; retry(); });
+  }
+  function isNet(e) { return window.IHCCLoad.isNetwork(e); }
   async function start() {
     if (!code) { status("Please open a board from the Boards page, then use Leader login.", true); return; }
     if (!sb) { status("The page could not load. Please check your internet and reload.", true); return; }
-    var r = await sb.rpc("public_board_page", { p_board: code });
+    var r;
+    try { r = await sb.rpc("public_board_page", { p_board: code }); }
+    catch (e) { if (isNet(e)) { netFail(start); return; } throw e; }
+    if (r.error && isNet(r.error)) { netFail(start); return; }
     if (r.error || !r.data) { status("This board was not found. Please open a board from the Boards page.", true); return; }
     data = r.data;
     if (!data.open) { setTitle(); status("The page of this board is not open yet.", false); return; }
@@ -270,9 +280,12 @@
       $("signInBtn").hidden = true; return;
     }
     try { var st = sessionStorage.getItem("ihcc_mtab"); if (st) tab = st; } catch (e) {}
-    var k = await loadAll();
-    if (k === "app") { renderApp(); } else showLogin(k);
+    var k;
+    try { k = await loadAll(); }
+    catch (e) { if (isNet(e)) { netFail(start); return; } throw e; }
+    if (k === "network") { netFail(start); return; }
+    if (k === "app") { renderApp(); if (afterRetry) { afterRetry = false; window.IHCCLoad.focusHeading("#main"); } } else showLogin(k);
   }
-  sb && sb.auth.onAuthStateChange(function (evt) { if (evt === "SIGNED_IN" && data && !me) { loadAll().then(function (k) { if (k === "app") renderApp(); else showLogin(k); }); } });
+  sb && sb.auth.onAuthStateChange(function (evt) { if (evt === "SIGNED_IN" && data && !me) { loadAll().then(function (k) { if (k === "app") renderApp(); else if (k === "network") netFail(start); else showLogin(k); }); } });
   start();
 })();
