@@ -75,6 +75,10 @@ for _f in sorted(glob.glob('*.html')):
     for _u in _uses2:
         _j = _s.find('src="%s?' % _u)
         if _j >= 0 and (_i < 0 or _i > _j): err(_f, '%s needs ihcc-load.js loaded before it' % _u)
+# every page script must be used by some page (a forgotten script tag leaves a section stuck on "Loading")
+_all_html = ' '.join(open(_f, encoding='utf-8').read() for _f in glob.glob('*.html'))
+for _u in sorted(glob.glob('p-*.js')):
+    if 'src="%s' % _u not in _all_html: err(_u, 'no page loads this script')
 # search engine tags on indexable pages
 _titles = {}
 for _f in sorted(glob.glob('*.html')):

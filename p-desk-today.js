@@ -8,6 +8,8 @@
   function el(tag, text, cls) { var e = document.createElement(tag); if (text != null) e.textContent = text; if (cls) e.className = cls; return e; }
   function when(t) { return new Date(t).toLocaleString("en-GB", { day: "numeric", month: "long", year: "numeric", hour: "2-digit", minute: "2-digit", timeZone: "Asia/Karachi" }) + " PKT"; }
   async function rpc(name) { var r = await sb().rpc(name); if (r.error) throw r.error; return r.data; }
+  // A refusal or a missing list is shown as "nothing"; a problem with the internet is not hidden, it stops the load so Try again can appear.
+  function lost(e) { if (window.IHCCLoad && window.IHCCLoad.isNetwork(e)) throw e; }
   function list(items, empty) {
     if (!items.length) return el("p", empty);
     var ul = el("ul"); items.forEach(function (t) { ul.appendChild(el("li", t)); }); return ul;
@@ -15,11 +17,11 @@
   async function load() {
     body.textContent = "";
     var due = [], ser = [], cm = null, jn = null;
-    try { due = await rpc("core_due_list"); } catch (e) { due = []; }
-    try { ser = await rpc("gs_series_list"); } catch (e) { ser = []; }
+    try { due = await rpc("core_due_list"); } catch (e) { lost(e); due = []; }
+    try { ser = await rpc("gs_series_list"); } catch (e) { lost(e); ser = []; }
     if (office === "General Secretary") {
-      try { var c = await rpc("gs_cmp_queue"); cm = (c && c.items) || []; } catch (e) { cm = null; }
-      try { var j = await rpc("gs_join_queue"); jn = (j && j.items) || []; } catch (e) { jn = null; }
+      try { var c = await rpc("gs_cmp_queue"); cm = (c && c.items) || []; } catch (e) { lost(e); cm = null; }
+      try { var j = await rpc("gs_join_queue"); jn = (j && j.items) || []; } catch (e) { lost(e); jn = null; }
     }
     var mine = due.filter(function (x) { return x.office === office; }), others = due.filter(function (x) { return x.office !== office; });
     function line(x) { return (x.overdue ? "LATE. " : "") + x.what + ", by " + when(x.due) + "."; }
@@ -39,9 +41,16 @@
       body.appendChild(list(L, "The complaint and joining lists could not be loaded."));
     }
     if (others.length) { body.appendChild(el("h3", "Due for other offices")); body.appendChild(list(others.map(function (x) { return x.office + ": " + line(x); }), "")); }
-    var b = el("button", "Reload", "alt"); b.type = "button"; b.addEventListener("click", function () { load().catch(function () {}); }); body.appendChild(b);
+    var b = el("button", "Reload", "alt"); b.type = "button"; b.addEventListener("click", function () { load().catch(failed); }); body.appendChild(b);
   }
-  function go() { if (panel.hidden || loaded) return; loaded = true; load().catch(function () { loaded = false; body.textContent = ""; body.appendChild(el("p", "Today's work could not be loaded. Choose another section or reload the page.")); }); }
+  function failed(e) {
+    loaded = false; body.textContent = "";
+    if (window.IHCCLoad && window.IHCCLoad.isNetwork(e)) {
+      var line = el("p"); body.appendChild(line);
+      window.IHCCLoad.failure(line, "Today's work could not be loaded.", "loading today's work", function () { loaded = true; load().catch(failed); });
+    } else body.appendChild(el("p", "Today's work could not be loaded. Choose another section or reload the page."));
+  }
+  function go() { if (panel.hidden || loaded) return; loaded = true; load().catch(failed); }
   new MutationObserver(go).observe(panel, { attributes: true, attributeFilter: ["hidden"] });
   go();
 })();
