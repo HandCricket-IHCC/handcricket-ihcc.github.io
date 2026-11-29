@@ -11,13 +11,21 @@
     if (hid) { $(hid).setAttribute("tabindex", "-1"); $(hid).focus(); }
   }
   function fmt(d) { if (!d) return ""; var x = new Date(d + "T00:00:00Z"); return isNaN(x) ? d : x.getUTCDate() + " " + ["January","February","March","April","May","June","July","August","September","October","November","December"][x.getUTCMonth()] + " " + x.getUTCFullYear(); }
+  var clearFail = null, afterRetry = false;
+  function netFail(retry) {
+    if (clearFail) clearFail();
+    clearFail = window.IHCCLoad.failure($("status"), "Your seat could not be checked.", "checking your seat", function () { afterRetry = true; retry(); });
+  }
   async function start() {
     if (busy) return; busy = true;
     try {
       var s = await sb.auth.getSession();
       if (!s.data.session) { show("loginView"); return; }
       $("who").textContent = "Signed in as " + s.data.session.user.email;
-      var r = await sb.rpc("core_my_seat");
+      var r;
+      try { r = await sb.rpc("core_my_seat"); }
+      catch (e) { if (window.IHCCLoad.isNetwork(e)) { netFail(start); return; } throw e; }
+      if (r.error && window.IHCCLoad.isNetwork(r.error)) { netFail(start); return; }
       if (r.error) { say("Something went wrong. Please try again.", true); show("deniedView"); $("deniedText").textContent = "The check could not be completed."; return; }
       var d = r.data || {};
       if (d.ok) {
@@ -31,6 +39,7 @@
         if (d.office === "Chairman") { var lk3 = document.createElement("a"); lk3.href = "ch-desk"; lk3.textContent = "Open the Chairman desk"; $("seatTools").appendChild(document.createTextNode(" ")); $("seatTools").appendChild(lk3); }
         say("");
         show("panel");
+        if (afterRetry) { afterRetry = false; window.IHCCLoad.focusHeading("#panel"); }
         try {
           var dl = await sb.rpc("core_due_list"); var box = $("dueList"); box.textContent = "";
           var rows = (dl && dl.data) || [];
