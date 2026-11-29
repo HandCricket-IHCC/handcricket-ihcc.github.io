@@ -1,5 +1,5 @@
-:root { --bg:#eef4ef; --surface:#fff; --fg:#12201a; --muted:#475a50; --line:#cddad2; --brand:#1b5e43; --brand-fg:#fff; --soft:#e1efe6; --band:#0c2e21; --band-fg:#f2f8f4; --error:#b3261e; --warn:#8a5a00; --focus:#0b57d0; --font:"Segoe UI",Roboto,Arial,sans-serif; }
-@media (prefers-color-scheme: dark) { :root { --bg:#0b130f; --surface:#14201a; --fg:#e8f0eb; --muted:#a8bbb0; --line:#2b3f34; --brand:#55c192; --brand-fg:#07140d; --soft:#193026; --band:#07140d; --band-fg:#e8f0eb; --error:#ff8a80; --warn:#f0c060; --focus:#8ab4f8; color-scheme: dark; } }
+:root { --bg:#eef4ef; --surface:#fff; --fg:#12201a; --muted:#475a50; --line:#cddad2; --field:#6b7f73; --brand:#1b5e43; --brand-fg:#fff; --soft:#e1efe6; --band:#0c2e21; --band-fg:#f2f8f4; --error:#b3261e; --warn:#8a5a00; --focus:#0b57d0; --font:"Segoe UI",Roboto,Arial,sans-serif; }
+@media (prefers-color-scheme: dark) { :root { --bg:#0b130f; --surface:#14201a; --fg:#e8f0eb; --muted:#a8bbb0; --line:#2b3f34; --field:#6f8b7b; --brand:#55c192; --brand-fg:#07140d; --soft:#193026; --band:#07140d; --band-fg:#e8f0eb; --error:#ff8a80; --warn:#f0c060; --focus:#8ab4f8; color-scheme: dark; } }
 * { box-sizing: border-box; }
 body { margin: 0; background: var(--bg); color: var(--fg); font: 17px/1.55 var(--font); }
 .skip { position: absolute; left: 8px; top: -60px; background: var(--brand); color: var(--brand-fg); padding: 10px 14px; border-radius: 8px; font-weight: 700; z-index: 10; }
@@ -18,7 +18,7 @@ button { min-height: 44px; padding: 0 16px; border-radius: 8px; border: 2px soli
 button.alt { background: transparent; color: var(--brand); }
 button.danger { background: transparent; border-color: var(--error); color: var(--error); }
 button[disabled] { opacity: .55; cursor: progress; }
-input[type=text], input[type=email], input[type=search], select { min-height: 44px; padding: 8px 10px; border: 1.5px solid var(--line); border-radius: 8px; background: var(--surface); color: var(--fg); max-width: 100%; }
+input[type=text], input[type=email], input[type=search], select { min-height: 44px; padding: 8px 10px; border: 1.5px solid var(--field); border-radius: 8px; background: var(--surface); color: var(--fg); max-width: 100%; }
 :focus-visible { outline: 3px solid var(--focus); outline-offset: 2px; }
 .card { background: var(--surface); border: 1px solid var(--line); border-radius: 14px; padding: 18px; margin-top: 14px; }
 .msg { margin: 16px 0 0; padding: 12px 14px; border-radius: 10px; background: var(--soft); font-weight: 600; }
@@ -44,7 +44,7 @@ details.entry > summary { padding: 12px 16px; cursor: pointer; font-weight: 600;
 details.entry > summary:focus-visible { outline: 3px solid var(--focus); outline-offset: -3px; }
 details.entry .body { padding: 0 16px 16px; }
 .sr { position: absolute; left: -9999px; }
-textarea { font: inherit; width: 100%; min-height: 160px; padding: 8px 10px; border: 1.5px solid var(--line); border-radius: 8px; background: var(--surface); color: var(--fg); }
+textarea { font: inherit; width: 100%; min-height: 160px; padding: 8px 10px; border: 1.5px solid var(--field); border-radius: 8px; background: var(--surface); color: var(--fg); }
 fieldset { border: 1.5px solid var(--line); border-radius: 10px; margin: 14px 0 0; padding: 8px 14px 12px; }
 legend { font-weight: 700; padding: 0 6px; }
 .opt { display: flex; align-items: center; gap: 10px; min-height: 44px; font-weight: 600; }
@@ -66,6 +66,6 @@ pre.mailpre { white-space: pre-wrap; overflow-wrap: anywhere; font: inherit; mar
 .mt26 { margin-top: 26px; }
 .mt36 { margin-top: 36px; }
 
-input[type=date], input[type=datetime-local] { min-height: 44px; padding: 8px 10px; border: 1.5px solid var(--line); border-radius: 8px; background: var(--surface); color: var(--fg); font: inherit; }
+input[type=date], input[type=datetime-local] { min-height: 44px; padding: 8px 10px; border: 1.5px solid var(--field); border-radius: 8px; background: var(--surface); color: var(--fg); font: inherit; }
 
 section[hidden] { display: none; }
