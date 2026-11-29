@@ -39,14 +39,21 @@
     <p><button id="signOut2" type="button" class="alt">Sign out</button></p>
   </section>
 
-  <div id="panel" hidden>
+  <div id="panel" hidden data-office="CFO">
+    <section aria-labelledby="todayH" id="todayBox">
+      <h2 id="todayH">Today's work</h2>
+      <p>What needs you now. The list above has the rest of your work.</p>
+      <div id="todayBody"><p>Loading.</p></div>
+    </section>
     <section aria-labelledby="srH">
       <h2 id="srH">Series proposals</h2>
+      <p><strong>Copy the announcement of an approved series.</strong></p>
       <p>Series proposed by the boards, for your information. When a series is approved you can copy its official announcement here.</p>
       <div id="srBox" data-mode="read"></div>
     </section>
     <section aria-labelledby="fnH">
       <h2 id="fnH">Accounts</h2>
+      <p><strong>Record the money that comes in and goes out.</strong></p>
       <p>Constitution 14.14 and Article 22: you keep the accounts. Money stays in your account for now (Decision 8). Write every amount in Pakistani rupees.</p>
       <p id="fnTotals" aria-live="polite"></p>
       <div class="fieldrow"><label for="fnDir">Money</label><select id="fnDir"><option value="in">Came in</option><option value="out">Went out</option></select></div>
@@ -59,6 +66,7 @@
     </section>
     <section aria-labelledby="fiH">
       <h2 id="fiH">Fines given in charity</h2>
+      <p><strong>Record each fine and give it in charity within thirty days.</strong></p>
       <p>Constitution 25.7: every fine is given in charity within thirty days, and the Chairman and you choose the charity together.</p>
       <div class="fieldrow"><label for="fiBoard">Board that was fined</label><input type="text" id="fiBoard" maxlength="80" autocomplete="off"></div>
       <div class="fieldrow"><label for="fiAmt">Amount (PKR)</label><input type="number" id="fiAmt" min="1" step="any" inputmode="decimal"></div>
@@ -69,6 +77,7 @@
     </section>
     <section aria-labelledby="bpH">
       <h2 id="bpH">Badge prices owed</h2>
+      <p><strong>Keep the list of badge prices owed and record each payment.</strong></p>
       <p>Constitution 9.8: as sponsorship money comes in, first pay the persons who have left or been removed and whose time has passed, in the order in which they left. The rest is paid gradually, giving every board an equal turn. Only the full price is paid, never a part. The list below is in that order.</p>
       <div class="fieldrow"><label for="bpBoard">Board</label><input type="text" id="bpBoard" maxlength="80" autocomplete="off"></div>
       <div class="fieldrow"><label for="bpPlayer">Display name</label><input type="text" id="bpPlayer" maxlength="120" autocomplete="off"></div>
@@ -81,6 +90,7 @@
     </section>
     <section aria-labelledby="rpH">
       <h2 id="rpH">Financial report</h2>
+      <p><strong>Write your financial report for the Directors.</strong></p>
       <p>Article 22: your report to the Board of Directors. The Directors can read it.</p>
       <div class="fieldrow"><label for="rpKind">Kind</label><select id="rpKind"><option value="report">Report</option></select></div>
       <div class="fieldrow"><label for="rpBody">Text</label><textarea id="rpBody" rows="6" maxlength="4000"></textarea></div>

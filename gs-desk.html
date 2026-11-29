@@ -39,14 +39,21 @@
     <p><button id="signOut2" type="button" class="alt">Sign out</button></p>
   </section>
 
-  <div id="panel" hidden>
+  <div id="panel" hidden data-office="General Secretary">
+    <section aria-labelledby="todayH" id="todayBox">
+      <h2 id="todayH">Today's work</h2>
+      <p>What needs you now. The list above has the rest of your work.</p>
+      <div id="todayBody"><p>Loading.</p></div>
+    </section>
     <section aria-labelledby="srH">
       <h2 id="srH">Series proposals</h2>
+      <p><strong>Approve or refuse a series that every board has accepted.</strong></p>
       <p>Series proposed by the boards. A proposal reaches you only after every board has accepted it and at least three days remain before the first match. You decide at least two days before the first match; otherwise it is refused automatically (Constitution 27.3). Open a proposal to read it and approve or refuse it.</p>
       <div id="srBox" data-mode="gs"></div>
     </section>
     <section aria-labelledby="joinH">
       <h2 id="joinH">Joining requests</h2>
+      <p><strong>Decide the players who ask to join a board.</strong></p>
       <p id="joinInfo">Rule Book 2.21: you decide within seven days. Before you approve, confirm the name (rule 2.12) and check the four points below. If you reject, write the reason.</p>
       <p><button id="reload" type="button" class="alt">Reload the list</button></p>
       <div id="joinList"></div>
@@ -56,11 +63,13 @@
     </section>
     <section aria-labelledby="cmpH">
       <h2 id="cmpH">Complaints</h2>
+      <p><strong>Acknowledge each complaint and run its steps.</strong></p>
       <p id="cmpInfo">Constitution 25.2: acknowledge in writing within twenty-four hours and tell the accused. The accused has three days to answer. Then the investigating officer has fourteen days.</p>
       <div id="cmpList"></div>
     </section>
     <section aria-labelledby="badgeH">
       <h2 id="badgeH">Badge names</h2>
+      <p><strong>Put badge names on new accounts and keep the reserve names.</strong></p>
       <p id="badgeInfo">Rule Book 2.15: put the name on the new player's account within seven days, and keep the record of the reserve names.</p>
       <h3 id="tasksH">Names to put on new accounts</h3>
       <div id="badgeTasks"></div>
@@ -74,6 +83,7 @@
     </section>
     <section aria-labelledby="chgH">
       <h2 id="chgH">Change a player's details</h2>
+      <p><strong>Change a player's name, Gmail or other detail, after you are sure of his identity.</strong></p>
       <p>Rules 2.32 to 2.36. The player asks you in any way. When you are satisfied of his identity, find him and make the change. The old and the new value are saved in the log.</p>
       <div class="fieldrow"><label for="pqText">Find a player (display name, real name or Gmail, at least three letters)</label><input type="search" id="pqText" autocomplete="off"></div>
       <p><button id="pqGo" type="button" class="alt">Search</button></p>
@@ -90,16 +100,19 @@
     </section>
     <section aria-labelledby="shortH">
       <h2 id="shortH">Squads below twelve</h2>
+      <p><strong>Follow the boards that have fewer than twelve players.</strong></p>
       <p id="shortInfo">Rule Book 2.24: the board has thirty days from the notice. If the squad is still below twelve, you give a last period of fourteen days. The periods stop from the closing of the Voting List until the result of the election.</p>
       <div id="shortList"></div>
     </section>
     <section aria-labelledby="moH">
       <h2 id="moH">Meetings ordered by the Chairman</h2>
+      <p><strong>Call the meeting that the Chairman ordered.</strong></p>
       <p>Constitution 13.8: call the meeting of the Directors with twenty-four hours' notice and write the notice in the Main Group. Then press the button.</p>
       <div id="moList"></div>
     </section>
     <section aria-labelledby="chH">
       <h2 id="chH">Remove a board's WhatsApp or YouTube link</h2>
+      <p><strong>Remove a board's WhatsApp or YouTube link when it is needed.</strong></p>
       <p>The leaders of a board put the links themselves and nobody approves them. You can remove a link at any time. The reason is written in the board's Activity list.</p>
       <div class="fieldrow"><label for="chBoard">Board</label><select id="chBoard"></select></div>
       <div class="fieldrow"><label for="chKind">Which link</label><select id="chKind"><option value="wa">WhatsApp</option><option value="yt">YouTube</option><option value="both">Both</option></select></div>
@@ -108,6 +121,7 @@
     </section>
     <section aria-labelledby="ldH">
       <h2 id="ldH">Open a vote to end the office of a Team Director or Deputy Director</h2>
+      <p><strong>Open the vote when three Voting Members ask in writing to end the office of a Team Director or Deputy Director.</strong></p>
       <p id="ldInfo">Constitution 11.8B and Rule Book 2.38. Three Voting Members of one board (the first twelve) write to you together. You only check that the three are Voting Members of that board and open the vote. You do not decide it. It lasts forty-eight hours; eight yes votes of the other eleven end the office. It cannot be opened in the first ninety days of the term, nor between the closing of the Voting List and the election result, and not within thirty days after a vote on the same office failed.</p>
       <div class="fieldrow"><label for="ldBoard">Board</label><select id="ldBoard"></select></div>
       <div class="fieldrow"><label for="ldTarget">Office to end</label><select id="ldTarget"><option value="director">Team Director</option><option value="deputy">Deputy Director</option></select></div>
@@ -122,6 +136,7 @@
     </section>
     <section aria-labelledby="brH">
       <h2 id="brH">Requests from the boards</h2>
+      <p><strong>Settle the requests of the boards: a player who left, and the order of players.</strong></p>
       <p>Rule 8.9A. A move into the first twelve is decided by the vote of the board, not here. A player who left is removed and his badge name goes into the reserve. To reject, write the reason first.</p>
       <div id="brList"></div>
     </section>

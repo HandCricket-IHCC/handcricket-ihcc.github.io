@@ -39,14 +39,21 @@
     <p><button id="signOut2" type="button" class="alt">Sign out</button></p>
   </section>
 
-  <div id="panel" hidden>
+  <div id="panel" hidden data-office="CEO">
+    <section aria-labelledby="todayH" id="todayBox">
+      <h2 id="todayH">Today's work</h2>
+      <p>What needs you now. The list above has the rest of your work.</p>
+      <div id="todayBody"><p>Loading.</p></div>
+    </section>
     <section aria-labelledby="srH">
       <h2 id="srH">Series proposals</h2>
+      <p><strong>Follow the approved series and copy their announcements.</strong></p>
       <p>Series proposed by the boards, for your follow-up. When a series is approved, the General Secretary tells you. You only read here, and you can copy the announcement of an approved series.</p>
       <div id="srBox" data-mode="ceo"></div>
     </section>
     <section aria-labelledby="cwH">
       <h2 id="cwH">Daily operations</h2>
+      <p><strong>Record the daily work of the CEO.</strong></p>
       <p>Constitution 14.13: tournaments, officials and commentators, broadcast, daily contact with boards, follow-up of approved series, the prizes programme, matches that cannot be completed and contact with sponsors. The approval of series belongs to the General Secretary and the approval of sponsors to the Directors.</p>
       <div class="fieldrow"><label for="cwKind">Kind</label><select id="cwKind"><option value="tournament">Tournament or series follow-up</option><option value="official">Officials or commentators</option><option value="broadcast">Broadcast or live stream</option><option value="prize">Prizes programme</option><option value="unfinished_match">Match that cannot be completed</option><option value="sponsor_contact">Sponsor contact</option></select></div>
       <div class="fieldrow"><label for="cwTitle">What</label><input type="text" id="cwTitle" maxlength="200" autocomplete="off"></div>
@@ -58,6 +65,7 @@
     </section>
     <section aria-labelledby="rpH">
       <h2 id="rpH">Report to the Board of Directors</h2>
+      <p><strong>Write your report for the Directors.</strong></p>
       <p>Constitution 14.13(j): at every meeting, what has been done and what is not yet done. The Directors can read it.</p>
       <div class="fieldrow"><label for="rpKind">Kind</label><select id="rpKind"><option value="report">Report</option></select></div>
       <div class="fieldrow"><label for="rpBody">Text</label><textarea id="rpBody" rows="6" maxlength="4000"></textarea></div>

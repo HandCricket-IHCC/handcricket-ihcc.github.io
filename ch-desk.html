@@ -39,14 +39,21 @@
     <p><button id="signOut2" type="button" class="alt">Sign out</button></p>
   </section>
 
-  <div id="panel" hidden>
+  <div id="panel" hidden data-office="Chairman">
+    <section aria-labelledby="todayH" id="todayBox">
+      <h2 id="todayH">Today's work</h2>
+      <p>What needs you now. The list above has the rest of your work.</p>
+      <div id="todayBody"><p>Loading.</p></div>
+    </section>
     <section aria-labelledby="srH">
       <h2 id="srH">Series proposals</h2>
+      <p><strong>Read the series that the boards propose. Stop one only in an emergency.</strong></p>
       <p>Series proposed by the boards, for your information. In an emergency you may stop a series that is with the General Secretary or approved.</p>
       <div id="srBox" data-mode="ch"></div>
     </section>
     <section aria-labelledby="mtH">
       <h2 id="mtH">Order a meeting of the Directors</h2>
+      <p><strong>Order a meeting of the Directors. The General Secretary then calls it.</strong></p>
       <p>Constitution 13.8: you order the meeting and the General Secretary calls it with twenty-four hours' notice. If you do not, at least five Directors may demand it in writing.</p>
       <div class="fieldrow"><label for="mtAgenda">Agenda</label><input type="text" id="mtAgenda" maxlength="500" autocomplete="off"></div>
       <div class="fieldrow"><label for="mtWhen">Wanted date and time (Pakistan time, optional)</label><input type="datetime-local" id="mtWhen"></div>
@@ -55,6 +62,7 @@
     </section>
     <section aria-labelledby="imH">
       <h2 id="imH">Interim measure</h2>
+      <p><strong>Propose an urgent stop of an accused person during an inquiry. The General Secretary approves it.</strong></p>
       <p>Constitution 25.2B: only for a serious offence, and only if the complaint has written proof. You and the General Secretary together may stop the accused, in writing and with the reason, from voting, from the work of his office and from contact with the complainant and the witnesses, for the time of the inquiry. You propose it here and the General Secretary approves it. The Directors must confirm within seven days by more than half, or it ends by itself. It lasts at most thirty days. It is not a sanction.</p>
       <div class="fieldrow"><label for="imTarget">Who it is about (display name)</label><input type="text" id="imTarget" maxlength="120" autocomplete="off"></div>
       <div class="fieldrow"><label for="imOffice">His office or board (optional)</label><input type="text" id="imOffice" maxlength="80" autocomplete="off"></div>
@@ -66,6 +74,7 @@
     </section>
     <section aria-labelledby="lvH">
       <h2 id="lvH">Leave of Core officers</h2>
+      <p><strong>Approve the written leave of a Core officer.</strong></p>
       <p>Constitution 14.18: a Core officer may take written leave of up to thirty days, once a year. You approve it, except your own, which the Deputy Chairman approves.</p>
       <div class="fieldrow"><label for="lvOffice">Office</label><select id="lvOffice"><option>Deputy Chairman</option><option>General Secretary</option><option>CEO</option><option>CFO</option><option value="Women's Director">Women's Director</option></select></div>
       <div class="fieldrow"><label for="lvFrom">First day</label><input type="date" id="lvFrom"></div>
@@ -76,6 +85,7 @@
     </section>
     <section aria-labelledby="silH">
       <h2 id="silH">An officer not answering</h2>
+      <p><strong>Record a notice when a Core officer does not answer, and declare the office vacant if he still does not.</strong></p>
       <p>Constitution 14.18: if a Core officer has not answered official matters for fourteen days and gave no leave notice, the General Secretary gives him a written notice by email and WhatsApp, and he has seven days to answer. Record it here. If he does not answer, you declare the office vacant in writing, and the Directors confirm it within seven days by more than half, or it ends. This is not a sanction. For the General Secretary, the Deputy Chairman does this.</p>
       <div id="silList"></div>
       <h3 id="silNewH">Record a notice</h3>
