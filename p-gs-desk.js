@@ -112,7 +112,7 @@
     if (clearFail) clearFail();
     clearFail = window.IHCCLoad.failure($("status"), "The desk could not be loaded.", "loading the desk", function () { afterRetry = true; retry(); });
   }
-  async function load(keepStatus) {
+  async function loadInner(keepStatus) {
     if (window.__gsToolsLoad) window.__gsToolsLoad();
     var cq = await sb.rpc("gs_cmp_queue"); netCheck(cq); if (!cq.error) renderCmp((cq.data && cq.data.items) || []);
     var wq = await sb.rpc("gs_join_waiting"); netCheck(wq);
@@ -129,6 +129,13 @@
     return true;
   }
 
+  async function load(keepStatus) {
+    try { return await loadInner(keepStatus); }
+    catch (e) {
+      if (keepStatus && window.IHCCLoad.isNetwork(e)) { netFail(function () { load(true); }); return false; }
+      throw e;
+    }
+  }
   async function start() {
     if (busy) return; busy = true;
     try {
