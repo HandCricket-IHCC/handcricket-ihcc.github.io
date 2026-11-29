@@ -72,5 +72,42 @@
     return { reload: function () { go(true); } };
   }
 
-  window.IHCCLoad = { run: run, rpc: rpcLoader, withTimeout: withTimeout };
+  // true when the problem is the internet or a server that did not answer (not a refusal such as "not allowed")
+  function isNetwork(e) {
+    if (!e) return false;
+    var m = String(e.message || e);
+    return /failed to fetch|networkerror|network request failed|load failed|fetch failed|timeout|timed out|abort|err_internet|err_network|err_connection|502|503|504|gateway/i.test(m);
+  }
+
+  // For desks and other signed-in pages: show the plain sentence with a Try again button in an existing status box.
+  // retry() is called when the button is pressed or the internet comes back. Returns a function that removes the line.
+  function failure(box, text, what, retry) {
+    var base = box.className.replace(/(^|\s)(ihcc-status|err)(?=\s|$)/g, " ").replace(/\s+/g, " ").trim();
+    var done = false;
+    function clear() { if (done) return; done = true; window.removeEventListener("online", auto); box.className = base; }
+    function again(user) { clear(); box.textContent = "Loading."; if (user) { try { box.focus(); } catch (e) {} } retry(); }
+    function auto() { again(false); }
+    box.hidden = false;
+    box.className = (base + " ihcc-status err").trim();
+    if (!box.hasAttribute("tabindex")) box.setAttribute("tabindex", "-1");
+    if (!box.hasAttribute("role")) box.setAttribute("role", "status");
+    box.textContent = text + " Please check your internet connection. ";
+    var b = document.createElement("button");
+    b.type = "button"; b.className = "ihcc-retry"; b.textContent = "Try again";
+    if (what) b.setAttribute("aria-label", "Try again, " + what);
+    b.addEventListener("click", function () { again(true); });
+    box.appendChild(b);
+    window.addEventListener("online", auto);
+    return clear;
+  }
+
+  // After a retry worked, put the focus on the first heading of the opened part (the line that held it is gone)
+  function focusHeading(scope) {
+    var root = (typeof scope === "string" ? document.querySelector(scope) : scope) || document.getElementById("main") || document.body;
+    var h = root.querySelector("h1, h2") || root;
+    if (!h.hasAttribute("tabindex")) h.setAttribute("tabindex", "-1");
+    try { h.focus(); } catch (e) {}
+  }
+
+  window.IHCCLoad = { focusHeading: focusHeading, run: run, rpc: rpcLoader, withTimeout: withTimeout, isNetwork: isNetwork, failure: failure };
 })();

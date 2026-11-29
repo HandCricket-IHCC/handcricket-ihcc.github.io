@@ -106,17 +106,23 @@
     });
   }
 
+  function netCheck(r) { if (r && r.error && window.IHCCLoad.isNetwork(r.error)) throw r.error; }
+  var clearFail = null, afterRetry = false;
+  function netFail(retry) {
+    if (clearFail) clearFail();
+    clearFail = window.IHCCLoad.failure($("status"), "The desk could not be loaded.", "loading the desk", function () { afterRetry = true; retry(); });
+  }
   async function load(keepStatus) {
     if (window.__gsToolsLoad) window.__gsToolsLoad();
-    var cq = await sb.rpc("gs_cmp_queue"); if (!cq.error) renderCmp((cq.data && cq.data.items) || []);
-    var wq = await sb.rpc("gs_join_waiting");
+    var cq = await sb.rpc("gs_cmp_queue"); netCheck(cq); if (!cq.error) renderCmp((cq.data && cq.data.items) || []);
+    var wq = await sb.rpc("gs_join_waiting"); netCheck(wq);
     if (!wq.error) {
       var wl = $("waitList"); wl.textContent = "";
       var wr = wq.data || [];
       wr.forEach(function (x) { wl.appendChild(el("li", x.display_name + ", " + x.board + ". Sent " + when(x.created_at) + ". Director must decide by " + when(x.due_at) + (x.overdue ? ". LATE." : "."))); });
       if (!wr.length) wl.appendChild(el("li", "None."));
     }
-    var r = await sb.rpc("gs_join_queue");
+    var r = await sb.rpc("gs_join_queue"); netCheck(r);
     if (r.error) { $("deniedText").textContent = cleanErr(r.error.message) || "The check could not be completed."; show("deniedView"); return false; }
     if (!keepStatus) say("");
     render((r.data && r.data.items) || []);
@@ -129,14 +135,18 @@
       var s = await sb.auth.getSession();
       if (!s.data.session) { show("loginView"); return; }
       $("who").textContent = "Signed in as " + s.data.session.user.email;
-      var ok = await load(false);
-      if (ok) show("panel");
+      var ok;
+      try { ok = await load(false); }
+      catch (e) { if (window.IHCCLoad.isNetwork(e)) { netFail(start); return; } throw e; }
+      if (ok) { show("panel"); if (afterRetry) { afterRetry = false; window.IHCCLoad.focusHeading("#panel"); } }
+    } catch (e) {
+      if (window.IHCCLoad.isNetwork(e)) netFail(start); else throw e;
     } finally { busy = false; }
   }
   $("signIn").addEventListener("click", function () {
     sb.auth.signInWithOAuth({ provider: "google", options: { redirectTo: window.location.origin + (window.location.pathname === "/" || /\.html$/.test(window.location.pathname) ? window.location.pathname : window.location.pathname + ".html"), queryParams: { prompt: "select_account" } } });
   });
-  $("reload").addEventListener("click", function () { load(false); });
+  $("reload").addEventListener("click", function () { load(false).catch(function (e) { if (window.IHCCLoad.isNetwork(e)) netFail(function () { load(false).catch(function () {}); }); }); });
   async function out() { await sb.auth.signOut({ scope: "global" }); $("who").textContent = ""; say("You are signed out."); show("loginView", true); }
   $("signOut").addEventListener("click", out); $("signOut2").addEventListener("click", out);
   sb.auth.onAuthStateChange(function (evt) { if (evt === "SIGNED_IN") start(); });

@@ -69,3 +69,11 @@ pre.mailpre { white-space: pre-wrap; overflow-wrap: anywhere; font: inherit; mar
 input[type=date], input[type=datetime-local] { min-height: 44px; padding: 8px 10px; border: 1.5px solid var(--field); border-radius: 8px; background: var(--surface); color: var(--fg); font: inherit; }
 
 section[hidden] { display: none; }
+
+/* Loading, error and Try again line (ihcc-load.js) */
+.ihcc-status { margin: 14px 0; padding: 12px 14px; border-left: 6px solid var(--brand); background: var(--brand-soft, var(--soft, transparent)); border-radius: 10px; font-weight: 700; }
+.ihcc-status:empty { display: none; }
+.ihcc-status:focus { outline: 3px solid var(--focus); outline-offset: 2px; }
+.ihcc-status.err { border-left-color: var(--error); color: var(--error); }
+.ihcc-retry { display: block; font: inherit; font-weight: 700; min-height: 48px; padding: 10px 20px; margin: 10px 0 0; border: 2px solid var(--brand); background: var(--brand); color: var(--brand-fg); border-radius: 12px; cursor: pointer; }
+.ihcc-retry:focus-visible { outline: 3px solid var(--focus); outline-offset: 3px; }
