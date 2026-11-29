@@ -15,6 +15,7 @@
   function when(d) { var x = new Date(d); return isNaN(x) ? "" : x.toLocaleString("en-GB", { dateStyle: "medium", timeStyle: "short" }); }
   async function loadMine() {
     var r = await sb.rpc("cmp_my_list"); var ul = $("mine"); ul.textContent = "";
+    if (r.error && window.IHCCLoad.isNetwork(r.error)) { var ne = new Error("network"); ne.net = true; throw ne; }
     var rows = (!r.error && r.data) || [];
     rows.forEach(function (c) {
       var t = c.receipt + ", against " + c.against + ", sent " + when(c.created_at) + ". " + (STATUS[c.status] || c.status);
@@ -30,7 +31,16 @@
       var s = await sb.auth.getSession();
       if (!s.data.session) { show("login"); return; }
       $("who").textContent = "Signed in as " + s.data.session.user.email;
-      await loadMine(); show("panel");
+      try { await loadMine(); }
+      catch (e) {
+        if (e.net || window.IHCCLoad.isNetwork(e)) {
+          show("panel"); window.IHCCLoad.failure($("status"), "Your complaints could not be loaded.", "loading your complaints", function () { start(); });
+          return;
+        }
+        throw e;
+      }
+      show("panel");
+      say("");
     } finally { busy = false; }
   }
   $("kind").addEventListener("change", function () { $("officeRow").hidden = $("kind").value !== "officer"; });
