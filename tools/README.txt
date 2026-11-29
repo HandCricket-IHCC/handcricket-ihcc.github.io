@@ -8,4 +8,5 @@ Order for a text change: edit tools/masters, python3 tools/build.py, python3 too
 buildfaq.py: python3 tools/buildfaq.py rebuilds the question list in faq.html from tools/faq/*.txt (format: @topic, @q, Q/QU/A/AU/K).
 seo.py: search engine tags (titles, descriptions, social tags, breadcrumbs, noindex); runs inside build.py. sitemap.py: rewrites sitemap.xml from the public pages and git dates; run it before a push.
 nav.py: writes the main menu and the footer Explore list into every page (the menu lives only in that file). Runs inside build.py.
+ihcc-load.js: one shared way to load data on a page (Loading line, plain error sentence, Try again button, retry when internet returns). Page scripts call IHCCLoad.run; check.py makes sure pages load it first.
 ihcc-errors.js: one place that turns any error into a plain sentence (window.IHCCErr.text). Page scripts call it; check.py makes sure pages load it first.

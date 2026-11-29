@@ -349,10 +349,7 @@
   }
 
   // ---- start ----
-  async function start() {
-    if (!code) { status("Please open a board from the Boards page.", true); return; }
-    if (!sb) { status("The page could not load. Please check your internet and reload.", true); return; }
-    var r = await sb.rpc("public_board_page", { p_board: code });
+  async function afterPage(r) {
     if (r.error || !r.data) { status("This board was not found. Please open a board from the Boards page.", true); return; }
     if (!r.data.open) {
       document.title = r.data.board + " - IHCC"; $("boardTitle").textContent = r.data.board; $("codeLine").textContent = r.data.code + " · Member Board";
@@ -364,6 +361,21 @@
     var wantVote = false; try { wantVote = sessionStorage.getItem("ihcc_vote") === "1"; sessionStorage.removeItem("ihcc_vote"); } catch (e) {}
     if (wantVote) { if (!$("vote").hidden) $("h-vote").focus(); else say($("voteMsg"), "No vote is open for you on this board now.", false); $("vote").hidden = false; }
     if (location.hash) { var t = document.getElementById(location.hash.slice(1)); if (t) t.scrollIntoView(); }
+  }
+  function start() {
+    if (!code) { status("Please open a board from the Boards page.", true); return; }
+    if (!sb) { status("The page could not load. Please check your internet and reload.", true); return; }
+    window.IHCCLoad.run({
+      box: $("status"),
+      loading: "Loading the board page.",
+      failed: "The board page could not be loaded.",
+      what: "loading the board page",
+      load: function () { return window.IHCCLoad.withTimeout(Promise.resolve(sb.rpc("public_board_page", { p_board: code }))); },
+      done: function (r) {
+        if (r && r.error && /fetch|network|timeout|load failed|abort|failed to/i.test(String(r.error.message || r.error))) return false;
+        afterPage(r);
+      }
+    });
   }
   sb && sb.auth.onAuthStateChange(function (evt) { if ((evt === "SIGNED_IN" || evt === "SIGNED_OUT") && data) loadBar(); });
   start();

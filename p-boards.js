@@ -50,7 +50,20 @@
     });
     document.getElementById("summ").textContent = rows ? (plural(order.length, "Member Board", "Member Boards") + ", " + plural(total, "player", "players") + " in total.") : "Numbers are not available right now. Please try again later.";
   }
-  draw(null);
-  fetch(API, { method: "POST", headers: { apikey: KEY, "Content-Type": "application/json" }, body: "{}" }).then(function (r) { return r.json(); }).then(function (d) { if (Array.isArray(d)) draw(d); }).catch(function () {});
-  fetch(API.replace("public_board_progress", "public_open_boards"), { method: "POST", headers: { apikey: KEY, "Content-Type": "application/json" }, body: "{}" }).then(function (r) { return r.json(); }).then(function (d) { if (Array.isArray(d)) { OPEN = d.map(function (x) { return x.code; }); if (LAST) draw(LAST); } }).catch(function () {});
+  var OPEN_API = API.replace("public_board_progress", "public_open_boards");
+  window.IHCCLoad.run({
+    box: document.getElementById("summ"),
+    loading: "Loading the numbers.",
+    failed: "The numbers could not be loaded.",
+    what: "loading the boards",
+    load: function () {
+      var rpc = window.IHCCLoad.rpc;
+      return Promise.all([rpc(API, KEY)(), rpc(OPEN_API, KEY)().catch(function () { return null; })]);
+    },
+    done: function (r) {
+      if (!Array.isArray(r[0])) return false;
+      if (Array.isArray(r[1])) OPEN = r[1].map(function (x) { return x.code; });
+      draw(r[0]);
+    }
+  });
 })();

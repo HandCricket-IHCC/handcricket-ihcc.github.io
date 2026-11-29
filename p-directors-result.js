@@ -57,7 +57,14 @@
       sc.appendChild(bl);
     });
   }
-  fetch("directors-result.json", { cache: "no-cache" })
-    .then(function (r) { return r.json(); }).then(render)
-    .catch(function () { main.textContent = "The result is not available right now."; sub.textContent = "Please try again in a moment."; });
+  window.IHCCLoad.run({
+    box: main,
+    loading: "Loading the result.",
+    failed: "The result could not be loaded.",
+    what: "loading the result",
+    load: function () {
+      return window.IHCCLoad.withTimeout(fetch("directors-result.json", { cache: "no-cache" }).then(function (r) { if (!r.ok) throw new Error("http " + r.status); return r.json(); }));
+    },
+    done: function (d) { sub.textContent = ""; render(d); }
+  });
 })();

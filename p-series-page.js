@@ -103,8 +103,12 @@
       sec.appendChild(ul); box.appendChild(sec);
     });
   }
-  fetch(API, { method: "POST", headers: { apikey: KEY, "Content-Type": "application/json" }, body: "{}" })
-    .then(function (r) { return r.json(); })
-    .then(function (j) { if (!Array.isArray(j)) throw new Error("x"); render(j); })
-    .catch(function () { $("srMsg").textContent = "The series could not be loaded. Please reload the page."; $("srMsg").className = "msg err"; });
+  window.IHCCLoad.run({
+    box: $("srMsg"),
+    loading: "Loading the series.",
+    failed: "The series could not be loaded.",
+    what: "loading the series",
+    load: window.IHCCLoad.rpc(API, KEY),
+    done: function (j) { if (!Array.isArray(j)) return false; render(j); }
+  });
 })();

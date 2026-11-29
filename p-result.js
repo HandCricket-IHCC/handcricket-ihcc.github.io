@@ -99,7 +99,12 @@
       vs.hidden = false;
     }
   }
-  fetch(API, { method: "POST", headers: { apikey: KEY, "Content-Type": "application/json" }, body: "{}" })
-    .then(function (r) { return r.json(); }).then(render)
-    .catch(function () { main.textContent = "The result is not available right now."; sub.textContent = "Please try again in a moment."; });
+  window.IHCCLoad.run({
+    box: main,
+    loading: "Loading the result.",
+    failed: "The result could not be loaded.",
+    what: "loading the result",
+    load: window.IHCCLoad.rpc(API, KEY),
+    done: function (t) { sub.textContent = ""; render(t); }
+  });
 })();

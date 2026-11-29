@@ -61,7 +61,12 @@
       box.appendChild(sec);
     });
   }
-  fetch(API, { method: "POST", headers: { apikey: KEY, "Content-Type": "application/json" }, body: "{}" })
-    .then(function (r) { return r.json(); }).then(render)
-    .catch(function () { st.textContent = "The offices are not available right now. Please try again in a moment."; });
+  window.IHCCLoad.run({
+    box: st,
+    loading: "Loading the offices.",
+    failed: "The offices could not be loaded.",
+    what: "loading the offices",
+    load: window.IHCCLoad.rpc(API, KEY),
+    done: function (rows) { if (!Array.isArray(rows)) return false; render(rows); }
+  });
 })();

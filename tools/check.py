@@ -67,6 +67,14 @@ for _f in sorted(glob.glob('*.html')):
     for _u in _uses:
         _j = _s.find('src="%s?' % _u)
         if _j >= 0 and (_i < 0 or _i > _j): err(_f, '%s needs ihcc-errors.js loaded before it' % _u)
+# the shared loading file must come before any script that uses it
+_uses2 = [f for f in glob.glob('*.js') if 'window.IHCCLoad' in open(f, encoding='utf-8').read() and f != 'ihcc-load.js']
+for _f in sorted(glob.glob('*.html')):
+    _s = open(_f, encoding='utf-8').read()
+    _i = _s.find('ihcc-load.js')
+    for _u in _uses2:
+        _j = _s.find('src="%s?' % _u)
+        if _j >= 0 and (_i < 0 or _i > _j): err(_f, '%s needs ihcc-load.js loaded before it' % _u)
 # search engine tags on indexable pages
 _titles = {}
 for _f in sorted(glob.glob('*.html')):
