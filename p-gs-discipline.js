@@ -165,32 +165,49 @@
     });
   }
   $("pdOpen").addEventListener("click", function () { act("gs_pardon_open", { p_ref: $("pdRef").value, p_reason: $("pdReason").value }, "The request is recorded. The Directors decide within fourteen days.", ["pdRef", "pdReason"]); });
-  async function load(keepStatus) {
-    var s = await sb.rpc("gs_sanction_list");
+  function netCheck(r) { if (r && r.error && window.IHCCLoad.isNetwork(r.error)) throw r.error; }
+  var clearFail = null, afterRetry = false;
+  function netFail(retry) {
+    if (clearFail) clearFail();
+    clearFail = window.IHCCLoad.failure($("status"), "The desk could not be loaded.", "loading the desk", function () { afterRetry = true; retry(); });
+  }
+  async function loadInner(keepStatus) {
+    var s = await sb.rpc("gs_sanction_list"); netCheck(s);
     if (s.error) { $("deniedText").textContent = cleanErr(s.error.message) || "The check could not be completed."; show("deniedView"); return false; }
     renderSanctions(s.data || []);
-    var a = await sb.rpc("gs_appeal_list"); if (!a.error) renderAppeals(a.data || []);
-    var pd = await sb.rpc("gs_pardon_list"); if (!pd.error) renderPd(pd.data || []);
-    var c = await sb.rpc("gs_noconf_list"); if (!c.error) renderNc(c.data || []);
-    var i = await sb.rpc("gs_interim_list"); if (!i.error) renderIm(i.data || []);
+    var a = await sb.rpc("gs_appeal_list"); netCheck(a); if (!a.error) renderAppeals(a.data || []);
+    var pd = await sb.rpc("gs_pardon_list"); netCheck(pd); if (!pd.error) renderPd(pd.data || []);
+    var c = await sb.rpc("gs_noconf_list"); netCheck(c); if (!c.error) renderNc(c.data || []);
+    var i = await sb.rpc("gs_interim_list"); netCheck(i); if (!i.error) renderIm(i.data || []);
     if (!keepStatus) say("");
     return true;
   }
 
+  async function load(keepStatus) {
+    try { return await loadInner(keepStatus); }
+    catch (e) {
+      if (keepStatus && window.IHCCLoad.isNetwork(e)) { netFail(function () { load(true); }); return false; }
+      throw e;
+    }
+  }
   async function start() {
     if (busy) return; busy = true;
     try {
       var s = await sb.auth.getSession();
       if (!s.data.session) { show("loginView"); return; }
       $("who").textContent = "Signed in as " + s.data.session.user.email;
-      var ok = await load(false);
-      if (ok) show("panel");
+      var ok;
+      try { ok = await load(false); }
+      catch (e) { if (window.IHCCLoad.isNetwork(e)) { netFail(start); return; } throw e; }
+      if (ok) { show("panel"); if (afterRetry) { afterRetry = false; window.IHCCLoad.focusHeading("#panel"); } }
+    } catch (e) {
+      if (window.IHCCLoad.isNetwork(e)) netFail(start); else throw e;
     } finally { busy = false; }
   }
   $("signIn").addEventListener("click", function () {
     sb.auth.signInWithOAuth({ provider: "google", options: { redirectTo: window.location.origin + (window.location.pathname === "/" || /\.html$/.test(window.location.pathname) ? window.location.pathname : window.location.pathname + ".html"), queryParams: { prompt: "select_account" } } });
   });
-  $("reload").addEventListener("click", function () { load(false); });
+  $("reload").addEventListener("click", function () { load(false).catch(function (e) { if (window.IHCCLoad.isNetwork(e)) netFail(function () { load(false).catch(function () {}); }); }); });
   async function out() { await sb.auth.signOut({ scope: "global" }); $("who").textContent = ""; say("You are signed out."); show("loginView", true); }
   $("signOut").addEventListener("click", out); $("signOut2").addEventListener("click", out);
   sb.auth.onAuthStateChange(function (evt) { if (evt === "SIGNED_IN") start(); });
