@@ -1,0 +1,27 @@
+.fq-lede { margin: 0 0 18px; color: var(--muted); }
+.fq-tools { background: var(--surface); border: 1px solid var(--line); border-radius: 14px; padding: 4px 18px 16px; margin: 0 0 22px; }
+.fq-tools h3 { margin: 14px 0 0; font: 700 24px/1.15 var(--font-display); }
+.fq-tools select { width: 100%; }
+.fq-tools .sform { align-items: flex-start; }
+.fq-lang { border: 0; padding: 0; margin: 0; flex: 1 1 260px; }
+.fq-lang legend { font-weight: 700; padding: 0; margin-bottom: 4px; }
+.fq-lang span { display: inline-flex; align-items: center; gap: 6px; margin-right: 14px; }
+.fq-lang input { width: auto; min-width: 0; }
+.fq-lang label { margin: 0; font-weight: 400; }
+.fq-tools .go { margin: 4px 6px 4px 0; }
+.fq-topics { margin: 0 0 18px; }
+.fq-topics h3 { margin: 0 0 6px; font: 700 22px/1.15 var(--font-display); }
+.fq-topics ul { margin: 0; padding: 0; list-style: none; display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 6px 14px; }
+.fqt { margin-top: 30px; }
+.fqt h3 { margin: 0 0 6px; font: 700 26px/1.15 var(--font-display); }
+.fqt .tu { color: var(--muted); font-weight: 600; font-size: 20px; }
+.fq[hidden], .fqt[hidden] { display: none; }
+.fq summary .qe, .fq summary .qu { display: block; }
+.fq summary .qu { font-weight: 600; color: var(--muted); margin-top: 2px; }
+.fq .fae, .fq .fau { padding-bottom: 6px; }
+.fq .fae p, .fq .fau p { margin: 0 0 12px; }
+.fq .fae ol, .fq .fae ul, .fq .fau ol, .fq .fau ul { margin: 0 0 14px; padding-left: 26px; color: var(--muted); }
+.fq .fau ol.ur, .fq .fau ul.ur { border-left: 3px solid var(--brand); padding-left: 34px; color: var(--fg); }
+.fq .fae li, .fq .fau li { margin-bottom: 6px; }
+#fqList[data-lang="en"] .qu, #fqList[data-lang="en"] .fau { display: none; }
+#fqList[data-lang="ur"] .qe, #fqList[data-lang="ur"] .fae { display: none; }

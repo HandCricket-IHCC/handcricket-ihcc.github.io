@@ -1,0 +1,180 @@
+# Topic 1 and 2. Source of every answer: Constitution, Rule Book, Playing Regulations (in force from 3 December 2026).
+
+@topic about | About IHCC | IHCC ke baare mein
+
+@q what-is-ihcc
+Q: What is IHCC?
+QU: IHCC kya hai?
+A: The International Hand Cricket Council is the governing body of Hand Cricket, a cricket game played on a mobile application by blind players. It governs the game through national Member Boards, under one written Constitution (Constitution clauses 1.1 and 1.3).
+AU: International Hand Cricket Council Hand Cricket ki governing body hai. Hand Cricket ek cricket game hai jo mobile application par nabeena (blind) players khelte hain. IHCC yeh khel qaumi Member Boards ke zariye chalata hai, ek likhe hue Constitution ke tahat.
+K: icc ihcc council governing body kya hai introduction nabeena blind
+
+@q ihcc-and-icc
+Q: Is IHCC connected with the International Cricket Council (ICC) or with real cricketers?
+QU: Kya IHCC ka International Cricket Council (ICC) ya asli cricketers se koi taluq hai?
+A: No. IHCC is not sponsored or approved by the ICC, by any national cricket board or by any real cricketer. It exists for the sport and entertainment of blind players of Hand Cricket (Constitution clause 1.2).
+AU: Nahi. IHCC ko ICC, kisi qaumi cricket board ya kisi asli cricketer ki taraf se koi sponsorship ya manzoori hasil nahi. Yeh sirf blind Hand Cricket players ke khel aur tafreeh ke liye hai.
+K: icc real cricketer connection taluq sponsor approved
+
+@q ihcc-registered
+Q: Is IHCC a registered organization?
+QU: Kya IHCC ek registered idara hai?
+A: No. IHCC is a non-governmental organization and is not registered with any government authority. The Board of Directors may decide, by more than two-thirds of all Directors, to register it later (Constitution clauses 1.2 and 1.2A).
+AU: Nahi. IHCC ek ghair sarkari tanzeem hai aur kisi sarkari idare mein registered nahi hai. Board of Directors, tamam Directors ke dau tihai se zyada vote se, baad mein ise register karwane ka faisla kar sakta hai.
+K: registered registration government ngo ghair sarkari
+
+@q hand-cricket-app
+Q: Who owns the Hand Cricket application, and does IHCC control how it works?
+QU: Hand Cricket application ka malik kaun hai, aur kya IHCC us ke kaam karne ke tareeqe ko control karta hai?
+A: The application belongs to its developer. IHCC does not own or control the application or its gameplay. IHCC decides only the matters of its Constitution and Rule Book. It may ask the developer for help on matters such as verified names and badges (Constitution Article 28). If a change in the application affects the Rule Book, the Board of Directors may change the Rule Book.
+AU: Application us ke developer ki hai. IHCC na application ka malik hai, na us ke gameplay ko control karta hai. IHCC sirf Constitution aur Rule Book ke maamlaat tay karta hai. Verified names aur badges jaise maamlaat mein IHCC developer se madad maang sakta hai. Agar application mein koi tabdeeli Rule Book par asar dale to Board of Directors Rule Book badal sakta hai.
+K: app application developer gameplay owner malik control
+
+@q three-documents
+Q: What are the three IHCC documents, and which one wins if they differ?
+QU: IHCC ke teen documents kaun se hain, aur agar un mein farq ho to kaun sa lagoo hota hai?
+A: The Constitution holds the main Articles. The Rule Book holds the detailed rules. The Playing Regulations hold the standard rules of play for every series and tournament. The Rule Book may not conflict with the Constitution. If a part does, the Constitution applies and that part has no effect (Constitution clauses 3.1 and 3.4).
+AU: Constitution mein bunyadi Articles hain. Rule Book mein tafseeli qawaid hain. Playing Regulations mein har series aur tournament ke khelne ke standard qawaid hain. Rule Book Constitution se takra nahi sakti. Agar koi hissa takraye to Constitution lagoo hota hai aur woh hissa be-asar ho jata hai.
+K: constitution rule book playing regulations documents teen farq conflict
+
+@q when-in-force
+Q: When do the Constitution, the Rule Book and the Playing Regulations come into force?
+QU: Constitution, Rule Book aur Playing Regulations kab se lagoo hotay hain?
+A: They were approved unanimously on 27 November 2026 by all the Member Boards and the Core Committee. The Constitution and the Rule Book come into force on 3 December 2026, when the first terms of office begin (Constitution clauses 32.1 and 32.9).
+AU: Inhein 27 November 2026 ko tamam Member Boards aur Core Committee ne mutafiqa tor par manzoor kiya. Constitution aur Rule Book 3 December 2026 se lagoo hotay hain, jab pehli muddat shuru hoti hai.
+K: when force date 3 december 27 november lagoo approved manzoor
+
+@q languages
+Q: Which language is official, and are there translations?
+QU: Sarkari zubaan kaun si hai, aur kya tarjume hain?
+A: The English text is the original and the one to be followed. Translations in Hindi, Urdu and Roman Urdu may be made, but they are for understanding only. If they differ from the English text, the English text applies (Constitution clause 4.2). Official notifications are in English (Rule Book rule 12.4).
+AU: English text asal hai aur usi par amal hota hai. Hindi, Urdu aur Roman Urdu mein tarjume ho sakte hain, lekin woh sirf samajhne ke liye hain. Farq ho to English text lagoo hota hai. Sarkari notifications English mein hotay hain.
+K: language english urdu roman urdu hindi translation tarjuma zubaan
+
+@q timezone
+Q: Which time zone does IHCC use?
+QU: IHCC kaun sa waqt (time zone) istemal karta hai?
+A: All dates and times are in Pakistan time (Constitution clause 1.6).
+AU: Tamam tareekhen aur waqt Pakistan ke waqt ke mutabiq hotay hain.
+K: time zone pakistan time waqt
+
+@q official-channels
+Q: What are the official channels of IHCC?
+QU: IHCC ke sarkari channels kaun se hain?
+A: The Main Group, the official IHCC website, the IHCC WhatsApp channel, the IHCC YouTube channel and the official IHCC email address, handcricket.ihcc@gmail.com (Rule Book rule 12.1).
+AU: Main Group, IHCC ki official website, IHCC ka WhatsApp channel, IHCC ka YouTube channel aur IHCC ka official email address handcricket.ihcc@gmail.com.
+K: channels whatsapp youtube email main group official contact rabta
+
+@q who-announces
+Q: Who can make an official announcement for IHCC?
+QU: IHCC ki taraf se sarkari elaan kaun kar sakta hai?
+A: Only the General Secretary or the Chairman. A Media Manager may make announcements for his own board, with the approval of its Team Director or Deputy Director. Official decisions are issued in the Main Group so that everyone gets them equally (Constitution Article 21).
+AU: Sirf General Secretary ya Chairman. Media Manager apne board ke liye elaan kar sakta hai, lekin us board ke Team Director ya Deputy Director ki manzoori se. Sarkari faislay Main Group mein jari hotay hain taake sab ko barabar mile.
+K: announcement elaan notification media manager general secretary chairman
+
+@q wrong-announcement
+Q: What if an announcement or a record of a meeting is wrong?
+QU: Agar koi elaan ya meeting ka record ghalat ho to kya karein?
+A: A wrong announcement may be corrected within forty-eight hours. After a meeting, the General Secretary publishes a summary of the decisions within twenty-four hours, and for forty-eight hours after that any member may ask for a correction. The General Secretary decides on the request (Constitution clauses 19.4, 19.5 and 21.5).
+AU: Ghalat elaan 48 ghantay ke andar durust kiya ja sakta hai. Meeting ke baad General Secretary 24 ghantay mein faislon ka khulasa shaya karta hai, aur us ke baad 48 ghantay tak koi bhi member durusti ki darkhwast de sakta hai. General Secretary us par faisla karta hai.
+K: correction wrong announcement summary record meeting durusti ghalat
+
+@q how-to-contact
+Q: How do I contact IHCC?
+QU: Main IHCC se rabta kaise karoon?
+A: Write to handcricket.ihcc@gmail.com with a clear subject, for example "Election", "Squad list" or "Accessibility problem". Never send a password. A mistake in a player name or squad list is first told to the Team Director of your board, who writes to IHCC. You can also follow the IHCC WhatsApp channel and YouTube channel.
+AU: handcricket.ihcc@gmail.com par saaf subject ke saath likhein, jaise "Election", "Squad list" ya "Accessibility problem". Kabhi password na bhejein. Player ke naam ya squad list mein ghalti ho to pehle apne board ke Team Director ko batayein, woh IHCC ko likhta hai. Aap IHCC ka WhatsApp channel aur YouTube channel bhi follow kar sakte hain.
+K: contact email rabta write mail help madad subject
+
+@q amend-constitution
+Q: How can the Constitution or the Rule Book be changed?
+QU: Constitution ya Rule Book mein tabdeeli kaise hoti hai?
+A: An Article of the Constitution is amended only by more than two-thirds of all Directors (nine of twelve), in a recorded meeting, after the full text has been sent at least seven days before the vote. The Rule Book may be amended by more than half of all Directors. No single person or officer may change either document, and the Rule Book cannot amend the Constitution (Constitution Article 30).
+AU: Constitution ka Article sirf tamam Directors ke dau tihai se zyada (12 mein se 9) vote se badla ja sakta hai, record ki hui meeting mein, aur poora matan vote se kam az kam 7 din pehle bheja jata hai. Rule Book tamam Directors ke aadhe se zyada vote se badli ja sakti hai. Koi akela shakhs ya officer in dono ko nahi badal sakta, aur Rule Book Constitution ko nahi badal sakti.
+K: amend amendment change tabdeeli constitution rule book two thirds
+
+@q dissolution
+Q: Can IHCC be closed down, and what happens to the badges then?
+QU: Kya IHCC band ho sakta hai, aur tab badges ka kya hoga?
+A: Only if the Board of Directors decides by more than two-thirds of all Directors, and then the Voting Members decide by more than two-thirds of all Voting Members. All badges stay in the account of IHCC. Players who were already paid keep the price. Players who are not paid are paid from the money that remains, in queue order. If the money runs out, the badge of an unpaid player goes back to him or her and the debt ends (Constitution Article 31).
+AU: Sirf us surat mein jab Board of Directors tamam Directors ke dau tihai se zyada vote se faisla kare, aur phir tamam Voting Members ke dau tihai se zyada vote se manzoor ho. Tamam badges IHCC ke account mein rehte hain. Jin players ko qeemat pehle mil chuki hai woh rakhte hain. Baqi players ko bachi hui raqam se queue ki tarteeb mein ada kiya jata hai. Raqam khatam ho jaye to unpaid player ka badge usay wapas mil jata hai aur qarz khatam ho jata hai.
+K: dissolve dissolution close band khatam badges wapas
+
+@topic boards | Member Boards | Member Boards
+
+@q how-many-boards
+Q: How many Member Boards are there, and which ones?
+QU: Kitne Member Boards hain, aur kaun kaun se?
+A: IHCC begins with twelve Member Boards: New Zealand Hand Cricket (NZHC), England and Wales Hand Cricket Board (EWHCB), Pakistan Hand Cricket Board (PHCB), Bangladesh Hand Cricket Board (BHCB), Afghanistan Hand Cricket Board (AHCB), Hand Cricket Australia (HCA), Sri Lanka Hand Cricket (SLHC), Hand Cricket South Africa (HCSA), Emirates Hand Cricket Board (EHCB), USA Hand Cricket (USAHC), Hand Cricket Association of Nepal (HCAN) and Board of Control for Hand Cricket in India (BCHCI). Each has its own page on the Boards page (Constitution clause 5.1).
+AU: IHCC 12 Member Boards se shuru hota hai: New Zealand, England and Wales, Pakistan, Bangladesh, Afghanistan, Australia, Sri Lanka, South Africa, Emirates (UAE), USA, Nepal aur India. Har board ka apna page Boards page par hai.
+K: boards list countries kitne twelve 12 nzhc ewhcb phcb bhcb ahcb hca slhc hcsa ehcb usahc hcan bchci
+
+@q equal-rights
+Q: Do all Member Boards have equal rights, and who owns a board?
+QU: Kya tamam Member Boards ke haqooq barabar hain, aur board ka malik kaun hai?
+A: Yes, every Member Board has equal rights. There is no owner of a Member Board. A board is governed by its players under the Constitution (Constitution clause 5.2). Each board has one Team Director on the Board of Directors, with one vote (clause 6.1).
+AU: Ji haan, har Member Board ke haqooq barabar hain. Kisi board ka koi malik nahi hota. Board ko us ke players Constitution ke tahat chalatay hain. Har board ka ek Team Director Board of Directors mein hota hai jis ka ek vote hota hai.
+K: equal barabar rights haqooq owner malik board
+
+@q board-duties
+Q: What must a Member Board do?
+QU: Member Board ki zimmedariyan kya hain?
+A: A board must keep a squad of at least twelve players, choose its Team Director and Deputy Director fairly, pay the monthly fee, follow the Constitution, the Rule Book and the decisions of IHCC, answer IHCC's questions within a reasonable time, keep the personal data of its players safe, respect other boards, and never stop, pressure or threaten a player who wants to leave (Constitution clause 6.2).
+AU: Board ko kam az kam 12 players ka squad rakhna hota hai, apna Team Director aur Deputy Director insaaf se chunna hota hai, mahana fee ada karni hoti hai, Constitution, Rule Book aur IHCC ke faislon par amal karna hota hai, IHCC ke sawalon ka munasib waqt mein jawab dena hota hai, players ka zaati data mehfooz rakhna hota hai, doosray boards ki izzat karni hoti hai, aur jo player jana chahe usay rokna, dabana ya dhamkana nahi hota.
+K: duties zimmedari board responsibilities fee squad
+
+@q board-country-name
+Q: Must the players of a board be of the nationality of that board's country?
+QU: Kya board ke players ka us mulk ka shehri hona zaroori hai?
+A: No. The country name of a board is for branding only. Players may be of any nationality (Constitution clause 5.6). However, the display name of every player must be the verified name of a real cricketer of the country of the player's own board (clause 8.3).
+AU: Nahi. Board ke mulk ka naam sirf branding ke liye hai. Players kisi bhi qaumiyat ke ho sakte hain. Lekin har player ka display name us ke apne board ke mulk ke kisi asli cricketer ka verified naam hona chahiye.
+K: nationality qaumiyat country mulk citizen shehri branding
+
+@q new-board
+Q: How can a new Member Board be admitted?
+QU: Naya Member Board kaise shamil hota hai?
+A: Only the Board of Directors admits a new board, by more than two-thirds of all Directors. The board must show at least twelve real players; for each player a verified display name of a real cricketer of its country, confirmed by the General Secretary; a separate Gmail address and WhatsApp number for each player; and that no player is in the squad of another board. One country has one Member Board. The request is made in writing to the General Secretary with the squad list, and he checks within fourteen days. No new board is admitted before 31 January 2027 (Constitution clauses 5.3 and 32.4).
+AU: Naye board ko sirf Board of Directors, tamam Directors ke dau tihai se zyada vote se, shamil karta hai. Board ko dikhana hota hai: kam az kam 12 asli players, har player ka apne mulk ke asli cricketer ka verified display name (jis ki tasdeeq General Secretary kare), har player ki alag Gmail aur WhatsApp number, aur yeh ke koi player doosray board ke squad mein nahi. Ek mulk ka ek hi Member Board hota hai. Darkhwast squad list ke saath General Secretary ko likh kar di jati hai, woh 14 din mein jaanch karta hai. 31 January 2027 se pehle koi naya board shamil nahi kiya jata.
+K: new board join admit naya board shamil country request
+
+@q board-trial
+Q: What is the trial period of a new board?
+QU: Naye board ki trial muddat kya hai?
+A: A new board is on trial for six months. In that time its Director votes on ordinary decisions, but his vote is not counted on decisions that need more than two-thirds (amending the Constitution, admitting or removing a board, removing a Core officer, and dissolution). A board found to have a false or invented squad is suspended at once. After six months the Directors confirm the board by more than half; if they do not, the trial is extended once, for three months (Constitution clause 5.3A).
+AU: Naya board chhe (6) mahine ki trial par hota hai. Is dauran us ka Director aam faislon mein vote deta hai, lekin jin faislon ke liye dau tihai se zyada vote chahiye (Constitution mein tabdeeli, board ko shamil ya khaarij karna, Core officer ko hatana, aur IHCC ka khatma) un mein us ka vote ginti mein nahi aata. Jhoote ya banawati squad wala board foran suspend ho jata hai. Chhe mahine baad Directors aadhe se zyada vote se board ko pakka karte hain, warna trial ek baar teen mahine barhai jati hai.
+K: trial six months probation naya board muddat
+
+@q board-leaves
+Q: How can a Member Board leave IHCC?
+QU: Member Board IHCC se kaise alag ho sakta hai?
+A: Only if at least eight of its twelve Voting Members agree in writing. The Director alone cannot take the board out. The notice goes to the General Secretary and runs for thirty days. Within twenty-four hours the General Secretary tells every player of the board by email and WhatsApp. A player who does not wish to go with the board may move to another board that accepts him, without the usual thirty days. A board may not leave between the closing of the Voting List and the election result, nor during a tournament in progress. A board that has left may join again only after ninety days, and only as a new board (Constitution clause 5.4A).
+AU: Sirf us surat mein jab us ke 12 Voting Members mein se kam az kam 8 likh kar razamand hon. Akela Director board ko nikal nahi sakta. Notice General Secretary ko jata hai aur 30 din chalta hai. 24 ghantay ke andar General Secretary board ke har player ko email aur WhatsApp par batata hai. Jo player board ke saath nahi jana chahta woh 30 din ke intezar ke baghair doosray board mein ja sakta hai agar woh qabool kare. Voting List band hone se election ke nateeje tak, ya tournament chalte hue, board alag nahi ho sakta. Alag hone wala board 90 din baad sirf naye board ki haisiyat se dobara shamil ho sakta hai.
+K: leave board exit alag eight 8 voting members notice
+
+@q board-suspended
+Q: Why can a Member Board be suspended, and what happens to its players?
+QU: Member Board kyun suspend ho sakta hai, aur us ke players ka kya hota hai?
+A: Only the Board of Directors may suspend a board, for up to six months, by more than half of all Directors, after giving written reasons and a fair time to explain. Common reasons are a squad below twelve players that stays so (Constitution clause 8.1A), two months of unpaid fees (clause 22.7), or a false election report. While suspended, its Director does not vote, its players do not take part in IHCC tournaments and series, and they do not vote in elections. Their squad, names and badges stay. Any of them may move to another board that accepts them without the thirty days. A board may appeal once within seven days.
+AU: Board ko sirf Board of Directors, tamam Directors ke aadhe se zyada vote se, chhe mahine tak suspend kar sakta hai, pehle likhit wajah dene aur wazahat ka munasib waqt dene ke baad. Aam wajahen: squad 12 se kam rehna, do mahine ki fee na dena, ya jhoot par mabni election report. Suspension mein Director vote nahi deta, players IHCC ke tournaments aur series mein hissa nahi lete aur election mein vote nahi dete. Squad, naam aur badges barqarar rehte hain. Koi bhi player doosray board mein ja sakta hai agar woh qabool kare, 30 din ke baghair. Board 7 din ke andar ek baar appeal kar sakta hai.
+K: suspend suspension board unpaid fee squad below twelve
+
+@q board-removed
+Q: How can a Member Board be removed?
+QU: Member Board ko kaise hataya ja sakta hai?
+A: Only by more than two-thirds of all Directors, after the board has been given the reasons in writing and a fair time to explain. The Director of the board concerned does not vote. A board that does not pay its fee for four consecutive months may also be removed this way. The board may appeal once within seven days. The credit of a removed board is returned within thirty days after its debts are set off, and its badges stay with IHCC (Constitution Article 7 and clause 5.4).
+AU: Sirf tamam Directors ke dau tihai se zyada vote se, board ko likhit wajah aur wazahat ka munasib waqt dene ke baad. Mutaliqa board ka Director vote nahi deta. Jo board lagatar chaar mahine fee ada na kare use bhi isi tareeqe se hataya ja sakta hai. Board 7 din mein ek baar appeal kar sakta hai. Hataye gaye board ka baqi credit qarz kaatne ke baad 30 din mein wapas hota hai, aur badges IHCC ke paas rehte hain.
+K: remove removed board khaarij hataya credit
+
+@q squad-below-twelve
+Q: What happens if a board's squad falls below twelve players?
+QU: Agar board ka squad 12 players se kam ho jaye to kya hota hai?
+A: The General Secretary tells the board in writing how many players are missing and the last date. The board has thirty days to register new players, and its membership and its Director's vote are not affected. If the squad is still below twelve, there is one last period of fourteen days. If it is still below twelve after that, the board is suspended. These periods stop running from the day the Voting List is closed until the result of the election (Constitution clause 8.1A, Rule Book rules 2.24 and 2.25).
+AU: General Secretary board ko likh kar batata hai ke kitne players kam hain aur aakhri tareekh kya hai. Board ke paas naye players register karne ke liye 30 din hotay hain, is dauran board ki membership aur Director ka vote mutassir nahi hota. Phir bhi 12 se kam ho to aakhri 14 din milte hain. Us ke baad bhi kam ho to board suspend ho jata hai. Voting List band hone se election ke nateeje tak yeh muddaten ruk jati hain.
+K: below twelve squad shortage kam players thirty days
+
+@q board-credit
+Q: What happens to a board's money credit when it leaves or is removed?
+QU: Board ke leave ya remove hone par us ke credit ka kya hota hai?
+A: Unpaid fees and debts to IHCC are set off against its credit. What remains is returned within thirty days to an account that an officer of the board names in writing, in the officer's own name. The CFO makes a written account and the General Secretary records it. IHCC may never keep the credit as a sanction, and a fine is never set off against credit (Constitution clause 5.4, Rule Book rule 11.12).
+AU: Board ki unpaid fees aur IHCC ke qarz us ke credit se kaat liye jatay hain. Jo bachta hai woh 30 din ke andar us account mein wapas kiya jata hai jis ka naam board ka koi officer likh kar de, officer ke apne naam par. CFO likhit hisaab banata hai aur General Secretary record karta hai. IHCC credit ko kabhi sazaa ke tor par nahi rakh sakta, aur jurmana kabhi credit se nahi kata jata.
+K: credit refund wapas money paisa leave removed board

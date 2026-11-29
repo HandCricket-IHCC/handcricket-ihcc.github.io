@@ -1,0 +1,194 @@
+# Topics 12 and 13: complaints, sanctions and appeals; money, fees and sponsorship.
+
+@topic discipline | Complaints, sanctions and appeals | Shikayat, sazaa aur appeal
+
+@q who-can-complain
+Q: Who can make a complaint?
+QU: Shikayat kaun kar sakta hai?
+A: Any member (player), officer or Member Board. A person outside IHCC may only give information to the General Secretary, who may start a complaint himself if there is proof. A complaint without a name is not accepted (Constitution clause 25.1, Rule Book rule 8.1).
+AU: Koi bhi member (player), officer ya Member Board. IHCC se bahar ka shakhs sirf General Secretary ko maloomat de sakta hai, jo saboot hone par khud shikayat shuru kar sakta hai. Bina naam ki shikayat qabool nahi hoti.
+K: complaint who can complain shikayat kaun kar sakta hai anonymous
+
+@q how-complain
+Q: How do I make a complaint?
+QU: Main shikayat kaise karoon?
+A: Write to the General Secretary by email at handcricket.ihcc@gmail.com, or in the Main Group. Say who, what and when, and give the proof. From 3 December 2026 a member or officer can also use the complaint form on the website: sign in with the Google account that is in your squad, say whom the complaint is against (a player, a Member Board or an officer of IHCC), the date of the act, what happened and the proof, and press "Send the complaint". You can see your own complaints on the same page (Rule Book rule 8.1).
+AU: General Secretary ko handcricket.ihcc@gmail.com par email likhein, ya Main Group mein. Batayein ke kis ke khilaf, kya hua aur kab, aur saboot dein. 3 December 2026 se member ya officer website ka complaint form bhi istemal kar sakta hai: apne squad wali Google account se sign in karein, batayein ke shikayat kis ke khilaf hai (player, Member Board ya IHCC ka officer), amal ki tareekh, kya hua aur saboot, phir "Send the complaint" dabayein. Apni shikayaten usi page par dekh sakte hain.
+K: complaint how to complain form email general secretary shikayat kaise
+
+@q complaint-time-limit
+Q: How long do I have to make a complaint?
+QU: Shikayat karne ke liye kitna waqt hota hai?
+A: Ninety days from the act or from the day it became known. For serious offences (match fixing, a false vote or buying votes, misuse of IHCC money, threats and pressure) the time is one year. If the act was hidden, the time runs from the day it was found out (Constitution clause 25.1A).
+AU: Amal se ya us din se 90 din jis din pata chala. Sangeen jurm (match fixing, jhoota vote ya vote khareedna, IHCC ke paise ka ghalat istemal, dhamkiyan aur dabao) ke liye ek saal. Agar amal chupaya gaya ho to muddat us din se shuru hoti hai jab pata chala.
+K: time limit ninety days one year deadline shikayat muddat
+
+@q hide-name
+Q: Can I ask that my name is not shown to the accused?
+QU: Kya main keh sakta hoon ke mera naam mulzim ko na dikhaya jaye?
+A: Yes. A person who fears may give his name to the General Secretary and ask that it is not shown to the accused. But the accused is always told what is said against him, so that he can answer. On the complaint form there is a box for this (Constitution clause 25.1).
+AU: Ji haan. Jo shakhs dare woh apna naam General Secretary ko de kar kah sakta hai ke mulzim ko na dikhaya jaye. Lekin mulzim ko hamesha bataya jata hai ke us ke khilaf kya kaha gaya hai, taake woh jawab de sake. Complaint form mein is ke liye ek box hai.
+K: hide name anonymous fear confidential naam chupana darr
+
+@q complaint-process
+Q: What happens after I make a complaint?
+QU: Shikayat karne ke baad kya hota hai?
+A: The General Secretary acknowledges the complaint in writing within twenty-four hours and tells the accused, who has three days to answer. The Core Committee gives the complaint to one investigating officer, a Core member whose board has nothing to do with it and who has no relationship or dispute with the accused. He takes written statements from both sides, looks at the proof and gives a written report within fourteen days. The other Core members then decide within seven days. The whole matter takes at most thirty days. The accused and a member whose board is concerned do not vote. The decision is in writing with the reason (Constitution clause 25.2, Rule Book rules 8.3 and 8.4).
+AU: General Secretary 24 ghantay mein likh kar shikayat ki rasid deta hai aur mulzim ko batata hai, jisay jawab ke liye 3 din milte hain. Core Committee shikayat ek tehqeeqati officer ko deti hai, jo aisa Core member hota hai jis ke board ka is se koi taluq nahi aur jis ka mulzim se koi rishta ya jhagra nahi. Woh dono taraf se likhit bayan leta hai, saboot dekhta hai aur 14 din mein likhit report deta hai. Phir baqi Core members 7 din mein faisla karte hain. Poora maamla zyada se zyada 30 din leta hai. Mulzim aur jis member ka board mutaliq ho woh vote nahi dete. Faisla wajah ke saath likhit hota hai.
+K: process steps after complaint investigation investigating officer 30 days kya hota hai
+
+@q complaint-against-officer
+Q: What if the complaint is against a Core officer?
+QU: Agar shikayat Core officer ke khilaf ho to?
+A: Against the General Secretary, the Deputy Chairman takes the complaint and runs it. Against the Chairman, the Deputy Chairman acts for him. Against any other Core officer, the General Secretary takes it and the Chairman hears it. The accused and members whose board is concerned do not vote. If fewer than four Core officers remain, or the complaint is against two or more of them, the full Board of Directors decides it at once (Constitution clause 25.2A, Rule Book rule 8.35).
+AU: General Secretary ke khilaf Deputy Chairman shikayat leta hai aur chalata hai. Chairman ke khilaf Deputy Chairman us ki jagah kaam karta hai. Kisi aur Core officer ke khilaf General Secretary leta hai aur Chairman sunta hai. Mulzim aur jin members ka board mutaliq ho woh vote nahi dete. Agar 4 se kam Core officers bachein, ya shikayat do ya zyada ke khilaf ho, to poora Board of Directors foran faisla karta hai.
+K: complaint against officer chairman general secretary core officer khilaf
+
+@q sanction-levels
+Q: What kinds of sanctions are there?
+QU: Sazaaon ki kon si qismen hain?
+A: A warning, a reprimand or a written apology; a suspension; removal from a squad; a ban from tournaments and series; removal from an office; and a fine. The Rule Book fixes which sanction is small, medium or large. Examples: small is a warning or a ban of up to seven days or two matches; medium is a ban or suspension of eight to thirty days or a match declared lost; large is removal from a squad, a ban of more than thirty days or removal from an office. The third time the same offence is done, the sanction moves to the next level (Constitution clause 25.3, Rule Book rules 7.14 and 7.16).
+AU: Warning, tanbeeh ya likhit maafi; suspension; squad se nikala jana; tournaments aur series se pabandi; office se hatana; aur jurmana. Rule Book tay karti hai ke kaun si sazaa chhoti, darmiyani ya bari hai. Misal: chhoti sazaa warning ya 7 din ya 2 matches tak ki pabandi; darmiyani 8 se 30 din ki pabandi ya suspension ya match haara hua qarar dena; bari squad se nikalna, 30 din se zyada ki pabandi ya office se hatana. Ek hi jurm teesri baar ho to sazaa agli satah par chali jati hai.
+K: sanctions levels small medium large warning ban suspension types sazaa
+
+@q offences
+Q: What counts as an offence?
+QU: Kya kya cheezen jurm shumar hoti hain?
+A: Among others: using a false display name, or the account of another person; playing for more than one board; match fixing, including losing on purpose; abuse, insult or rude behaviour, and harassment, especially of women players; betting on any match or election; a false vote or pressure on a voter; offering money or gifts, threats and lies in a campaign; false information about IHCC; keeping or using a badge after leaving; passing on confidential matters; misuse of office for gain; a false or malicious complaint; spoiling an inquiry; deceiving IHCC in an application; and treating a person badly because of nationality, race, colour, religion, gender, language, disability or social standing (Rule Book Chapter 6).
+AU: Ba-jumla: jhoota display name ya kisi aur ka account istemal karna; ek se zyada board ke liye khelna; match fixing, jaan boojh kar harna samet; gaali, tauheen ya bad-tameezi, aur harassment, khaas kar khatoon players ke saath; kisi match ya election par satta; jhoota vote ya voter par dabao; campaign mein paisa ya tohfe dena, dhamkiyan aur jhoot; IHCC ke baare mein jhoti maloomat; chhodne ke baad badge rakhna ya istemal karna; raazdari ki baatein aage batana; office ka apne faide ke liye ghalat istemal; jhoti ya badniyati se ki gayi shikayat; jaanch kharab karna; darkhwast mein IHCC ko dhoka dena; aur qaumiyat, nasal, rang, mazhab, jins, zubaan, maazoori ya samaji haisiyat ki bina par kisi se bura salook.
+K: offences list match fixing betting false vote abuse harassment conduct jurm code of conduct
+
+@q always-large
+Q: Which offences are always large?
+QU: Kaun se jurm hamesha bare shumar hotay hain?
+A: Match fixing; a false vote or buying a vote; using another person's name or Gmail; playing with another person's account or giving one's own account to be played; misuse of the money of IHCC; and revenge on a person who complained (Rule Book rule 7.15).
+AU: Match fixing; jhoota vote ya vote khareedna; kisi aur ka naam ya Gmail istemal karna; kisi aur ke account se khelna ya apna account khelne ke liye dena; IHCC ke paise ka ghalat istemal; aur shikayat karne wale se badla lena.
+K: always large serious offences hamesha bara sangeen
+
+@q fines
+Q: How much are the fines, and where does the money go?
+QU: Jurmane kitne hain, aur paisa kahan jata hai?
+A: The list of offences and amounts is still being completed by the Board of Directors, so no fixed amounts are stated here (Rule Book rules 7.1 to 7.10). What is already fixed: every fine is in Pakistani rupees, and a person of another country pays the equal value; a fine is due within thirty days, and a person who does not pay is suspended until it is paid; and every fine is given in charity on behalf of the person fined. IHCC must not use it for its own purposes. The CFO gives each fine in charity within thirty days, and IHCC keeps a public record of the amount received, from whom, and where it was given (Constitution clauses 25.6 and 25.7).
+AU: Jurmanon ki fehrist aur raqamen abhi Board of Directors mukammal kar raha hai, is liye yahan koi tay shuda raqam nahi di gayi. Jo cheezen tay hain: har jurmana Pakistani rupay mein hai aur doosray mulk ka shakhs barabar qeemat ada karta hai; jurmana 30 din mein ada karna hota hai, na dene wala ada hone tak suspend rehta hai; aur har jurmana jurmana dene wale ki taraf se khairat mein diya jata hai. IHCC usay apne kisi maqsad mein istemal nahi kar sakta. CFO har jurmana 30 din mein khairat mein deta hai, aur IHCC public record rakhta hai ke kitni raqam kis se mili aur kahan di gayi.
+K: fines amount jurmana charity khairat pkr rupees penalty
+
+@q no-sanction-without-rule
+Q: Can I be punished for something that was not an offence when I did it?
+QU: Kya mujhe aise kaam par sazaa mil sakti hai jo karte waqt jurm nahi tha?
+A: No. A person is sanctioned only for an act that was an offence in the Constitution or the Rule Book at the time he did it. A later rule does not apply to what was done before. For an act that is not written as an offence, only a small sanction is possible (a warning, a reprimand or a written apology). One act is sanctioned once, and a sanction already given by a Member Board counts in the sanction of IHCC (Constitution clause 25.5).
+AU: Nahi. Sazaa sirf us amal par hoti hai jo karte waqt Constitution ya Rule Book mein jurm tha. Baad ka qaida pehle ke kiye hue amal par lagoo nahi hota. Jo amal jurm ke tor par likha hi nahi, us par sirf chhoti sazaa (warning, tanbeeh ya likhit maafi) mumkin hai. Ek amal par ek hi sazaa hoti hai, aur Member Board ki di hui sazaa IHCC ki sazaa mein ginti ja jati hai.
+K: retroactive no sanction without rule fairness insaaf pichla qaida
+
+@q appeal
+Q: Can I appeal against a sanction, and how?
+QU: Kya main sazaa ke khilaf appeal kar sakta hoon, aur kaise?
+A: A small sanction cannot be appealed. A medium sanction is appealed to a committee of five Directors chosen by lot, drawn by the General Secretary in front of everyone. A large sanction is appealed to the full Board of Directors. The appeal is in writing, with the reason and proof, to the General Secretary within seven days, on one of four grounds: new proof, a fault of procedure, a sanction far too heavy for the offence, or the Core Committee went beyond its powers. The General Secretary checks within twenty-four hours whether there is a ground. The committee decides within fourteen days. It may uphold, reduce or cancel the sanction, but cannot make it heavier, and its decision is final (Constitution clauses 25.9 to 25.9C, Rule Book rules 8.30 to 8.34).
+AU: Chhoti sazaa par appeal nahi hoti. Darmiyani sazaa ki appeal 5 Directors ki committee ke paas jati hai jo qurah andazi se chuni jati hai, General Secretary sab ke saamne qurah nikalta hai. Bari sazaa ki appeal poore Board of Directors ke paas jati hai. Appeal 7 din ke andar General Secretary ko likhit, wajah aur saboot ke saath di jati hai, chaar buniyadon mein se kisi ek par: naya saboot, karwai ki ghalti, jurm ke muqable mein bahut bhari sazaa, ya Core Committee ne apne ikhtiyar se tajawuz kiya. General Secretary 24 ghantay mein dekhta hai ke buniyad hai ya nahi. Committee 14 din mein faisla karti hai. Woh sazaa barqarar rakh sakti hai, kam ya radd kar sakti hai, lekin zyada nahi, aur us ka faisla final hai.
+K: appeal sanction appeal five directors lot grounds seven days appeal kaise
+
+@q appeal-stops-sanction
+Q: Does an appeal stop the sanction?
+QU: Kya appeal se sazaa ruk jati hai?
+A: No. The sanction takes effect from the day of the decision. Only the thirty days for paying a fine are paused during the appeal. If the appeal succeeds, the sanction is cancelled or reduced, the record is cleared, the time already served counts, the office or place in the squad is given back, and the Main Group is told that the sanction was wrong. During the appeal the duties of the sanction stay (Constitution clause 25.9B).
+AU: Nahi. Sazaa faisle ke din se lagoo hoti hai. Sirf jurmana dene ke 30 din appeal ke dauran ruk jatay hain. Appeal kamyab ho to sazaa radd ya kam hoti hai, record saaf hota hai, guzara hua waqt ginta hai, office ya squad mein jagah wapas milti hai, aur Main Group ko bataya jata hai ke sazaa ghalat thi. Appeal ke dauran sazaa ki pabandiyan barqarar rehti hain.
+K: appeal stop sanction pause fine thirty days
+
+@q interim-measure
+Q: What is an interim measure?
+QU: Interim measure kya hota hai?
+A: For a serious offence only, and only if the complaint has written proof, the Chairman and the General Secretary together may, in writing and with the reason, stop the accused for the time of the inquiry from voting, from the work of his office and from contact with the complainant and the witnesses. He is not removed from the squad and his badge stays. The Board of Directors must confirm it by more than half within seven days or it ends. The accused may object in writing within forty-eight hours. It lasts at most thirty days and is not a sanction (Constitution clause 25.2B).
+AU: Sirf sangeen jurm mein, aur sirf tab jab shikayat ke saath likhit saboot ho, Chairman aur General Secretary milkar likhit wajah ke saath jaanch ke dauran mulzim ko vote dene, apne office ke kaam aur shikayat karne wale aur gawahon se rabte se rok sakte hain. Woh squad se nahi nikalta aur us ka badge barqarar rehta hai. Board of Directors ko 7 din mein aadhe se zyada vote se tasdeeq karni hoti hai warna yeh khatam ho jata hai. Mulzim 48 ghantay mein likhit aitraaz kar sakta hai. Yeh zyada se zyada 30 din rehta hai aur sazaa nahi hai.
+K: interim measure temporary stop inquiry pending hangami
+
+@q bans-permanent
+Q: How long can a ban be, and can it be forgiven?
+QU: Pabandi kitni lambi ho sakti hai, aur kya maaf ho sakti hai?
+A: A usual ban from tournaments, series or squads lasts from six months to two years. A permanent ban may be imposed only for the gravest offences (match fixing, a false vote or buying votes, and misuse of IHCC money), only by the Board of Directors, by more than two-thirds of the Directors who can vote (nine of twelve). Only the Board of Directors may forgive or reduce a sanction, when at least half of it has passed without a new offence; a small sanction is not forgiven, and a general pardon for everyone is not allowed. A person under a permanent ban may ask to be forgiven after two years (Constitution clauses 25.3B and 25.16).
+AU: Aam pabandi tournaments, series ya squads se 6 mahine se 2 saal tak hoti hai. Mustaqil pabandi sirf sab se sangeen jurmon (match fixing, jhoota vote ya vote khareedna, aur IHCC ke paise ka ghalat istemal) par, sirf Board of Directors, vote dene ke qabil Directors ke dau tihai se zyada (12 mein se 9) se laga sakta hai. Sazaa maaf ya kam karne ka haq sirf Board of Directors ko hai, jab kam az kam aadhi sazaa nayi ghalti ke baghair guzar chuki ho; chhoti sazaa maaf nahi hoti, aur sab ke liye aam maafi ki ijazat nahi. Mustaqil pabandi wala 2 saal baad maafi maang sakta hai.
+K: ban permanent pardon forgive maafi pabandi
+
+@q sanction-record
+Q: Is a sanction made public, and how long is the record kept?
+QU: Kya sazaa public ki jati hai, aur record kitni der rakha jata hai?
+A: A small sanction is told only to the person and the Core Committee. For a medium or large sanction the Main Group is told only the display name, the kind of offence, the sanction and its length, never the real name, Gmail, WhatsApp or details. The notice is taken out when the sanction ends. IHCC keeps the record of a small sanction for two years, of a medium sanction for five years, and of a large sanction always. The old record is used only for repeat offences and for the permission to return (Constitution clause 25.15).
+AU: Chhoti sazaa sirf us shakhs aur Core Committee ko batayi jati hai. Darmiyani ya bari sazaa mein Main Group ko sirf display name, jurm ki qism, sazaa aur us ki muddat batayi jati hai, asli naam, Gmail, WhatsApp ya tafseelat kabhi nahi. Sazaa khatam hone par notice hata diya jata hai. IHCC chhoti sazaa ka record 2 saal, darmiyani ka 5 saal, aur bari ka hamesha rakhta hai. Purana record sirf dobara jurm karne par aur wapsi ki ijazat ke liye istemal hota hai.
+K: record public notice sanction kept main group sazaa record
+
+@q safety-complaint
+Q: Where do I report harassment or the safety of a woman player or a younger member?
+QU: Harassment ya kisi khatoon player ya kam umar member ki hifazat ki shikayat kahan karun?
+A: Write to the General Secretary or the Women's Director, who tell the Core Committee the same day. A complaint about the safety of a younger member (under eighteen) is looked into at once by the Core Committee. On the complaint form there is a box to mark such a complaint (Constitution clauses 10.2 and 14.15, Rule Book rule 6.4).
+AU: General Secretary ya Women's Director ko likhein, jo usi din Core Committee ko batate hain. Kam umar (18 saal se kam) member ki hifazat ki shikayat Core Committee foran dekhti hai. Complaint form mein aisi shikayat ko nishan zad karne ka box hai.
+K: harassment safety women girls minor complaint women director hifazat
+
+@q false-complaint
+Q: What if someone makes a false complaint?
+QU: Agar koi jhoti shikayat kare to?
+A: A false or malicious complaint, made to harm a person, is an offence. A complaint that continues even if the person leaves while it is pending, and the decision applies if he or she returns (Rule Book rule 6.18, Constitution clause 25.14).
+AU: Kisi ko nuqsan pohanchane ke liye ki gayi jhoti ya badniyati ki shikayat jurm hai. Shikayat us waqt bhi jari rehti hai jab koi shakhs us ke dauran chhod jaye, aur wapas aane par faisla us par lagoo hota hai.
+K: false complaint malicious jhoti shikayat
+
+@topic money | Money, fees and sponsorship | Paisa, fee aur sponsorship
+
+@q do-players-pay
+Q: Do players pay any fee to IHCC?
+QU: Kya players IHCC ko koi fee dete hain?
+A: No. IHCC takes the monthly operational fee only from Member Boards and never from players. How a board collects it from its players is the board's own affair, and IHCC does not ask for the board's accounts. If a board removes a player because he did not pay, it must follow the removal vote, tell the General Secretary within twenty-four hours with the reason, and the player may complain that the procedure was wrong (Constitution clauses 22.2 and 22.3A).
+AU: Nahi. IHCC mahana operational fee sirf Member Boards se leta hai, players se kabhi nahi. Board apne players se yeh kaise jama karta hai yeh board ka apna maamla hai, aur IHCC board ke hisaab nahi maangta. Agar koi board player ko is liye nikalna chahe ke us ne fee nahi di, to usay removal vote ka tareeqa apnana hoga, 24 ghantay mein General Secretary ko wajah ke saath batana hoga, aur player shikayat kar sakta hai ke tareeqa ghalat tha.
+K: player fee pay money charges do players pay free paisa
+
+@q monthly-fee
+Q: What is the monthly fee of a board, and how is it worked out?
+QU: Board ki mahana fee kya hai, aur woh kaise nikalti hai?
+A: Each Member Board pays an equal share of the real operating costs of IHCC: the honorarium of the Core Committee, paid officials, commentators, broadcasting, badges for deserving members and other genuine costs. The fee of a month is the real total cost of that month divided by the number of Member Boards, rounded up to the next fifty Pakistani rupees. The amount above the cost becomes credit against the next months. The fee is due on the first day of each month and payable by the seventh day. A new board pays from the month after it joins. Prizes are not paid from the fee (Constitution clauses 22.2 to 22.4, Rule Book rule 11.1).
+AU: Har Member Board IHCC ke asli kharchon mein barabar hissa deta hai: Core Committee ka honorarium, tankhwah wale officials, commentators, broadcasting, haqdar members ke liye badges aur doosray asli akhrajaat. Mahine ki fee us mahine ke asli kul kharch ko Member Boards ki tadaad se taqseem kar ke nikalti hai, aur agle 50 Pakistani rupay tak upar kar di jati hai. Kharch se zyada raqam agle mahinon ke muqable mein credit ban jati hai. Fee har mahine ki pehli tareekh ko waajib aur 7 tareekh tak ada hoti hai. Naya board shamil hone ke agle mahine se ada karta hai. Inaamaat fee se ada nahi hote.
+K: monthly fee operational fee board fee calculation kitni fee mahana
+
+@q unpaid-fee
+Q: What happens if a board does not pay its fee?
+QU: Agar board fee ada na kare to kya hota hai?
+A: A board that does not pay for two consecutive months has its rights suspended, including the vote of its Director and the votes of its members in elections. A board that does not pay for four consecutive months may be removed by more than two-thirds of all Directors, after a chance to explain. If a board cannot pay and gives a written reason, the Directors may, by more than half, give it one month's delay, once. A fee is never waived. A fine may be charged on a late payment, and it is given in charity (Constitution clauses 22.3A, 22.7 and 22.8).
+AU: Jo board lagatar do mahine fee na de us ke haqooq muattal ho jatay hain, jis mein us ke Director ka vote aur us ke members ke elections mein votes shamil hain. Lagatar chaar mahine fee na dene wale board ko Board of Directors, wazahat ka mauqa dene ke baad, tamam Directors ke dau tihai se zyada vote se hata sakta hai. Agar board ada na kar sake aur likhit wajah de to Directors aadhe se zyada vote se ek baar aik mahine ki mohlat de sakte hain. Fee kabhi maaf nahi hoti. Der se ada karne par jurmana ho sakta hai, jo khairat mein diya jata hai.
+K: unpaid fee suspension delay late payment fee na dena
+
+@q money-report
+Q: Where can I see how IHCC spends its money?
+QU: Main kahan dekh sakta hoon ke IHCC apna paisa kaise kharch karta hai?
+A: On the first day of each month the CFO publishes a report in the Main Group with the costs of the last month, the fees received, the credit left, the sponsorship money received and used, the charity paid, and how many badge prices are still owed in each board. The queue of prices owed is public and shows only the display name and the queue number. Every year the Board of Directors appoints an Auditor, who is not the CFO or a Core officer, to check the accounts at least twice a year and report to the Directors and the General Assembly (Constitution clauses 22.5 and 22.6).
+AU: Har mahine ki pehli tareekh ko CFO Main Group mein report shaya karta hai: pichle mahine ke kharche, mili hui fees, bacha hua credit, mili aur kharch hui sponsorship ki raqam, di gayi khairat, aur har board mein kitne badge ki qeematen abhi baqi hain. Baqi qeematon ki queue public hai aur us mein sirf display name aur queue number hota hai. Har saal Board of Directors ek Auditor muqarrar karta hai, jo CFO ya Core officer nahi hota, jo saal mein kam az kam do baar hisaab dekh kar Directors aur General Assembly ko report deta hai.
+K: report cfo monthly report transparency auditor accounts hisaab
+
+@q where-money-kept
+Q: Where is the money of IHCC kept, and who approves spending?
+QU: IHCC ka paisa kahan rakha jata hai, aur kharch ki manzoori kaun deta hai?
+A: IHCC is not registered, so its money is kept in the account of the CFO, who gives a written statement that the money is IHCC's and keeps a separate written register of every amount. Every spending needs the earlier written approval of the Chairman. Spending is in three levels: small, up to 2,000 Pakistani rupees, by the CFO and the Chairman in writing; medium, 2,001 to 10,000, by more than half of the Core Committee in writing; large, above 10,000 or above 10,000 in a year for one purpose, by the Board of Directors by more than half. Badge prices are a fixed debt and need only the CFO's record (Constitution clauses 22.1 and 22.14, Rule Book rule 11.10).
+AU: IHCC registered nahi hai, is liye us ka paisa CFO ke account mein rakha jata hai, jo likhit bayan deta hai ke paisa IHCC ka hai aur har raqam ka alag likhit register rakhta hai. Har kharche ke liye Chairman ki pehle se likhit manzoori chahiye. Kharch teen satahon ka hai: chhota, 2,000 Pakistani rupay tak, CFO aur Chairman likh kar; darmiyani, 2,001 se 10,000, Core Committee ke aadhe se zyada likh kar; bara, 10,000 se zyada ya ek maqsad ke liye saal mein 10,000 se zyada, Board of Directors aadhe se zyada vote se. Badge ki qeematen tay shuda qarz hain aur sirf CFO ka record chahiye.
+K: money kept account spending approval levels small medium large cfo account kharch
+
+@q sponsorship
+Q: How does sponsorship work, and who can sponsor?
+QU: Sponsorship kaise kaam karti hai, aur sponsor kaun ban sakta hai?
+A: Any person may give or bring a sponsor of his own free will, including a Core officer, a Director, a member or a person outside IHCC. A sponsorship of up to 10,000 Pakistani rupees is approved by the Chairman (by the Deputy Chairman if the sponsor is the Chairman or his relative); a larger one by the Board of Directors by more than half. A sponsor whose business is gambling, interest or alcohol is not accepted. Sponsorship money goes only into the account of the CFO and is used only for the purpose for which it was given. A sponsor gets no extra vote, office or favour, only a public acknowledgment of the name (Constitution Article 23, Rule Book rule 11.13).
+AU: Koi bhi shakhs apni marzi se sponsorship de sakta hai ya sponsor la sakta hai, jis mein Core officer, Director, member ya IHCC se bahar ka shakhs shamil hai. 10,000 Pakistani rupay tak ki sponsorship Chairman manzoor karta hai (Deputy Chairman, agar sponsor Chairman khud ya us ka rishtedar ho); isse bari Board of Directors aadhe se zyada vote se. Jis ka karobar jua, sood ya sharab ho woh sponsor qabool nahi. Sponsorship ki raqam sirf CFO ke account mein jati hai aur sirf usi maqsad ke liye istemal hoti hai jis ke liye di gayi. Sponsor ko koi ziyada vote, office ya riayat nahi milti, sirf naam ka public shukriya.
+K: sponsor sponsorship donate sponsor ban sakta gambling alcohol interest
+
+@q prizes
+Q: Who pays the prizes?
+QU: Inaamaat kaun deta hai?
+A: Prizes and awards of IHCC tournaments are paid for by sponsors, not by the fees of the boards, and a cash prize is offered only when a sponsor has promised it; otherwise it is announced clearly that there is no cash prize. The prizes may include the winner, the runner-up, the third place, the player of the match, the best batter, the best bowler and other awards, and IHCC gives them step by step when it sees fit. The prizes of a series between boards are decided and paid by the boards, or from a sponsor that the boards found and the General Secretary approved with the series (Constitution clauses 23.1, 23.7, 23.7A and 27.3C).
+AU: IHCC ke tournaments ke inaamaat sponsors dete hain, boards ki fees se nahi, aur naqad inaam tab hi diya jata hai jab kisi sponsor ne wada kiya ho; warna saaf elaan hota hai ke naqad inaam nahi hai. Inaamaat mein winner, runner-up, teesri position, player of the match, best batter, best bowler aur doosre awards ho sakte hain, jo IHCC munasib samajh kar qist ba qist deta hai. Boards ke darmiyan series ke inaamaat boards tay karte aur dete hain, ya us sponsor se jo boards ne dhoonda aur General Secretary ne series ke saath manzoor kiya.
+K: prizes awards winner cash prize inaam sponsor
+
+@q financial-year
+Q: When does the financial year start?
+QU: Maali saal kab shuru hota hai?
+A: The financial year of IHCC runs from 3 December to 2 December, with the term of the Core Committee. The first runs from 3 December 2026 to 2 December 2027. The CFO who ran the year prepares and signs the report of the year, and the new CFO publishes it with the Auditor's report within thirty days after the end of the year (Constitution clauses 22.10 and 22.12).
+AU: IHCC ka maali saal Core Committee ki muddat ke saath 3 December se 2 December tak chalta hai. Pehla saal 3 December 2026 se 2 December 2027 tak hai. Jis CFO ne saal chalaya woh saal ki report banata aur dastakhat karta hai, aur naya CFO usay Auditor ki report ke saath saal ke khatme ke 30 din ke andar shaya karta hai.
+K: financial year december year end maali saal
+
+@q property
+Q: Who owns the name, logo, website and groups of IHCC?
+QU: IHCC ke naam, logo, website aur groups ka malik kaun hai?
+A: IHCC owns them: the name, logo, website, social media accounts, groups and channels, official email addresses, records and the verified badges. They do not belong to any person who set them up or runs them. A person who runs any of this property holds it for IHCC and may not sell, hire out or give it away, or use it for personal gain (Constitution Article 24).
+AU: Yeh IHCC ki milkiyat hain: naam, logo, website, social media accounts, groups aur channels, official email addresses, records aur verified badges. Yeh kisi aise shakhs ki nahi jis ne inhein banaya ya chalata hai. Jo shakhs inhein chalata hai woh IHCC ki taraf se sambhalta hai aur inhein bech, kiraye par ya muft de nahi sakta, na zaati faide ke liye istemal kar sakta hai.
+K: property ownership logo website groups owner malik

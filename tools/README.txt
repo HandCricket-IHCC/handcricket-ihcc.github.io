@@ -5,3 +5,4 @@ tools/stamp.py   Puts a fingerprint in every ?v= of a .js or .css link. Run it a
 tools/check.py   The automatic test. GitHub Actions runs it on every push (file .github/workflows/check.yml). Run it yourself before pushing.
 
 Order for a text change: edit tools/masters, python3 tools/build.py, python3 tools/stamp.py, python3 tools/check.py, push.
+buildfaq.py: python3 tools/buildfaq.py rebuilds the question list in faq.html from tools/faq/*.txt (format: @topic, @q, Q/QU/A/AU/K).

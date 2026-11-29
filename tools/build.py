@@ -106,6 +106,7 @@ def build(doc, lines, title, h1, desc, fname, txtname, draftline, intro, other):
     foot='<!--SITEFOOT-->'+page.split('<!--SITEFOOT-->',1)[1]
     foot=re.sub(r'(<script src="notice\.js\?v=[A-Za-z0-9]+"></script>)',r'\1\n<script src="doc.js?v=0"></script>',foot,count=1)
     head=re.sub(r'<meta name="description" content="[^"]*">','<meta name="description" content="%s">'%esc(desc),head)
+    head=re.sub(r'\n<link rel="stylesheet" href="faq\.css\?v=[A-Za-z0-9]+">','',head)
     head=head.replace('FAQ - IHCC',title+' - IHCC')
     head=head.replace('https://handcricket-ihcc.github.io/faq','https://handcricket-ihcc.github.io/'+fname[:-5])
     head=re.sub(r'<meta property="og:description" content="[^"]*">','<meta property="og:description" content="%s">'%esc(desc),head)

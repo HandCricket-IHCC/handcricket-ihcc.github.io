@@ -1,0 +1,215 @@
+# Topics 14 and 15: series and tournaments; match rules and procedures.
+
+@topic series | Series and tournaments | Series aur tournaments
+
+@q what-is-series
+Q: What is a series between boards, and what is a tournament of IHCC?
+QU: Boards ke darmiyan series kya hai, aur IHCC ka tournament kya hota hai?
+A: A series is played between two Member Boards (bilateral) or three or four boards (multi-board). Each board plays more than one match, and each format (T20, ODI, Test) is a separate series with its own winner. A tournament of IHCC is proposed by the Core Committee and approved by the Board of Directors by more than half. The costs of an IHCC tournament (honorarium, officials, commentators, broadcast) are paid from the operational fee; a series costs IHCC nothing, because the boards pay for their own (Constitution Article 27).
+AU: Series do Member Boards (bilateral) ya teen ya chaar boards (multi-board) ke darmiyan hoti hai. Har board ek se zyada match khelta hai, aur har format (T20, ODI, Test) alag series hai jis ka apna winner hota hai. IHCC ka tournament Core Committee tajweez karti hai aur Board of Directors aadhe se zyada vote se manzoor karta hai. IHCC tournament ke kharche (honorarium, officials, commentators, broadcast) operational fee se ada hotay hain; series IHCC ko kuch nahi paDti, kyunke boards apna kharch khud uthate hain.
+K: series tournament bilateral multi board kya hai format
+
+@q propose-series
+Q: How does a board propose a series?
+QU: Board series ki tajweez kaise deta hai?
+A: The boards first agree among themselves on the number of matches, the number of T20, ODI and Test matches, the dates, the officials (at least two), the sponsor, the budget and who pays what. The Team Director or the Deputy Director of one board then writes the proposal on the Management page of the board on the official website. The Team Director or Deputy Director of every other board of the series reads it there and accepts it, asks for a change in writing, or declines it with a reason. If one board declines, the proposal ends. The proposal goes to the General Secretary only after every board has accepted, and a board may take back its acceptance until he decides. If the boards are not all agreed within seven days, the proposal is lost and a new one must be written (Constitution clause 27.3).
+AU: Pehle boards aapas mein matches ki tadaad, T20, ODI aur Test ki tadaad, tareekhen, officials (kam az kam 2), sponsor, budget aur kharch kis ka hoga tay karte hain. Phir ek board ka Team Director ya Deputy Director board ke Management page par official website par tajweez likhta hai. Series ke har doosre board ka Team Director ya Deputy Director wahan padh kar usay qabool karta hai, likhit tabdeeli maangta hai, ya wajah likh kar radd karta hai. Ek board bhi radd kare to tajweez khatam ho jati hai. Tajweez General Secretary ke paas tabhi jati hai jab har board qabool kar le, aur board faisle se pehle tak apni manzoori wapas le sakta hai. 7 din mein sab ittifaq na karen to tajweez zaya ho jati hai aur nayi likhni hoti hai.
+K: propose series proposal how to arrange series tajweez management page
+
+@q approve-series
+Q: Who approves a series, and by when?
+QU: Series kaun manzoor karta hai, aur kab tak?
+A: The General Secretary alone approves it, even when his own board plays in it and even when there is a sponsor. The Chairman's approval is not needed. A proposal reaches him only if at least three days remain before the first match, and he decides at least two days before the first match; if he has not decided by then, the proposal is refused automatically. He also checks that it does not clash with an IHCC event. A board may play only one series at a time, and a series may last at most sixty days. Within twenty-four hours of approval he announces it in the Main Group (Constitution clause 27.3A).
+AU: Sirf General Secretary manzoor karta hai, chahe us ka apna board khel raha ho aur chahe sponsor ho. Chairman ki manzoori ki zaroorat nahi. Tajweez us ke paas tabhi pohanchti hai jab pehle match se kam az kam 3 din baqi hon, aur woh pehle match se kam az kam 2 din pehle faisla karta hai; us waqt tak faisla na ho to tajweez khud ba khud radd ho jati hai. Woh yeh bhi dekhta hai ke IHCC ke kisi event se takraao to nahi. Ek board ek waqt mein sirf ek series khel sakta hai, aur series zyada se zyada 60 din ki ho sakti hai. Manzoori ke 24 ghantay mein woh Main Group mein elaan karta hai.
+K: approve series general secretary approval deadline manzoori
+
+@q series-officials-cost
+Q: Who provides the officials of a series, and who pays?
+QU: Series ke officials kaun deta hai, aur kharch kaun uthata hai?
+A: The boards of the series bring their own officials, who must not belong to the boards that are playing the match. Officials may be volunteers who take no fee. If they are paid, the boards of the series bear the whole cost, and IHCC pays nothing for a series (Constitution clause 27.3B).
+AU: Series ke boards apne officials lete hain, jo us match khelne wale boards se nahi hone chahiyen. Officials volunteer ho sakte hain jo koi fee nahi lete. Agar un ko ada karna ho to poora kharch series ke boards uthate hain, aur IHCC series ke liye kuch ada nahi karta.
+K: officials cost volunteer paid series officials kharch
+
+@q series-prizes
+Q: Who decides and pays the prizes of a series?
+QU: Series ke inaamaat kaun tay karta hai aur kaun deta hai?
+A: The boards decide them (for example player of the match, the winner and second and third places) and say in their request what the budget is and who gives it. A board may give a prize from its own money, or the boards may find a sponsor, whom the General Secretary approves together with the series. A sponsor whose business is gambling, interest or alcohol is not accepted. The sponsor's money goes into the account of the CFO and is paid out for that series, and the General Secretary approves a series with a sponsor only after he is sure that the money has reached the account (Constitution clause 27.3C).
+AU: Boards inaamaat tay karte hain (maslan player of the match, winner aur doosri teesri position) aur apni darkhwast mein likhte hain ke budget kitna hai aur kaun deta hai. Board apne paise se bhi inaam de sakta hai, ya boards sponsor dhoond sakte hain jise General Secretary series ke saath manzoor karta hai. Jua, sood ya sharab ka karobar karne wala sponsor qabool nahi. Sponsor ka paisa CFO ke account mein jata hai aur usi series ke liye ada hota hai, aur General Secretary sponsor wali series tab hi manzoor karta hai jab usay yaqeen ho jaye ke paisa account mein pohanch chuka hai.
+K: series prizes sponsor budget inaam
+
+@q series-changes-cancel
+Q: Can a series be changed or cancelled after approval?
+QU: Kya manzoori ke baad series badli ya radd ki ja sakti hai?
+A: The boards cannot change it. To cancel, the Team Director or Deputy Director of a board tells the General Secretary, who cancels it and writes the reason; the record shows the series as cancelled, and a new series is a new proposal. The General Secretary alone may make a small change in a series that has not finished: a date or time, the officials, the commentators, the captains, the broadcast, rest days, prizes or budget. He may not change the boards or the formats. He writes the reason and the website shows that the series was changed (Constitution clause 27.3E).
+AU: Boards isay nahi badal sakte. Radd karne ke liye board ka Team Director ya Deputy Director General Secretary ko batata hai, jo usay radd karta hai aur wajah likhta hai; record mein series radd likhi hoti hai, aur nayi series nayi tajweez hoti hai. Jo series khatam nahi hui us mein sirf General Secretary chhoti tabdeeli kar sakta hai: tareekh ya waqt, officials, commentators, captains, broadcast, aaram ke din, inaamaat ya budget. Woh boards ya formats nahi badal sakta. Woh wajah likhta hai aur website dikhati hai ke series mein tabdeeli hui.
+K: change cancel series after approval radd tabdeeli
+
+@q series-results-rankings
+Q: Do the results of a series count in the rankings?
+QU: Kya series ke nateeje rankings mein ginay jate hain?
+A: Yes. The boards give IHCC the scorecards (CSV) and results of every match of an approved series, and the results count in the rankings of the boards. The CEO keeps the records and prepares the rankings, which the Board of Directors approves. The approved series that have not finished, with their dates, boards, captains, officials and broadcast, are shown on the Series page of the website (Constitution clauses 27.3D, 27.4 and 14.13).
+AU: Ji haan. Boards manzoor shuda series ke har match ke scorecards (CSV) aur nateeje IHCC ko dete hain, aur nateeje boards ki rankings mein ginay jate hain. CEO record rakhta hai aur rankings banata hai, jinhein Board of Directors manzoor karta hai. Jo manzoor shuda series abhi khatam nahi hui, un ki tareekhen, boards, captains, officials aur broadcast website ke Series page par dikhaye jate hain.
+K: rankings results scorecards series page points table
+
+@q series-clash
+Q: Can my board play two series at the same time?
+QU: Kya hamara board ek waqt mein do series khel sakta hai?
+A: No. A board may play only one series at a time, from its first match to its last match or its reserve date. Two boards may play each other while other boards play their own series (Constitution clause 27.3A).
+AU: Nahi. Ek board ek waqt mein sirf ek series khel sakta hai, pehle match se aakhri match ya reserve date tak. Do board aapas mein khel sakte hain jabke doosre board apni apni series khelte hain.
+K: two series same time clash ek waqt mein
+
+@q broadcast-live
+Q: How is a match broadcast live, and what must captains do?
+QU: Match live kaise broadcast hota hai, aur captains ko kya karna hota hai?
+A: In a series or tournament that is broadcast live, the captain of the team playing that day must join the Google Meet before the match, at the time announced (20 minutes before the match time by default). If he cannot, the vice-captain joins. After the match both captains and the Player of the Match must join. A captain who is late may be penalised if it is repeated in the same series or tournament (Playing Regulations rule 12.7).
+AU: Jis series ya tournament ka live broadcast ho us mein us din khelne wale team ka captain match se pehle elaan shuda waqt par (aam tor par match time se 20 minute pehle) Google Meet join karta hai. Na ho sake to vice-captain join karta hai. Match ke baad dono captains aur Player of the Match join karte hain. Baar baar der se aane wale captain par match officials jurmana laga sakte hain.
+K: broadcast live streaming google meet captain commentary
+
+@topic matches | Match rules and procedures | Match ke qawaid aur tareeqa
+
+@q formats-overs
+Q: What are the formats, and how many overs and players?
+QU: Formats kaun se hain, aur kitne overs aur players hotay hain?
+A: T20 is 12 overs and 10 wickets in each innings, ODI is 16 overs, and Test is 50 overs. Every team plays with ten players, with no reserve players. The display name must be the verified display name and the email must be the one recorded in the squad. A match can start only if at least four players of a team are present (Playing Regulations Chapters 1 and 2).
+AU: T20 mein har innings 12 overs aur 10 wickets, ODI 16 overs, aur Test 50 overs ki hoti hai. Har team 10 players ke saath khelti hai, reserve player nahi hotay. Display name verified display name hona chahiye aur email wohi jo squad mein darj hai. Match tabhi shuru ho sakta hai jab har team ke kam az kam 4 players maujood hon.
+K: formats t20 odi test overs ten players 12 16 50 wickets
+
+@q super-over-tie
+Q: What happens if the scores are level?
+QU: Agar score barabar ho jaye to kya hota hai?
+A: In a T20 or an ODI match the application plays the super over automatically, and if that is also level, another one, until there is a result. In a Test match, level scores are a tie, and each team gets one point (Playing Regulations rules 1.4 and 6.4).
+AU: T20 ya ODI mein application khud super over khelati hai, aur woh bhi barabar ho to dobara, jab tak nateeja na aaye. Test match mein barabar score tie hai, aur har team ko ek point milta hai.
+K: tie super over level scores draw barabar
+
+@q points
+Q: How many points does a team get?
+QU: Team ko kitne points milte hain?
+A: The winner gets two points and the loser none. If a team is ready and the opponent is not, the ready team wins by walkover and gets two points. If both teams agree not to play, no team gets a point. A tied Test gives one point to each team (Playing Regulations Chapter 6).
+AU: Jeetne wali team ko 2 points aur haarne wali ko koi nahi. Agar ek team tayyar ho aur doosri nahi to tayyar team walkover se jeet kar 2 points leti hai. Agar dono teams na khelne par razi hon to kisi ko point nahi milta. Tie hua Test dono teams ko ek ek point deta hai.
+K: points winner walkover two points
+
+@q batting-limits
+Q: How many times can a player bat, and what is the third-turn rule?
+QU: Ek player kitni baar batting kar sakta hai, aur teesri baari ka qaida kya hai?
+A: A player may bat at most twice in an innings, and may be sent in again immediately after being out. If a player bats a third time, all the runs he scores in the third turn are deducted from the team score, but the score cannot fall below what it was before that turn. If he is out in the third turn, that wicket counts as a wicket of the team (Playing Regulations rules 3.1 to 3.3).
+AU: Ek player ek innings mein zyada se zyada do baar batting kar sakta hai, aur out hone ke foran baad dobara bheja ja sakta hai. Teesri baar batting kare to teesri baari ke saare runs team score se kam kiye jate hain, lekin score us baari se pehle ke score se neeche nahi ja sakta. Teesri baari mein out ho jaye to woh wicket team ka wicket ginta hai.
+K: batting twice third time third turn deducted runs teesri baar
+
+@q bowler-limits
+Q: How many overs can a bowler bowl, and what is the penalty for extra overs?
+QU: Bowler kitne overs kar sakta hai, aur zyada overs par kya sazaa hai?
+A: A team must use at least four bowlers. The limits are three overs in a T20 innings, four in an ODI innings, and five in each block of 20 overs in a Test innings (overs 1 to 20, 21 to 40 and 41 to 50). If a bowler bowls extra, each ball is a violation ball: on a ball without a wicket, three runs are deducted from the overall runs of the bowling team in the series or tournament (nothing from the match scorecard); on a ball with a wicket, the batting team is awarded 20 runs. The wicket stays in the bowler's record (Playing Regulations Chapter 4).
+AU: Team ko kam az kam 4 bowlers istemal karne hote hain. Hadd T20 innings mein 3 overs, ODI mein 4 overs, aur Test mein har 20 overs ke block (1 se 20, 21 se 40, 41 se 50) mein 5 overs hai. Bowler zyada over kare to har gend violation gend hai: jis gend par wicket na ho us par bowling team ke series ya tournament ke kul runs se 3 runs kat jate hain (match ke scorecard se kuch nahi); jis gend par wicket ho us par batting team ko 20 runs milte hain. Wicket bowler ke record mein rehta hai.
+K: bowler overs limit violation penalty extra over bowling quota
+
+@q fewer-players
+Q: What if a team has fewer than ten players?
+QU: Agar team ke players das se kam hon to?
+A: A team with six or more players can complete the ten wickets by batting twice each. A team with five players has nine wickets fall by batting, and the last is thrown by the captain pressing zero; with four players, seven fall by batting and the captain throws the last three. A match cannot start with fewer than four players. If a team has fewer than four players at the end of the waiting time, the match goes to the opponent by walkover (Playing Regulations Chapter 5 and rules 12.3 to 12.6).
+AU: Chhe ya zyada players wali team har ek ke do baar batting karne se das wickets poore kar sakti hai. Paanch players wali team ke 9 wickets batting se girte hain aur aakhri wicket captain zero dabakar deta hai; chaar players hon to 7 wickets batting se girte hain aur aakhri teen captain zero dabakar dete hain. 4 se kam players ke saath match shuru nahi ho sakta. Intezar ke waqt ke baad bhi 4 se kam hon to match opponent ko walkover mil jata hai.
+K: fewer players four five six team short walkover kam players
+
+@q timer
+Q: How much time does a player get for each ball?
+QU: Har gend ke liye kitna waqt milta hai?
+A: In every format and every match, the time for each ball is 30 seconds plus 5 seconds (Playing Regulations rule 7.1).
+AU: Har format aur har match mein har gend ka waqt 30 second plus 5 second hai.
+K: timer 30 seconds 5 seconds time per ball
+
+@q captains-match
+Q: Who is the captain in a match, and can it change?
+QU: Match mein captain kaun hota hai, aur kya badal sakta hai?
+A: The captain and vice-captain of that format are the captain and vice-captain of the team. If the captain is not playing, the vice-captain captains. For one or two matches, for a reason, another player of the playing ten may be made captain, but not regularly. If the captain has a technical problem, the vice-captain takes over, and if he also has one, the First Official may make any player of the team captain (Playing Regulations Chapter 8).
+AU: Us format ke captain aur vice-captain hi team ke captain aur vice-captain hote hain. Captain na khel raha ho to vice-captain captaini karta hai. Ek ya do match ke liye wajah ke saath playing ten ka koi aur player captain banaya ja sakta hai, lekin baar baar nahi. Captain ko technical masla ho to vice-captain sambhalta hai, aur usay bhi ho to First Official team ke kisi bhi player ko captain bana sakta hai.
+K: captain vice captain match change technical
+
+@q playing-list
+Q: When must the playing list be sent, and what if it is late?
+QU: Playing list kab bhejni hoti hai, aur der ho jaye to?
+A: The captain or vice-captain sends the playing ten to the match group at least one hour before the match time. Late lists: from one hour to 15 minutes before, accepted, and a penalty may follow if the same captain repeats it in the same series or tournament; from 15 to 5 minutes before, accepted, but the captain is banned from the team's next match; after that, if not sent by 5 minutes before the match time, the match is awarded to the opponent. The list may be changed and resent up to 15 minutes before the match time. Only players on the list may play (Playing Regulations Chapter 9).
+AU: Captain ya vice-captain match time se kam az kam ek ghanta pehle playing ten match group mein bhejta hai. Der se list: ek ghantay se 15 minute pehle tak qabool, aur ek hi series ya tournament mein wohi captain dohraye to sazaa ho sakti hai; 15 se 5 minute pehle tak qabool, lekin captain team ke agle match se pabandi mein; match time se 5 minute pehle tak list na aaye to match opponent ko mil jata hai. List match time se 15 minute pehle tak badal kar dobara bheji ja sakti hai. Sirf list ke players khel sakte hain.
+K: playing list ten late list deadline penalty one hour
+
+@q player-not-on-list
+Q: What if a player who is not on the list plays?
+QU: Agar list mein na hone wala player khel jaye to?
+A: If it is noticed before the match, the official does not select him; if after the match has started, he is not allowed to play. If it is not noticed during the match, his runs and wickets are deducted from that match and the result may be reversed. A complaint about this must be made within 24 hours of the end of the match (Playing Regulations rules 9.5 and 9.6).
+AU: Match se pehle pata chale to official usay select nahi karta; match shuru hone ke baad pata chale to usay khelne nahi diya jata. Match ke dauran pata na chale to us ke runs aur wickets us match se kam kar diye jate hain aur nateeja ulta ho sakta hai. Is ki shikayat match ke khatme ke 24 ghantay ke andar karni hoti hai.
+K: player not on list wrong player complaint 24 hours
+
+@q switching
+Q: How does switching a batter or bowler work?
+QU: Batter ya bowler ko switch karna kaise hota hai?
+A: A bowler or a batter must be switched in the last eight seconds of the timer, so that the request does not reach the opponent captain. If the request is made earlier, the opponent captain cannot reject it, and if he rejects it, the match officials adjust the loss to the team. If the striker and the non-striker appear to be the same player, the captain must switch again. A player who was in the room when the match started but whose connection was unstable is switched, and may continue his turn if his connection is restored (Playing Regulations Chapter 10).
+AU: Bowler ya batter ko timer ke aakhri 8 second mein switch karna hota hai, taake darkhwast opponent captain tak na pohanche. Pehle ki darkhwast ko opponent captain radd nahi kar sakta, aur radd kare to nuqsan ka ta'adul match officials karte hain. Agar striker aur non-striker ek hi player lagen to captain ko dobara switch karna hota hai. Jo player match shuru hote waqt room mein tha lekin us ka connection stable na raha usay switch kiya jata hai, aur connection wapas aaye to woh apni baari jari rakh sakta hai.
+K: switching switch last eight seconds batter bowler
+
+@q recording
+Q: Do we have to record the match?
+QU: Kya match record karna zaroori hai?
+A: Yes. The captain or vice-captain records the match, in any format (audio, video or screen recording). The match officials use it in case of a technical problem, and a team that has no recording cannot challenge a team that has proof. The First and Second Official decide on the proof available (Playing Regulations rule 11.1).
+AU: Ji haan. Captain ya vice-captain match record karta hai, kisi bhi surat mein (audio, video ya screen recording). Technical masle mein match officials usay istemal karte hain, aur jis team ke paas recording na ho woh saboot rakhne wali team ko challenge nahi kar sakti. Maujood saboot ka faisla First aur Second Official karte hain.
+K: recording record screen recording proof
+
+@q joining-time
+Q: By what time must teams join the room?
+QU: Teams ko room mein kitne waqt tak join karna hota hai?
+A: At the match time the match officials create the room and send the link to the match group. Teams must join within ten minutes of the match time, and at ten minutes the official starts the match with the players present if each team has at least four; a team does not have to wait for all ten. If a team has fewer than four, the captain may ask for five more minutes, and the match must start within fifteen minutes. Otherwise it is a walkover for the opponent (Playing Regulations rules 12.1 to 12.6).
+AU: Match time par match officials room banate hain aur link match group mein bhejte hain. Teams ko match time se 10 minute ke andar join karna hota hai, aur 10 minute par official maujood players ke saath match shuru kar deta hai agar har team ke kam az kam 4 hon; team ko sab 10 players ka intezar nahi karna. Kisi team ke 4 se kam hon to captain 5 minute aur maang sakta hai, aur match 15 minute ke andar shuru hona chahiye. Warna opponent ko walkover.
+K: joining time ten minutes late room link walkover
+
+@q officials-absent
+Q: What if the officials do not turn up?
+QU: Agar officials na aayen to?
+A: If the First Official is absent, the Second Official creates the room. If both are absent, a captain asks in the match group for a new official, who creates the room at once. If no official answers in five to seven minutes, the two captains may create a room together and finish the match under the regulations: they catch violations together, each team sends its own CSV scorecard, and the two captains send a written confirmation of the score in place of the officials' scorecard (Playing Regulations rules 12.9 and 12.10).
+AU: First Official na ho to Second Official room banata hai. Dono na hon to koi captain match group mein naya official maangta hai jo foran room banata hai. 5 se 7 minute mein koi official jawab na de to dono captains milkar room bana sakte hain aur qawaid ke mutabiq match poora karte hain: violation milkar pakadte hain, har team apna CSV scorecard bhejti hai, aur officials ke scorecard ki jagah dono captains score ki likhit tasdeeq bhejte hain.
+K: officials absent first official second official no official captains create room
+
+@q scorecards
+Q: Who sends the scorecards, and by when?
+QU: Scorecards kaun bhejta hai, aur kab tak?
+A: After every match, three scorecards in CSV format must be sent to the match group within one hour of the end: one from each team (by the captain or vice-captain) and one from the officials (by the first or second official) (Playing Regulations rule 12.8).
+AU: Har match ke baad match ke khatme ke ek ghantay ke andar match group mein teen scorecards CSV format mein bhejna zaroori hai: har team ka ek (captain ya vice-captain ki taraf se) aur ek officials ka (first ya second official ki taraf se).
+K: scorecard csv one hour send scorecards
+
+@q match-group
+Q: What are the rules of the match group?
+QU: Match group ke qawaid kya hain?
+A: The group has all captains, vice-captains, match officials and the Core Committee. The match link, the CSV files and all discussion about matches go there. Only official matters are allowed, with no off-topic or personal messages. No dispute or complaint is allowed in the group; such matters are discussed separately with the officials. In the lobby only captains, vice-captains and officials may send messages, and after the match starts public messages and voice notes are allowed only for them (Playing Regulations Chapter 13).
+AU: Group mein tamam captains, vice-captains, match officials aur Core Committee hote hain. Match ka link, CSV files aur match ki tamam guftagu wahin hoti hai. Sirf sarkari baatein jaiz hain, koi faaltu ya zaati paigham nahi. Group mein koi jhagra ya shikayat nahi hoti; aisi baatein officials se alag se ki jati hain. Lobby mein sirf captains, vice-captains aur officials paigham bhej sakte hain, aur match shuru hone ke baad public paigham aur voice notes bhi sirf unhein ki ijazat hai.
+K: match group rules messages whatsapp group discipline
+
+@q technical-glitch
+Q: What if there is a technical problem or the room breaks?
+QU: Agar technical masla ho ya room kharab ho jaye to?
+A: If a glitch happens before 1.3 overs (one over and three balls) and both officials approve, a new room is created and the match is played again from the beginning; this limit is the same for T20, ODI and Test. After 1.3 overs the match is not replayed; it continues from the same position and the officials settle it. A new room made to finish a match starts from zero, and the officials add the earlier scores to the new scorecard. If one official leaves, the other handles everything; if both leave, the match continues and they rejoin as soon as they can (Playing Regulations rules 14.1 to 14.6).
+AU: Agar 1.3 overs (ek over aur teen gend) se pehle masla ho aur dono officials manzoor karen to naya room banta hai aur match shuru se dobara khela jata hai; yeh hadd T20, ODI aur Test sab ke liye ek hai. 1.3 overs ke baad match dobara nahi khela jata; usi position se jari rehta hai aur officials faisla karte hain. Match poora karne ke liye banaya gaya naya room zero se shuru hota hai, aur officials pichle room ke scores naye scorecard mein jama karte hain. Ek official chala jaye to doosra sab sambhalta hai; dono chale jayen to match jari rehta hai aur woh jaldi wapas aate hain.
+K: technical glitch connection room new room replay 1.3 overs masla
+
+@q player-disconnect
+Q: What if a batter or a bowler loses connection in the middle?
+QU: Agar batter ya bowler beech mein disconnect ho jaye to?
+A: Batter: if he scored 20 runs or fewer in that turn, the captain may replace him with a player whose own turn is the first or second, and the runs stay. If he scored 21 or more, he cannot be replaced, and the innings continues with the others; when he is the only batter left he is given out on zero. Bowler: the captain may replace him with another bowler, who bowls the rest of that over; the balls already bowled stay in the first bowler's record, and he may bowl the rest of his quota later if he returns (Playing Regulations rules 3.4 and 4.5).
+AU: Batter: us baari mein 20 ya kam runs banaye hon to captain usay aise player se badal sakta hai jis ki apni pehli ya doosri baari ho, aur runs team score mein rehte hain. 21 ya zyada hon to usay badla nahi ja sakta, innings baaqi players ke saath chalti hai; jab woh akela batter bache to usay zero par out de diya jata hai. Bowler: captain usay doosre bowler se badal sakta hai jo us over ki baqi gendein karta hai; pehle bowler ki kar chuki gendein us ke record mein rehti hain, aur wapas aaye to apna baqi quota baad mein kar sakta hai.
+K: disconnect connection lost batter bowler replace internet
+
+@q decisions-complaints
+Q: Who decides during a match, and where do I complain about an official?
+QU: Match ke dauran faisla kaun karta hai, aur official ki shikayat kahan karun?
+A: During a match the decision belongs to the match officials (in a tournament the organisers decide together with them). Officials give all decisions on batting and bowling violations immediately after the match and within one hour of its end. If both captains accept, the match is final. A team that thinks a decision is wrong goes to the CEO within the same one hour, because he keeps the scorecards and records. If it does not accept the CEO's decision, it may complain to the General Secretary, and the Core Committee decides (Playing Regulations Chapter 15).
+AU: Match ke dauran faisla match officials karte hain (tournament mein munazzimeen un ke saath). Officials batting aur bowling ke violations ke tamam faislay match ke foran baad aur khatme ke ek ghantay ke andar dete hain. Dono captains qabool karen to match final hai. Jo team samajhti hai ke faisla ghalat hai woh usi ek ghantay ke andar CEO ke paas jati hai, kyunke scorecards aur record usi ke paas hote hain. CEO ka faisla na maane to General Secretary ko shikayat kar sakti hai aur Core Committee faisla karti hai.
+K: decision complaint official wrong decision ceo one hour appeal match
+
+@q eliminated-team
+Q: What if a team is eliminated or disqualified?
+QU: Agar team out ya disqualify ho jaye to?
+A: The results of its earlier matches do not change. The teams that were to play it in the later matches get two points each (Playing Regulations rule 14.2).
+AU: Us ke pichle matches ke nateeje nahi badalte. Jin teams ne baad ke matches mein usay khelna tha unhein 2 2 points mil jate hain.
+K: eliminated disqualified team points walkover
+
+@q toss
+Q: How are the toss and the choice of batting or bowling done?
+QU: Toss aur batting ya bowling ka intikhab kaise hota hai?
+A: Both are done on the application exactly as the application provides (Playing Regulations rule 12.11).
+AU: Dono application par usi tarah hote hain jis tarah application mein diya gaya hai.
+K: toss batting bowling choice coin

@@ -1,0 +1,255 @@
+# Topics 9, 10 and 11: Board of Directors and General Assembly, Core Committee, elections.
+
+@topic directors | Directors, meetings and conflict of interest | Directors, meetings aur mufaadaat ka takraao
+
+@q board-of-directors
+Q: What is the Board of Directors, and what does it decide?
+QU: Board of Directors kya hai, aur woh kya faislay karta hai?
+A: It is made of one Team Director from each Member Board, each with one vote. Its powers include approving the budget, amending the Constitution, admitting new boards, making the Rule Book, forming the Election Committee, electing the CEO, the CFO and the Women's Director, removing a Core officer, deciding serious matters and appeals under Article 25, deciding complaints about elections, and fixing the honorarium of the Core Committee (Constitution Article 13). It has no daily work.
+AU: Isme har Member Board ka ek Team Director hota hai, jis ka ek vote hota hai. Is ke ikhtiyarat mein budget manzoor karna, Constitution mein tabdeeli, naye boards ko shamil karna, Rule Book banana, Election Committee banana, CEO, CFO aur Women's Director ko chunna, Core officer ko hatana, Article 25 ke tahat sangeen maamlaat aur appeals ka faisla, elections ki shikayaton ka faisla aur Core Committee ka honorarium tay karna shamil hain. Isay rozmarra ka kaam nahi hota.
+K: board of directors directors powers ikhtiyarat team directors
+
+@q directors-voting
+Q: How many votes does the Board of Directors need to decide?
+QU: Board of Directors ko faisla karne ke liye kitne votes chahiye?
+A: A meeting needs a quorum of more than half of all Directors, and a decision is taken by more than half of the Directors present and voting. These decisions need more than two-thirds of all Directors (nine of twelve): amending an Article, removing the Chairman, the Deputy Chairman or the General Secretary, admitting a new board, removing a board, and recommending dissolution. A tie means the proposal is not accepted, and the Chairman has no casting vote among the Directors (Constitution clauses 13.4, 13.4A and 13.5).
+AU: Meeting ke liye tamam Directors ke aadhe se zyada ka quorum chahiye, aur faisla haazir aur vote dene wale Directors ke aadhe se zyada se hota hai. In faislon ke liye tamam Directors ke dau tihai se zyada (12 mein se 9) chahiye: Article mein tabdeeli, Chairman, Deputy Chairman ya General Secretary ko hatana, naya board shamil karna, board ko hatana aur IHCC ke khatme ki sifarish. Barabar vote ka matlab hai tajweez qabool nahi hui, aur Directors ke darmiyan Chairman ka casting vote nahi hota.
+K: quorum votes more than half two thirds nine 9 tie decision directors
+
+@q directors-meetings
+Q: How are meetings held, and who is told?
+QU: Meetings kaise hoti hain, aur kis ko batana hota hai?
+A: Meetings are held on Google Meet and notices are given in the Main Group. The General Secretary gives a notice of at least twenty-four hours; in an emergency a shorter notice is enough. The Board of Directors meets at least once every three months, and the Core Committee at least once a week. A meeting where Directors vote on persons is recorded and the recording is kept for one year. Within twenty-four hours the General Secretary publishes a summary of the decisions and the number of votes (Constitution Article 19, Rule Book Chapter 10).
+AU: Meetings Google Meet par hoti hain aur notice Main Group mein diya jata hai. General Secretary kam az kam 24 ghantay ka notice deta hai; hangami surat mein kam waqt bhi kaafi hai. Board of Directors kam az kam har teen mahine mein ek baar aur Core Committee kam az kam har hafte milti hai. Jis meeting mein Directors afraad par vote dete hain woh record hoti hai aur recording ek saal rakhi jati hai. 24 ghantay ke andar General Secretary faislon aur votes ki ginti ka khulasa shaya karta hai.
+K: meetings google meet notice summary record frequency kab hoti hain
+
+@q general-assembly
+Q: What is the General Assembly?
+QU: General Assembly kya hai?
+A: The General Assembly is all the Voting Members of all Member Boards. It meets at least once every six months, where the Core Committee gives its report on the work, the expenses and the monthly fee, and any member may ask questions. It does not take decisions except as the Constitution states. A special meeting may be called by a written request of at least thirty Voting Members who belong to at least three different boards (Constitution Article 12).
+AU: General Assembly tamam Member Boards ke tamam Voting Members par mushtamil hai. Yeh kam az kam har chhe mahine mein milti hai, jahan Core Committee kaam, akhrajaat aur mahana fee ki report deti hai aur koi bhi member sawal poochh sakta hai. Yeh faislay nahi karti, siwaye wahan jahan Constitution kahe. Khaas meeting kam az kam 3 alag boards ke kam az kam 30 Voting Members ki likhit darkhwast par bulayi ja sakti hai.
+K: general assembly all voting members meeting special meeting thirty
+
+@q conflict-of-interest
+Q: What if an officer or Director has a personal interest in a decision?
+QU: Agar kisi officer ya Director ka kisi faisle mein zaati mufaad ho to?
+A: He must declare it and must not vote on it, though he may speak. This applies to a gain and to a loss, and also when his own board has an interest, for example a decision on his own pay, a sanction against him, a complaint about him, or the removal of his board. Any member may complain to the Board of Directors if a person did not declare an interest. No officer may accept a gift or money from a sponsor, a board, a candidate or a player that could influence his decision (Constitution Article 20).
+AU: Use apna mufaad zaahir karna hota hai aur woh us par vote nahi de sakta, lekin bol sakta hai. Yeh nafa aur nuqsan dono par lagoo hai, aur tab bhi jab us ke board ka mufaad ho, maslan us ki apni tankhwah, us ke khilaf sazaa, us ke khilaf shikayat, ya us ke board ko hatane ka faisla. Agar koi mufaad zaahir na kare to koi bhi member Board of Directors ko shikayat kar sakta hai. Koi officer sponsor, board, umeedwar ya player se aisa tohfa ya paisa nahi le sakta jo us ke faisle par asar daal sake.
+K: conflict of interest gift declare mufaad personal interest
+
+@topic core | The Core Committee | Core Committee
+
+@q core-six
+Q: Who are the six officers of the Core Committee, and who elects them?
+QU: Core Committee ke chhe officers kaun hain, aur unhein kaun chunta hai?
+A: The Chairman, the Deputy Chairman, the General Secretary, the Chief Executive Officer (CEO), the Chief Financial Officer (CFO) and the Women's Director. The first three are elected by the Voting Members, and they must be Voting Members of three different boards. The CEO, the CFO and the Women's Director are elected by the Board of Directors; a nominee may be a player of any squad or a person outside the boards, and the Women's Director must be a woman. No more than two of the six may belong to one Member Board (Constitution Article 14).
+AU: Chairman, Deputy Chairman, General Secretary, Chief Executive Officer (CEO), Chief Financial Officer (CFO) aur Women's Director. Pehle teen ko Voting Members chunte hain, aur woh teen alag boards ke Voting Members hone chahiyen. CEO, CFO aur Women's Director ko Board of Directors chunta hai; umeedwar kisi bhi squad ka player ya boards se bahar ka shakhs ho sakta hai, aur Women's Director khatoon honi chahiye. Chhe mein se do se zyada ek hi Member Board se nahi ho sakte.
+K: core committee officers chairman deputy chairman general secretary ceo cfo women director six chhe
+
+@q chairman-role
+Q: What does the Chairman do?
+QU: Chairman kya karta hai?
+A: He takes the daily decisions alone, calls and presides over the meetings of the Core Committee, and represents IHCC. In an emergency he may decide alone, but the Board of Directors must approve the decision within fourteen days. He may not take a decision that belongs to the Board of Directors. He presides over meetings of the Directors and does not vote there (Constitution clauses 13.8 and 14.10).
+AU: Woh rozmarra ke faislay akela karta hai, Core Committee ki meetings bulata aur un ki sadarat karta hai, aur IHCC ki numainda'gi karta hai. Hangami surat mein akela faisla kar sakta hai, lekin Board of Directors ko 14 din mein usay manzoor karna hota hai. Woh aisa faisla nahi kar sakta jo Board of Directors ka ikhtiyar ho. Woh Directors ki meetings ki sadarat karta hai aur wahan vote nahi deta.
+K: chairman role duties kaam
+
+@q deputy-chairman-role
+Q: What does the Deputy Chairman do?
+QU: Deputy Chairman kya karta hai?
+A: He acts as Chairman with full powers when the Chairman is absent, and looks after development: helping new countries form Member Boards, helping boards whose squad is small or weak, guides and awareness for new players, and partnerships with other Hand Cricket groups and blind communities that the Chairman approves. He reports to the Board of Directors on development every month. He has no separate budget and no veto over the Chairman (Constitution clause 14.11).
+AU: Chairman ki ghair maujoodgi mein woh poore ikhtiyar ke saath Chairman ka kaam karta hai, aur taraqqi (development) dekhta hai: naye mulkon ko Member Board banane mein madad, chhote ya kamzor squad wale boards ki madad, naye players ke liye rehnuma aur agahi, aur doosre Hand Cricket groups aur blind communities ke saath shirakat jis ki Chairman manzoori de. Woh har mahine Board of Directors ko development par report deta hai. Us ka alag budget nahi aur Chairman par veto nahi.
+K: deputy chairman role duties development
+
+@q general-secretary-role
+Q: What does the General Secretary do?
+QU: General Secretary kya karta hai?
+A: He keeps all records and minutes and the register of Member Boards, squads and officers, issues the official announcements and arranges elections together with the Election Committee. He also approves the registration of new players, confirms display names, decides whether a player has disappeared, deals with changes of Gmail address, WhatsApp number and real name, approves series between boards, and with the CEO holds the reserve account for badges (Constitution clauses 14.12, 9.13 and 27.3A).
+AU: Woh tamam record, minutes aur Member Boards, squads aur officers ka register rakhta hai, sarkari elaanat jari karta hai aur Election Committee ke saath elections ka intezam karta hai. Woh naye players ki registration manzoor karta hai, display names ki tasdeeq karta hai, faisla karta hai ke koi player gumshuda hai ya nahi, Gmail, WhatsApp number aur asli naam ki tabdeeliyan dekhta hai, boards ke darmiyan series manzoor karta hai, aur CEO ke saath badges ka reserve account sambhalta hai.
+K: general secretary gs role duties records registration
+
+@q ceo-role
+Q: What does the CEO do?
+QU: CEO kya karta hai?
+A: He carries out the decisions of the Board of Directors and runs the daily operations: arranging tournaments, dates and schedules, appointing officials and commentators, broadcast and live streaming, daily contact with Member Boards, following approved series, keeping the scorecards and results and preparing the rankings of the boards, contact with sponsors, and a report to the Board of Directors at every meeting. A complaint about a wrong decision of an official is first looked at by the CEO (Constitution clause 14.13, Playing Regulations rule 15.2).
+AU: Woh Board of Directors ke faislon par amal karta hai aur rozmarra ke operations chalata hai: tournaments, tareekhen aur schedule tay karna, officials aur commentators muqarrar karna, broadcast aur live streaming, Member Boards se rozana rabta, manzoor shuda series ki nigrani, scorecards aur results ka record rakhna aur boards ki rankings tayyar karna, sponsors se rabta, aur har meeting mein Board of Directors ko report. Kisi official ke ghalat faisle ki shikayat pehle CEO dekhta hai.
+K: ceo role duties chief executive officer operations tournaments
+
+@q cfo-role
+Q: What does the CFO do?
+QU: CFO kya karta hai?
+A: He keeps the accounts, prepares the budget, publishes the monthly report on the first day of each month, keeps the record and the queue of badge prices owed, and gives each fine in charity within thirty days. IHCC's money is kept in his account under a written statement that it is IHCC's, and every spending needs the earlier written approval of the Chairman (Constitution clause 14.14 and Article 22).
+AU: Woh hisaab kitaab rakhta hai, budget banata hai, har mahine ki pehli tareekh ko mahana report shaya karta hai, badge ki qeematon ka record aur queue rakhta hai, aur har jurmana 30 din mein khairat mein deta hai. IHCC ka paisa us ke account mein likhit bayan ke saath rakha jata hai ke woh IHCC ka hai, aur har kharche ke liye Chairman ki pehle se likhit manzoori chahiye.
+K: cfo role duties chief financial officer accounts budget
+
+@q womens-director-role
+Q: What does the Women's Director do?
+QU: Women's Director kya karti hai?
+A: She looks after the matters, the safety and the participation of women players. She receives, together with the General Secretary, complaints about harassment and the safety of women players, and has a separate email address for them. In an inquiry involving a woman player she may speak to her so that she is at ease, while the decision remains with the Core Committee. She follows the participation of women players, recommends tournaments or events for women, and reports to the Board of Directors every three months. She cannot give orders to a Member Board (Constitution clause 14.15).
+AU: Woh khatoon players ke maamlaat, hifazat aur shirkat dekhti hai. General Secretary ke saath woh harassment aur khatoon players ki hifazat ki shikayaten leti hai, aur un ke liye us ka alag email address hai. Kisi khatoon player ko shamil karne wali jaanch mein woh us se baat kar sakti hai taake woh pur-sukoon rahe, jabke faisla Core Committee ka hota hai. Woh khatoon players ki shirkat par nazar rakhti hai, un ke liye tournaments ya events tajweez karti hai, aur har teen mahine mein Board of Directors ko report deti hai. Woh kisi Member Board ko hukam nahi de sakti.
+K: womens director women female harassment safety role
+
+@q core-term-honorarium
+Q: How long is the term of a Core officer, and is he paid?
+QU: Core officer ki muddat kitni hai, aur kya use maavza milta hai?
+A: Every office is held for one year, and a person may hold the same office for two consecutive terms but not a third. The first terms begin on 3 December 2026 and end on 2 December 2027. Each Core officer receives a monthly honorarium of 1,000 Pakistani rupees, paid from the operational fee. The Board of Directors may change the amount by more than half, and the amounts are published (Constitution clauses 14.17 and 16.1, Rule Book rule 11.16).
+AU: Har office ki muddat ek saal hai, aur koi shakhs ek hi office par lagatar do muddat reh sakta hai, teesri nahi. Pehli muddat 3 December 2026 ko shuru hoti hai aur 2 December 2027 ko khatam. Har Core officer ko mahana 1,000 Pakistani rupay honorarium milta hai, jo operational fee se ada hota hai. Board of Directors yeh raqam aadhe se zyada vote se badal sakta hai, aur raqamen shaya ki jati hain.
+K: term honorarium pay salary muddat maavza one year 1000
+
+@q core-not-answering
+Q: What if a Core officer does not answer or cannot work?
+QU: Agar Core officer jawab na de ya kaam na kar sake to?
+A: If he has not answered official matters for fourteen days and gave no leave notice, the General Secretary tells him in writing by email and WhatsApp, and he has seven days to answer. If he does not, the Chairman declares the office vacant, and the Board of Directors confirms it within seven days by more than half. This is not a sanction. An officer may take written leave of up to thirty days, once a year, and an acting officer does the work. A vacant office is filled by an election under Article 16 (Constitution clause 14.18).
+AU: Agar woh 14 din tak sarkari maamlaat ka jawab na de aur chhutti ka notice bhi na ho to General Secretary usay email aur WhatsApp par likh kar batata hai aur usay 7 din milte hain. Phir bhi jawab na de to Chairman office ko khali qarar deta hai, aur Board of Directors 7 din mein aadhe se zyada vote se tasdeeq karta hai. Yeh sazaa nahi hai. Officer saal mein ek baar 30 din tak ki likhit chhutti le sakta hai aur acting officer kaam karta hai. Khali office Article 16 ke tahat election se bhari jati hai.
+K: core officer absent leave vacant chhutti not answering
+
+@q review-gs-decision
+Q: Can I ask for a review of a decision of the General Secretary?
+QU: Kya main General Secretary ke faisle ka review maang sakta hoon?
+A: Yes. A member may ask the Core Committee in writing, within seven days, to review a decision of the General Secretary. The General Secretary does not vote on the review, and the decision of the Core Committee is final (Constitution clause 14.12A).
+AU: Ji haan. Member 7 din ke andar Core Committee se likh kar General Secretary ke faisle ka review maang sakta hai. General Secretary review mein vote nahi deta, aur Core Committee ka faisla final hota hai.
+K: review general secretary decision appeal faisla
+
+@topic elections | Elections | Elections
+
+@q what-is-elected
+Q: Which offices are elected, and who votes?
+QU: Kaun se offices ke elections hotay hain, aur vote kaun deta hai?
+A: The Voting Members (the first twelve players of every Member Board) elect the Chairman, the Deputy Chairman and the General Secretary, with one vote for each office. The Board of Directors elects the CEO, the CFO and the Women's Director in an open vote on Google Meet. Inside each board, its Voting Members elect the Team Director and the Deputy Director. Every office is held for one year, and the annual election must be finished before the term ends (Constitution Article 16 and clause 11.3).
+AU: Voting Members (har Member Board ke pehle 12 players) Chairman, Deputy Chairman aur General Secretary ko chunte hain, har office ke liye ek vote. Board of Directors, CEO, CFO aur Women's Director ko Google Meet par khule vote se chunta hai. Har board ke andar us ke Voting Members apna Team Director aur Deputy Director chunte hain. Har office ki muddat ek saal hai, aur saalana election muddat khatam hone se pehle mukammal hona chahiye.
+K: elections who votes voters offices elect chairman election kaun vote deta hai
+
+@q first-election
+Q: Has the first election been held?
+QU: Kya pehla election ho chuka hai?
+A: Yes. The first general election for Chairman, Deputy Chairman and General Secretary was held on 15 November 2026, and the Board of Directors elected the CEO, the CFO and the Women's Director on 21 November 2026. The results are on the Elections page. The elected persons take charge on 3 December 2026 (Rule Book Chapter 13, Constitution clause 32.8).
+AU: Ji haan. Chairman, Deputy Chairman aur General Secretary ka pehla aam election 15 November 2026 ko hua, aur Board of Directors ne CEO, CFO aur Women's Director ko 21 November 2026 ko chuna. Nateeje Elections page par hain. Muntakhab afraad 3 December 2026 ko charge sambhalte hain.
+K: first election result 15 november 21 november pehla election nateeja
+
+@q who-can-stand
+Q: Who can stand as a candidate?
+QU: Umeedwar kaun ban sakta hai?
+A: For Chairman, Deputy Chairman and General Secretary, only a Voting Member, standing for one office only. A Core officer must be at least eighteen years of age. A person cannot hold a Core, Team Director or Deputy Director office if he was removed under Article 25 and the sanction is still in force, cast a false vote or used a false display name, his board's rights are suspended for unpaid fees, or he is also in the squad of another board. A member of the Election Committee cannot be a candidate (Constitution clauses 16.4, 17.4, 18.1 and 18.2).
+AU: Chairman, Deputy Chairman aur General Secretary ke liye sirf Voting Member, aur sirf ek office ke liye. Core officer ki umar kam az kam 18 saal honi chahiye. Koi shakhs Core, Team Director ya Deputy Director ka office nahi rakh sakta agar usay Article 25 ke tahat hataya gaya ho aur sazaa abhi jari ho, us ne jhoota vote diya ho ya jhoota display name istemal kiya ho, us ke board ke haqooq fee na dene par muattal hon, ya woh kisi doosray board ke squad mein bhi ho. Election Committee ka member umeedwar nahi ban sakta.
+K: candidate stand eligibility umeedwar eligible disqualified
+
+@q nomination
+Q: How does a nomination work?
+QU: Nomination kaise hoti hai?
+A: Each Member Board may give only one nominee in all, for only one of the three offices. The Team Director makes the nomination on the nominations page of the official website, which is separate from the voting page. The steps follow one another: the Team Director chooses the nominee and the office; the nominee confirms with his own Gmail address; the proposer, another player of the same board, confirms; the seconder, one named Voting Member of a different board, confirms; then the Team Director locks the nomination. An unlocked nomination does not count. He may revoke it within twenty-four hours of locking, and each board has two attempts in all (Constitution clause 16.5, Rule Book rules 9.3 and 9.9 to 9.14).
+AU: Har Member Board kul mila kar sirf ek nominee de sakta hai, teen offices mein se sirf ek ke liye. Nomination Team Director official website ke nominations page par karta hai, jo voting page se alag hai. Marahil ek ke baad ek aate hain: Team Director nominee aur office chunta hai; nominee apni Gmail se tasdeeq karta hai; proposer, usi board ka doosra player, tasdeeq karta hai; seconder, kisi alag board ka ek naam zad Voting Member, tasdeeq karta hai; phir Team Director nomination lock karta hai. Lock na hui nomination ginti mein nahi aati. Lock karne ke 24 ghantay ke andar woh usay wapas le sakta hai, aur har board ko kul do koshishen milti hain.
+K: nomination nominate proposer seconder lock page steps nomination kaise
+
+@q nominee-withdraw
+Q: Can a nominee withdraw, and what if only one nominee is left?
+QU: Kya nominee wapas ho sakta hai, aur agar sirf ek nominee bache to?
+A: A nominee may withdraw in writing to the Election Committee at least twenty-four hours before voting begins. If fewer than two nominees remain for an office, nominations for it open again for forty-eight hours for boards that have not used their nomination. If still only one nominee remains, the voters vote "yes" or "no" on him, and he is elected only if more than half of the votes are "yes". Otherwise the rule for an office with no nominee applies (the date is extended once by seven days, and then the Board of Directors elects one of the Voting Members, Constitution clauses 16.9 and 16.21).
+AU: Nominee voting shuru hone se kam az kam 24 ghantay pehle Election Committee ko likh kar wapas ho sakta hai. Kisi office ke liye 2 se kam nominees reh jayen to us ke liye nominations 48 ghantay ke liye dobara khulte hain, un boards ke liye jinhon ne apni nomination istemal nahi ki. Phir bhi sirf ek reh jaye to voters us par "yes" ya "no" vote dete hain, aur woh tab hi muntakhab hota hai jab aadhe se zyada votes "yes" hon. Warna woh qaida lagoo hota hai jo bina nominee wale office ka hai (tareekh ek baar 7 din barhti hai, phir Board of Directors Voting Members mein se kisi ko chunta hai).
+K: withdraw nominee single nominee yes no only one wapas
+
+@q campaign
+Q: What are the rules of the election campaign?
+QU: Election campaign ke qawaid kya hain?
+A: A campaign is allowed, but only up to the day before the election, and it is not made on the official IHCC website; it may be made in groups and meetings. Offering money or gifts, pressure, threats and lies are not allowed and are offences (Constitution clauses 16.6 and 16.7, Rule Book rule 9.4).
+AU: Campaign ki ijazat hai, lekin sirf election se ek din pehle tak, aur woh IHCC ki official website par nahi hoti; groups aur meetings mein ho sakti hai. Paisa ya tohfe dena, dabao, dhamkiyan aur jhoot mana hain aur jurm hain.
+K: campaign rules gifts money pressure lies mohim
+
+@q how-to-vote
+Q: How do I vote in an election?
+QU: Main election mein vote kaise dun?
+A: 1. Open the official voting page on the voting day.
+2. Sign in with Google, using the same Gmail address that is on the Voting List. A vote is counted only if the Gmail matches the list.
+3. Choose one candidate for every seat, then press "Submit my votes". Each voter has one vote for each office.
+4. Check your choices on the next screen. Your votes are not submitted until you press "Yes, submit my votes". After that a vote is final and cannot be changed.
+5. You receive a receipt of your own vote by email, only for yourself.
+Voting is held on one day, in a fixed twelve-hour period announced by the Election Committee (in the first election, 6 a.m. to 6 p.m. Pakistan time). The voting page opens and closes by itself, and the time is not extended.
+AU: 1. Voting ke din official voting page kholein.
+2. Google se sign in karein, usi Gmail se jo Voting List mein hai. Vote tabhi ginta hai jab Gmail list se mile.
+3. Har seat ke liye ek umeedwar chunein, phir "Submit my votes" dabayein. Har voter ko har office ke liye ek vote milta hai.
+4. Agli screen par apni choices dekh lein. Jab tak aap "Yes, submit my votes" na dabayein, vote jama nahi hotay. Us ke baad vote final hota hai aur badla nahi ja sakta.
+5. Aap ko apne vote ki rasid email par milti hai, sirf aap ke liye.
+Voting ek din mein, Election Committee ke elaan kiye hue 12 ghantay ke muqarrara waqt mein hoti hai (pehle election mein subah 6 baje se shaam 6 baje, Pakistan time). Voting page apne aap khulta aur band hota hai, aur waqt barhaya nahi jata.
+K: vote how to vote voting page sign in google ballot receipt kaise vote
+
+@q vote-problem
+Q: What if I cannot sign in or cannot vote?
+QU: Agar main sign in na kar sakoon ya vote na de sakoon to?
+A: Tell the Election Committee by a call on Google Meet or WhatsApp. The Committee first tries to solve the problem. If it cannot, the Head of the Election Committee records the call and then enters your vote himself on the election admin page, writing the time of the call and a note. A text message alone is not accepted. Only the Head may enter a vote in this way (Rule Book rule 9.6).
+AU: Election Committee ko Google Meet ya WhatsApp par call karke batayein. Committee pehle masla hal karne ki koshish karti hai. Na ho sake to Election Committee ka Head call record karke aap ka vote khud election admin page par darj karta hai, call ka waqt aur note likh kar. Sirf text message kaafi nahi. Sirf Head is tarah vote darj kar sakta hai.
+K: problem cannot vote sign in help election committee call masla
+
+@q secret-vote
+Q: Is voting secret? Can anyone see who I voted for?
+QU: Kya voting khufiya hoti hai? Kya koi dekh sakta hai ke maine kis ko vote diya?
+A: Voting is secret. Who voted for whom is never published, and a candidate has no right to see who voted for him. On the day voting closes, the Election Committee publishes the result with the total votes of each candidate, the turnout and the names of those who voted, but never how each person voted. The logs stay sealed (Constitution clauses 16.11, 16.14 and 16.22).
+AU: Voting khufiya hoti hai. Kis ne kis ko vote diya yeh kabhi shaya nahi hota, aur umeedwar ko yeh dekhne ka haq nahi ke kis ne usay vote diya. Voting band hone ke din Election Committee nateeja, har umeedwar ke kul votes, turnout aur vote dene walon ke naam shaya karti hai, lekin yeh kabhi nahi ke kis ne kya vote diya. Logs seal band rehte hain.
+K: secret ballot privacy who voted whom khufiya
+
+@q turnout-rule
+Q: How many voters must vote for an election to be valid?
+QU: Election ke jaiz hone ke liye kitne voters ka vote dena zaroori hai?
+A: More than half of the Voting Members on the Voting List must vote. In the first election, 156 voters were on the list and at least 79 had to vote. If not, voting is held again on the same day of the following week, and the votes cast that day are final, whatever their number. This does not apply to a by-election (Constitution clause 16.13).
+AU: Voting List mein shamil Voting Members ke aadhe se zyada ko vote dena hota hai. Pehle election mein list mein 156 voters the aur kam az kam 79 ko vote dena tha. Aisa na ho to agle hafte usi din dobara voting hoti hai, aur us din ke votes final hotay hain, chahe unki tadaad kitni bhi ho. Yeh by-election par lagoo nahi hota.
+K: turnout valid more than half 79 156 quorum kitne voters
+
+@q result-and-claims
+Q: How is the result announced, and can I object to my vote?
+QU: Nateeja kaise elaan hota hai, aur kya main apne vote par aitraaz kar sakta hoon?
+A: The same day voting closes, the Head of the Election Committee announces the result online with the confirmation of the other two members (stage one). For the next twenty-four hours, any member may say that a vote under his name was not cast by him. The Committee checks this with the member on his own number; a false vote is cancelled and the member may vote again. After the twenty-four hours no objection is accepted, except on clear proof of a false vote, which the Board of Directors decides (Constitution clause 16.14).
+AU: Voting band hone ke usi din Election Committee ka Head baqi do members ki tasdeeq ke saath nateeja online elaan karta hai (pehla marhala). Agle 24 ghantay tak koi bhi member keh sakta hai ke us ke naam se diya gaya vote us ne nahi diya. Committee member ke apne number par is ki jaanch karti hai; jhoota vote radd hota hai aur member dobara vote de sakta hai. 24 ghantay ke baad koi aitraaz qabool nahi, siwaye jhoote vote ke wazeh saboot ke, jis ka faisla Board of Directors karta hai.
+K: result announcement claim objection fake vote 24 hours nateeja aitraaz
+
+@q equal-votes
+Q: What if two candidates get the same number of votes?
+QU: Agar do umeedwaron ko barabar votes milen to?
+A: Voting is held again between the tied candidates within twenty-four hours. If they are equal again, the Election Committee decides by a toss of a coin in front of everyone (Constitution clause 16.15).
+AU: Barabar votes wale umeedwaron ke darmiyan 24 ghantay ke andar dobara voting hoti hai. Phir bhi barabar hon to Election Committee sab ke saamne sikka uchaal kar faisla karti hai.
+K: tie equal votes coin toss barabar votes
+
+@q election-complaint
+Q: How do I complain about an election, and what about an allegation of rigging?
+QU: Election ki shikayat kaise karoon, aur dhandli ke ilzam ka kya tareeqa hai?
+A: Complaints about an election are decided by the Board of Directors within three days. If false votes are found they are cancelled, and if they are so many that they could change the result, the voting for that office is held again. An allegation of rigging is made in writing with evidence within forty-eight hours of the result. It is screened within twenty-four hours only to see whether there is evidence, and if rejected the complainant may go to the Directors within forty-eight hours, where seven of twelve decide. The logs are opened only in the part linked to the allegation, and only a knowingly false allegation is punished; one made in good faith but not proven has no penalty (Constitution clauses 16.16 and 16.22).
+AU: Election ki shikayaten Board of Directors 3 din ke andar tay karta hai. Jhoote votes mile to radd kiye jate hain, aur agar itne hon ke nateeja badal sakein to us office ki voting dobara hoti hai. Dhandli ka ilzam nateeje ke 48 ghantay ke andar likhit aur saboot ke saath lagaya jata hai. 24 ghantay mein sirf yeh dekha jata hai ke saboot hai ya nahi, aur radd ho to shikayat karne wala 48 ghantay mein Directors ke paas ja sakta hai, jahan 12 mein se 7 faisla karte hain. Log ka sirf ilzam se jura hissa kholte hain, aur sirf jaan boojh kar jhoote ilzam par sazaa hoti hai; nek niyati se lagaya lekin sabit na hone wala ilzam be-sazaa hai.
+K: election complaint rigging allegation fraud dhandli complaint logs
+
+@q election-committee
+Q: What is the Election Committee?
+QU: Election Committee kya hai?
+A: A committee of three members from three different boards, formed by the Directors for one election only, at least sixty days before the end of the term. A member may be a Voting Member, a player from thirteen to thirty, or a person outside the boards. A member cannot be a candidate. It fixes the dates, prepares the Voting List, receives nominations, conducts the voting, counts the votes, publishes the result and handles objections. The three members choose a Head, who announces the result (Constitution Article 17).
+AU: Teen alag boards ke teen members ki committee, jo Directors sirf ek election ke liye, muddat khatam hone se kam az kam 60 din pehle banate hain. Member koi Voting Member, 13 se 30 ka player ya boards se bahar ka shakhs ho sakta hai. Member umeedwar nahi ban sakta. Yeh tareekhen tay karti hai, Voting List banati hai, nominations leti hai, voting karwati hai, votes ginti hai, nateeja shaya karti hai aur aitraazat dekhti hai. Teeno members apne mein se ek Head chunte hain jo nateeja elaan karta hai.
+K: election committee three members head committee tarkeeb
+
+@q voting-list
+Q: What is the Voting List, and why can I not change my Gmail or the first twelve then?
+QU: Voting List kya hai, aur us waqt Gmail ya pehle 12 kyun nahi badal sakte?
+A: The Voting List is the list of all Voting Members with their boards and Gmail addresses, closed by the Election Committee before nominations begin. From its closing until the election result there is a freeze: no change to the first twelve of a squad, no transfer, no change of a Voting Member's Gmail, and new players join only at places thirteen to thirty. A Voting Member who leaves in this period keeps his name on the list and may still vote (Constitution clause 8.7).
+AU: Voting List tamam Voting Members ki un ke boards aur Gmail ke saath fehrist hai, jo nominations shuru hone se pehle Election Committee band kar deti hai. Is ke band hone se election ke nateeje tak freeze hota hai: squad ke pehle 12 mein koi tabdeeli nahi, koi transfer nahi, Voting Member ki Gmail nahi badalti, aur naye players sirf 13 se 30 ki jagahon par aate hain. Is dauran jo Voting Member chala jaye us ka naam list mein rehta hai aur woh vote de sakta hai.
+K: voting list freeze closed gmail change first twelve
+
+@q directors-vote-ceo
+Q: How do the Directors elect the CEO, the CFO and the Women's Director?
+QU: Directors CEO, CFO aur Women's Director ko kaise chunte hain?
+A: Every Member Board may give only one nominee in all, for only one of these three offices, on the nominations page. The Directors vote in a recorded meeting on Google Meet, and the voting is open: the result and how each Director voted are published. A nominee who gets more than half of all Directors is elected. If none does, a second round is held between the two with the most votes (Constitution clauses 16.18 and 19.7A).
+AU: Har Member Board nominations page par kul mila kar sirf ek nominee, in teen offices mein se sirf ek ke liye, de sakta hai. Directors Google Meet ki record shuda meeting mein vote dete hain, aur voting khuli hoti hai: nateeja aur har Director ne kaise vote diya woh shaya hota hai. Jis nominee ko tamam Directors ke aadhe se zyada vote milein woh muntakhab hota hai. Kisi ko na milein to sab se zyada votes lene wale do ke darmiyan doosra round hota hai.
+K: ceo cfo womens director directors vote open voting nomination
+
+@q by-election
+Q: What happens if an office becomes vacant during the term?
+QU: Muddat ke dauran office khali ho jaye to kya hota hai?
+A: For the Chairman, Deputy Chairman or General Secretary, the Directors form a new Election Committee within seven days and the election is held within thirty days, with a new Voting List; the votes must come from members of at least seven different boards. For the CEO, CFO or Women's Director, nominations open within seven days and the Directors vote within thirty days. If fewer than ninety days of the term remain, there is no by-election and the acting officer serves until the regular election. Meanwhile the Deputy Chairman acts as Chairman, or the Chairman appoints a Core member to act (Constitution clauses 14.16, 16.20 and 16.20A).
+AU: Chairman, Deputy Chairman ya General Secretary ke liye Directors 7 din mein nayi Election Committee banate hain aur election 30 din mein hota hai, nayi Voting List ke saath; votes kam az kam 7 alag boards ke members se aane chahiyen. CEO, CFO ya Women's Director ke liye nominations 7 din mein khulte hain aur Directors 30 din mein vote dete hain. Agar muddat ke 90 din se kam bachay hon to by-election nahi hota aur acting officer agle regular election tak kaam karta hai. Is dauran Deputy Chairman Chairman ki jagah kaam karta hai, ya Chairman kisi Core member ko acting muqarrar karta hai.
+K: by election vacancy vacant mid term seat khali
+
+@q no-nominee
+Q: What if no one is nominated for an office?
+QU: Agar kisi office ke liye koi nominee na aaye to?
+A: The Election Committee extends the date by seven days and announces it again. If still none comes, the Board of Directors elects one of the Voting Members by more than half of all Directors. If the office is still empty after that, the rest of the Core Committee carries on the work (Constitution clause 16.9).
+AU: Election Committee tareekh 7 din barhati hai aur dobara elaan karti hai. Phir bhi koi na aaye to Board of Directors tamam Directors ke aadhe se zyada vote se kisi Voting Member ko chunta hai. Us ke baad bhi office khali rahe to baqi Core Committee kaam jari rakhti hai.
+K: no nominee nobody no candidate khali office koi nahi
+
+@q handover-3-dec
+Q: When do the elected officers take charge?
+QU: Muntakhab officers kab charge sambhalte hain?
+A: On 3 December of the year, the elected persons take charge automatically, and the term of one year begins. A seat whose result is final is handed over on that day. If the result of a seat is still disputed, the person sitting in it stays and does routine work only until the next person takes charge, and the Directors decide what to do (Constitution clauses 16.3 and 16.23).
+AU: 3 December ko muntakhab afraad khud ba khud charge sambhal lete hain aur ek saal ki muddat shuru hoti hai. Jis seat ka nateeja final ho woh usi din hawale ho jati hai. Agar kisi seat ka nateeja abhi tanaza mein ho to us par maujood shakhs sirf rozmarra kaam karta hai jab tak agla shakhs charge na sambhale, aur Directors tay karte hain ke kya karna hai.
+K: handover charge 3 december take charge term begins hawala

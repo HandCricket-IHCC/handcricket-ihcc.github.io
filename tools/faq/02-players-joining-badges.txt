@@ -1,0 +1,248 @@
+# Topics 3, 4 and 5: players, joining, verified names and badges.
+
+@topic players | Players and squads | Players aur squads
+
+@q squad-size
+Q: How many players does a squad have, and who are the Voting Members?
+QU: Squad mein kitne players hotay hain, aur Voting Members kaun hain?
+A: A squad has at least twelve and at most thirty players. The first twelve players are the Voting Members: they vote in IHCC elections and can be Captain or Vice Captain. The players from thirteen to thirty have all other rights of members, but they do not vote (Constitution clauses 8.1 and 8.2).
+AU: Squad mein kam az kam 12 aur zyada se zyada 30 players hotay hain. Pehle 12 players Voting Members hain: woh IHCC ke elections mein vote dete hain aur Captain ya Vice Captain ban sakte hain. 13 se 30 number ke players ko baqi tamam haqooq milte hain, bas vote ka haq nahi hota.
+K: squad size voting members twelve thirty 12 30 vote kitne players
+
+@q who-plays
+Q: Must a board play its first twelve players in a match?
+QU: Kya board ko match mein apne pehle 12 players hi khilane hotay hain?
+A: No. A board may play any player from its whole squad, from one to thirty. The board decides who plays. Every team plays with ten players (Constitution clause 8.2A, Rule Book rule 3.6A).
+AU: Nahi. Board apne poore squad mein se, 1 se 30 tak, kisi bhi player ko khila sakta hai. Kaun khelega yeh board tay karta hai. Har team das (10) players ke saath khelti hai.
+K: first twelve play match select ten khelna kaun khele
+
+@q display-name
+Q: What can a player's display name be?
+QU: Player ka display name kya ho sakta hai?
+A: The verified name of a real cricketer of the country of the player's own board, who has played at least one international match for that country in T20, ODI or Test. One match is enough. A cricketer who has played only domestic cricket cannot be used. A male player uses the name of a male cricketer. A female player uses the name of a female cricketer, but if she wishes she may use the name of a male cricketer instead. The name must be verified in the Hand Cricket application (Constitution clause 8.3).
+AU: Player ke apne board ke mulk ke kisi asli cricketer ka verified naam, jis ne us mulk ke liye kam az kam ek international match (T20, ODI ya Test) khela ho. Ek match kaafi hai. Sirf domestic cricket khelne wala cricketer nahi liya ja sakta. Mard player mard cricketer ka naam leta hai. Khatoon player khatoon cricketer ka naam leti hai, lekin chahe to mard cricketer ka naam bhi le sakti hai. Naam Hand Cricket application mein verified hona chahiye.
+K: display name cricketer verified international match domestic female male naam
+
+@q real-name-and-gmail
+Q: What must the real name and the Gmail address of a player be?
+QU: Player ka asli naam aur Gmail kaisi honi chahiye?
+A: The real name must be correct. The email must be a Gmail address, and it is the address on which the player has the Hand Cricket premium. The same address is used for voting. It is the player's duty to keep the premium of this address active. A player who does not may be treated as having disappeared (Constitution clause 8.4).
+AU: Asli naam durust hona chahiye. Email Gmail honi chahiye, aur yeh wohi Gmail ho jis par player ke paas Hand Cricket premium hai. Voting bhi isi address se hoti hai. Is address ka premium chalu rakhna player ki apni zimmedari hai. Jo player aisa nahi karta usay gumshuda (disappeared) player ki tarah dekha ja sakta hai.
+K: gmail email real name premium asli naam address voting
+
+@q same-real-name
+Q: Can two players have the same real name?
+QU: Kya do players ka asli naam ek jaisa ho sakta hai?
+A: Yes. Only the Gmail address, the WhatsApp number and the display name must be different for each player of a board (Rule Book rule 2.3).
+AU: Ji haan. Board ke har player ki sirf Gmail, WhatsApp number aur display name alag honi chahiye.
+K: same name duplicate ek jaisa naam
+
+@q one-board-one-account
+Q: Can a player be in two squads or use two accounts?
+QU: Kya ek player do squads mein ya do accounts ke saath ho sakta hai?
+A: No. A player may be in the squad of only one Member Board, and may play with only one account. A player may not play with the account of another person and may not give his own account to another person. This is always a large offence. If a player is found in two squads, he must choose one board within forty-eight hours, and the other board replaces him (Constitution clause 8.5, Rule Book rules 6.2 and 7.15).
+AU: Nahi. Player sirf ek Member Board ke squad mein ho sakta hai aur sirf ek account se khel sakta hai. Kisi doosre ke account se khelna ya apna account kisi doosre ko dena mana hai aur yeh hamesha bara (large) jurm hai. Agar koi player do squads mein mile to usay 48 ghantay mein ek board chunna hota hai, aur doosra board us ki jagah kisi aur ko laga leta hai.
+K: two squads two accounts another account multiple boards do squad
+
+@q move-board
+Q: Can a player move to another board?
+QU: Kya player doosray board mein ja sakta hai?
+A: Yes, once in a year. The player gives written notice to the first board and to the General Secretary, and the new board accepts; it may refuse without giving a reason. The player joins the new squad only after thirty days from the notice, and is in no squad during these days, so he cannot vote or play. He joins at the end of the squad. In these thirty days he must verify a new display name of a cricketer of the new board's country and submit a new final form, or the move is cancelled. No transfer is made from the closing of the Voting List until the election result (Constitution clauses 8.6 and 8.6A).
+AU: Ji haan, saal mein ek baar. Player pehle board aur General Secretary ko likhit notice deta hai aur naya board qabool karta hai; naya board bina wajah bataye inkaar bhi kar sakta hai. Player notice ki tareekh se 30 din baad naye squad mein shamil hota hai, in dinon mein woh kisi squad mein nahi hota, is liye vote nahi de sakta aur khel nahi sakta. Woh squad ke aakhir mein shamil hota hai. In 30 dinon mein usay naye board ke mulk ke cricketer ka naya display name verify karna aur naya final form dena hota hai, warna move radd ho jata hai. Voting List band hone se election ke nateeje tak koi transfer nahi hota.
+K: transfer move another board change board tabdeel thirty days once a year
+
+@q leave-ihcc
+Q: Can a player leave IHCC, and how?
+QU: Kya player IHCC chhod sakta hai, aur kaise?
+A: Yes, at any time, of his or her own free will. The player gives written notice from his or her registered Gmail to the Team Director and the General Secretary. No reason is needed. The notice period is seven days. No board, officer or IHCC may force the player to stay or treat him badly for leaving; the Team Director may only politely ask him to think again. At the end of the notice the player leaves the squad, the badge goes to the reserve account and the next player moves up (Constitution clause 8.9A, Rule Book rules 8.8 to 8.10).
+AU: Ji haan, kisi bhi waqt, apni marzi se. Player apni registered Gmail se Team Director aur General Secretary ko likhit notice deta hai. Wajah batana zaroori nahi. Notice ki muddat 7 din hai. Koi board, officer ya IHCC player ko rukne par majboor nahi kar sakta aur jane par us ke saath bura salook nahi kar sakta; Team Director sirf tameez se dobara sochne ko keh sakta hai. Notice ke aakhir mein player squad se nikal jata hai, badge reserve account mein chala jata hai aur agla player upar aa jata hai.
+K: leave quit resign exit chhodna notice seven days
+
+@q return-after-leaving
+Q: When can a player who left or was removed join a squad again?
+QU: Squad chhodne ya hataye jane ke baad player dobara kab shamil ho sakta hai?
+A: Only after ninety days from the date of leaving or from the removal, in the same board or in another. Leaving and returning counts in the same one move in a year as a transfer. A player removed under Article 25 (discipline) may not join any squad until the sanction ends, and then the ninety days apply. A fine that is not paid does not end when a player leaves: he cannot return until it is paid (Constitution clause 8.6B, Rule Book rules 8.17 to 8.23).
+AU: Sirf chhodne ya hataye jane ki tareekh se 90 din baad, usi board mein ya kisi doosray mein. Chhod kar wapas aana saal mein ek move ki ginti mein transfer ke saath hi shumar hota hai. Jo player discipline (Article 25) ke tahat hataya gaya ho woh sazaa khatam hone tak kisi squad mein nahi aa sakta, aur phir 90 din lagte hain. Na ada kiya hua jurmana player ke jane se khatam nahi hota: jab tak ada na ho woh wapas nahi aa sakta.
+K: return rejoin wapas ninety days 90 cooling off dobara
+
+@q disappeared-player
+Q: What happens if a player cannot be reached?
+QU: Agar kisi player se rabta na ho sake to kya hota hai?
+A: The Team Director tries to reach the player by WhatsApp and email for thirty days. Then the General Secretary sends a written notice to the registered Gmail and WhatsApp number, with fourteen days to reply. If there is no reply, the General Secretary alone declares the player disappeared. This is not a sanction. The player may appeal to the Board of Directors within seven days. His badge goes to the reserve account, and if its price was not paid, it stays a debt of IHCC that is paid when he proves his identity (Constitution clause 8.9, Rule Book rule 8.16).
+AU: Team Director 30 din tak player se WhatsApp aur email par rabta karne ki koshish karta hai. Phir General Secretary registered Gmail aur WhatsApp number par likhit notice bhejta hai, jawab ke liye 14 din ke saath. Jawab na aaye to sirf General Secretary player ko "disappeared" (gumshuda) qarar deta hai. Yeh sazaa nahi hai. Player 7 din mein Board of Directors ko appeal kar sakta hai. Us ka badge reserve account mein chala jata hai, aur agar qeemat ada nahi hui thi to woh IHCC ka qarz rehti hai jo shanakht sabit karne par ada hoti hai.
+K: disappeared gumshuda unreachable no reply premium lapse rabta nahi
+
+@q death-of-player
+Q: What happens if a player dies?
+QU: Agar kisi player ka inteqal ho jaye to kya hota hai?
+A: The death is reported to the General Secretary with one confirmation, for example by the Team Director or a family member. The player leaves the squad that day and the next player moves up. No ban applies. The badge goes to the reserve account, and an unpaid price is paid to the legal heirs within one week of the day they prove their relationship. The personal data is deleted within thirty days unless a debt is pending (Rule Book rules 8.24 to 8.28).
+AU: Inteqal ki khabar ek tasdeeq ke saath General Secretary ko di jati hai, maslan Team Director ya ghar ka koi fard. Player usi din squad se nikal jata hai aur agla player upar aa jata hai. Koi pabandi nahi lagti. Badge reserve account mein chala jata hai, aur agar qeemat ada nahi hui thi to woh waris sabit karne ke ek hafte ke andar qanooni warison ko di jati hai. Zaati data 30 din mein mita diya jata hai, siwaye is ke ke qarz baqi ho.
+K: death died inteqal heirs waris passed away
+
+@q change-details
+Q: How does a player change his Gmail address, WhatsApp number or real name?
+QU: Player apni Gmail, WhatsApp number ya asli naam kaise badle?
+A: He asks the General Secretary, by email or on WhatsApp, in any way. The new Gmail must have the Hand Cricket premium and must not be used by another player. The General Secretary approves or rejects within twenty-four hours. A Gmail address may be changed at most twice in a year. A Voting Member cannot change his Gmail address from the closing of the Voting List until the election result. A spelling mistake in the real name is corrected by the General Secretary; a real change of name needs proof. A display name changes only by a transfer (Rule Book rules 2.32 to 2.36).
+AU: General Secretary se email ya WhatsApp par, kisi bhi tareeqe se darkhwast karein. Nayi Gmail par Hand Cricket premium hona chahiye aur woh kisi doosre player ki na ho. General Secretary 24 ghantay mein manzoor ya radd karta hai. Gmail saal mein zyada se zyada do baar badli ja sakti hai. Voting Member Voting List band hone se election ke nateeje tak Gmail nahi badal sakta. Asli naam ki spelling ki ghalti General Secretary theek karta hai; naam ki haqeeqi tabdeeli ke liye saboot chahiye. Display name sirf transfer se badalta hai.
+K: change gmail whatsapp number real name update correction tabdeel
+
+@q under-eighteen
+Q: Can a player under eighteen join, and is a parent's approval needed?
+QU: Kya 18 saal se kam umar ka player shamil ho sakta hai, aur kya walid ki ijazat chahiye?
+A: There is no age limit for a Voting Member, a Team Director, a Deputy Director, a Media Manager or any other member. The approval of a parent or guardian is not needed for the final form. A member under eighteen is treated with extra care: no officer may pressure, mislead or harm him, an officer speaks to him only about the work of IHCC in a group or with the Team Director informed, and any complaint about his safety is looked into at once by the Core Committee. A Core officer must be at least eighteen (Constitution clauses 9.6, 10.2 and 18.1).
+AU: Voting Member, Team Director, Deputy Director, Media Manager ya kisi aur member ke liye umar ki koi had nahi. Final form ke liye walid ya sarparast ki ijazat zaroori nahi. 18 saal se kam umar ke member ke saath khaas ehtiyat ki jati hai: koi officer usay dabaa, gumrah ya nuqsan nahi pohancha sakta, officer us se sirf IHCC ke kaam ke baare mein, group mein ya Team Director ko batakar, baat karta hai, aur us ki hifazat ki har shikayat Core Committee foran dekhti hai. Core officer ki umar kam az kam 18 saal honi chahiye.
+K: age minor child young under 18 parent guardian umar bacha walid
+
+@q equal-treatment
+Q: Are women, and players of every background, treated equally?
+QU: Kya khawateen aur har pas-e-manzar ke players ke saath barabar salook hota hai?
+A: Yes. No member is treated worse because of nationality, race, colour, religion, gender, language, disability or social standing (Constitution clause 10.1). Women's matters have a Women's Director in the Core Committee, who receives complaints about harassment and the safety of women players, follows their participation and recommends events for them (clause 14.15).
+AU: Ji haan. Qaumiyat, nasal, rang, mazhab, jins, zubaan, maazoori ya samaji haisiyat ki bina par kisi member ke saath bura salook nahi kiya ja sakta. Khawateen ke maamlaat ke liye Core Committee mein Women's Director hoti hai, jo harassment aur khatoon players ki hifazat ki shikayaten leti hai, un ki shirkat dekhti hai aur un ke liye events tajweez karti hai.
+K: women female girls equal discrimination khawateen aurat mard barabar womens director
+
+@q player-rights-duties
+Q: What are the rights and duties of a player?
+QU: Player ke haqooq aur zimmedariyan kya hain?
+A: Rights: equal treatment; a place by merit and a vote if in the first twelve; to be heard before any sanction; to complain and appeal within seven days; to use the verified display name while in the squad; to be paid the badge price; to have personal details kept safe and deleted after leaving on request; to receive official notices; and to leave at any time. Duties: follow the Constitution, Rule Book and decisions; give true and correct information; be in one squad and use one account; respect others; not fix a match and not bet; pay a fine within thirty days; use the badge only as IHCC says; and keep the Hand Cricket premium active (Constitution Article 8A).
+AU: Haqooq: barabar salook; merit par jagah aur pehle 12 mein hone par vote; sazaa se pehle sunwai; shikayat aur 7 din mein appeal; squad mein rehte hue apna verified display name; badge ki qeemat milna; zaati tafseelat ki hifazat aur jane ke baad darkhwast par mita diya jana; sarkari notices milna; aur kisi bhi waqt chhod dena. Zimmedariyan: Constitution, Rule Book aur faislon par amal; sahi aur durust maloomat dena; ek hi squad aur ek hi account; doosron ki izzat; match fixing aur satta na karna; jurmana 30 din mein ada karna; badge sirf IHCC ke kehne ke mutabiq istemal karna; aur Hand Cricket premium chalu rakhna.
+K: rights duties haqooq zimmedari player obligations responsibilities
+
+@q search-player
+Q: Can I search for a player?
+QU: Kya main kisi player ko search kar sakta hoon?
+A: Yes. On the Boards page there is a search box. Type at least three letters of a display name or a real name. The result shows only the display name, the real name, the board and the place in the squad.
+AU: Ji haan. Boards page par search ka box hai. Display name ya asli naam ke kam az kam 3 huroof likhein. Nateeje mein sirf display name, asli naam, board aur squad mein jagah dikhai jati hai.
+K: search find player dhoondna boards page
+
+@topic joining | Joining a squad | Squad mein shamil hona
+
+@q how-to-join
+Q: How does a player join a squad?
+QU: Player squad mein kaise shamil hota hai?
+A: The player joins through the joining form on the page of his or her board, which opens on 3 December 2026.
+1. Open the page of your board and sign in with Google, using the Gmail address you want to use. This proves the address is yours.
+2. Fill in the form: display name, real name, city, country, WhatsApp number and gender. The display name must be the verified name of a real cricketer of your country, and the Gmail must have the Hand Cricket premium.
+3. Submit the final form and give the statement to IHCC.
+4. The Team Director (or the Deputy Director) checks that everything is complete and approves within seven days, which sends the request to the General Secretary, or refuses it with a written reason.
+5. The General Secretary decides within seven days of that approval. The player joins the squad only when the General Secretary approves, at the end of the squad.
+AU: Player apne board ke page par joining form se shamil hota hai, jo 3 December 2026 ko khulta hai.
+1. Apne board ka page kholein aur Google se sign in karein, us Gmail se jo aap istemal karna chahte hain. Is se saabit hota hai ke address aap ka hai.
+2. Form bharein: display name, asli naam, shehr, mulk, WhatsApp number aur gender. Display name aap ke mulk ke asli cricketer ka verified naam hona chahiye, aur Gmail par Hand Cricket premium hona chahiye.
+3. Final form submit karein aur IHCC ko statement dein.
+4. Team Director (ya Deputy Director) dekhta hai ke sab mukammal hai aur 7 din ke andar manzoor karta hai, jis se darkhwast General Secretary ko jati hai, ya likhit wajah ke saath inkaar karta hai.
+5. General Secretary us manzoori ke 7 din ke andar faisla karta hai. Player sirf General Secretary ki manzoori par squad ke aakhir mein shamil hota hai.
+K: join joining form register add player shamil kaise squad new player
+
+@q join-opens
+Q: When does joining open?
+QU: Joining kab khulti hai?
+A: The joining form opens on 3 December 2026, when the Constitution and the Rule Book come into force. Until then the first squad lists, which closed on 31 October 2026, are the squads of the boards.
+AU: Joining form 3 December 2026 ko khulta hai, jab Constitution aur Rule Book lagoo hotay hain. Tab tak 31 October 2026 ko band hone wali pehli squad lists hi boards ke squads hain.
+K: joining open date 3 december kab khulegi
+
+@q who-can-fill-form
+Q: Can a leader fill in the joining form for another player?
+QU: Kya board ka leader kisi doosray player ki taraf se joining form bhar sakta hai?
+A: Yes. The Team Director may also fill in the same form for the player, from the Management page of the board. A player who is signed in can send a request only for his or her own Gmail address. The player still has to submit the final form and give the statement (Rule Book rules 2.18 and 2.20).
+AU: Ji haan. Team Director board ke Management page se player ki taraf se bhi yeh form bhar sakta hai. Sign in kiya hua player sirf apni Gmail ke liye darkhwast bhej sakta hai. Player ko phir bhi final form submit karna aur statement dena hota hai.
+K: leader fill form for another player team director management
+
+@q join-limits
+Q: Is there a limit on joining requests?
+QU: Kya joining requests ki koi had hai?
+A: Yes, to stop spam. One Gmail address can send at most three requests in a day, and one board can have at most ten requests waiting for the Team Director. If a board already has ten waiting, try again after the Team Director has decided some of them.
+AU: Ji haan, spam rokne ke liye. Ek Gmail ek din mein zyada se zyada 3 darkhwastein bhej sakti hai, aur ek board ki Team Director ke intezar mein zyada se zyada 10 darkhwastein ho sakti hain. Agar board ki 10 pehle se intezar mein hon to Team Director ke kuch faislay karne ke baad dobara koshish karein.
+K: limit spam requests three ten waiting pending
+
+@q join-refused
+Q: Why can a joining request be refused?
+QU: Joining ki darkhwast kyun radd ho sakti hai?
+A: The Team Director may refuse it with a written reason, for example if the form is not complete. The General Secretary checks that the player is not in another squad, that the ninety-day waiting period is over, that no sanction is in force against him, that the squad will not be more than thirty, and that the display name belongs to a real cricketer of the country and is verified in the application. If he rejects it, he gives the reason in writing (Rule Book rules 2.12, 2.20 and 2.21).
+AU: Team Director likhit wajah ke saath inkaar kar sakta hai, maslan form adhura ho. General Secretary dekhta hai ke player kisi doosray squad mein nahi, 90 din ka intezar poora ho chuka hai, us par koi sazaa lagoo nahi, squad 30 se zyada nahi hoga, aur display name mulk ke asli cricketer ka hai aur application mein verified hai. Wo inkaar kare to likhit wajah deta hai.
+K: refused rejected radd inkaar reason wajah
+
+@q join-during-freeze
+Q: Can new players join while an election is running?
+QU: Kya election ke dauran naye players shamil ho sakte hain?
+A: From the closing of the Voting List until the result of the election, no change may be made to the first twelve of a squad and no transfer may take place. New players may be added only at places thirteen to thirty (Constitution clause 8.7).
+AU: Voting List band hone se election ke nateeje tak squad ke pehle 12 players mein koi tabdeeli nahi ho sakti aur koi transfer nahi hota. Naye players sirf 13 se 30 number ki jagahon par shamil kiye ja sakte hain.
+K: freeze election voting list closed join during election
+
+@q what-after-joining
+Q: What must a new player do before he or she is part of a squad?
+QU: Squad ka hissa banne se pehle naye player ko kya karna hota hai?
+A: The player must give the statement to IHCC, submit the final form and sell the verification badge of the display name to IHCC. Without these three the player cannot join (Constitution clause 9.4A). In the final form the player agrees to the Constitution, to the sale of the badge and to the fines decided under Article 25 (clause 9.6).
+AU: Player ko IHCC ko statement dena, final form submit karna aur apne display name ka verification badge IHCC ko bechna hota hai. In teeno ke baghair player shamil nahi ho sakta. Final form mein player Constitution, badge ki farokht aur Article 25 ke tahat tay hone wale jurmanon se ittefaq karta hai.
+K: statement final form badge sell requirements conditions zaroori
+
+@topic badges | Verified names and badges | Verified names aur badges
+
+@q what-is-badge
+Q: What is a badge, and who owns a verified display name?
+QU: Badge kya hai, aur verified display name ka malik kaun hai?
+A: The badge is the verification badge of a verified display name in the Hand Cricket application. A verified name that a player holds before submitting the final form is the property of that player. No board, officer or IHCC may take it by force. A board that wants a name held by a player may ask for it, and the player may give it if he wishes, but is not bound to (Constitution clauses 1.4 and 9.1 to 9.3).
+AU: Badge, Hand Cricket application mein verified display name ka verification badge hai. Final form dene se pehle player ke paas jo verified naam hai woh us player ki milkiyat hai. Koi board, officer ya IHCC zabardasti nahi le sakta. Jo board kisi player ke paas maujood naam chahta hai woh usse maang sakta hai, player chahe to de, dena zaroori nahi.
+K: badge verified name ownership malik milkiyat verification
+
+@q must-sell-badge
+Q: Must a player sell the badge to IHCC?
+QU: Kya player ko badge IHCC ko bechna zaroori hai?
+A: Yes, after the squad list is final and its verification is complete, every player of the squad must sell the badge of his or her final display name to IHCC. This is a condition of taking part in IHCC. A player who does not wish to sell may not take part in IHCC, and keeps his or her badge. The player keeps using the badge on his or her own account for IHCC; it is given for use only (Constitution clauses 9.4 and 9.7).
+AU: Ji haan, squad list final aur verification mukammal hone ke baad squad ke har player ko apne final display name ka badge IHCC ko bechna hota hai. Yeh IHCC mein shirkat ki shart hai. Jo player bechna nahi chahta woh IHCC mein hissa nahi le sakta aur apna badge apne paas rakhta hai. Player badge ko apne account par IHCC ke liye istemal karta rehta hai; woh sirf istemal ke liye diya jata hai.
+K: sell badge farokht bechna condition
+
+@q badge-price
+Q: How much is the price of a badge?
+QU: Badge ki qeemat kitni hai?
+A: The price is 300 Pakistani rupees for a player of Pakistan and 100 Indian rupees for a player of India. These amounts are fixed. A player of any other country is paid the value of 100 Indian rupees. IHCC bears all costs of sending the payment (Constitution clause 9.5).
+AU: Qeemat Pakistan ke player ke liye 300 Pakistani rupay aur India ke player ke liye 100 Indian rupay hai. Yeh raqam tay shuda hai. Kisi aur mulk ke player ko 100 Indian rupay ke barabar raqam di jati hai. Raqam bhejne ka tamam kharcha IHCC uthata hai.
+K: price qeemat rupees pkr inr how much kitne paise 300 100
+
+@q badge-payment-order
+Q: When and in what order are badge prices paid?
+QU: Badge ki qeemat kab aur kis tarteeb se ada hoti hai?
+A: IHCC pays the prices as it receives sponsorship money. First it pays persons who have left or been removed, after their time has passed, in the order in which they left. The rest is paid in equal turns, one player of each Member Board in turn: if money for twelve badges comes in, one player of each board is paid. Inside a board, the order is first come, first paid, by the date on which the statement and final form were accepted. Only the full price is paid, never a part. The queue is public and shows only the display name and the queue number (Constitution clause 9.8, Rule Book rule 2.14).
+AU: IHCC qeemat sponsorship ki raqam milne ke saath saath ada karta hai. Pehle un logon ko jo chhod chuke ya hataye ja chuke hain, un ki muddat guzarne ke baad, chhodne ki tarteeb se. Baqi raqam barabar baariyon mein di jati hai, har Member Board ka ek player baari baari: 12 badges ki raqam aaye to har board ke ek player ko di jati hai. Board ke andar tarteeb "pehle aao, pehle pao" hai, us tareekh ke hisaab se jab statement aur final form manzoor hue. Sirf poori qeemat di jati hai, kabhi adhuri nahi. Queue public hai aur us mein sirf display name aur queue number dikhta hai.
+K: payment queue paid order badge price turn kab milega paisa
+
+@q badge-on-leaving
+Q: What happens to the badge when a player leaves or is removed?
+QU: Player ke jane ya hataye jane par badge ka kya hota hai?
+A: The badge is taken off the player's account and kept in the reserve account of IHCC. It is then given for use to the next player of the same Member Board. If the price was not yet paid, IHCC must pay it within one week; if it does not have the money, it gets a further week, and again each week until it is paid in full. The price stays a debt of IHCC until it is paid. A person who has left must not keep or use the badge (Constitution clauses 9.9 and 9.11).
+AU: Badge player ke account se utar kar IHCC ke reserve account mein rakha jata hai. Phir wohi board ke agle player ko istemal ke liye diya jata hai. Agar qeemat ada nahi hui thi to IHCC ko ek hafte mein ada karni hoti hai; paisa na ho to ek aur hafta milta hai, aur isi tarah har hafte jab tak poori ada na ho. Qeemat ada hone tak IHCC ka qarz rehti hai. Jo shakhs chhod chuka ho woh badge rakh ya istemal nahi kar sakta.
+K: badge leave removed reserve wapas one week unpaid
+
+@q reserve-account
+Q: What is the reserve account?
+QU: Reserve account kya hai?
+A: It is an official account of IHCC, not of any person, held by the General Secretary together with the CEO. Badges of players who left, were removed or transferred are kept there. A new player of the same board may take a name that is in reserve for his or her country, and no price is paid for it, or may bring his or her own verified name and sell it to IHCC. The General Secretary keeps a record of the names in reserve and of the players to whom they were given (Constitution clause 9.13).
+AU: Yeh IHCC ka sarkari account hai, kisi shakhs ka nahi, jo General Secretary aur CEO milkar sambhalte hain. Jo players chhod gaye, hataye gaye ya transfer hue un ke badges yahan rakhe jatay hain. Usi board ka naya player apne mulk ke liye reserve mein pada hua naam le sakta hai, jis ki koi qeemat ada nahi hoti, ya apna verified naam la kar IHCC ko bech sakta hai. General Secretary reserve naamon aur un ko diye gaye players ka record rakhta hai.
+K: reserve account badge names reserve stock
+
+@q name-held-by-other
+Q: What if the name I want is held by another person?
+QU: Agar jo naam mujhe chahiye woh kisi aur ke paas ho to?
+A: A player who cannot have a name because another person holds it must verify a different name, for example by adding a number or something similar to it. The application decides who holds a name: it belongs to the person who verified it first with his own email. IHCC has no rule for disputes about display names (Constitution clause 9.3, Rule Book rule 2.13A).
+AU: Jo player koi naam is liye nahi le sakta ke woh kisi aur ke paas hai, usay koi doosra naam verify karana hota hai, maslan naam ke saath number laga kar. Naam kis ka hai yeh application tay karti hai: woh us ka hai jis ne sab se pehle apni email se verify kiya. Display name ke jhagron ke liye IHCC ka koi qaida nahi.
+K: name taken held another person number conflict naam doosre ke paas
+
+@q badge-on-transfer
+Q: What happens to my badge and name if I transfer to another board?
+QU: Doosray board mein transfer hone par mere badge aur naam ka kya hota hai?
+A: The old badge goes to the reserve account and is given to the next player of the old board. During the thirty days you verify a new display name of a cricketer of the new board's country, at your own cost, and submit a new final form. The new badge becomes the property of IHCC when the form is submitted, and its price is a new debt, paid in its turn. If the old price was not paid, it stays a separate debt and is paid in its turn, not within one week (Constitution clause 8.6A, Rule Book rule 8.21).
+AU: Purana badge reserve account mein jata hai aur purane board ke agle player ko mil jata hai. 30 dinon mein aap naye board ke mulk ke cricketer ka naya display name apne kharche par verify karte hain aur naya final form dete hain. Naya badge form submit hotay hi IHCC ki milkiyat ban jata hai, aur us ki qeemat naya qarz hai jo apni baari par ada hoti hai. Agar purani qeemat ada nahi hui thi to woh alag qarz rehti hai aur apni baari par ada hoti hai, ek hafte mein nahi.
+K: transfer badge name new display name old price debt
+
+@q hand-cricket-premium
+Q: What is the Hand Cricket premium, and who provides it?
+QU: Hand Cricket premium kya hai, aur woh kaun deta hai?
+A: The premium belongs to the Hand Cricket application, which belongs to its developer. IHCC does not sell or control it. IHCC only requires that the Gmail address you give has the premium and that you keep it active, because the same Gmail is used for voting (Constitution clauses 8.4 and 28.1). Questions about buying or renewing the premium go to the application, not to IHCC.
+AU: Premium Hand Cricket application ka hai, jo us ke developer ki hai. IHCC usay bechta ya control nahi karta. IHCC sirf yeh chahta hai ke jo Gmail aap dein us par premium ho aur aap usay chalu rakhein, kyunke voting bhi isi Gmail se hoti hai. Premium khareedne ya renew karne ke sawal application se poochhein, IHCC se nahi.
+K: premium subscription app buy renew gmail
+
+@q fine-vs-badge
+Q: Can IHCC use fine money to pay badge prices?
+QU: Kya IHCC jurmane ki raqam se badge ki qeemat ada kar sakta hai?
+A: No. A fine is given in charity on behalf of the person fined, and IHCC must not use it for its own purposes, including the prices of badges. A fine and a debt of IHCC are separate and are never set off against each other (Constitution clause 25.7).
+AU: Nahi. Jurmana jurmana dene wale ki taraf se khairat mein diya jata hai, aur IHCC usay apne kisi maqsad mein istemal nahi kar sakta, jis mein badge ki qeemat bhi shamil hai. Jurmana aur IHCC ka qarz alag hain aur kabhi ek doosre se nahi kate jatay.
+K: fine charity badge price set off jurmana khairat

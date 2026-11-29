@@ -1,0 +1,180 @@
+# Topics 6, 7 and 8: order of the squad, swap and removal votes, leaders of a board, captains.
+
+@topic swap | Squad order, swap and removal | Squad ki tarteeb, swap aur removal
+
+@q change-order-13-30
+Q: How is the order of players thirteen to thirty changed?
+QU: 13 se 30 number ke players ki tarteeb kaise badli jati hai?
+A: The Team Director and the Deputy Director together may put them in a different order, after consulting each other. On the Management page of the board, one of them proposes the change, with a reason of merit, and the other confirms it. There is no limit on how often this is done, except during the freeze from the closing of the Voting List until the election result (Constitution clause 8.8, Rule Book rule 2.26).
+AU: Team Director aur Deputy Director milkar, aapas mein mashwara karke, in ki tarteeb badal sakte hain. Board ke Management page par un mein se ek merit ki wajah ke saath tabdeeli tajweez karta hai aur doosra tasdeeq karta hai. Is ki koi had nahi, siwaye us freeze ke jo Voting List band hone se election ke nateeje tak rehta hai.
+K: order change 13 to 30 position reorder tarteeb badalna
+
+@q how-swap
+Q: How do we swap a player into the first twelve? (for the Team Director or Deputy Director)
+QU: Pehle 12 mein swap kaise karein? (Team Director ya Deputy Director ke liye)
+A: A player can move into or out of the first twelve only by a swap: one player of the first twelve goes down and one player from thirteen to thirty comes up.
+1. Go to your board's Management page and sign in with Google, using the Gmail registered as Team Director or Deputy Director.
+2. Open the "Squad" section and find "Swap a player into the first twelve".
+3. In "Player coming up" choose a player from places thirteen to thirty.
+4. In "Player going down" choose a player from the first twelve.
+5. In "Reason (merit)" write the reason, for example the player's performance.
+6. Press "Open the vote". The vote stays open for forty-eight hours.
+7. The website sends no mail or message, so tell your Voting Members yourself to go to the board page and vote.
+8. Let the player who is to go down speak before the vote. This is done by the leader, not on the website.
+9. While the vote is open you may press "Take it back". The swap then does not count for the month.
+AU: Player pehle 12 mein sirf swap se aa ya ja sakta hai: pehle 12 mein se ek neeche jata hai aur 13 se 30 mein se ek upar aata hai.
+1. Apne board ke Management page par jayein aur Team Director ya Deputy Director ki registered Gmail se Google sign in karein.
+2. "Squad" wala hissa kholein aur "Swap a player into the first twelve" dhoondein.
+3. "Player coming up" mein 13 se 30 number ka koi player chunein.
+4. "Player going down" mein pehle 12 mein se koi player chunein.
+5. "Reason (merit)" mein wajah likhein, maslan player ki karkardagi.
+6. "Open the vote" dabayein. Vote 48 ghantay khula rehta hai.
+7. Website koi mail ya message nahi bhejti, is liye apne Voting Members ko khud batayein ke board page par ja kar vote dein.
+8. Jis player ko neeche jana hai usay vote se pehle apni baat kehne ka mauqa dein. Yeh leader khud karta hai, website par nahi hota.
+9. Vote ke dauran aap "Take it back" dabaa kar swap wapas le sakte hain. Tab woh mahine ki ginti mein nahi aata.
+K: swap first twelve pehle 12 director deputy steps tareeqa open vote kaise
+
+@q how-vote-swap
+Q: How do the Voting Members vote on a swap?
+QU: Swap par Voting Members vote kaise dete hain?
+A: 1. The first twelve players are the Voting Members. Go to the public page of your board.
+2. Press "Voting Member sign in" and sign in with the same Gmail address that is registered in the squad.
+3. In "Squad vote" read who is coming up, who is going down, the reason, and when the vote closes.
+4. Choose "Yes" or "No" and press "Cast my vote".
+5. A vote is final and cannot be changed. The board sees only the count, not how each person voted.
+6. The player who is to go down does not vote. The other eleven vote.
+AU: 1. Pehle 12 players Voting Members hain. Apne board ke public page par jayein.
+2. "Voting Member sign in" dabayein aur usi Gmail se sign in karein jo squad mein darj hai.
+3. "Squad vote" mein dekhein ke kaun upar aa raha hai, kaun neeche ja raha hai, wajah kya hai aur vote kab band hoga.
+4. "Yes" ya "No" chunein aur "Cast my vote" dabayein.
+5. Vote final hai, badla nahi ja sakta. Board ko sirf ginti dikhti hai, yeh nahi ke kis ne kya diya.
+6. Jis player ko neeche jana hai woh vote nahi deta. Baqi 11 vote dete hain.
+K: vote swap voting member sign in cast yes no kaise vote den
+
+@q swap-result
+Q: When is a swap made, and when does it fail?
+QU: Swap kab hota hai, aur kab nakaam hota hai?
+A: The swap is made as soon as seven of the other eleven Voting Members vote yes. It fails as soon as five vote no, because seven yes votes are then no longer possible, or if seven yes votes are not reached in forty-eight hours. No Director and no officer of IHCC, including the General Secretary, approves it: the vote alone decides. A board may make one swap in a month, and only one swap may be open at a time. A swap that is taken back, rejected or not decided in time does not count (Constitution clause 8.8, Rule Book rules 2.28 and 2.29).
+AU: Swap usi waqt ho jata hai jab baqi 11 Voting Members mein se 7 "yes" vote dein. Jab 5 "no" vote aa jayein to swap nakaam ho jata hai, kyunke 7 yes ab mumkin nahi rahe, ya 48 ghantay mein 7 yes poore na hon. Koi Director ya IHCC ka officer, General Secretary samet, manzoori nahi deta: sirf vote faisla karta hai. Board mahine mein ek swap kar sakta hai, aur ek waqt mein ek hi swap khula ho sakta hai. Wapas liya hua, radd hua ya waqt par tay na hone wala swap ginti mein nahi aata.
+K: swap result seven five yes no fails passes nateeja 7 5 forty eight hours
+
+@q who-sees-votes
+Q: Who can see how each Voting Member voted?
+QU: Kaun dekh sakta hai ke har Voting Member ne kaise vote diya?
+A: The board sees only the count of yes and no. The name of each voter, the votes, the reason and the result are kept in the log of the board, which the Core Committee may see. The public sees only that the squad was updated (Rule Book rule 2.28).
+AU: Board ko sirf yes aur no ki ginti dikhti hai. Har vote dene wale ka naam, votes, wajah aur nateeja board ke log mein mehfooz rehte hain, jo Core Committee dekh sakti hai. Public ko sirf yeh dikhta hai ke squad update hua.
+K: secret votes log who voted privacy ballot
+
+@q swap-revenge
+Q: Can a player be moved down as revenge?
+QU: Kya kisi player ko badla lene ke liye neeche kiya ja sakta hai?
+A: No. A player may not be moved down, or removed, because he complained, appealed, voted or announced that he is leaving. A player who thinks so complains to the General Secretary. The person who did it breaks the Code of Conduct, and revenge on a person who complained is always a large offence (Rule Book rules 2.30, 6.13 and 7.15).
+AU: Nahi. Kisi player ko is liye neeche ya squad se nahi nikala ja sakta ke us ne shikayat ki, appeal ki, vote diya ya jane ka elaan kiya. Jo player aisa samjhe woh General Secretary ko shikayat kare. Aisa karne wala code of conduct torta hai, aur shikayat karne wale se badla lena hamesha bara jurm hai.
+K: revenge badla moved down complaint protection
+
+@q remove-player-vote
+Q: How is a player removed from a squad by a vote?
+QU: Player ko vote se squad se kaise nikala jata hai?
+A: The Team Director or the Deputy Director opens the request on the Management page of the board, chooses the player and writes the reason. The vote lasts forty-eight hours. To remove a player of the first twelve, the other eleven Voting Members vote and seven must vote yes; five no votes end the request. To remove a player from thirteen to thirty, all twelve vote, seven must vote yes, and six no votes end the request. A board may remove one player of the first twelve and one player from thirteen to thirty in a month. A squad of twelve players or fewer cannot lose a player this way. The Team Director and the Deputy Director cannot be removed this way. This is not a sanction. The badge goes to the reserve account and the player may join a squad again only after ninety days (Constitution clause 8.8A, Rule Book rule 2.29A).
+AU: Team Director ya Deputy Director board ke Management page par darkhwast kholta hai, player chunta hai aur wajah likhta hai. Vote 48 ghantay chalta hai. Pehle 12 ke player ko hatane ke liye baqi 11 Voting Members vote dete hain aur 7 ko "yes" kehna hota hai; 5 "no" se darkhwast khatam ho jati hai. 13 se 30 ke player ko hatane ke liye sab 12 vote dete hain, 7 yes chahiye, aur 6 no se darkhwast khatam hoti hai. Board mahine mein pehle 12 ka ek aur 13 se 30 ka ek player hata sakta hai. 12 ya us se kam players wale squad se is tareeqe se koi nahi nikala ja sakta. Team Director aur Deputy Director is tareeqe se nahi hatai ja sakte. Yeh sazaa nahi hai. Badge reserve account mein jata hai aur player 90 din baad hi dobara squad mein aa sakta hai.
+K: remove removal player vote nikalna hatana squad
+
+@q player-wants-to-leave
+Q: What if a player simply wants to leave? Is a vote needed?
+QU: Agar player khud jana chahe to? Kya vote ki zaroorat hai?
+A: No vote is needed. A player who wishes to leave of his own free will writes to the Team Director and the General Secretary under the leaving procedure, with a seven-day notice (Constitution clause 8.9A).
+AU: Vote ki zaroorat nahi. Jo player apni marzi se jana chahe woh Team Director aur General Secretary ko 7 din ke notice ke saath likh kar jata hai.
+K: leave vote not needed khud jana notice
+
+@q end-office-vote
+Q: How can the office of a Team Director or Deputy Director be ended?
+QU: Team Director ya Deputy Director ka office kaise khatam kiya ja sakta hai?
+A: By a vote of the Voting Members of the board. The Deputy Director may open the request against the Team Director, and the Team Director against the Deputy Director, with a written reason on the Management page. Three Voting Members may also write together to the General Secretary, who then opens the request; he only checks that they are Voting Members of that board and does not decide. The vote lasts forty-eight hours. The holder of the office does not vote. At least eight of the other eleven must vote yes, and four no votes end the request. It cannot be opened in the first ninety days of the term, nor from the closing of the Voting List until the election result. If it fails, no new request may be made against the same office for thirty days. If it passes, the holder becomes an ordinary player and stays in the squad (Constitution clause 11.8B, Rule Book rule 2.38).
+AU: Board ke Voting Members ke vote se. Deputy Director, Team Director ke khilaf aur Team Director, Deputy Director ke khilaf Management page par likhit wajah ke saath darkhwast khol sakta hai. Teen Voting Members milkar General Secretary ko bhi likh sakte hain, jo darkhwast kholta hai; woh sirf dekhta hai ke woh us board ke Voting Members hain, faisla nahi karta. Vote 48 ghantay chalta hai. Jis ka office hai woh vote nahi deta. Baqi 11 mein se kam az kam 8 ko yes kehna hota hai, aur 4 no se darkhwast khatam ho jati hai. Muddat ke pehle 90 dinon mein, ya Voting List band hone se election ke nateeje tak, yeh nahi khul sakti. Nakaam ho to usi office ke khilaf 30 din tak nayi darkhwast nahi ho sakti. Kamyab ho to office wala aam player ban jata hai aur squad mein rehta hai.
+K: end office remove director deputy vote eight 8 no confidence hatana
+
+@q fill-seat
+Q: Who fills the seat after an office is ended?
+QU: Office khatam hone ke baad seat kaun bharta hai?
+A: The vote for the new holder opens at once on the board's page. All twelve Voting Members vote for one player. The player who lost the office, and the holder of the other office, cannot be chosen. The first player to get seven votes is elected and takes the office at once. If nobody has seven votes after forty-eight hours, a new round of forty-eight hours begins, and so on. The count of a round is shown after the round ends, not during it. While the seat of the Team Director is empty the Deputy Director is Acting Director. The new holder serves the rest of the term, and that part of a term does not count towards the limit of two terms (Constitution clause 11.8D, Rule Book rule 2.38A).
+AU: Naye holder ka vote board ke page par foran khul jata hai. Sab 12 Voting Members ek player ko vote dete hain. Jis ne office khoya aur doosre office ka holder muntakhab nahi ho sakte. Jo pehla player 7 votes le leta hai woh muntakhab ho kar foran office sambhal leta hai. 48 ghantay mein kisi ko 7 vote na milein to naya 48 ghantay ka round shuru hota hai, aur isi tarah. Round ki ginti round khatam hone ke baad dikhai jati hai, dauran nahi. Team Director ki seat khali ho to Deputy Director Acting Director hota hai. Naya holder baqi muddat poori karta hai, aur muddat ka yeh hissa do muddat ki had mein nahi ginta.
+K: fill seat new director election vote seven 7 round replacement
+
+@q remove-media-manager
+Q: Can the Media Manager be removed?
+QU: Kya Media Manager ko hataya ja sakta hai?
+A: Yes. The Team Director and the Deputy Director together may remove the Media Manager they chose, and they tell the General Secretary within seven days (Constitution clause 11.8C).
+AU: Ji haan. Team Director aur Deputy Director milkar apne chune hue Media Manager ko hata sakte hain, aur 7 din ke andar General Secretary ko batate hain.
+K: media manager remove hatana
+
+@q tell-members
+Q: Does the website send mail when a vote is opened?
+QU: Kya vote khulne par website mail bhejti hai?
+A: No. For swaps, removals and the ending of an office, the leader who opened the request tells the Voting Members himself, for example in the board group. The website sends no mail for these votes (Rule Book rules 2.27, 2.29A and 2.38).
+AU: Nahi. Swap, removal aur office khatam karne ke votes ke liye jis leader ne darkhwast kholi woh Voting Members ko khud batata hai, maslan board ke group mein. Website in votes ke liye koi mail nahi bhejti.
+K: notification mail inform voting members tell website no mail
+
+@topic leaders | Board leaders and captains | Board ke leaders aur captains
+
+@q board-offices
+Q: Who runs a Member Board?
+QU: Member Board kaun chalata hai?
+A: Each board has a Team Director, a Deputy Director and a Media Manager. The Team Director and the Deputy Director are among the twelve Voting Members of the board. The Media Manager handles the media of the board: what it passes to IHCC, to the public and to its own team. No official announcement of a board is made without the approval of its Director or Deputy Director (Constitution Article 11).
+AU: Har board ka ek Team Director, ek Deputy Director aur ek Media Manager hota hai. Team Director aur Deputy Director board ke 12 Voting Members mein se hotay hain. Media Manager board ka media sambhalta hai: jo IHCC, public aur apni team tak jata hai. Board ka koi sarkari elaan us ke Director ya Deputy Director ki manzoori ke baghair nahi hota.
+K: leaders director deputy media manager board offices kaun chalata
+
+@q how-leaders-chosen
+Q: How are the Team Director, Deputy Director and Media Manager chosen?
+QU: Team Director, Deputy Director aur Media Manager kaise chune jatay hain?
+A: Each board elects only its Team Director and Deputy Director, inside itself. A candidate must be one of the first twelve players, and only those twelve Voting Members vote. The method must be fair. The Media Manager is appointed by the elected Team Director and Deputy Director together, of their own choice, and both must agree; he may be any player of the squad. There is no other way of appointing a Media Manager (Constitution clauses 11.3 and 11.4).
+AU: Har board sirf apna Team Director aur Deputy Director apne andar chunta hai. Umeedwar pehle 12 players mein se hona chahiye, aur sirf wohi 12 Voting Members vote dete hain. Tareeqa munsifana hona chahiye. Media Manager ko muntakhab Team Director aur Deputy Director milkar apni marzi se muqarrar karte hain, aur dono ka razamand hona zaroori hai; woh squad ka koi bhi player ho sakta hai. Media Manager muqarrar karne ka koi aur tareeqa nahi.
+K: choose elect appoint director deputy media manager election inside board
+
+@q leader-term
+Q: How long is the term of a leader, and can he serve again?
+QU: Leader ki muddat kitni hai, aur kya woh dobara chun sakta hai?
+A: The Team Director and the Deputy Director are chosen for one year, and the election inside the board is held once a year. A person may hold the same office for two consecutive terms, but not a third. A person chosen after an office ended early serves only the rest of that term, which does not count towards the limit (Constitution clause 11.8A).
+AU: Team Director aur Deputy Director ek saal ke liye chune jate hain, aur board ke andar election saal mein ek baar hota hai. Koi shakhs ek hi office par lagatar do muddat reh sakta hai, teesri nahi. Jo shakhs office jaldi khatam hone ke baad chuna jaye woh sirf baqi muddat poori karta hai, jo had mein nahi ginti.
+K: term one year two terms limit muddat saal
+
+@q acting-director
+Q: Who acts when the Team Director is absent or leaves?
+QU: Jab Team Director maujood na ho ya chala jaye to kaun kaam karta hai?
+A: The Deputy Director acts as Team Director and attends the Board of Directors with the vote of the Director. If the Deputy Director is also absent, the Media Manager does so, and if he cannot, the highest player in the squad order. If the Team Director resigns, leaves or dies, the Deputy Director becomes Acting Director and the board elects a new Director within thirty days (Constitution clauses 11.7 and 11.8).
+AU: Deputy Director, Team Director ki jagah kaam karta hai aur Director ke vote ke saath Board of Directors mein shirkat karta hai. Deputy Director bhi na ho to Media Manager, aur woh bhi na ho to squad ki tarteeb mein sab se upar wala player. Team Director istifa de, chala jaye ya inteqal kar jaye to Deputy Director Acting Director banta hai aur board 30 din mein naya Director chunta hai.
+K: acting director absent deputy replaces substitute
+
+@q board-page-tools
+Q: What can the leaders do on the Management page of a board?
+QU: Leaders board ke Management page par kya kar sakte hain?
+A: After signing in with Google, the Team Director, the Deputy Director and the Media Manager manage their own board only. They can put up announcements and a board logo, write the About text, add their own WhatsApp number for the page (shown only if the leader switches it on), and choose the Captain and Vice Captain. The Team Director and the Deputy Director also handle joining requests, the order of the squad, swaps and removals, and series proposals. Every change is recorded in a log.
+AU: Google se sign in karne ke baad Team Director, Deputy Director aur Media Manager sirf apne board ka intezam dekhte hain. Woh elaanat aur board ka logo laga sakte hain, About text likh sakte hain, page ke liye apna WhatsApp number (jo sirf tab dikhta hai jab leader khud on kare) shamil kar sakte hain, aur Captain aur Vice Captain chun sakte hain. Team Director aur Deputy Director joining requests, squad ki tarteeb, swap, removal aur series proposals bhi sambhalte hain. Har tabdeeli log mein darj hoti hai.
+K: management page leader login announcement logo about whatsapp tools
+
+@q core-leaves-board-office
+Q: What happens to a board office when its holder is elected to the Core Committee?
+QU: Jab board ka office holder Core Committee mein muntakhab ho jaye to board office ka kya hota hai?
+A: A person holds only one office at a time. When the result of his Core seat is final, he leaves his board office and holds only the Core office. The board tells the General Secretary in writing within twenty-four hours and fills the vacancy within thirty days. He stays in the squad and keeps his vote as a Voting Member (Constitution clause 14.5).
+AU: Ek shakhs ek waqt mein sirf ek office rakh sakta hai. Jab us ki Core seat ka nateeja final ho jata hai to woh board ka office chhod deta hai aur sirf Core office rakhta hai. Board 24 ghantay mein General Secretary ko likh kar batata hai aur 30 din mein khali jagah bharta hai. Woh squad mein rehta hai aur Voting Member ki haisiyat se apna vote rakhta hai.
+K: core officer board office one person one office double role
+
+@q captain-vice
+Q: How are the Captain and Vice Captain chosen?
+QU: Captain aur Vice Captain kaise chune jatay hain?
+A: Every board chooses a Captain and a Vice Captain for each of the three formats, T20, ODI and Test. It may choose the same two players for all three, different players for each, or the same two for two formats and different players for the third. They must be two different players and both must be among the first twelve. The Team Director or the Deputy Director chooses them on the Management page, format by format, and changing one format does not change the other two. Every choice is recorded in the log (Rule Book rules 2.31A to 2.31D).
+AU: Har board T20, ODI aur Test teeno formats ke liye alag alag Captain aur Vice Captain chunta hai. Woh teeno ke liye wohi do players, har format ke liye alag players, ya do formats ke liye wohi aur teesre ke liye alag players chun sakta hai. Yeh do alag players hone chahiye aur dono pehle 12 mein se. Team Director ya Deputy Director Management page par format ba format chunte hain, aur ek format badalne se baqi do nahi badalte. Har intikhab log mein darj hota hai.
+K: captain vice captain choose select t20 odi test formats kaise
+
+@q captain-on-page
+Q: How does the board page show the Captain and the Vice Captain?
+QU: Board ka page Captain aur Vice Captain kaise dikhata hai?
+A: The page shows a squad for each format, T20, ODI and Test, with the T20 squad first. In each squad, the Captain and the Vice Captain of that format are shown first and second. The order of the squad itself and the Voting Members do not change because of a choice of Captain (Rule Book rule 2.31C).
+AU: Page har format, T20, ODI aur Test, ke liye alag squad dikhata hai, T20 sab se pehle. Har squad mein us format ka Captain pehle aur Vice Captain doosre number par dikhta hai. Squad ki apni tarteeb aur Voting Members Captain ke intikhab se nahi badalte.
+K: captain page display squad per format order
+
+@q captain-in-match
+Q: Who captains the team in a match?
+QU: Match mein team ki captaini kaun karta hai?
+A: The Captain of that format captains the team. If the captain is not playing, the Vice Captain captains. For one or two matches, for a reason, another player of the playing ten may be made captain, but this cannot be done regularly. If the captain has a technical problem the captaincy goes to the Vice Captain; if he also has a problem, the First Official may make any player of that team the captain (Playing Regulations rules 8.1 to 8.4).
+AU: Us format ka Captain team ki captaini karta hai. Captain na khel raha ho to Vice Captain captaini karta hai. Ek ya do matches ke liye, kisi wajah se, khelne wale das mein se kisi aur ko captain banaya ja sakta hai, lekin yeh baqaidgi se nahi ho sakta. Captain ko technical masla ho to captaini Vice Captain ko jati hai; woh bhi masla mein ho to First Official us team ke kisi bhi player ko captain bana sakta hai.
+K: captain match captaincy vice captain technical problem

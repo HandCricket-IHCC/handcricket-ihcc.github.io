@@ -1,0 +1,188 @@
+# Topics 16, 17 and 18: the website, data and privacy, and questions outside the website.
+
+@topic website | Using the website | Website istemal karna
+
+@q website-pages
+Q: Which pages does the website have, and what is on each?
+QU: Website par kaun se pages hain, aur har page par kya hai?
+A: Home; Squad lists (every board's players, with a search); Boards (the Member Boards and their pages); Elections (results and the voting and nomination pages); Series (approved series); News (official announcements); Constitution, Rule Book and Playing Regulations (the full texts); Complaint (the complaint form); Register (joining); Contact; FAQ; Privacy; Accessibility; and Keyboard shortcuts.
+AU: Home; Squad lists (har board ke players, search ke saath); Boards (Member Boards aur un ke pages); Elections (nateeje, voting aur nomination pages); Series (manzoor shuda series); News (sarkari elaanat); Constitution, Rule Book aur Playing Regulations (mukammal matn); Complaint (shikayat ka form); Register (shamil hona); Contact; FAQ; Privacy; Accessibility; aur Keyboard shortcuts.
+K: pages menu website sections navigate kahan kya hai
+
+@q find-board
+Q: How do I find my board and its players?
+QU: Main apna board aur us ke players kaise dhoondun?
+A: Open the Boards page and choose your board; its page shows the players (display name and real name), the leaders, the Captain and Vice Captain, announcements and its About text. The Squad lists page shows the squads of all boards and has a search box for a name.
+AU: Boards page kholein aur apna board chunein; us ke page par players (display name aur asli naam), leaders, Captain aur Vice Captain, elaanat aur About text hota hai. Squad lists page par tamam boards ke squads hain aur naam ke liye search box hai.
+K: find board players squad list search boards page
+
+@q leader-login
+Q: How does a Team Director, Deputy Director or Media Manager sign in?
+QU: Team Director, Deputy Director ya Media Manager sign in kaise karta hai?
+A: Open your board's page and choose "Leader login", or open the Management page of the board, and sign in with the Google account whose Gmail address IHCC has recorded for you. After signing in the Management page shows the tools for your role, such as announcements, the board logo, the About text, Captain and Vice Captain, the swap and removal votes, and series proposals. If your Gmail is not recorded as a leader, the page will not open. Use Alt + G as a shortcut on a computer.
+AU: Apne board ka page kholein aur "Leader login" chunein, ya board ka Management page kholein, aur us Google account se sign in karein jis ki Gmail IHCC ke record mein aap ke naam hai. Sign in ke baad Management page aap ke role ke auzaar dikhata hai, maslan elaanat, board logo, About text, Captain aur Vice Captain, swap aur removal votes, aur series ki tajweez. Agar aap ki Gmail leader ke tor par darj nahi to page nahi khulta. Computer par Alt + G shortcut hai.
+K: leader login sign in management page team director deputy media manager
+
+@q core-signin
+Q: How do Core officers and Directors sign in to their desks?
+QU: Core officers aur Directors apne desk mein kaise sign in karte hain?
+A: On the Core sign-in page, sign in with the Google account recorded for your office. Each office has its own desk with the tools of that office. If the account is not recorded for an office, the desk does not open (see the privacy page).
+AU: Core sign-in page par us Google account se sign in karein jo aap ke office ke liye darj hai. Har office ka apna desk hai jis mein us office ke auzaar hote hain. Account office ke liye darj na ho to desk nahi khulta.
+K: core sign in desk officers directors login
+
+@q which-gmail
+Q: Which Gmail address should I use to sign in or vote?
+QU: Sign in ya vote ke liye kaun si Gmail istemal karun?
+A: Always the same Gmail address that is recorded for you in the squad, or in the list of leaders. If you sign in with another Google account, the website does not know you and will not let you in or count your vote. If your Gmail has changed or you lost access, write to the General Secretary at handcricket.ihcc@gmail.com. A Voting Member's Gmail cannot be changed during the freeze of the Voting List.
+AU: Hamesha wohi Gmail jo squad ya leaders ki fehrist mein aap ke naam darj hai. Kisi aur Google account se sign in karein to website aap ko pehchanti nahi aur na andar jane degi na vote ginegi. Agar aap ki Gmail badal gayi ya access kho gaya to General Secretary ko handcricket.ihcc@gmail.com par likhein. Voting List ke freeze ke dauran Voting Member ki Gmail nahi badli ja sakti.
+K: gmail which account sign in google account wrong gmail kaun si gmail
+
+@q signin-problem
+Q: Google sign-in does not work or says I am not on the list. What do I do?
+QU: Google sign-in nahi chal raha ya kehta hai ke main list mein nahi hoon. Kya karun?
+A: 1. Check which Google account is selected on your phone or browser. Sign out of the others or choose the right one.
+2. Check that this is the Gmail address your board gave when you were added. The Squad lists page shows only the names, not Gmail addresses; ask your Team Director to check.
+3. Reload the page and try again. Use Google Chrome if you can.
+4. If it still fails, write to handcricket.ihcc@gmail.com with your display name, your board, the page, and what the screen says. For an accessibility problem, use the subject "Accessibility problem".
+AU: 1. Dekhein ke aap ke phone ya browser mein kaun sa Google account chuna hua hai. Doosre accounts se sign out karein ya sahi account chunein.
+2. Dekhein ke yeh wohi Gmail hai jo aap ko shamil karte waqt board ne di thi. Squad lists page sirf naam dikhata hai, Gmail nahi; apne Team Director se check karwayen.
+3. Page reload kar ke dobara koshish karein. Mumkin ho to Google Chrome istemal karein.
+4. Phir bhi na chale to handcricket.ihcc@gmail.com ko apna display name, board, page aur screen par likha hua likhein. Accessibility ke masle ke liye subject "Accessibility problem" likhein.
+K: sign in problem google not on list cannot login error masla login nahi
+
+@q search-faq
+Q: How do I search this FAQ?
+QU: Main is FAQ mein search kaise karun?
+A: Type one or more words in the search box, in English or Roman Urdu. Only the questions that contain all your words stay on the page. You can also choose a topic, and choose to show English only, Roman Urdu only, or both. "Open all" and "Close all" open and close every answer, and "Clear" removes the search. A line under the box tells you how many questions are shown.
+AU: Search box mein ek ya ziyada lafz English ya Roman Urdu mein likhein. Sirf wohi sawal page par rehte hain jin mein aap ke tamam lafz hon. Aap topic bhi chun sakte hain, aur sirf English, sirf Roman Urdu ya dono dikhane ka intikhab kar sakte hain. "Open all" aur "Close all" har jawab kholte aur band karte hain, aur "Clear" search hata deta hai. Box ke neeche ek line batati hai ke kitne sawal nazar aa rahe hain.
+K: search filter faq how to use keyword topic language
+
+@q keyboard-shortcuts
+Q: Are there keyboard shortcuts?
+QU: Kya keyboard shortcuts hain?
+A: Yes, on a computer keyboard in Google Chrome: hold Alt, press the letter, then let go. For example, Alt + H is Home, Alt + B is Boards, Alt + S is Squad lists, Alt + V is Elections, Alt + N is News, Alt + Q is FAQ and Alt + K opens the full list on the Keyboard shortcuts page. They are not available on phones or tablets. The menu and links always do the same thing (Keyboard shortcuts page).
+AU: Ji haan, computer keyboard par Google Chrome mein: Alt dabaye rakhein, harf dabayein, phir dono chhor dein. Maslan Alt + H Home, Alt + B Boards, Alt + S Squad lists, Alt + V Elections, Alt + N News, Alt + Q FAQ, aur Alt + K poori fehrist wala Keyboard shortcuts page kholta hai. Yeh phone ya tablet par nahi chalte. Menu aur links hamesha wohi kaam karte hain.
+K: keyboard shortcuts alt keys computer chrome
+
+@q language-site
+Q: Is the website available in Urdu or other languages?
+QU: Kya website Urdu ya doosri zabanon mein hai?
+A: The website pages are in English. This FAQ is in English and Roman Urdu. Official announcements are made in English, and the Main Group is the place for the languages of the members. The names of the Boards are in their original spelling (Accessibility page).
+AU: Website ke pages English mein hain. Yeh FAQ English aur Roman Urdu mein hai. Sarkari elaanat English mein hotay hain, aur Main Group members ki zubanon ke liye jagah hai. Boards ke naam un ki asal hijje mein hain.
+K: language urdu english website roman urdu zubaan
+
+@topic privacy | Data, privacy and accessibility | Data, raazdari aur accessibility
+
+@q what-data-kept
+Q: What information about me does IHCC keep?
+QU: IHCC mere baare mein kya maloomat rakhta hai?
+A: What your board representative typed when adding you: board, display name, real name, Gmail address, WhatsApp number, city and country, together with his confirmation that he has your permission and that the details are correct. IHCC also notes the technical details of that representative (IP address and device), only to keep registration and elections fair, and a registration number for each player. Changes made by leaders and administrators are written in a log, with who made them and when (Privacy page).
+AU: Jo aap ke board representative ne aap ko shamil karte waqt likha: board, display name, asli naam, Gmail, WhatsApp number, sheher aur mulk, saath mein us ki tasdeeq ke aap ki ijazat hai aur tafseelat durust hain. IHCC us representative ki technical tafseelat (IP address aur device) bhi sirf registration aur elections ko munsifana rakhne ke liye note karta hai, aur har player ke liye registration number. Leaders aur administrators ki tabdeeliyan log mein likhi jati hain, kis ne kab ki.
+K: data kept information privacy what stored maloomat
+
+@q who-sees-data
+Q: Who can see my details?
+QU: Mere details kaun dekh sakta hai?
+A: The public sees only your display name and your real name on the page of your board, and who is the Team Director, Deputy Director, Media Manager, Captain and Vice Captain. Your Gmail address, WhatsApp number, city and country are never public. Board leaders who sign in see only the management of their own board, and IHCC administrators see only what their role needs. A leader's WhatsApp button is shown only if that leader switches it on himself with his own number (Privacy page).
+AU: Aam log sirf aap ka display name aur asli naam aap ke board ke page par dekhte hain, aur yeh ke Team Director, Deputy Director, Media Manager, Captain aur Vice Captain kaun hain. Aap ki Gmail, WhatsApp number, sheher aur mulk kabhi public nahi hote. Sign in karne wale board leaders sirf apne board ka intezam dekhte hain, aur IHCC ke administrators sirf wohi jo un ke role ko chahiye. Leader ka WhatsApp button tab hi dikhta hai jab woh khud apne number se usay on kare.
+K: who sees data public gmail whatsapp private privacy kaun dekh sakta hai
+
+@q google-signin-reads
+Q: What does IHCC read from my Google account when I sign in?
+QU: Sign in karte waqt IHCC mere Google account se kya parhta hai?
+A: Only your Gmail address, and the name and profile picture that Google shares with every sign-in. IHCC does not read your emails, contacts, files or any other data in your Google account. The sign-in data is not sold and is not shared outside IHCC management. You can sign out at any time and ask for your sign-in record to be removed by writing to handcricket.ihcc@gmail.com (Privacy page).
+AU: Sirf aap ki Gmail, aur naam aur profile picture jo Google har sign in ke saath share karta hai. IHCC aap ki emails, contacts, files ya Google account ka koi aur data nahi parhta. Sign in ka data bechta nahi aur IHCC ke intezam se bahar share nahi hota. Aap kabhi bhi sign out kar sakte hain aur handcricket.ihcc@gmail.com ko likh kar apna sign in record hatwa sakte hain.
+K: google sign in permission gmail read emails contacts safe
+
+@q cookies
+Q: Does the website use cookies or tracking?
+QU: Kya website cookies ya tracking istemal karti hai?
+A: No advertising or tracking cookies and no analytics. The website saves only a few small items in your own browser to make it work, such as your sign-in if you are a leader or administrator, and your language choice on this FAQ. You can clear them in your browser at any time (Privacy page).
+AU: Ishtihari ya tracking cookies nahi, na analytics. Website sirf kuch chhoti cheezen aap ke apne browser mein mehfooz karti hai taake kaam kare, maslan agar aap leader ya administrator hain to aap ka sign in, aur is FAQ par aap ki zubaan ka intikhab. Aap inhein kabhi bhi browser se saaf kar sakte hain.
+K: cookies tracking analytics ads browser storage
+
+@q delete-my-data
+Q: Can I ask for my data to be removed?
+QU: Kya main apna data hatwa sakta hoon?
+A: Your sign-in record can be removed on request to handcricket.ihcc@gmail.com. When a player leaves IHCC, his name and details are removed from the squad according to the rules on leaving, but records that IHCC must keep, such as a sanction record, are kept for the periods in the Constitution (two years for a small sanction, five for a medium one, always for a large one). Write to the General Secretary to ask what applies to you (Privacy page, Constitution clause 25.15).
+AU: Aap ka sign in record handcricket.ihcc@gmail.com ko darkhwast par hata diya jata hai. Jab player IHCC chhorta hai to us ka naam aur tafseelat chhodne ke qawaid ke mutabiq squad se hata di jati hain, lekin jo record IHCC ko rakhna zaroori hai, maslan sazaa ka record, Constitution ki muddaton tak rakha jata hai (chhoti sazaa 2 saal, darmiyani 5 saal, bari hamesha). Aap par kya lagoo hota hai yeh General Secretary se poochh lein.
+K: delete data remove privacy erase hatana record
+
+@q accessibility-features
+Q: Is the website accessible for blind and low-vision users?
+QU: Kya website nabina aur kam nazar walon ke liye accessible hai?
+A: It is built to work with a screen reader, a keyboard, a phone with large text and a dark screen. There is a "Skip to the content" link, one main heading on each page, a real menu list, text descriptions for pictures that carry meaning, messages written in words and never only in colour, zoomable pages, buttons at least 44 pixels high, no pop-ups, no moving carousels and no sounds that start by themselves. Checking with several screen readers on several phones is still going on (Accessibility page).
+AU: Yeh screen reader, keyboard, bare text wale phone aur dark screen ke saath kaam karne ke liye banayi gayi hai. "Skip to the content" link, har page par ek main heading, asli menu list, ma'ni rakhne wali tasaweer ki likhit tashreeh, rang ke bajaye lafzon mein paigham, zoom hone wale pages, kam az kam 44 pixel ke buttons, koi pop-up nahi, koi harkat karne wala carousel nahi aur khud shuru hone wali koi awaz nahi. Kai screen readers aur kai phones par jaanch abhi jari hai.
+K: accessibility screen reader blind nvda talkback voiceover low vision accessible nabina
+
+@q report-accessibility
+Q: How do I report an accessibility problem?
+QU: Accessibility ka masla kaise batayun?
+A: Write to handcricket.ihcc@gmail.com with the subject "Accessibility problem". Say which page, which phone or computer, and which screen reader you use. IHCC will answer and fix it as soon as it can (Accessibility page).
+AU: handcricket.ihcc@gmail.com ko subject "Accessibility problem" ke saath likhein. Batayein ke kaun sa page, kaun sa phone ya computer, aur kaun sa screen reader istemal kar rahe hain. IHCC jawab dega aur jaldi se jaldi theek karega.
+K: report accessibility problem bug screen reader issue masla batana
+
+@topic outside | Questions outside the website | Website se bahar ke sawal
+
+@q start-board-country
+Q: How can my country get a Member Board?
+QU: Hamare mulk ka Member Board kaise ban sakta hai?
+A: A new board is admitted by more than two-thirds of all Directors (nine of twelve). Write to the General Secretary at handcricket.ihcc@gmail.com with the name of the country, the players who want to form it and the Team Director you propose. The Deputy Chairman helps new countries form boards. A new board pays its share of the operational fee from the month after it joins (Constitution clauses 13.4 and 14.11).
+AU: Naya board tamam Directors ke dau tihai se zyada (12 mein se 9) vote se shamil kiya jata hai. General Secretary ko handcricket.ihcc@gmail.com par mulk ka naam, board banane ke khwahish mand players aur aap ka tajweez kiya hua Team Director likhein. Deputy Chairman naye mulkon ko board banane mein madad deta hai. Naya board shamil hone ke agle mahine se operational fee mein apna hissa ada karta hai.
+K: new country board start member board admit form a board naya mulk
+
+@q hand-cricket-app-outside
+Q: Which application does IHCC use for the matches?
+QU: IHCC match ke liye kaun si application istemal karta hai?
+A: IHCC governs the competitive side of Hand Cricket played on the mobile application, and matches are played in the rooms of the application, which the match officials create. IHCC is not a part of the application's company and does not run the application. For problems of the application itself (account, purchase, bugs), contact the application's own support.
+AU: IHCC mobile application par khele jane wale Hand Cricket ke muqabilati pehlu ko chalata hai, aur match application ke rooms mein hotay hain jo match officials banate hain. IHCC application ki company ka hissa nahi aur application ko nahi chalata. Application ke apne masail (account, kharidari, bugs) ke liye application ki apni support se rabta karein.
+K: app application hand cricket app which app game support
+
+@q premium-sub
+Q: Do I need the Hand Cricket premium to play for IHCC?
+QU: Kya IHCC ke liye khelne ke liye Hand Cricket premium zaroori hai?
+A: Yes. The Gmail address given for a player is the address on which the player has the Hand Cricket premium, and the same address is used for voting. It is the player's own duty to keep the premium of that address active, and a player who does not is dealt with as a player who has disappeared. The premium is the application's own subscription and is not sold by IHCC. IHCC takes no fee from players (the monthly fee is taken only from boards). IHCC may help deserving players with premium or verification badges (Constitution clauses 2.6 and 8.4, Rule Book rule 2.19).
+AU: Ji haan. Player ke liye di gayi Gmail wohi hoti hai jis par player ke paas Hand Cricket premium hai, aur wohi Gmail voting ke liye istemal hoti hai. Us Gmail ka premium chalu rakhna player ki apni zimmedari hai, aur jo aisa na kare usay gumshuda player ki tarah dekha jata hai. Premium application ki apni subscription hai aur IHCC nahi bechta. IHCC players se koi fee nahi leta (mahana fee sirf boards se leta hai). IHCC haqdar players ki premium ya verification badges se madad kar sakta hai.
+K: premium subscription pay required app premium paid
+
+@q contact-ihcc
+Q: How do I contact IHCC?
+QU: IHCC se rabta kaise karun?
+A: Write to handcricket.ihcc@gmail.com, which is the official email of IHCC and the General Secretary's address for complaints and information. Your Team Director is the first contact for matters of your board. Official announcements are made in the Main Group and on the News page. Do not trust an announcement from any other address or person (Contact page).
+AU: handcricket.ihcc@gmail.com par likhein, jo IHCC ka sarkari email hai aur General Secretary ka shikayat aur maloomat ka address. Apne board ke maamlaat ke liye pehla rabta aap ka Team Director hai. Sarkari elaanat Main Group aur News page par hotay hain. Kisi aur address ya shakhs ke elaan par bharosa na karein.
+K: contact email reach write support rabta
+
+@q fake-account
+Q: Someone is pretending to be an IHCC officer or using my name. What do I do?
+QU: Koi khud ko IHCC ka officer bata raha hai ya mera naam istemal kar raha hai. Kya karun?
+A: Do not send money or details to him. Report it to the General Secretary at handcricket.ihcc@gmail.com with screenshots. Using a false display name, the account of another person, or false information about IHCC is an offence under the Rule Book, and a person may be sanctioned for it. Only the official email, the Main Group and the website carry IHCC announcements.
+AU: Usay paisa ya tafseelat na bhejein. General Secretary ko handcricket.ihcc@gmail.com par screenshots ke saath batayein. Jhoota display name, kisi aur ka account ya IHCC ke baare mein jhoti maloomat istemal karna Rule Book ke tahat jurm hai aur is par sazaa ho sakti hai. IHCC ke elaan sirf sarkari email, Main Group aur website par aate hain.
+K: fake impersonation scam pretending officer fraud jaali dhoka
+
+@q betting
+Q: Is betting or gambling allowed?
+QU: Kya satta ya jua jaiz hai?
+A: No. Betting on any match or election is an offence, and a sponsor whose business is gambling, interest or alcohol is not accepted (Rule Book Chapter 6, Constitution Article 23).
+AU: Nahi. Kisi match ya election par satta jurm hai, aur jis sponsor ka karobar jua, sood ya sharab ho woh qabool nahi (Rule Book baab 6, Constitution Article 23).
+K: betting gambling satta jua haram sponsor
+
+@q media-sponsor-offer
+Q: A company wants to sponsor IHCC or a series. What should it do?
+QU: Koi company IHCC ya series ko sponsor karna chahti hai. Usay kya karna chahiye?
+A: It writes to handcricket.ihcc@gmail.com. A sponsorship of IHCC is approved by the Chairman up to the limit in the Rule Book and by the Board of Directors above it; a sponsor of a series between boards is approved by the General Secretary with the series. The money goes only into the account of the CFO and is used only for the stated purpose. The sponsor gets a public acknowledgment of its name and nothing else, and a business of gambling, interest or alcohol is not accepted.
+AU: Woh handcricket.ihcc@gmail.com ko likhe. IHCC ki sponsorship Rule Book ki hadd tak Chairman aur us se zyada par Board of Directors manzoor karta hai; boards ke darmiyan series ka sponsor General Secretary series ke saath manzoor karta hai. Paisa sirf CFO ke account mein jata hai aur sirf bataye hue maqsad mein lagta hai. Sponsor ko sirf naam ka public shukriya milta hai, aur kuch nahi, aur jua, sood ya sharab ka karobar qabool nahi.
+K: sponsor company sponsorship offer partner
+
+@q constitution-where
+Q: Where can I read the Constitution, the Rule Book and the Playing Regulations?
+QU: Constitution, Rule Book aur Playing Regulations kahan parhun?
+A: On the website, on the Constitution, Rule Book and Playing Regulations pages, each with its chapters and clauses. They come into force on 3 December 2026. The Rule Book may not conflict with the Constitution; if a part does, the Constitution applies. Answers in this FAQ are a plain help and the documents decide.
+AU: Website par Constitution, Rule Book aur Playing Regulations ke pages par, har ek apne baabon aur clauses ke saath. Yeh 3 December 2026 se nafiz hoti hain. Rule Book Constitution ke khilaf nahi ho sakti; agar koi hissa khilaf ho to Constitution lagoo hota hai. Is FAQ ke jawab aasan madad hain aur faisla dastavezat karte hain.
+K: constitution rule book playing regulations read documents kahan parhun matn
+
+@q ask-other-question
+Q: My question is not here. What should I do?
+QU: Mera sawal yahan nahi hai. Kya karun?
+A: Ask your Team Director first; he can ask the Core Committee. Or write to handcricket.ihcc@gmail.com with the subject "Question" and the page you were reading. Questions that many people ask are added to this FAQ.
+AU: Pehle apne Team Director se poochhein; woh Core Committee se pooch sakta hai. Ya handcricket.ihcc@gmail.com ko subject "Question" aur jis page ko aap parh rahe the us ke saath likhein. Jo sawal bohat se log poochhte hain woh is FAQ mein shamil kiye jate hain.
+K: question not found ask help not here sawal nahi mila
