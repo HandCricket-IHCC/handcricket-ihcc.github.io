@@ -6,7 +6,7 @@
   function say(text, err) { var b = $("tdMsg"); b.hidden = false; b.className = "msg" + (err ? " err" : ""); b.textContent = text; b.focus(); }
   function when(t) { return new Date(t).toLocaleString("en-GB", { day: "numeric", month: "short", hour: "2-digit", minute: "2-digit" }); }
   var sb = null, board = "", busy = false;
-  var KIND = { order_13_30: "Change of place", first12_move: "Move into the first twelve", player_leaves: "Player left", media_removed: "Media Manager removed" };
+  var KIND = { order_13_30: "Change of place", first12_move: "Swap into the first twelve", player_leaves: "Player left", media_removed: "Media Manager removed" };
   var ST = { pending: "Waiting", applied: "Done", rejected: "Rejected", cancelled: "Declined" };
 
   function fill(sel, rows, from, to) {
@@ -23,7 +23,17 @@
     var ul = $("tdList"); ul.textContent = "";
     list.forEach(function (q) {
       var txt = KIND[q.kind] + ": " + ST[q.status] + ". " + when(q.created_at) + (q.player ? ". " + q.player : "") + (q.player2 ? " and " + q.player2 : "") + (q.new_position ? ", new place " + q.new_position : "") + (q.reason ? ". " + q.reason : "") + (q.note ? ". Note: " + q.note : "") + (q.mine ? "." : ". Sent by the other leader.");
+      if (q.kind === "first12_move" && q.status === "pending") txt = "Swap vote is open: " + (q.player || "") + " comes up and " + (q.player2 || "") + " goes down. " + q.yes + " yes and " + q.no + " no so far; " + q.need + " yes of " + q.eligible + " are needed. It closes " + when(q.due_at) + ". Reason: " + (q.reason || "") + (q.mine ? "." : ". Opened by the other leader.");
       var li = el("li", "", txt);
+      if (q.kind === "first12_move" && q.status === "pending" && q.mine) {
+        var wb = el("button", "secondary", "Take it back"); wb.type = "button"; wb.setAttribute("aria-label", "Take back the swap vote for " + q.player);
+        wb.addEventListener("click", async function () {
+          if (busy) return; busy = true; var x = await sb.rpc("sv_withdraw", { p_id: q.id }); busy = false;
+          if (x.error) { say(clean(x.error), true); return; }
+          say("The vote is taken back. It does not count for the month."); load(sb, board, me);
+        });
+        li.appendChild(document.createTextNode(" ")); li.appendChild(wb);
+      }
       if (q.kind === "order_13_30" && q.status === "pending" && !q.mine) {
         [["Confirm", true], ["Decline", false]].forEach(function (a) {
           var b = el("button", "secondary", a[0]); b.type = "button"; b.setAttribute("aria-label", a[0] + " the change for " + q.player);
@@ -47,7 +57,7 @@
     say(ok); load(sb, board, $("m-td")._me);
   }
   $("ordSend").addEventListener("click", function () { send("td_order_propose", { p_board: board, p_player: $("ordPlayer").value, p_new_pos: parseInt($("ordPos").value, 10) || 0, p_reason: $("ordWhy").value }, "Sent. The other leader must confirm.", ["ordPos", "ordWhy"]); });
-  $("f12Send").addEventListener("click", function () { send("td_first12_request", { p_board: board, p_in: $("f12In").value, p_out: $("f12Out").value, p_reason: $("f12Why").value, p_agree: $("f12Agree").checked }, "Sent to the General Secretary, who decides within twenty-four hours.", ["f12Why", "f12Agree"]); });
+  $("f12Send").addEventListener("click", function () { send("td_first12_request", { p_board: board, p_in: $("f12In").value, p_out: $("f12Out").value, p_reason: $("f12Why").value }, "The vote is open for forty-eight hours. Tell the Voting Members to sign in on your board page and vote.", ["f12Why"]); });
   $("lvSend").addEventListener("click", function () { send("td_leave_record", { p_board: board, p_player: $("lvPlayer").value, p_note: $("lvNote").value }, "Sent to the General Secretary.", ["lvNote"]); });
   $("mrSend").addEventListener("click", function () { send("td_media_removed", { p_board: board, p_note: $("mrNote").value }, "Sent to the General Secretary.", ["mrNote"]); });
   window.__tdLoad = load;

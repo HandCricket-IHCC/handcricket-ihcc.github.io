@@ -223,12 +223,12 @@
     if (!sb || !data || barBusy) return; barBusy = true;
     try {
       var bar = $("leaderBar"); bar.textContent = "";
-      if (!data.leaders_set) { bar.hidden = true; return; }
+      if (!data.leaders_set) { bar.hidden = true; svRender(null); return; }
       var link = "board-manage?board=" + encodeURIComponent(data.code);
-      var role = null, email = "", fresh = 0;
+      var role = null, email = "", fresh = 0, sess = null;
       try {
-        var s = await sb.auth.getSession();
-        if (s.data && s.data.session) {
+        var s = await sb.auth.getSession(); sess = s.data && s.data.session;
+        if (sess) {
           var r = await sb.rpc("board_my_role", { p_board: data.code });
           if (!r.error && r.data && r.data.role) { role = r.data.role; email = r.data.email || ""; fresh = (r.data.notifications || []).length; }
         }
@@ -243,8 +243,68 @@
       } else {
         bar.appendChild(el("p", "", "Are you the Team Director, Deputy Director or Media Manager of this board?"));
         var l = el("a", "btn secondary", "Leader login"); l.href = link; l.id = "leaderLogin"; l.setAttribute("data-sk", "G"); l.setAttribute("aria-keyshortcuts", "Alt+G"); bar.appendChild(l);
+        if (sess) {
+          bar.appendChild(el("p", "", "You are signed in as " + (sess.user.email || "") + "."));
+          var o2 = el("button", "secondary", "Sign out"); o2.type = "button";
+          o2.addEventListener("click", async function () { try { await sb.auth.signOut(); } catch (e) {} loadBar(); });
+          bar.appendChild(o2);
+        } else {
+          bar.appendChild(el("p", "", "Are you a Voting Member of this board? Sign in with Google to take part in a vote of the board, if one is open."));
+          var sv = el("button", "secondary", "Voting Member sign in"); sv.type = "button"; sv.id = "svSign";
+          sv.addEventListener("click", async function () {
+            try { sessionStorage.setItem("ihcc_vote", "1"); sessionStorage.setItem("ihcc_board", data.code); } catch (e) {}
+            try { await sb.auth.signOut({ scope: "global" }); } catch (e) {}
+            sb.auth.signInWithOAuth({ provider: "google", options: { redirectTo: location.origin + (location.pathname === "/" || /\.html$/.test(location.pathname) ? location.pathname : location.pathname + ".html"), queryParams: { prompt: "select_account" } } });
+          });
+          bar.appendChild(sv);
+        }
       }
+      await svRender(sess);
     } finally { barBusy = false; }
+  }
+
+  // ---- squad vote (rules 2.27 to 2.29): only for signed-in Voting Members and the leaders ----
+  function svWhen(x) { return new Date(x).toLocaleString("en-GB", { day: "numeric", month: "short", hour: "2-digit", minute: "2-digit" }); }
+  async function svRender(sess, doneText) {
+    var sec = $("vote"), box = $("voteBox"); box.textContent = "";
+    if (!sess || !sb || !data) { sec.hidden = !doneText; if (!doneText) return; }
+    var v = null;
+    if (sess) { var r = await sb.rpc("sv_open", { p_board: data.code }); v = (!r.error && r.data && r.data.open) ? r.data : null; }
+    if (!v && !doneText) { sec.hidden = true; return; }
+    sec.hidden = false;
+    if (doneText) box.appendChild(el("p", "", doneText));
+    if (!v) { return; }
+    box.appendChild(el("p", "", "The Team Director or the Deputy Director has asked for a swap in the first twelve. " + v.in_name + " comes up from the places thirteen to thirty. " + v.out_name + " goes down from the first twelve."));
+    box.appendChild(el("p", "", "Reason of merit: " + v.reason));
+    box.appendChild(el("p", "", "The vote closes " + svWhen(v.due_at) + ". " + v.need + " yes votes of " + v.eligible + " Voting Members are needed. So far: " + v.yes + " yes, " + v.no + " no."));
+    if (v.my_vote !== null && v.my_vote !== undefined) {
+      box.appendChild(el("p", "", "You voted " + (v.my_vote ? "yes" : "no") + ". A vote is final."));
+    } else if (v.can_vote) {
+      var fs = el("fieldset", "", ""); fs.appendChild(el("legend", "", "Your vote on this swap"));
+      [["yes", "Yes, make the swap"], ["no", "No, do not make the swap"]].forEach(function (o) {
+        var d = el("div", "ck"); var i = el("input"); i.type = "radio"; i.name = "svChoice"; i.id = "sv-" + o[0]; i.value = o[0];
+        var lb = el("label", "", o[1]); lb.setAttribute("for", i.id); d.appendChild(i); d.appendChild(lb); fs.appendChild(d);
+      });
+      box.appendChild(fs);
+      box.appendChild(el("p", "muted small", "Your vote is final. The board sees only the count, not who voted how."));
+      var go = el("button", "", "Cast my vote"); go.type = "button"; go.id = "svGo";
+      go.addEventListener("click", async function () {
+        var c = document.querySelector("input[name=svChoice]:checked");
+        if (!c) { say($("voteMsg"), "Choose yes or no first.", true); return; }
+        go.disabled = true;
+        var x = await sb.rpc("sv_cast", { p_id: v.id, p_yes: c.value === "yes" });
+        go.disabled = false;
+        if (x.error) { say($("voteMsg"), pjClean(x.error), true); return; }
+        var st = x.data && x.data.status, msg = "Your vote is recorded.";
+        if (st === "applied") msg = "Your vote is recorded. The swap is made: the squad is updated.";
+        else if (st === "rejected") msg = "Your vote is recorded. The swap did not pass.";
+        var pr = await sb.rpc("public_board_page", { p_board: data.code }); if (!pr.error && pr.data && pr.data.open) { data = pr.data; render(); }
+        await svRender(sess, msg); $("h-vote").focus();
+      });
+      box.appendChild(go);
+    } else {
+      box.appendChild(el("p", "", v.is_requester ? "You opened this request. You can take it back on the Management page." : "You cannot vote on this swap. Only the Voting Members of this board vote, and not the player who goes down."));
+    }
   }
 
   // ---- start ----
@@ -260,6 +320,8 @@
     data = r.data; render(); await loadNews(true); await loadBar();
     var wantJoin = false; try { wantJoin = sessionStorage.getItem("ihcc_join") === "1"; sessionStorage.removeItem("ihcc_join"); } catch (e) {}
     if (wantJoin) { await pjLoad(true); }
+    var wantVote = false; try { wantVote = sessionStorage.getItem("ihcc_vote") === "1"; sessionStorage.removeItem("ihcc_vote"); } catch (e) {}
+    if (wantVote) { if (!$("vote").hidden) $("h-vote").focus(); else say($("voteMsg"), "No vote is open for you on this board now.", false); $("vote").hidden = false; }
     if (location.hash) { var t = document.getElementById(location.hash.slice(1)); if (t) t.scrollIntoView(); }
   }
   sb && sb.auth.onAuthStateChange(function (evt) { if ((evt === "SIGNED_IN" || evt === "SIGNED_OUT") && data) loadBar(); });
