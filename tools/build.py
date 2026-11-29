@@ -161,3 +161,6 @@ pi=[i for i,l in enumerate(pl) if l.startswith('Part A: ') and i>5][0]
 grab(pl)
 build('r',pl[pi:],'The IHCC Playing Regulations','The IHCC Playing Regulations','The standard rules of play for every IHCC series and tournament.','playing-regulations.html','playing-regulations.txt','The Playing Regulations apply from 3 December 2026, together with the Constitution and the Rule Book.',pl[1],('rulebook.html','Read the Rule Book'))
 open(REPO+'playing-regulations.txt','w').write('\n'.join(pl))
+
+import subprocess as _sp, sys as _sys
+_sp.run([_sys.executable, REPO+'tools/seo.py'], check=True)

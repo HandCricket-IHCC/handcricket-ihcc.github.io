@@ -59,12 +59,23 @@ sm = open('sitemap.xml', encoding='utf-8').read()
 for u in re.findall(r'<loc>https://handcricket-ihcc\.github\.io/([^<]*)</loc>', sm):
     if u.endswith('.html'): err('sitemap.xml', 'address ends in .html: ' + u)
     if u and not os.path.exists(u + '.html'): err('sitemap.xml', 'page not found: ' + u)
+# search engine tags on indexable pages
+_titles = {}
+for _f in sorted(glob.glob('*.html')):
+    _s = open(_f, encoding='utf-8').read()
+    if 'noindex' in _s or 'rel="canonical"' not in _s: continue
+    _t = re.search(r'<title>(.*?)</title>', _s, re.S).group(1).strip(); _d = re.search(r'<meta name="description" content="([^"]*)"', _s)
+    if len(_t) > 75: err(_f, 'title is longer than 75 letters')
+    if not _d or not (70 <= len(_d.group(1)) <= 175): err(_f, 'description must be 70 to 175 letters')
+    if _t in _titles: err(_f, 'same title as ' + _titles[_t])
+    _titles[_t] = _f
 # version numbers
 r = subprocess.run([sys.executable, 'tools/stamp.py', '--check'], capture_output=True, text=True)
 if r.returncode != 0: err('versions', r.stdout.strip() + ' (run: python3 tools/stamp.py)')
 # generated pages must match the masters
 before = {f: open(f, 'rb').read() for f in ['constitution.html', 'rulebook.html', 'playing-regulations.html', 'constitution.txt', 'rulebook.txt', 'playing-regulations.txt']}
 subprocess.run([sys.executable, 'tools/build.py'], check=True, capture_output=True)
+subprocess.run([sys.executable, 'tools/seo.py'], check=True, capture_output=True)
 subprocess.run([sys.executable, 'tools/stamp.py'], check=True, capture_output=True)
 for f, b in before.items():
     if open(f, 'rb').read() != b:
