@@ -41,9 +41,9 @@
       if (cp === "captain") { li.appendChild(document.createTextNode(".. ")); li.appendChild(el("span", "tag", "Captain")); label += ".. Captain"; }
       if (cp === "vice") { li.appendChild(document.createTextNode(".. ")); li.appendChild(el("span", "tag", "Vice Captain")); label += ".. Vice Captain"; }
       if (p.role) { li.appendChild(document.createTextNode(".. ")); li.appendChild(el("span", "tag", ROLE_NAME[p.role])); label += ".. " + ROLE_NAME[p.role]; }
-      li.setAttribute("aria-label", label); (p.position <= 12 ? ol : ol2).appendChild(li);
+      li.value = x.n; li.setAttribute("aria-label", label); (p.position <= 12 ? ol : ol2).appendChild(li);
     });
-    $("squadBox").hidden = !ol2.firstChild;
+    ol2.start = 13; $("squadBox").hidden = !ol2.firstChild;
   }
 
   function render() {
