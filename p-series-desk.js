@@ -10,7 +10,7 @@
   };
   var FORMATS = [["T20", "T20"], ["ODI", "ODI"], ["Test", "Test"]];
   var MONTHS = ["January", "February", "March", "April", "May", "June", "July", "August", "September", "October", "November", "December"];
-  var ST = { sent: "Waiting for the other boards", changes: "A board asked for changes", with_gs: "Waiting for the General Secretary", approved: "Approved", refused: "Refused", lapsed: "Lapsed", withdrawn: "Withdrawn", cancelled: "Cancelled", stopped: "Stopped by the Chairman" };
+  var ST = { sent: "Waiting for the other boards", changes: "A board asked for changes", with_gs: "Waiting for the General Secretary", approved: "Approved", refused: "Refused", lapsed: "Lapsed", withdrawn: "Withdrawn", cancelled: "Cancelled", stopped: "Stopped by the Chairman", declined: "Declined by a board" };
   function sb() { return window.__ihccSb; }
   function el(tag, text, cls) { var e = document.createElement(tag); if (text != null) e.textContent = text; if (cls) e.className = cls; return e; }
   function clean(m) { var t = String(m || "Something went wrong."); return t.replace(/^E\|[a-z]+\|/, ""); }
@@ -28,7 +28,7 @@
   }
   function btn(text, fn, cls, aria) {
     var b = el("button", text, cls || ""); b.type = "button"; if (aria) b.setAttribute("aria-label", aria);
-    b.addEventListener("click", function () { if (busy) return; busy = true; Promise.resolve(fn()).catch(function (e) { say(clean(e && e.message), true); }).then(function () { busy = false; }); });
+    b.addEventListener("click", function () { if (busy) return; busy = true; Promise.resolve().then(fn).catch(function (e) { say(clean(e && e.message), true); }).then(function () { busy = false; }); });
     return b;
   }
   async function rpc(name, args) { var r = await sb().rpc(name, args || {}); if (r.error) throw r.error; return r.data; }
@@ -108,6 +108,12 @@
   async function list() {
     box.textContent = "";
     var rows = await rpc("gs_series_list");
+    var pend = rows.filter(function (x) { return x.status === "with_gs" && x.first_match_ts; });
+    if (pend.length) {
+      var soon = pend.map(function (x) { return new Date(x.first_match_ts).getTime() - 2 * 864e5; }).sort(function (a, b) { return a - b; })[0];
+      var pb = el("p", pend.length + (pend.length === 1 ? " proposal is" : " proposals are") + " waiting for the General Secretary. The nearest decision must be made before " + when(soon) + ". After that the proposal is refused automatically.", "msg");
+      pb.setAttribute("role", "status"); box.appendChild(pb);
+    }
     var ul = el("ul");
     rows.forEach(function (x) {
       var li = el("li", (x.name || "Unnamed series") + " (" + x.code + "): " + ST[x.status] + ". " + x.boards + ". " + (x.sponsor ? "With a sponsor. " : "") + (x.first_match_ts ? "First match " + when(x.first_match_ts) + "." : "") + (x.decision_note ? " Note: " + x.decision_note : ""));
@@ -121,12 +127,18 @@
   }
 
   async function open(id) {
-    var sp = await rpc("gs_series_get", { p_id: id });
+    var sp = await rpc("gs_series_get", { p_id: id }), warns = [];
+    if (sp.status === "with_gs") { try { warns = await rpc("gs_series_warnings", { p_id: id }); } catch (e) { warns = []; } }
     box.textContent = "";
     box.appendChild(btn("Back to the list", list, "alt"));
     var h = el("h3", (sp.name || "Unnamed series") + " (" + sp.code + ")"); h.tabIndex = -1; box.appendChild(h);
     box.appendChild(el("p", "Status: " + ST[sp.status] + "." + (sp.decision_note ? " Note: " + sp.decision_note : "")));
     if (sp.status === "with_gs" && sp.first_match_ts) box.appendChild(el("p", "You must decide before " + when(new Date(sp.first_match_ts).getTime() - 2 * 864e5) + ". After that the proposal is refused automatically."));
+    if (sp.edited_at) box.appendChild(el("p", "The General Secretary changed this series on " + when(sp.edited_at) + ". The History below says what was changed and why."));
+    if (warns && warns.length) {
+      box.appendChild(el("h4", "Check before you approve"));
+      var wu = el("ul"); warns.forEach(function (w) { wu.appendChild(el("li", w)); }); box.appendChild(wu);
+    }
     box.appendChild(summary(sp));
     var note = document.createElement("input"); note.type = "text"; note.maxLength = 400; note.autocomplete = "off";
     if (mode === "gs" && sp.status === "with_gs") {
@@ -144,6 +156,12 @@
         await rpc("gs_series_decide", { p_id: sp.id, p_approve: false, p_note: note.value, p_sponsor_ok: false });
         await open(sp.id); say("Refused. The reason is on the record.");
       }, "alt"));
+    }
+    if (mode === "gs" && sp.status === "approved" && sp.win_end >= new Date().toLocaleDateString("en-CA", { timeZone: "Asia/Karachi" })) {
+      var edHost = el("div");
+      box.appendChild(el("p", "You may make a small change in this series: a date or a time, the officials, the commentators, the captains, the broadcast, the prizes. You may not change the boards or the formats."));
+      box.appendChild(btn("Change this series", async function () { await editor(sp, edHost); }, "alt"));
+      box.appendChild(edHost);
     }
     if (mode === "gs" && sp.status === "approved") {
       box.appendChild(el("p", "If a board has told you that this series must be cancelled, write the reason and cancel it. This cannot be undone."));
@@ -174,6 +192,114 @@
     var lg = el("h4", "History"); box.appendChild(lg); var lu = el("ul");
     (sp.log || []).forEach(function (x) { lu.appendChild(el("li", when(x.at) + ": " + x.action + (x.detail && x.detail.note ? ". " + x.detail.note : "") + (x.detail && x.detail.why ? ". " + x.detail.why : ""))); });
     box.appendChild(lu); h.focus();
+  }
+
+  // ---------- General Secretary: small changes in an approved series ----------
+  var squadCache = {};
+  async function squadOf(code) {
+    if (squadCache[code]) return squadCache[code];
+    var a = [];
+    try { var r = await sb().rpc("public_board_page", { p_board: code }); if (!r.error && r.data && r.data.open) a = r.data.squad || []; } catch (e) { a = []; }
+    squadCache[code] = a; return a;
+  }
+  function inp(type, max, val) { var i = document.createElement("input"); i.type = type; if (max) i.maxLength = max; if (val != null) i.value = val; if (type === "text") i.autocomplete = "off"; return i; }
+  function opt(sel, v, t) { var o = el("option", t); o.value = v; sel.appendChild(o); return o; }
+  function pLabel(p) { return (p.position ? p.position + ". " : "") + p.display_name + " (" + p.real_name + ")"; }
+  function peopleEditor(host, title, arr, banned) {
+    var wrap = el("div"), list = el("div"), add = el("div");
+    host.appendChild(el("h5", title)); wrap.appendChild(list); wrap.appendChild(add); host.appendChild(wrap);
+    function draw() {
+      list.textContent = "";
+      if (!arr.length) list.appendChild(el("p", "None."));
+      arr.forEach(function (o, i) {
+        var row = el("p", (i + 1) + ". " + who(o) + " ");
+        row.appendChild(btn("Remove", function () { arr.splice(i, 1); draw(); }, "alt", "Remove " + o.display_name + " from the " + title.toLowerCase()));
+        list.appendChild(row);
+      });
+    }
+    draw();
+    var bsel = document.createElement("select"); opt(bsel, "", "Choose the board of the new person");
+    Object.keys(BOARDS).forEach(function (c) { if (c !== "GHCF" && banned.indexOf(c) < 0) opt(bsel, c, BOARDS[c]); }); opt(bsel, "outside", "Not in a squad (write the names)");
+    add.appendChild(field("Add to " + title.toLowerCase() + ": board", bsel));
+    var psel = document.createElement("select"), pw = field("Add to " + title.toLowerCase() + ": person", psel); pw.hidden = true; add.appendChild(pw);
+    var d1 = inp("text", 80), d2 = inp("text", 80), og = inp("text", 100), man = el("div"); man.hidden = true;
+    man.appendChild(field("Display name", d1)); man.appendChild(field("Real name", d2)); man.appendChild(field("Board or group of this person (or leave empty)", og)); add.appendChild(man);
+    var people = [];
+    bsel.addEventListener("change", async function () {
+      var out = bsel.value === "outside"; man.hidden = !out; pw.hidden = out || !bsel.value; psel.textContent = ""; opt(psel, "", "Choose"); people = [];
+      if (bsel.value && !out) { people = await squadOf(bsel.value); people.forEach(function (p, n) { opt(psel, String(n), pLabel(p)); }); if (!people.length) opt(psel, "", "The squad of this board is not open"); }
+    });
+    add.appendChild(btn("Add this person to the " + title.toLowerCase(), function () {
+      if (!bsel.value) throw new Error("Choose the board of the person first.");
+      if (bsel.value === "outside") {
+        var a = d1.value.trim(), b = d2.value.trim(); if (!a || !b) throw new Error("Write the display name and the real name.");
+        arr.push({ display_name: a, real_name: b, board: "outside", org: og.value.trim() }); d1.value = ""; d2.value = ""; og.value = "";
+      } else {
+        if (psel.value === "" || !people[+psel.value]) throw new Error("Choose the person from the list.");
+        var p = people[+psel.value]; arr.push({ display_name: p.display_name, real_name: p.real_name, board: bsel.value });
+      }
+      draw();
+    }, "alt"));
+  }
+  async function editor(sp, host) {
+    host.textContent = "";
+    var d = JSON.parse(JSON.stringify(sp.data || {})), codes = sp.boards.map(function (b) { return b.code; });
+    host.appendChild(el("h4", "Change the series"));
+    host.appendChild(el("p", "Change only what is needed, then write the reason and save. No mail is sent. The Series page shows that the series was changed. If you announced the old details, announce the change too."));
+    var nameIn = inp("text", 120, d.name || sp.name || ""); host.appendChild(field("Series name", nameIn));
+    var fm = {};
+    FORMATS.forEach(function (f) {
+      var ms = (d.formats && d.formats[f[0]]) || []; if (!ms.length) return;
+      var arr = ms.map(function (m) { return { d: m.d, t: m.t }; }), wrap = el("div"); fm[f[0]] = arr;
+      host.appendChild(el("h5", f[1] + " matches (PKT)")); host.appendChild(wrap);
+      function draw() {
+        wrap.textContent = "";
+        arr.forEach(function (m, i) {
+          var di = inp("date", 0, m.d), ti = inp("time", 0, m.t);
+          di.addEventListener("change", function () { m.d = di.value; }); ti.addEventListener("change", function () { m.t = ti.value; });
+          wrap.appendChild(field(f[1] + " match " + (i + 1) + ": date", di)); wrap.appendChild(field(f[1] + " match " + (i + 1) + ": time", ti));
+          if (arr.length > 1) wrap.appendChild(btn("Remove " + f[1] + " match " + (i + 1), function () { arr.splice(i, 1); draw(); }, "alt"));
+        });
+      }
+      draw();
+      host.appendChild(btn("Add a " + f[1] + " match", function () { if (arr.length < 9) { arr.push({ d: "", t: arr.length ? arr[arr.length - 1].t : "21:00" }); draw(); } }, "alt"));
+    });
+    var resIn = inp("date", 0, d.reserve || ""); host.appendChild(field("Reserve date (empty for none)", resIn));
+    var restIn = inp("text", 200, d.rest || ""); host.appendChild(field("Rest days", restIn));
+    var clashIn = inp("text", 200, d.clash || "none"); host.appendChild(field("Clash with IHCC events", clashIn));
+    host.appendChild(el("h5", "Captains"));
+    var caps = JSON.parse(JSON.stringify(d.captains || {}));
+    for (var bi = 0; bi < sp.boards.length; bi++) {
+      var b = sp.boards[bi], top = (await squadOf(b.code)).filter(function (p) { return p.position <= 12; });
+      Object.keys(fm).forEach(function (fk) {
+        var cur = caps[b.code] && caps[b.code][fk], sel = document.createElement("select");
+        opt(sel, "keep", "Keep the present captain" + (cur ? ": " + cur.display_name : ""));
+        top.forEach(function (p, n) { opt(sel, String(n), pLabel(p)); });
+        (function (bc, fkey, tp, s) { s.addEventListener("change", function () { if (s.value === "keep") return; caps[bc] = caps[bc] || {}; caps[bc][fkey] = { display_name: tp[+s.value].display_name, real_name: tp[+s.value].real_name }; }); })(b.code, fk, top, sel);
+        host.appendChild(field(b.display + ": captain for " + fk, sel));
+      });
+    }
+    var offs = (d.officials || []).slice(), coms = (d.commentators || []).slice();
+    peopleEditor(host, "Officials", offs, codes); peopleEditor(host, "Commentators", coms, []);
+    var payIn = document.createElement("select"); opt(payIn, "vol", "Volunteers. No cost."); opt(payIn, "paid", "Paid"); payIn.value = d.pay === "paid" ? "paid" : "vol"; host.appendChild(field("Are the officials volunteers or paid?", payIn));
+    var payTxt = inp("text", 200, d.pay_text || ""); host.appendChild(field("If paid: the amount and who pays", payTxt));
+    var bcIn = document.createElement("select"); opt(bcIn, "no", "No live broadcast"); opt(bcIn, "yes", "Live broadcast"); bcIn.value = d.broadcast && d.broadcast.yes ? "yes" : "no"; host.appendChild(field("Live broadcast", bcIn));
+    var chIn = inp("text", 150, (d.broadcast && d.broadcast.channel) || ""); host.appendChild(field("Channel of the live broadcast", chIn));
+    var budIn = inp("text", 400, d.budget || ""); host.appendChild(field("Budget", budIn));
+    var przIn = document.createElement("textarea"); przIn.maxLength = 400; przIn.value = d.prizes || ""; host.appendChild(field("Prizes", przIn));
+    var why = inp("text", 400); host.appendChild(field("Reason for the change (5 to 400 characters)", why));
+    host.appendChild(btn("Save the changes", async function () {
+      var nw = { name: nameIn.value.trim(), formats: {}, reserve: resIn.value || "", rest: restIn.value.trim(), clash: clashIn.value.trim() || "none", captains: caps, officials: offs, commentators: coms,
+        pay: payIn.value, pay_text: payIn.value === "paid" ? payTxt.value.trim() : "", broadcast: { yes: bcIn.value === "yes", channel: bcIn.value === "yes" ? chIn.value.trim() : "" }, budget: budIn.value.trim(), prizes: przIn.value.trim() };
+      Object.keys(fm).forEach(function (fk) { nw.formats[fk] = fm[fk].map(function (m) { return { d: m.d, t: m.t }; }); });
+      var send = {}, n = 0;
+      Object.keys(nw).forEach(function (k) { if (JSON.stringify(nw[k]) !== JSON.stringify(d[k])) { send[k] = nw[k]; n += 1; } });
+      if (!n) throw new Error("You have not changed anything.");
+      await rpc("gs_series_edit", { p_id: sp.id, p_data: send, p_note: why.value });
+      await open(sp.id); say("Saved. The Series page shows the change. The announcement text above is updated. If you announced the old details, announce the change too.");
+    }));
+    host.appendChild(btn("Close without saving", function () { host.textContent = ""; }, "alt"));
+    var hh = host.querySelector("h4"); if (hh) { hh.tabIndex = -1; hh.focus(); }
   }
 
   function go() {

@@ -11,7 +11,7 @@
   var MONTHS = ["January", "February", "March", "April", "May", "June", "July", "August", "September", "October", "November", "December"];
   var ST = {
     draft: "Draft. Only your board can see it", sent: "Sent. Waiting for the other boards", changes: "A board asked for changes", with_gs: "With the General Secretary",
-    approved: "Approved", refused: "Refused", lapsed: "Lapsed. It was not completed in time", withdrawn: "Withdrawn", cancelled: "Cancelled", stopped: "Stopped by the Chairman"
+    approved: "Approved", refused: "Refused", lapsed: "Lapsed. It was not completed in time", withdrawn: "Withdrawn", cancelled: "Cancelled", stopped: "Stopped by the Chairman", declined: "Declined by a board"
   };
   var $ = function (id) { return document.getElementById(id); };
   function el(tag, cls, text) { var e = document.createElement(tag); if (cls) e.className = cls; if (text != null) e.textContent = text; return e; }
@@ -61,7 +61,7 @@
 
   function startCard() {
     var card = el("div", "card mcard mt16"); card.appendChild(el("h3", "", "Start a new series proposal"));
-    card.appendChild(el("p", "muted small", "You fill the form. The other boards then read it on their Management page and accept it. When all boards have accepted, it goes to the General Secretary. The first match must be at least three days away when the proposal is sent. A board can play only one series at a time."));
+    card.appendChild(el("p", "muted small", "You fill the form. The other boards then read it on their Management page and accept it. When all boards have accepted, it goes to the General Secretary. The first match must be at least three days away when the proposal is sent. A board can play only one series at a time. A series can last at most 60 days, from the first match to the last match or the reserve date."));
     var sp = el("select"); opt(sp, "", "Choose"); opt(sp, "no", "No sponsor"); opt(sp, "yes", "There is a sponsor");
     card.appendChild(field("Is there a sponsor?", sp));
     var kind = el("select"); opt(kind, "", "Choose"); opt(kind, "bilateral", "Two boards"); opt(kind, "multi", "Three or more boards");
@@ -143,6 +143,7 @@
     var h = el("h3", "", (sp.name || "Unnamed series") + " (" + sp.code + ")"); h.id = "spTitle"; h.tabIndex = -1; card.appendChild(h);
     card.appendChild(el("p", "", "Status: " + ST[sp.status] + "." + (sp.decision_note ? " Note: " + sp.decision_note : "")));
     var dl = deadlines(sp); if (dl) card.appendChild(el("p", "small", dl));
+    if (sp.edited_at) card.appendChild(el("p", "msg", "The General Secretary changed this series on " + when(sp.edited_at) + ". The History below says what was changed and why."));
     var bl = el("ul", "log");
     sp.boards.forEach(function (b) { bl.appendChild(el("li", "", b.display + (b.role === "proposer" ? " (proposer)" : "") + ": " + (b.accepted ? "accepted" : "has not accepted") + (b.change_note ? ". Asked for changes: " + b.change_note : "") + ".")); });
     card.appendChild(bl);
@@ -158,8 +159,12 @@
       any = true;
       if (!mb.accepted) {
         ac.appendChild(btn("Accept this proposal for my board", async function () { var r = await rpc("sp_accept", { p_id: sp.id }); await openProp(sp.id, true); say(r.status === "with_gs" ? "All boards have accepted. The proposal is now with the General Secretary." : "Accepted. Waiting for the other boards.", false); }));
-        var note = el("textarea"); note.maxLength = 400; ac.appendChild(field("Or ask for changes. Write what should change (5 to 400 characters)", note));
+        var note = el("textarea"); note.maxLength = 400; ac.appendChild(field("Or ask for changes, or decline. Write what should change, or why you decline (5 to 400 characters)", note));
         ac.appendChild(btn("Ask for changes", async function () { await rpc("sp_ask_changes", { p_id: sp.id, p_note: note.value }); await openProp(sp.id, true); say("Sent. The proposing board can now edit and send the proposal again.", false); }, "secondary"));
+        ac.appendChild(btn("Decline this proposal", async function () {
+          if (!confirm("Decline this proposal? It ends here and the proposing board must write a new one.")) return;
+          await rpc("sp_decline", { p_id: sp.id, p_note: note.value }); await openProp(sp.id, true); say("The proposal is declined. The proposing board can see your reason.", false);
+        }, "secondary"));
       } else {
         ac.appendChild(el("p", "", "Your board has accepted. You can take the acceptance back while other boards are still deciding."));
         ac.appendChild(btn("Take back our acceptance", async function () { await rpc("sp_take_back_accept", { p_id: sp.id }); await openProp(sp.id, true); say("Your acceptance is taken back.", false); }, "secondary"));
@@ -172,7 +177,7 @@
         await rpc("sp_withdraw", { p_id: sp.id }); await showList(); say("Done.", false);
       }, "secondary"));
     }
-    if (sp.status === "approved") { any = true; ac.appendChild(el("p", "", "This series is approved. Nothing can be changed now. If it must be cancelled, tell the General Secretary, who cancels it with a written reason.")); }
+    if (sp.status === "approved") { any = true; ac.appendChild(el("p", "", "This series is approved. The boards cannot change it now. If a date, an official or another small thing must change, or if the series must be cancelled, tell the General Secretary, who does it and writes the reason.")); }
     if (any) root.appendChild(ac);
     var lg = el("div", "card mcard mt16"); lg.appendChild(el("h3", "", "History")); var lu = el("ul", "log");
     (sp.log || []).forEach(function (l) { lu.appendChild(el("li", "", when(l.at) + " · " + l.action + (l.detail && l.detail.note ? ". " + l.detail.note : "") + (l.detail && l.detail.why ? ". " + l.detail.why : ""))); });
@@ -245,7 +250,7 @@
       var ex = (d.formats && d.formats[f[0]]) || []; sel.value = String(ex.length); rows(ex.length, ex);
     });
     var restIn = inp("text", 200, d.rest || ""); card.appendChild(field("Rest days (write the dates, or leave empty for none)", restIn));
-    var resIn = inp("date", 0, d.reserve || ""); card.appendChild(field("Reserve date (leave empty for none)", resIn));
+    var resIn = inp("date", 0, d.reserve || ""); card.appendChild(field("Reserve date (leave empty for none)", resIn, "The series can last at most 60 days, from the first match to the last match or this date."));
     var clashIn = inp("text", 200, d.clash || "none"); card.appendChild(field("Clash with IHCC events", clashIn));
 
     // Captains

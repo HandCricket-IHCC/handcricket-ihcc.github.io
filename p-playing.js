@@ -9,7 +9,8 @@
   var MONTHS = ["January", "February", "March", "April", "May", "June", "July", "August", "September", "October", "November", "December"];
   var DAYS = ["Sunday", "Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday"];
   var btn = document.getElementById("p10Btn");
-  if (!btn || !window.HTMLDialogElement) { if (btn) btn.hidden = true; return; }
+  if (!btn) return;
+  if (!window.HTMLDialogElement) { btn.addEventListener("click", function () { var n = document.getElementById("p10Note"); if (n) { n.textContent = "Your browser is too old for this tool. Please update Chrome or Firefox, or open this page in a newer browser."; n.hidden = false; } }); return; }
   function el(tag, cls, text) { var e = document.createElement(tag); if (cls) e.className = cls; if (text != null) e.textContent = text; return e; }
   function opt(sel, v, t) { var o = el("option", "", t); o.value = v; sel.appendChild(o); }
   var uid = 0;
@@ -24,7 +25,7 @@
   }
   function pf(p) { return "Display name: " + p.display_name + ".. Real name: " + p.real_name + ".."; }
 
-  var dlg = null, S = null, step = 0;
+  var dlg = null, S = null, step = 0, last = null;
   var STEPS = ["captain", "vice", "players", "series", "versus", "format", "number", "date", "time", "result"];
   var OPTIONAL = { series: 1, versus: 1, format: 1, number: 1, date: 1, time: 1 };
   var TITLE = {
@@ -112,7 +113,7 @@
         var m2 = dlg.querySelector(".p10msg"); m2.className = "p10msg msg"; m2.setAttribute("role", "status"); m2.textContent = "Copied. You can paste it now."; m2.hidden = false; m2.focus();
       });
       b("Change the choices", function () { step = 0; render(); h2focus(); }, true);
-      b("Start again", function () { S = fresh(S.d); step = 0; render(); h2focus(); }, true);
+      b("Start again", function () { S = fresh(S.d); last = S; step = 0; render(); h2focus(); }, true);
       b("Close", close, true);
     } else {
       if (step > 0) b("Back", function () { if (get) get(); step -= 1; render(); h2focus(); }, true);
@@ -130,6 +131,6 @@
     var note = document.getElementById("p10Note");
     if (!d || !d.squad || d.squad.length < 2) { note.textContent = "This board needs at least two players in its squad first."; note.hidden = false; return; }
     note.hidden = true;
-    ensure(); S = fresh(d); step = 0; render(); dlg.showModal(); h2focus();
+    ensure(); if (last && last.d && last.d.code === d.code) { S = last; S.d = d; } else { S = fresh(d); last = S; } step = 0; render(); dlg.showModal(); h2focus();
   });
 })();

@@ -24,7 +24,7 @@
   }
   function render(rows) {
     var box = $("srList"); box.textContent = "";
-    if (!rows.length) { $("srMsg").textContent = "No series has been approved yet."; return; }
+    if (!rows.length) { $("srMsg").textContent = "There is no upcoming series at the moment."; return; }
     $("srMsg").hidden = true;
     rows.forEach(function (x, n) {
       var sec = el("section"); sec.setAttribute("aria-labelledby", "sr" + n);
@@ -48,6 +48,7 @@
       line(ul, "Live broadcast", x.broadcast && x.broadcast.yes ? "Yes. Channel: " + x.broadcast.channel : "No");
       line(ul, "Prizes", x.prizes || "");
       if (x.sponsor) line(ul, "Sponsor", x.sponsor);
+      if (x.edited_at) line(ul, "Changed", "The General Secretary changed this series on " + fmtDate(new Date(x.edited_at).toLocaleDateString("en-CA", { timeZone: "Asia/Karachi" })));
       sec.appendChild(ul); box.appendChild(sec);
     });
   }
