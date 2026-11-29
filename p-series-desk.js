@@ -69,6 +69,39 @@
     return ul;
   }
 
+  function announcement(sp) {
+    var d = sp.data || {}, L = [], names = function (a) { return (a || []).map(function (o) { return "• " + who(o); }); };
+    L.push("International Hand Cricket Council (IHCC)", "Official Notification: Series Approved", "");
+    L.push("The General Secretary has approved the following series" + (sp.decided_at ? " on " + fmtDate(new Date(sp.decided_at).toLocaleDateString("en-CA", { timeZone: "Asia/Karachi" })) : "") + ". Series code: " + sp.code + ".", "");
+    L.push("Series: " + (d.name || sp.name || ""));
+    L.push("Boards: " + listText(sp.boards.map(function (b) { return b.display; })) + ".", "");
+    L.push("Schedule (Pakistan time, PKT):");
+    FORMATS.forEach(function (f) {
+      var ms = (d.formats && d.formats[f[0]]) || [];
+      if (!ms.length) return;
+      L.push(f[1] + " series, " + ms.length + (ms.length === 1 ? " match:" : " matches:"));
+      ms.forEach(function (m, i) { L.push("• Match " + (i + 1) + ": " + fmtDate(m.d) + ", " + fmtTime(m.t) + "."); });
+    });
+    L.push("Reserve date: " + (d.reserve ? fmtDate(d.reserve) : "None") + ".");
+    if (d.rest) L.push("Rest days: " + d.rest + ".");
+    L.push("", "Captains:");
+    sp.boards.forEach(function (b) {
+      var c = (d.captains && d.captains[b.code]) || {}, same = true, first = null, played = FORMATS.filter(function (f) { return c[f[0]]; });
+      played.forEach(function (f) { if (first && pf(c[f[0]]) !== first) same = false; first = first || pf(c[f[0]]); });
+      if (!played.length) return;
+      if (same) L.push("• " + b.display + ", " + listText(played.map(function (f) { return f[1]; })) + ": " + first);
+      else played.forEach(function (f) { L.push("• " + b.display + ", " + f[1] + ": " + pf(c[f[0]])); });
+    });
+    L.push("", "Officials:"); names(d.officials).forEach(function (x) { L.push(x); });
+    L.push(d.pay === "paid" ? "The officials are paid. " + (d.pay_text || "") : "The officials are volunteers. No cost.");
+    L.push("", "Commentators:"); if ((d.commentators || []).length) names(d.commentators).forEach(function (x) { L.push(x); }); else L.push("None.");
+    L.push("", "Live broadcast: " + (d.broadcast && d.broadcast.yes ? "Yes. Channel: " + d.broadcast.channel + "." : "No."));
+    L.push("Prizes: " + (d.prizes || "None") + (/[.]$/.test(d.prizes || "") ? "" : "."));
+    if (sp.sponsor && d.sponsor && d.sponsor.name) L.push("Sponsor: " + d.sponsor.name + ".");
+    L.push("", "Each format is a separate series with its own winner. The captain of each board sends the playing ten before every match. All matches are played under the IHCC Constitution, the Rule Book and the Playing Regulations.", "", "General Secretary", "International Hand Cricket Council (IHCC)");
+    return L.join("\n");
+  }
+
   async function list() {
     box.textContent = "";
     var rows = await rpc("gs_series_list");
@@ -124,6 +157,16 @@
         if (!confirm("Stop this series?")) return;
         await rpc("chairman_series_stop", { p_id: sp.id, p_note: note.value }); await open(sp.id); say("The series is stopped. Tell the Directors.");
       }, "alt"));
+    }
+    if (sp.status === "approved") {
+      var ta = document.createElement("textarea"); ta.readOnly = true; ta.value = announcement(sp); ta.rows = 14; ta.style.width = "100%";
+      box.appendChild(el("h4", "Official announcement"));
+      box.appendChild(el("p", "Copy this notification and send it in the Main Group, the public channel and the Match Operations group."));
+      box.appendChild(field("Announcement text", ta));
+      box.appendChild(btn("Copy the announcement", async function () {
+        try { await navigator.clipboard.writeText(ta.value); } catch (e) { ta.focus(); ta.select(); try { document.execCommand("copy"); } catch (e2) {} }
+        say("Copied. Send it in the Main Group, the public channel and the Match Operations group.");
+      }));
     }
     var lg = el("h4", "History"); box.appendChild(lg); var lu = el("ul");
     (sp.log || []).forEach(function (x) { lu.appendChild(el("li", when(x.at) + ": " + x.action + (x.detail && x.detail.note ? ". " + x.detail.note : "") + (x.detail && x.detail.why ? ". " + x.detail.why : ""))); });
