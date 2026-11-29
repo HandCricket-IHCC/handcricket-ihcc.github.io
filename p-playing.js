@@ -25,11 +25,11 @@
   function pf(p) { return "Display name: " + p.display_name + ".. Real name: " + p.real_name + ".."; }
 
   var dlg = null, S = null, step = 0;
-  var STEPS = ["series", "versus", "format", "number", "date", "time", "captain", "vice", "players", "result"];
+  var STEPS = ["captain", "vice", "players", "series", "versus", "format", "number", "date", "time", "result"];
   var OPTIONAL = { series: 1, versus: 1, format: 1, number: 1, date: 1, time: 1 };
   var TITLE = {
-    series: "Series or tournament name (optional)", versus: "Who is the match against? (optional)", format: "Format (optional)", number: "Match number (optional)",
-    date: "Date (optional)", time: "Time (optional)", captain: "Choose the Captain", vice: "Choose the Vice Captain", players: "Choose the other players", result: "Playing 10 is ready"
+    series: "Series or tournament name", versus: "Who is the match against?", format: "Format", number: "Match number",
+    date: "Date", time: "Time", captain: "Choose the Captain", vice: "Choose the Vice Captain", players: "Choose the other players", result: "Playing 10 is ready"
   };
 
   function fresh(d) { return { d: d, series: "", versus: "", format: "", number: "", date: "", time: "", captain: "", vice: "", players: [] }; }
@@ -64,8 +64,8 @@
 
   function render() {
     dlg.textContent = "";
-    var name = STEPS[step], last = STEPS.length - 1;
-    var h = el("h2", "", (name === "result" ? "" : "Step " + (step + 1) + " of " + last + ": ") + TITLE[name]); h.id = "p10h"; h.tabIndex = -1; dlg.appendChild(h);
+    var name = STEPS[step];
+    var h = el("h2", "", (name === "result" ? "" : (step < 3 ? "Step " + (step + 1) + " of 3: " : "Extra step " + (step - 2) + " of 6: ")) + TITLE[name]); h.id = "p10h"; h.tabIndex = -1; dlg.appendChild(h);
     var m = el("p", "p10msg msg err", ""); m.tabIndex = -1; m.hidden = true; m.setAttribute("role", "alert"); dlg.appendChild(m);
     var body = el("div"), get = null; dlg.appendChild(body);
     if (name === "series") { var i1 = el("input"); i1.type = "text"; i1.maxLength = 100; i1.value = S.series; i1.autocomplete = "off"; body.appendChild(field("Series or tournament name, for example T20 World Cup.. Season 1", i1)); get = function () { S.series = i1.value; return true; }; }
@@ -94,7 +94,7 @@
       squad().forEach(function (p) {
         if (pid(p) === S.captain || pid(p) === S.vice) return;
         var row = el("div", "p10r"), cb = el("input"), id = "p10p" + pid(p), l = el("label", "", p.position + ". " + p.display_name + " (" + p.real_name + ")");
-        cb.type = "checkbox"; cb.id = id; cb.value = pid(p); cb.checked = S.players.indexOf(pid(p)) > -1; l.setAttribute("for", id); row.appendChild(cb); row.appendChild(l); fs.appendChild(row); boxes.push(cb);
+        cb.type = "checkbox"; cb.id = id; cb.setAttribute("aria-label", l.textContent); cb.value = pid(p); cb.checked = S.players.indexOf(pid(p)) > -1; l.setAttribute("for", id); row.appendChild(cb); row.appendChild(l); fs.appendChild(row); boxes.push(cb);
       });
       if (!boxes.length) fs.appendChild(el("p", "", "There are no other players in the squad."));
       var cnt = el("p", "p10cnt", ""); cnt.setAttribute("role", "status");
@@ -111,13 +111,14 @@
         try { await navigator.clipboard.writeText(ta.value); } catch (e) { ta.focus(); ta.select(); try { document.execCommand("copy"); } catch (e2) {} }
         var m2 = dlg.querySelector(".p10msg"); m2.className = "p10msg msg"; m2.setAttribute("role", "status"); m2.textContent = "Copied. You can paste it now."; m2.hidden = false; m2.focus();
       });
-      b("Change the choices", function () { step = STEPS.indexOf("players"); render(); h2focus(); }, true);
+      b("Change the choices", function () { step = 0; render(); h2focus(); }, true);
       b("Start again", function () { S = fresh(S.d); step = 0; render(); h2focus(); }, true);
       b("Close", close, true);
     } else {
       if (step > 0) b("Back", function () { if (get) get(); step -= 1; render(); h2focus(); }, true);
       if (OPTIONAL[name]) b("Skip", function () { if (name === "series") S.series = ""; if (name === "versus") S.versus = ""; if (name === "format") S.format = ""; if (name === "number") S.number = ""; if (name === "date") S.date = ""; if (name === "time") S.time = ""; step += 1; render(); h2focus(); }, true);
-      b(name === "players" ? "Done" : "Next", function () { if (get && !get()) return; step += 1; render(); h2focus(); });
+      if (name === "players") b("Done", function () { if (get && !get()) return; step = STEPS.indexOf("result"); render(); h2focus(); });
+      b("Next", function () { if (get && !get()) return; step += 1; render(); h2focus(); });
       b("Cancel", close, true);
     }
     dlg.appendChild(bar);
