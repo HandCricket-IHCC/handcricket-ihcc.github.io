@@ -69,30 +69,47 @@
   $("bpAdd").addEventListener("click", function () {
     act("cfo_badge_add", { p_board: $("bpBoard").value, p_player: $("bpPlayer").value, p_kind: $("bpKind").value, p_since: $("bpSince").value || null, p_eligible: $("bpElig").value || null, p_price: $("bpPrice").value ? Number($("bpPrice").value) : null, p_note: null }, "Added to the list.", ["bpBoard", "bpPlayer", "bpSince", "bpElig", "bpPrice"]);
   });
-  async function load(keepStatus) {
-    var f = await sb.rpc("fin_list");
+  function netCheck(r) { if (r && r.error && window.IHCCLoad.isNetwork(r.error)) throw r.error; }
+  var clearFail = null, afterRetry = false;
+  function netFail(retry) {
+    if (clearFail) clearFail();
+    clearFail = window.IHCCLoad.failure($("status"), "The desk could not be loaded.", "loading the desk", function () { afterRetry = true; retry(); });
+  }
+  async function loadInner(keepStatus) {
+    var f = await sb.rpc("fin_list"); netCheck(f);
     if (f.error) { $("deniedText").textContent = cleanErr(f.error.message) || "The check could not be completed."; show("deniedView"); return false; }
     renderFin(f.data || {});
-    var bq = await sb.rpc("cfo_badge_list"); if (!bq.error) renderBp(bq.data || []);
-    var r = await sb.rpc("report_list", { p_office: "CFO" }); if (!r.error) renderRep(r.data || []);
+    var bq = await sb.rpc("cfo_badge_list"); netCheck(bq); if (!bq.error) renderBp(bq.data || []);
+    var r = await sb.rpc("report_list", { p_office: "CFO" }); netCheck(r); if (!r.error) renderRep(r.data || []);
     if (!keepStatus) say("");
     return true;
   }
 
+  async function load(keepStatus) {
+    try { return await loadInner(keepStatus); }
+    catch (e) {
+      if (keepStatus && window.IHCCLoad.isNetwork(e)) { netFail(function () { load(true); }); return false; }
+      throw e;
+    }
+  }
   async function start() {
     if (busy) return; busy = true;
     try {
       var s = await sb.auth.getSession();
       if (!s.data.session) { show("loginView"); return; }
       $("who").textContent = "Signed in as " + s.data.session.user.email;
-      var ok = await load(false);
-      if (ok) show("panel");
+      var ok;
+      try { ok = await load(false); }
+      catch (e) { if (window.IHCCLoad.isNetwork(e)) { netFail(start); return; } throw e; }
+      if (ok) { show("panel"); if (afterRetry) { afterRetry = false; window.IHCCLoad.focusHeading("#panel"); } }
+    } catch (e) {
+      if (window.IHCCLoad.isNetwork(e)) netFail(start); else throw e;
     } finally { busy = false; }
   }
   $("signIn").addEventListener("click", function () {
     sb.auth.signInWithOAuth({ provider: "google", options: { redirectTo: window.location.origin + (window.location.pathname === "/" || /\.html$/.test(window.location.pathname) ? window.location.pathname : window.location.pathname + ".html"), queryParams: { prompt: "select_account" } } });
   });
-  $("reload").addEventListener("click", function () { load(false); });
+  $("reload").addEventListener("click", function () { load(false).catch(function (e) { if (window.IHCCLoad.isNetwork(e)) netFail(function () { load(false).catch(function () {}); }); }); });
   async function out() { await sb.auth.signOut({ scope: "global" }); $("who").textContent = ""; say("You are signed out."); show("loginView", true); }
   $("signOut").addEventListener("click", out); $("signOut2").addEventListener("click", out);
   sb.auth.onAuthStateChange(function (evt) { if (evt === "SIGNED_IN") start(); });
