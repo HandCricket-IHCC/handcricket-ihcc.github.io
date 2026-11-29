@@ -304,9 +304,18 @@
     var hh = host.querySelector("h4"); if (hh) { hh.tabIndex = -1; hh.focus(); }
   }
 
+  function tryList() {
+    return list().catch(function (e) {
+      loaded = false; box.textContent = "";
+      if (window.IHCCLoad && window.IHCCLoad.isNetwork(e)) {
+        var line = el("p"); box.appendChild(line);
+        window.IHCCLoad.failure(line, "The series list could not be loaded.", "loading the series list", function () { box.textContent = ""; loaded = true; tryList(); });
+      } else box.appendChild(el("p", clean(e && e.message)));
+    });
+  }
   function go() {
     if (panel.hidden || loaded) return; loaded = true;
-    list().catch(function (e) { loaded = false; box.textContent = ""; box.appendChild(el("p", clean(e && e.message))); });
+    tryList();
   }
   new MutationObserver(go).observe(panel, { attributes: true, attributeFilter: ["hidden"] });
   go();
