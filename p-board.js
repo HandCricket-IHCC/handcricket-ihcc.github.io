@@ -47,6 +47,7 @@
   }
 
   function render() {
+    window.__boardData = data;
     document.title = data.board + " - IHCC";
     $("boardTitle").textContent = data.board;
     $("codeLine").textContent = data.code + " · Member Board";

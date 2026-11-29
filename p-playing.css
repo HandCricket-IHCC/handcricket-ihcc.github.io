@@ -1,0 +1,21 @@
+.p10dlg { border: 3px solid var(--brand, #14213d); border-radius: 16px; padding: 20px; width: min(94vw, 560px); max-height: 92vh; overflow: auto; box-sizing: border-box; background: var(--surface, Canvas); color: var(--fg, CanvasText); font: inherit; }
+.p10dlg::backdrop { background: rgba(0, 0, 0, .6); }
+.p10dlg h2 { margin: 0 0 14px; font-size: 22px; line-height: 1.3; }
+.p10dlg h2:focus { outline: none; }
+.p10dlg .p10f { margin: 12px 0; }
+.p10dlg label { display: block; font-weight: 700; margin-bottom: 6px; }
+.p10dlg input[type=text], .p10dlg input[type=date], .p10dlg input[type=time], .p10dlg select, .p10dlg textarea { width: 100%; min-height: 52px; font: inherit; padding: 10px 12px; border: 2px solid var(--line, #888); border-radius: 12px; background: var(--bg, Canvas); color: inherit; box-sizing: border-box; }
+.p10dlg textarea { min-height: 260px; }
+.p10dlg fieldset { border: 1px solid var(--line, #888); border-radius: 12px; margin: 10px 0; padding: 10px 14px; }
+.p10dlg legend { font-weight: 800; }
+.p10dlg .p10r { display: flex; gap: 12px; align-items: flex-start; padding: 8px 0; }
+.p10dlg .p10r input { flex: none; width: 28px; height: 28px; margin: 2px 0 0; accent-color: var(--brand, #1b5e43); }
+.p10dlg .p10r label { margin: 0; font-weight: 600; }
+.p10dlg .p10bar { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 16px; }
+.p10dlg button { font: inherit; font-weight: 700; min-height: 52px; padding: 10px 20px; border: 2px solid var(--brand, #14213d); background: var(--brand, #14213d); color: var(--brand-fg, #fff); border-radius: 12px; cursor: pointer; }
+.p10dlg button.alt { background: transparent; color: inherit; border-color: var(--line, #888); }
+.p10dlg button:focus-visible, .p10dlg input:focus-visible, .p10dlg select:focus-visible, .p10dlg textarea:focus-visible { outline: 4px solid var(--focus, #e8c97a); outline-offset: 3px; }
+.p10dlg .msg { margin: 10px 0; padding: 10px 12px; border-left: 6px solid var(--brand, #1b5e43); border-radius: 8px; font-weight: 700; }
+.p10dlg .msg.err { border-left-color: var(--error, #b00020); color: var(--error, #b00020); }
+.p10dlg .msg:focus { outline: 3px solid var(--focus, #e8c97a); }
+.p10bar-top { margin: 12px 0; }
