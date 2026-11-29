@@ -42,6 +42,46 @@ for f in pages:
         if frag and len(frag) > 1 and target.endswith('.html') and frag[1:] not in ids_of.get(target, set()):
             # ids made by scripts are allowed to be missing in the static html
             err(f, 'anchor not found: %s%s' % (path, frag))
+# extra safety checks (added 30 Nov 2026)
+def _strip(t): return re.sub(r'<[^>]+>', '', t).strip()
+for f in pages:
+    s = open(f, encoding='utf-8').read()
+    body = re.sub(r'<!--.*?-->', '', s, flags=re.S)
+    ids = re.findall(r'\bid="([^"]+)"', body)
+    for i in sorted(set(x for x in ids if ids.count(x) > 1)): err(f, 'duplicate id: ' + i)
+    idset = set(ids)
+    # references to ids must point somewhere
+    for attr in ('for', 'aria-labelledby', 'aria-describedby', 'aria-controls'):
+        for m in re.finditer(r'\s' + attr + r'="([^"]+)"', body):
+            for ref in m.group(1).split():
+                if ref not in idset: err(f, '%s points to missing id: %s' % (attr, ref))
+    # every form field needs a name a screen reader can read
+    labelled = set(re.findall(r'<label\b[^>]*\sfor="([^"]+)"', body))
+    spans = [(m.start(), m.end()) for m in re.finditer(r'<label\b.*?</label>', body, flags=re.S)]
+    for m in re.finditer(r'<(input|select|textarea)\b([^>]*)>', body):
+        a = m.group(2)
+        if any(x <= m.start() < y for x, y in spans): continue
+        if re.search(r'type="(hidden|submit|button|checkbox|radio)"', a) and 'type="checkbox"' not in a and 'type="radio"' not in a: continue
+        i = re.search(r'\bid="([^"]+)"', a)
+        if not (('aria-label=' in a) or ('aria-labelledby=' in a) or (i and i.group(1) in labelled) or ('title=' in a)):
+            err(f, 'form field with no label: ' + (i.group(1) if i else a.strip()[:40]))
+    # a button with no words and no aria-label is read as "button" only
+    for m in re.finditer(r'<button\b([^>]*)>(.*?)</button>', body, flags=re.S):
+        if 'aria-label=' in m.group(1) or 'aria-labelledby=' in m.group(1): continue
+        if not _strip(m.group(2)) and '<img' not in m.group(2): err(f, 'button with no name' + (' (id %s)' % re.search(r'id="([^"]+)"', m.group(1)).group(1) if 'id="' in m.group(1) else ''))
+    # links with no words
+    for m in re.finditer(r'<a\b([^>]*)>(.*?)</a>', body, flags=re.S):
+        if 'aria-label=' in m.group(1): continue
+        if not _strip(m.group(2)) and '<img' not in m.group(2): err(f, 'link with no name: ' + m.group(1).strip()[:50])
+    # local scripts and styles must carry a ?v= fingerprint
+    for m in re.finditer(r'<(?:script|link)\b[^>]*(?:src|href)="([^"]+\.(?:js|css))"', body):
+        if not re.match(r'^(https?:|//)', m.group(1)) and '?v=' not in m.group(1) and not re.search(r'\d+\.\d+\.\d+', m.group(1)): err(f, 'no ?v= fingerprint: ' + m.group(1))
+    # headings must not skip a level
+    last = 0
+    for m in re.finditer(r'<h([1-6])[ >]', body):
+        n = int(m.group(1))
+        if last and n > last + 1: err(f, 'heading jumps from h%d to h%d' % (last, n))
+        last = n
 # scripts must be valid
 for js in sorted(glob.glob('*.js')):
     r = subprocess.run(['node', '--check', js], capture_output=True, text=True)

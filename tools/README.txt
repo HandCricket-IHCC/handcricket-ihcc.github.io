@@ -10,3 +10,5 @@ seo.py: search engine tags (titles, descriptions, social tags, breadcrumbs, noin
 nav.py: writes the main menu and the footer Explore list into every page (the menu lives only in that file). Runs inside build.py.
 ihcc-load.js: one shared way to load data on a page (Loading line, plain error sentence, Try again button, retry when internet returns). Page scripts call IHCCLoad.run; check.py makes sure pages load it first.
 ihcc-errors.js: one place that turns any error into a plain sentence (window.IHCCErr.text). Page scripts call it; check.py makes sure pages load it first.
+
+check.py extra checks (30 Nov 2026): duplicate ids; for/aria-labelledby/aria-describedby/aria-controls pointing to a missing id; form fields with no label; buttons and links with no name; local scripts and styles without ?v= (files with a version number in the name are exempt); headings that skip a level.
