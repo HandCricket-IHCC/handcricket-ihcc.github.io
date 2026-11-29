@@ -119,13 +119,13 @@ K: search find player dhoondna boards page
 @q how-to-join
 Q: How does a player join a squad?
 QU: Player squad mein kaise shamil hota hai?
-A: The player joins through the joining form on the page of his or her board, which opens on 3 December 2026.
+A: The player joins through the joining form on the page of his or her board, which is open now.
 1. Open the page of your board and sign in with Google, using the Gmail address you want to use. This proves the address is yours.
 2. Fill in the form: display name, real name, city, country, WhatsApp number and gender. The display name must be the verified name of a real cricketer of your country, and the Gmail must have the Hand Cricket premium.
 3. Submit the final form and give the statement to IHCC.
 4. The Team Director (or the Deputy Director) checks that everything is complete and approves within seven days, which sends the request to the General Secretary, or refuses it with a written reason.
 5. The General Secretary decides within seven days of that approval. The player joins the squad only when the General Secretary approves, at the end of the squad.
-AU: Player apne board ke page par joining form se shamil hota hai, jo 3 December 2026 ko khulta hai.
+AU: Player apne board ke page par joining form se shamil hota hai, jo ab khula hai.
 1. Apne board ka page kholein aur Google se sign in karein, us Gmail se jo aap istemal karna chahte hain. Is se saabit hota hai ke address aap ka hai.
 2. Form bharein: display name, asli naam, shehr, mulk, WhatsApp number aur gender. Display name aap ke mulk ke asli cricketer ka verified naam hona chahiye, aur Gmail par Hand Cricket premium hona chahiye.
 3. Final form submit karein aur IHCC ko statement dein.
@@ -136,9 +136,9 @@ K: join joining form register add player shamil kaise squad new player
 @q join-opens
 Q: When does joining open?
 QU: Joining kab khulti hai?
-A: The joining form opens on 3 December 2026, when the Constitution and the Rule Book come into force. Until then the first squad lists, which closed on 31 October 2026, are the squads of the boards.
-AU: Joining form 3 December 2026 ko khulta hai, jab Constitution aur Rule Book lagoo hotay hain. Tab tak 31 October 2026 ko band hone wali pehli squad lists hi boards ke squads hain.
-K: joining open date 3 december kab khulegi
+A: The joining form is open now, on the page of each board. The first squad lists closed on 31 October 2026, and new players come in through the form after that. The approval of the General Secretary is needed for every new player, and his desk opens on 3 December 2026, so a request approved by the Team Director may wait for him until then.
+AU: Joining form ab khula hai, har board ke page par. Pehli squad lists 31 October 2026 ko band hui thin, aur us ke baad naye players form se aate hain. Har naye player ke liye General Secretary ki manzoori chahiye, aur us ka desk 3 December 2026 ko khulta hai, is liye Team Director se manzoor hui darkhwast tab tak intezar kar sakti hai.
+K: joining open date 3 december kab khulegi now abhi khuli
 
 @q who-can-fill-form
 Q: Can a leader fill in the joining form for another player?
