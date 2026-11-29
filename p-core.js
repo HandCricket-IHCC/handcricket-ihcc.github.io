@@ -44,7 +44,7 @@
   function render(rows) {
     while (box.firstChild) box.removeChild(box.firstChild);
     var filled = rows.filter(function (r) { return r.status === "elected"; }).length;
-    st.textContent = filled + " of " + rows.length + " offices are filled. The other offices are filled by the Board of Directors.";
+    st.textContent = filled === rows.length ? "All " + rows.length + " offices are filled." : filled + " of " + rows.length + " offices are filled. The Board of Directors fills the others.";
     var groups = [], map = {};
     rows.forEach(function (r) {
       var k = r.elected_by || "";
