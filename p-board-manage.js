@@ -191,7 +191,7 @@
     await jrLoad(); say(b, "Sent to the General Secretary, who decides within seven days.", false);
   });
   $("removeBtn").addEventListener("click", function () { say($("closedMsg"), "Removal opens on 3 December 2026.", false); });
-  $("swapBtn").addEventListener("click", function () { say($("closedMsg"), "Swapping opens on 3 December 2026.", false); });
+  $("swapBtn").addEventListener("click", function () { say($("closedMsg"), "Swapping into the first twelve is open now. Use the form called Swap a player into the first twelve, below.", false); if ($("f12In")) $("f12In").focus(); });
   $("waSave").addEventListener("click", async function () {
     var b = $("waMsg"), on = $("waOn").checked, digits = $("waNum").value.replace(/\D/g, "");
     if (on && digits.length < 10) { say(b, "Please write a full number with the country code, or switch the button off.", true); return; }
