@@ -42,7 +42,7 @@
     line(ul, "Code", sp.code);
     line(ul, "Boards", listText(sp.boards.map(function (b) { return b.display + (b.role === "proposer" ? " (proposer)" : ""); })));
     line(ul, "Accepted by", sp.boards.filter(function (b) { return b.accepted; }).map(function (b) { return b.display; }).join(", ") || "No board yet");
-    FORMATS.forEach(function (f) {
+    ordered(d.formats).forEach(function (f) {
       var ms = (d.formats && d.formats[f[0]]) || [];
       line(ul, f[1] + " series", ms.length ? ms.length + (ms.length === 1 ? " match. " : " matches. ") + ms.map(function (m, i) { return "Match " + (i + 1) + ": " + fmtDate(m.d) + ", " + fmtTime(m.t); }).join(". ") + "." : "Not played");
     });
@@ -69,6 +69,10 @@
     return ul;
   }
 
+  function ordered(fm) {
+    var first = function (f) { var a = (fm && fm[f[0]]) || []; return a.length ? a.map(function (m) { return m.d + " " + m.t; }).sort()[0] : null; };
+    return FORMATS.filter(function (f) { return first(f); }).sort(function (a, b) { var x = first(a), y = first(b); return x < y ? -1 : x > y ? 1 : 0; });
+  }
   function announcement(sp) {
     var d = sp.data || {}, L = [], names = function (a) { return (a || []).map(function (o) { return "• " + who(o); }); };
     L.push("International Hand Cricket Council (IHCC)", "Official Notification: Series Approved", "");
@@ -76,9 +80,8 @@
     L.push("Series: " + (d.name || sp.name || ""));
     L.push("Boards: " + listText(sp.boards.map(function (b) { return b.display; })) + ".", "");
     L.push("Schedule (Pakistan time, PKT):");
-    FORMATS.forEach(function (f) {
+    ordered(d.formats).forEach(function (f) {
       var ms = (d.formats && d.formats[f[0]]) || [];
-      if (!ms.length) return;
       L.push(f[1] + " series, " + ms.length + (ms.length === 1 ? " match:" : " matches:"));
       ms.forEach(function (m, i) { L.push("• Match " + (i + 1) + ": " + fmtDate(m.d) + ", " + fmtTime(m.t) + "."); });
     });
@@ -86,7 +89,7 @@
     if (d.rest) L.push("Rest days: " + d.rest + ".");
     L.push("", "Captains:");
     sp.boards.forEach(function (b) {
-      var c = (d.captains && d.captains[b.code]) || {}, same = true, first = null, played = FORMATS.filter(function (f) { return c[f[0]]; });
+      var c = (d.captains && d.captains[b.code]) || {}, same = true, first = null, played = ordered(d.formats).filter(function (f) { return c[f[0]]; });
       played.forEach(function (f) { if (first && pf(c[f[0]]) !== first) same = false; first = first || pf(c[f[0]]); });
       if (!played.length) return;
       if (same) L.push("• " + b.display + ", " + listText(played.map(function (f) { return f[1]; })) + ": " + first);

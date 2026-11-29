@@ -18,6 +18,10 @@
   function line(ul, label, value) { ul.appendChild(el("li", label + ": " + value)); }
   function listText(a) { return a.length <= 1 ? (a[0] || "") : a.slice(0, -1).join(", ") + " and " + a[a.length - 1]; }
 
+  function ordered(fm) {
+    var first = function (f) { var a = (fm && fm[f[0]]) || []; return a.length ? a.map(function (m) { return m.d + " " + m.t; }).sort()[0] : null; };
+    return FORMATS.map(function (n) { return [n]; }).filter(function (f) { return first(f); }).sort(function (a, b) { var x = first(a), y = first(b); return x < y ? -1 : x > y ? 1 : 0; });
+  }
   function render(rows) {
     var box = $("srList"); box.textContent = "";
     if (!rows.length) { $("srMsg").textContent = "No series has been approved yet."; return; }
@@ -28,8 +32,8 @@
       var ul = el("ul");
       line(ul, "Status", x.status === "cancelled" ? "Cancelled" : "Approved");
       line(ul, "Boards", listText((x.boards || []).map(function (b) { return b.display; })));
-      FORMATS.forEach(function (f) {
-        var ms = (x.formats && x.formats[f]) || [];
+      ordered(x.formats).forEach(function (fa) {
+        var f = fa[0], ms = (x.formats && x.formats[f]) || [];
         if (ms.length) line(ul, f + " series", ms.length + (ms.length === 1 ? " match. " : " matches. ") + ms.map(function (m, i) { return "Match " + (i + 1) + ": " + fmtDate(m.d) + ", " + fmtTime(m.t) + " PKT"; }).join(". ") + ".");
       });
       line(ul, "Reserve date", x.reserve ? fmtDate(x.reserve) : "None");
