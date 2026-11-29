@@ -91,6 +91,12 @@ Part F: Order of the squad
 2.30 [Locked] A player may not be moved down as revenge for a complaint, an appeal, a vote, or because he said that he is leaving. A player who thinks so complains to the General Secretary, and the matter is dealt with under Chapter 8.
 2.31 [Locked] From the closing of the Voting List until the result of the election, the order of the first twelve is not changed. The order of the players thirteen to thirty is also not changed in that period.
 
+Part FA: Captain and Vice Captain by format
+2.31A Every board chooses a Captain and a Vice Captain for each of the three formats, T20, ODI and Test. The board may choose the same two players for all three formats, or different players for each format, or the same two for two formats and different players for the third. The choice belongs to the board.
+2.31B The Captain and the Vice Captain of a format must be two different players and must both be among the first twelve players of the squad. The Team Director or the Deputy Director chooses them on the board's page, format by format. When the board changes the Captain or the Vice Captain of one format, the other two formats do not change.
+2.31C The board's page shows a squad for each format: T20, ODI and Test, with the T20 squad shown first. In each squad, the Captain and the Vice Captain of that format are shown first and second. The order of the squad itself, and the Voting Members, do not change because of a choice of Captain.
+2.31D Every choice and every change is recorded in the log of the board. A board that has chosen one Captain and one Vice Captain for all formats may keep them for all formats. The Playing Regulations, Chapter 8, say who captains the team in a match.
+
 Part G: Changes of Gmail address, WhatsApp number and name
 2.32 [Locked] A player who wants to change his Gmail address, WhatsApp number or real name asks the General Secretary, by email or on WhatsApp, in any way. No recording and no email to two addresses is needed. The General Secretary satisfies himself of the identity of the player in whatever way he finds sufficient.
 2.33 [Locked] The new Gmail address must have the Hand Cricket premium and must not be used by another player. The General Secretary approves or rejects within twenty-four hours.

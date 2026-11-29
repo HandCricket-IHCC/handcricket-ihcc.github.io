@@ -119,3 +119,8 @@ ul.log li { padding:8px 12px; border-radius:10px; background:var(--bg); border-l
 fieldset.field { border:0; padding:0; margin:14px 0; }
 fieldset.field legend { padding:0; }
 fieldset.field .ck { margin:6px 0; }
+
+.fmt-tabs { display:flex; gap:8px; margin:14px 0 4px; flex-wrap:wrap; }
+.fmt-tabs button { min-height:44px; padding:8px 22px; border-radius:999px; border:2px solid var(--line); background:var(--surface); color:inherit; font:inherit; font-weight:800; cursor:pointer; }
+.fmt-tabs button[aria-selected="true"] { background:var(--brand); color:var(--brand-fg); border-color:var(--brand); }
+.fmt-tabs button:focus-visible { outline:3px solid var(--gold); outline-offset:2px; }

@@ -15,8 +15,34 @@
 
   var sb = window.supabase ? window.supabase.createClient(URL_, KEY, { auth: { persistSession: true, autoRefreshToken: true, detectSessionInUrl: true, lock: function (n, t, fn) { return fn(); } } }) : null;
   var data = null;
+  var FMT = "t20", FMT_NAME = { t20: "T20", odi: "ODI", test: "Test" };
+  // squad in the order of the chosen format: Captain first, Vice Captain second, the rest in squad order (numbers 1 to 12 stay the same 12 players)
+  function fmtOrder() {
+    var v = data.squad.filter(function (p) { return p.position <= 12; }), o = data.squad.filter(function (p) { return p.position > 12; });
+    function rank(p) { var c = p.caps && p.caps[FMT]; return c === "captain" ? 0 : c === "vice" ? 1 : 2; }
+    v = v.slice().sort(function (a, b) { return rank(a) - rank(b) || a.position - b.position; });
+    var out = [], i = 0; v.forEach(function (p) { i++; out.push({ n: i, p: p }); }); o.forEach(function (p) { out.push({ n: p.position, p: p }); });
+    return out;
+  }
 
   function status(text, isErr) { var s = $("status"); s.hidden = false; s.className = "msg" + (isErr ? " err" : ""); s.textContent = text; }
+
+  function renderSquad() {
+    var ol = $("teamList"), ol2 = $("squadList"); ol.textContent = ""; ol2.textContent = "";
+    var fn = FMT_NAME[FMT];
+    $("fmtNote").textContent = fn + " squad. The " + fn + " Captain and Vice Captain are listed first.";
+    fmtOrder().forEach(function (x) {
+      var p = x.p, cp = p.caps && p.caps[FMT];
+      var li = el("li"); li.appendChild(el("span", "n", String(x.n))).setAttribute("aria-hidden", "true"); li.appendChild(document.createTextNode(" "));
+      var names = el("span", "names"); names.appendChild(el("span", "dn", p.display_name)); names.appendChild(document.createTextNode(".. ")); names.appendChild(el("br")); names.appendChild(el("span", "rn", "Real name: " + p.real_name)); li.appendChild(names);
+      var label = x.n + ", Display name, " + p.display_name + ". Real name, " + p.real_name;
+      if (cp === "captain") { li.appendChild(document.createTextNode(" ")); li.appendChild(el("span", "tag", fn + " Captain")); label += ". " + fn + " Captain"; }
+      if (cp === "vice") { li.appendChild(document.createTextNode(" ")); li.appendChild(el("span", "tag", fn + " Vice Captain")); label += ". " + fn + " Vice Captain"; }
+      if (p.role) { li.appendChild(document.createTextNode(" ")); li.appendChild(el("span", "tag", ROLE_NAME[p.role])); label += ". " + ROLE_NAME[p.role]; }
+      li.setAttribute("aria-label", label); (p.position <= 12 ? ol : ol2).appendChild(li);
+    });
+    $("squadBox").hidden = !ol2.firstChild;
+  }
 
   function render() {
     document.title = data.board + " - IHCC";
@@ -59,17 +85,7 @@
       box.appendChild(a);
     });
 
-    var ol = $("teamList"), ol2 = $("squadList"); ol.textContent = ""; ol2.textContent = "";
-    data.squad.forEach(function (p) {
-      var li = el("li"); li.appendChild(el("span", "n", String(p.position))).setAttribute("aria-hidden", "true"); li.appendChild(document.createTextNode(" "));
-      var names = el("span", "names"); names.appendChild(el("span", "dn", p.display_name)); names.appendChild(document.createTextNode(".. ")); names.appendChild(el("br")); names.appendChild(el("span", "rn", "Real name: " + p.real_name)); li.appendChild(names);
-      var label = p.position + ", Display name, " + p.display_name + ". Real name, " + p.real_name;
-      if (p.captain) { li.appendChild(document.createTextNode(" ")); li.appendChild(el("span", "tag", "Captain")); label += ". Captain"; }
-      if (p.vice) { li.appendChild(document.createTextNode(" ")); li.appendChild(el("span", "tag", "Vice Captain")); label += ". Vice Captain"; }
-      if (p.role) { li.appendChild(document.createTextNode(" ")); li.appendChild(el("span", "tag", ROLE_NAME[p.role])); label += ". " + ROLE_NAME[p.role]; }
-      li.setAttribute("aria-label", label); (p.position <= 12 ? ol : ol2).appendChild(li);
-    });
-    $("squadBox").hidden = !ol2.firstChild;
+    renderSquad();
 
     var subj = "[IHCC] Problem on the page of " + data.board;
     var body = "Assalam o Alaikum,\n\nBoard page: " + data.board + "\nPage link: " + location.origin + location.pathname + "?board=" + data.code + "\n\nThe problem:\n\n";
@@ -78,10 +94,27 @@
   }
 
   function listText() {
-    var lines = [data.board, "IHCC board page", ""];
-    data.squad.forEach(function (p) { if (p.position === 1) lines.push("Voting Members"); if (p.position === 13) { lines.push(""); lines.push("Squad Players"); } lines.push("•" + p.position + ", Display name, " + p.display_name + ".. Real name, " + p.real_name + (p.captain ? ".. Captain" : "") + (p.vice ? ".. Vice Captain" : "") + (p.role ? ".. " + ROLE_NAME[p.role] : "")); });
+    var fn = FMT_NAME[FMT], lines = [data.board, "IHCC board page", fn + " squad", ""];
+    fmtOrder().forEach(function (x) { var p = x.p, cp = p.caps && p.caps[FMT]; if (x.n === 1) lines.push("Voting Members"); if (x.n === 13) { lines.push(""); lines.push("Squad Players"); } lines.push("•" + x.n + ", Display name, " + p.display_name + ".. Real name, " + p.real_name + (cp === "captain" ? ".. " + fn + " Captain" : "") + (cp === "vice" ? ".. " + fn + " Vice Captain" : "") + (p.role ? ".. " + ROLE_NAME[p.role] : "")); });
     return lines.join("\n");
   }
+  (function () {
+    var tabs = Array.prototype.slice.call(document.querySelectorAll("#fmtTabs button"));
+    function pick(b, focus) {
+      FMT = b.getAttribute("data-fmt");
+      tabs.forEach(function (t) { var on = t === b; t.setAttribute("aria-selected", on ? "true" : "false"); t.tabIndex = on ? 0 : -1; });
+      $("fmtPanel").setAttribute("aria-labelledby", b.id);
+      if (data) renderSquad(); if (focus) b.focus();
+    }
+    tabs.forEach(function (b, i) {
+      b.addEventListener("click", function () { pick(b, false); });
+      b.addEventListener("keydown", function (e) {
+        var k = e.key, j = -1;
+        if (k === "ArrowRight") j = (i + 1) % tabs.length; else if (k === "ArrowLeft") j = (i + tabs.length - 1) % tabs.length; else if (k === "Home") j = 0; else if (k === "End") j = tabs.length - 1;
+        if (j >= 0) { e.preventDefault(); pick(tabs[j], true); }
+      });
+    });
+  })();
   $("copyBtn").addEventListener("click", function () {
     var box = $("copyMsg"), t = listText();
     function fallback() {

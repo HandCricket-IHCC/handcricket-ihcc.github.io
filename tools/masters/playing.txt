@@ -73,7 +73,7 @@ CHAPTER 7: Timer
 7.1 In every format and in every match, the time for each ball is 30 seconds plus 5 seconds.
 
 CHAPTER 8: Captains
-8.1 Before a series or a tournament begins, every board gives the captain and the vice-captain for that series or tournament.
+8.1 Every board may have a different captain and vice-captain for each format (T20, ODI and Test), or the same two players for all formats, or the same for two formats and different players for the third. In a match, the captain and the vice-captain of that format are the captain and the vice-captain of the team. The board may also give a captain and a vice-captain for a particular series or tournament.
 8.2 In a match, the captain captains the team. If the captain is not playing, the vice-captain captains the team.
 8.3 For one or two matches, for a reason, another player of the playing ten may be made the captain. This cannot be done regularly. If it is done regularly, the match officials may impose a penalty.
 8.4 If the captain has a technical problem, the captaincy goes to the vice-captain. If the vice-captain also has a problem, the First Official may make any player of that team the captain.

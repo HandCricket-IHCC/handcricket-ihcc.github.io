@@ -55,12 +55,14 @@
     $("waNum").value = me.wa_digits ? "+" + me.wa_digits : ""; $("waOn").checked = !!me.wa_on;
     $("aboutEdit").value = me.about || (data && data.about) || ""; $("aboutCount").textContent = $("aboutEdit").value.length + " of 250 characters";
     $("annQuota").textContent = "Today the board has put " + me.posts_used + " of 3 announcements live.";
-    var cs = $("capSel"), vs = $("viceSel"); cs.textContent = ""; vs.textContent = "";
-    [cs, vs].forEach(function (sel) { var o = el("option", "", "Not chosen"); o.value = ""; sel.appendChild(o); });
-    (me.squad12 || []).forEach(function (p) {
-      [cs, vs].forEach(function (sel) { var o = el("option", "", p.position + ". " + p.display_name + " (" + p.real_name + ")"); o.value = p.id; sel.appendChild(o); });
+    ["t20", "odi", "test"].forEach(function (f) {
+      var cs = $("cap-" + f), vs = $("vice-" + f); cs.textContent = ""; vs.textContent = "";
+      [cs, vs].forEach(function (sel) { var o = el("option", "", "Not chosen"); o.value = ""; sel.appendChild(o); });
+      (me.squad12 || []).forEach(function (p) {
+        [cs, vs].forEach(function (sel) { var o = el("option", "", p.position + ". " + p.display_name + " (" + p.real_name + ")"); o.value = p.id; sel.appendChild(o); });
+      });
+      var cc = (me.caps && me.caps[f]) || {}; cs.value = cc.captain_id || ""; vs.value = cc.vice_id || "";
     });
-    cs.value = me.captain_id || ""; vs.value = me.vice_id || "";
     var mp = $("myPosts"); mp.textContent = "";
     (me.my_posts || []).forEach(function (a) { mp.appendChild(annItem(a)); });
     if (!mp.firstChild) mp.appendChild(el("li", "", "None."));
@@ -76,8 +78,11 @@
       var li = el("li"); li.appendChild(el("span", "n", String(p.position))).setAttribute("aria-hidden", "true"); li.appendChild(document.createTextNode(" "));
       var names = el("span", "names"); names.appendChild(el("span", "dn", p.display_name)); names.appendChild(document.createTextNode(" ")); names.appendChild(el("span", "rn", "Real name: " + p.real_name)); li.appendChild(names);
       var label = p.position + ", Display name, " + p.display_name + ". Real name, " + p.real_name;
-      if (p.captain) { li.appendChild(document.createTextNode(" ")); li.appendChild(el("span", "tag", "Captain")); label += ". Captain"; }
-      if (p.vice) { li.appendChild(document.createTextNode(" ")); li.appendChild(el("span", "tag", "Vice Captain")); label += ". Vice Captain"; }
+      ["t20", "odi", "test"].forEach(function (f) {
+        var cp = p.caps && p.caps[f], fn = f === "t20" ? "T20" : f === "odi" ? "ODI" : "Test";
+        if (cp === "captain") { li.appendChild(document.createTextNode(" ")); li.appendChild(el("span", "tag", fn + " Captain")); label += ". " + fn + " Captain"; }
+        if (cp === "vice") { li.appendChild(document.createTextNode(" ")); li.appendChild(el("span", "tag", fn + " Vice Captain")); label += ". " + fn + " Vice Captain"; }
+      });
       if (p.role) { li.appendChild(document.createTextNode(" ")); li.appendChild(el("span", "tag", ROLE_NAME[p.role])); label += ". " + ROLE_NAME[p.role]; }
       li.setAttribute("aria-label", label); ol.appendChild(li);
     });
@@ -203,12 +208,16 @@
     $("annText").value = ""; $("annCount").textContent = "0 of 1000 characters";
     await refresh(); say(b, "The announcement is live.", false);
   });
-  $("capSave").addEventListener("click", async function () {
-    var b = $("capMsg"), c = $("capSel").value || null, v = $("viceSel").value || null;
-    if (c && c === v) { say(b, "The Captain and the Vice Captain must be two different players.", true); return; }
-    var r = await sb.rpc("board_set_captain", { p_board: data.code, p_captain: c, p_vice: v });
-    if (r.error) { say(b, errText(r.error), true); return; }
-    await refresh(); say(b, "Saved. The squad order on the page is updated.", false);
+  Array.prototype.forEach.call(document.querySelectorAll("[data-capsave]"), function (btn) {
+    btn.addEventListener("click", async function () {
+      var f = btn.getAttribute("data-capsave"), fn = f === "t20" ? "T20" : f === "odi" ? "ODI" : "Test";
+      var b = $("capMsg"), c = $("cap-" + f).value || null, v = $("vice-" + f).value || null;
+      if (!c || !v) { say(b, "Please choose both the " + fn + " Captain and the " + fn + " Vice Captain.", true); return; }
+      if (c === v) { say(b, "The Captain and the Vice Captain must be two different players.", true); return; }
+      var r = await sb.rpc("board_set_captain_format", { p_board: data.code, p_format: f, p_captain: c, p_vice: v });
+      if (r.error) { say(b, errText(r.error), true); return; }
+      await refresh(); say(b, "Saved. The " + fn + " Captain and Vice Captain are updated on the board page.", false);
+    });
   });
   $("logoSave").addEventListener("click", async function () {
     var b = $("logoMsg"), f = $("logoFile").files[0], alt = $("logoAlt").value.trim();

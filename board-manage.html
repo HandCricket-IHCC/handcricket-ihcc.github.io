@@ -162,10 +162,22 @@
     <section class="panel" id="p-cap" aria-labelledby="h-cap" hidden>
       <h2 id="h-cap" tabindex="-1">Captain and Vice Captain</h2>
       <div class="card mcard">
-        <p class="muted small">Only the Team Director or the Deputy Director can choose. Both must be among the first 12 players. The Captain moves to number 1 and the Vice Captain to number 2; the others move down.</p>
-        <div class="field"><label class="fl" for="capSel">Captain</label><select id="capSel"></select></div>
-        <div class="field"><label class="fl" for="viceSel">Vice Captain</label><select id="viceSel"></select></div>
-        <button type="button" id="capSave">Save Captain and Vice Captain</button>
+        <p class="muted small">Only the Team Director or the Deputy Director can choose. Choose a Captain and a Vice Captain separately for T20, ODI and Test. You may choose the same two players for all three formats, or different players for each. Both must be among the first 12 players. Saving one format does not change the other two. The squad order does not change; on the board page each format shows its own Captain and Vice Captain first.</p>
+        <fieldset class="field"><legend class="fl">T20</legend>
+          <label class="fl" for="cap-t20">T20 Captain</label><select id="cap-t20"></select>
+          <label class="fl" for="vice-t20">T20 Vice Captain</label><select id="vice-t20"></select>
+          <button type="button" data-capsave="t20">Save T20 Captain and Vice Captain</button>
+        </fieldset>
+        <fieldset class="field"><legend class="fl">ODI</legend>
+          <label class="fl" for="cap-odi">ODI Captain</label><select id="cap-odi"></select>
+          <label class="fl" for="vice-odi">ODI Vice Captain</label><select id="vice-odi"></select>
+          <button type="button" data-capsave="odi">Save ODI Captain and Vice Captain</button>
+        </fieldset>
+        <fieldset class="field"><legend class="fl">Test</legend>
+          <label class="fl" for="cap-test">Test Captain</label><select id="cap-test"></select>
+          <label class="fl" for="vice-test">Test Vice Captain</label><select id="vice-test"></select>
+          <button type="button" data-capsave="test">Save Test Captain and Vice Captain</button>
+        </fieldset>
         <div id="capMsg" class="msg" role="status" tabindex="-1" hidden></div>
       </div>
     </section>
@@ -238,7 +250,7 @@
 
 <script src="supabase-js-2.45.4.min.js"></script>
 <script src="p-board-td.js?v=73fba1f7"></script>
-<script src="p-board-manage.js?v=aed3ae1c"></script>
+<script src="p-board-manage.js?v=14761ade"></script>
 <script src="notice.js?v=3186a9d3"></script>
 </body>
 </html>

@@ -18,7 +18,7 @@
 <meta property="og:image:alt" content="IHCC, the International Hand Cricket Council">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Ccircle cx='32' cy='32' r='30' fill='%231b5e43'/%3E%3Cpath d='M12 20c10 8 10 16 0 24M52 20c-10 8-10 16 0 24' fill='none' stroke='%23fff' stroke-width='3' stroke-linecap='round'/%3E%3C/svg%3E">
-<link rel="stylesheet" href="p-board.css?v=2298829e">
+<link rel="stylesheet" href="p-board.css?v=fa7e3f07">
 <link rel="stylesheet" href="notice.css?v=f5bb7a62">
 </head>
 <body>
@@ -116,6 +116,13 @@
         </div>
         <div id="joinMsg" class="msg" role="status" tabindex="-1" hidden></div>
       </div>
+      <div class="fmt-tabs" role="tablist" aria-label="Squad by format" id="fmtTabs">
+        <button type="button" role="tab" id="fmt-t20" data-fmt="t20" aria-selected="true" aria-controls="fmtPanel">T20</button>
+        <button type="button" role="tab" id="fmt-odi" data-fmt="odi" aria-selected="false" aria-controls="fmtPanel" tabindex="-1">ODI</button>
+        <button type="button" role="tab" id="fmt-test" data-fmt="test" aria-selected="false" aria-controls="fmtPanel" tabindex="-1">Test</button>
+      </div>
+      <div id="fmtPanel" role="tabpanel" aria-labelledby="fmt-t20">
+      <p class="muted small" id="fmtNote">T20 squad. The T20 Captain and Vice Captain are listed first.</p>
       <h3 id="h-voting">Voting Members</h3>
       <p class="muted small">The first 12 players of the squad. They vote in IHCC elections and can be Captain or Vice Captain.</p>
       <ol class="team" id="teamList"></ol>
@@ -123,6 +130,7 @@
         <h3 id="h-squadplayers">Squad Players</h3>
         <p class="muted small">The other players of the squad. They do everything a player does, but they do not vote in elections and cannot be Captain or Vice Captain.</p>
         <ol class="team" id="squadList"></ol>
+      </div>
       </div>
     </section>
 
@@ -161,7 +169,7 @@
 <!--/SITEFOOT-->
 
 <script src="supabase-js-2.45.4.min.js"></script>
-<script src="p-board.js?v=ddac6df0"></script>
+<script src="p-board.js?v=c56109b8"></script>
 <script src="notice.js?v=3186a9d3"></script>
 </body>
 </html>
