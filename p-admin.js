@@ -59,7 +59,10 @@
     if (!s.data.session) { show("loginView"); $("who").textContent = ""; return; }
     try {
       me = await rpc("admin_me");
-    } catch (e) { sayLive("Could not check your access: " + errMsg(e), true); show("loginView"); return; }
+    } catch (e) {
+      if (window.IHCCLoad.isNetwork(e)) { window.IHCCLoad.failure($("status"), "Your access could not be checked.", "checking your access", start); return; }
+      sayLive("Could not check your access: " + errMsg(e), true); show("loginView"); return;
+    }
     var email = s.data.session.user.email || "";
     if (!me || !me.is_admin) {
       $("deniedText").textContent = "The account " + email + " is not an IHCC administrator. Sign out and sign in with the correct Google account, or ask the IHCC Owner to add you.";

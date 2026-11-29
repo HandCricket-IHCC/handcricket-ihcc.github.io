@@ -19,10 +19,13 @@
     (kids || []).forEach(function (c) { if (c) n.appendChild(typeof c === 'string' ? document.createTextNode(c) : c); });
     return n;
   }
+  var lastNet = false;
+  function netFail(retry) { window.IHCCLoad.failure(msgEl, "The page could not be loaded.", "loading the page", retry); }
   function msg(t, err, focus) { msgEl.textContent = t || ''; msgEl.className = err ? 'err' : ''; if (focus) msgEl.focus(); }
   function errText(e) { return window.IHCCErr.text(e); }
   async function rpc(name, args) {
     var r = await sb.rpc(name, args || {});
+    lastNet = !!(r.error && window.IHCCLoad.isNetwork(r.error));
     if (r.error) { msg(errText(r.error), true, true); return null; }
     return { data: r.data };
   }
@@ -67,7 +70,7 @@
     var s = await sb.auth.getSession();
     if (!s.data.session) { renderSignedOut(); return; }
     var me = await rpc('admin_me');
-    if (!me) return;
+    if (!me) { if (lastNet) netFail(start); return; }
     if (!me.data.is_admin) { app.innerHTML = ''; msg('This Gmail is not an IHCC admin.', true, true); app.appendChild(el('button', { type: 'button', class: 'secondary', text: 'Sign out', onclick: signOut })); return; }
     ME = me.data;
     if (['owner', 'core', 'election_officer'].indexOf(ME.role) < 0) { msg('Your admin role cannot manage elections.', true, true); return; }
@@ -79,7 +82,7 @@
   async function renderHome() {
     app.innerHTML = '';
     var list = await rpc('admin_elections_list');
-    if (!list) return;
+    if (!list) { if (lastNet) netFail(function () { renderHome(); }); return; }
     msg('Signed in as ' + ME.email + ' (' + ME.role + ').');
     app.appendChild(el('button', { type: 'button', class: 'secondary', text: 'Sign out', onclick: signOut }));
 
