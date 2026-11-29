@@ -1,0 +1,12 @@
+.sp .fr { margin: 14px 0; }
+.sp .fr label, .sp legend { display: block; font-weight: 700; margin-bottom: 4px; }
+.sp select, .sp input[type=text], .sp input[type=date], .sp input[type=time], .sp textarea { width: 100%; max-width: 520px; font: inherit; padding: 8px 10px; border: 1px solid var(--line); border-radius: 8px; background: var(--surface); color: var(--fg); box-sizing: border-box; }
+.sp textarea { min-height: 90px; }
+.sp fieldset { border: 1px solid var(--line); border-radius: 10px; margin: 14px 0; padding: 10px 14px; }
+.sp .row { border-top: 1px solid var(--line); padding-top: 10px; margin-top: 10px; }
+.sp .out textarea { max-width: 100%; min-height: 360px; }
+.sp .msg { padding: 10px 12px; border-radius: 8px; background: var(--brand-soft); }
+.sp .msg.err { border: 2px solid var(--error); }
+.sp button { font: inherit; padding: 9px 16px; border-radius: 8px; border: 1px solid var(--brand); background: var(--surface); color: var(--fg); cursor: pointer; }
+.sp button.go { background: var(--brand); color: var(--brand-fg); }
+.sp button:focus-visible { outline: 3px solid var(--focus); outline-offset: 2px; }
