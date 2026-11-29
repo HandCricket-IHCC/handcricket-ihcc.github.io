@@ -10,3 +10,11 @@
 .sp button { font: inherit; padding: 9px 16px; border-radius: 8px; border: 1px solid var(--brand); background: var(--surface); color: var(--fg); cursor: pointer; }
 .sp button.go { background: var(--brand); color: var(--brand-fg); }
 .sp button:focus-visible { outline: 3px solid var(--focus); outline-offset: 2px; }
+.sp .srcard { border: 1px solid var(--line); border-radius: 12px; padding: 4px 16px 14px; margin: 16px 0; background: var(--surface); }
+.sp .srsum { margin-top: 0; }
+.sp .srmatches { list-style: none; padding: 0; margin: 8px 0; }
+.sp .srmatches li { border-top: 1px solid var(--line); padding: 10px 0; }
+.sp .srmatches li p { margin: 4px 0; }
+.sp .srtag { display: inline-block; margin-left: 8px; padding: 2px 8px; border-radius: 999px; background: var(--brand-soft); font-size: .9em; }
+.sp .sract a { display: inline-block; padding: 9px 16px; border-radius: 8px; border: 1px solid var(--brand); color: var(--fg); text-decoration: none; }
+.sp .sract a:focus-visible { outline: 3px solid var(--focus); outline-offset: 2px; }
