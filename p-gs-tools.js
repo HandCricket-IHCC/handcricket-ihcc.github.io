@@ -54,6 +54,7 @@
     var b = await sb().rpc("gs_board_names"); if (b.error) return;
     var sel = $("rsBoard"); sel.textContent = "";
     (b.data || []).forEach(function (n) { var o = el("option", n); o.value = n; sel.appendChild(o); });
+    var s3 = $("chBoard"); if (s3) { s3.textContent = ""; (b.data || []).forEach(function (n) { var o = el("option", n); o.value = n; s3.appendChild(o); }); }
     var s2 = $("ldBoard"); if (s2) { s2.textContent = ""; (b.data || []).forEach(function (n) { var o = el("option", n); o.value = n; s2.appendChild(o); }); }
     boardsFilled = true;
   }
@@ -132,6 +133,13 @@
     });
   }
 
+  $("chGo").addEventListener("click", async function () {
+    if (busy) return; busy = true;
+    var r = await sb().rpc("gs_board_channel_clear", { p_board: $("chBoard").value, p_kind: $("chKind").value, p_reason: $("chWhy").value });
+    busy = false;
+    if (r.error) { say(cleanErr(r.error.message), true); return; }
+    $("chWhy").value = ""; say("The link is removed from the board page.");
+  });
   var ldRows = [];
   $("ldLoad").addEventListener("click", async function () {
     var r = await sb().rpc("gs_board_top12", { p_board: $("ldBoard").value });

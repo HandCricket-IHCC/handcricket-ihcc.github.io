@@ -93,6 +93,14 @@
       <p>Constitution 13.8: call the meeting of the Directors with twenty-four hours' notice and write the notice in the Main Group. Then press the button.</p>
       <div id="moList"></div>
     </section>
+    <section aria-labelledby="chH">
+      <h2 id="chH">Remove a board's WhatsApp or YouTube link</h2>
+      <p>The leaders of a board put the links themselves and nobody approves them. You can remove a link at any time. The reason is written in the board's Activity list.</p>
+      <div class="fieldrow"><label for="chBoard">Board</label><select id="chBoard"></select></div>
+      <div class="fieldrow"><label for="chKind">Which link</label><select id="chKind"><option value="wa">WhatsApp</option><option value="yt">YouTube</option><option value="both">Both</option></select></div>
+      <div class="fieldrow"><label for="chWhy">Reason</label><input type="text" id="chWhy" maxlength="300" autocomplete="off"></div>
+      <p><button id="chGo" type="button">Remove the link</button></p>
+    </section>
     <section aria-labelledby="ldH">
       <h2 id="ldH">Open a vote to end the office of a Team Director or Deputy Director</h2>
       <p id="ldInfo">Constitution 11.8B and Rule Book 2.38. Three Voting Members of one board (the first twelve) write to you together. You only check that the three are Voting Members of that board and open the vote. You do not decide it. It lasts forty-eight hours; eight yes votes of the other eleven end the office. It cannot be opened in the first ninety days of the term, nor between the closing of the Voting List and the election result, and not within thirty days after a vote on the same office failed.</p>
@@ -117,6 +125,6 @@
 </main>
 <script src="supabase-js-2.45.4.min.js"></script>
 <script src="p-gs-desk.js?v=4b9011f9"></script>
-<script src="p-gs-tools.js?v=a16250e1"></script>
+<script src="p-gs-tools.js?v=6efd4ae4"></script>
 </body>
 </html>

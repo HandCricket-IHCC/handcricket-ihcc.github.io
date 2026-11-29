@@ -2,6 +2,8 @@
   "use strict";
   var URL_ = "https://krkrpcnovdobnscknfnw.supabase.co";
   var KEY = "sb_publishable_ZUJcEJgLgksBWY5Y3NUdKQ_xNIvs6t4";
+  var CH_WA = /^https:\/\/(www\.)?whatsapp\.com\/channel\/[A-Za-z0-9_-]{10,80}\/?$|^https:\/\/chat\.whatsapp\.com\/[A-Za-z0-9_-]{10,80}\/?$/;
+  var CH_YT = /^https:\/\/(www\.|m\.)?youtube\.com\/(@[A-Za-z0-9._-]{3,60}|channel\/UC[A-Za-z0-9_-]{22}|c\/[A-Za-z0-9._-]{2,60})\/?$/;
   var ROLE_NAME = { director: "Team Director", deputy: "Deputy Director", media: "Media Manager" };
   var $ = function (id) { return document.getElementById(id); };
   function el(tag, cls, text) { var e = document.createElement(tag); if (cls) e.className = cls; if (text != null) e.textContent = text; return e; }
@@ -55,6 +57,12 @@
     var nv = Math.min(12, data.squad.length), no = data.squad.length - nv;
     chips.appendChild(el("li", "", data.squad.length + (data.squad.length === 1 ? " player" : " players") + ": " + nv + " Voting Members" + (no ? " and " + no + (no === 1 ? " Squad Player" : " Squad Players") : "")));
     $("aboutText").textContent = data.about || (data.board + " is a Member Board of the International Hand Cricket Council. Its players take part in IHCC tournaments, series and elections under the IHCC Constitution.");
+    (function () {
+      var ch = data.channels || {}, ul = $("chanList"); ul.textContent = "";
+      function add(url, ok, label) { if (!url || !ok.test(url)) return; var li = el("li", ""), a = el("a", "", label); a.href = url; a.rel = "noopener noreferrer"; a.target = "_blank"; a.setAttribute("aria-label", label + " (opens in a new tab)"); li.appendChild(a); ul.appendChild(li); }
+      add(ch.wa, CH_WA, "Join the " + data.board + " on WhatsApp"); add(ch.yt, CH_YT, "Watch the " + data.board + " on YouTube");
+      $("chanBox").hidden = !ul.firstChild;
+    })();
     $("verified").textContent = "";
     var b = el("strong", "", "Board election. "); $("verified").appendChild(b);
     if (data.leaders_set && data.reported_on) {
