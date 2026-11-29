@@ -76,6 +76,7 @@ if r.returncode != 0: err('versions', r.stdout.strip() + ' (run: python3 tools/s
 before = {f: open(f, 'rb').read() for f in ['constitution.html', 'rulebook.html', 'playing-regulations.html', 'constitution.txt', 'rulebook.txt', 'playing-regulations.txt']}
 subprocess.run([sys.executable, 'tools/build.py'], check=True, capture_output=True)
 subprocess.run([sys.executable, 'tools/seo.py'], check=True, capture_output=True)
+subprocess.run([sys.executable, 'tools/nav.py'], check=True, capture_output=True)
 subprocess.run([sys.executable, 'tools/stamp.py'], check=True, capture_output=True)
 for f, b in before.items():
     if open(f, 'rb').read() != b:

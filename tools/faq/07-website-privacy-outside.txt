@@ -5,15 +5,15 @@
 @q website-pages
 Q: Which pages does the website have, and what is on each?
 QU: Website par kaun se pages hain, aur har page par kya hai?
-A: Home; Squad lists (every board's players, with a search); Boards (the Member Boards and their pages); Elections (results and the voting and nomination pages); Series (approved series); News (official announcements); Constitution, Rule Book and Playing Regulations (the full texts); Complaint (the complaint form); Register (joining); Contact; FAQ; Privacy; Accessibility; and Keyboard shortcuts.
-AU: Home; Squad lists (har board ke players, search ke saath); Boards (Member Boards aur un ke pages); Elections (nateeje, voting aur nomination pages); Series (manzoor shuda series); News (sarkari elaanat); Constitution, Rule Book aur Playing Regulations (mukammal matn); Complaint (shikayat ka form); Register (shamil hona); Contact; FAQ; Privacy; Accessibility; aur Keyboard shortcuts.
+A: Home; Boards (the Member Boards, their pages and squads, and a search for a player); Elections (results and the voting and nomination pages); Series (approved series); News (official announcements); Constitution, Rule Book and Playing Regulations (the full texts); Complaint (the complaint form); Register (joining); Contact; FAQ; Privacy; Accessibility; and Keyboard shortcuts.
+AU: Home; Boards (Member Boards, un ke pages aur squads, aur player ki search); Elections (nateeje, voting aur nomination pages); Series (manzoor shuda series); News (sarkari elaanat); Constitution, Rule Book aur Playing Regulations (mukammal matn); Complaint (shikayat ka form); Register (shamil hona); Contact; FAQ; Privacy; Accessibility; aur Keyboard shortcuts.
 K: pages menu website sections navigate kahan kya hai
 
 @q find-board
 Q: How do I find my board and its players?
 QU: Main apna board aur us ke players kaise dhoondun?
-A: Open the Boards page and choose your board; its page shows the players (display name and real name), the leaders, the Captain and Vice Captain, announcements and its About text. The Squad lists page shows the squads of all boards and has a search box for a name.
-AU: Boards page kholein aur apna board chunein; us ke page par players (display name aur asli naam), leaders, Captain aur Vice Captain, elaanat aur About text hota hai. Squad lists page par tamam boards ke squads hain aur naam ke liye search box hai.
+A: Open the Boards page and choose your board; its page shows the players (display name and real name), the leaders, the Captain and Vice Captain, announcements and its About text. The Boards page also has a search box: type at least three letters of a name to find a player on any board.
+AU: Boards page kholein aur apna board chunein; us ke page par players (display name aur asli naam), leaders, Captain aur Vice Captain, elaanat aur About text hota hai. Boards page par naam ki search bhi hai: kisi bhi board ke player ko dhoondne ke liye naam ke kam az kam teen harf likhein.
 K: find board players squad list search boards page
 
 @q leader-login
@@ -41,11 +41,11 @@ K: gmail which account sign in google account wrong gmail kaun si gmail
 Q: Google sign-in does not work or says I am not on the list. What do I do?
 QU: Google sign-in nahi chal raha ya kehta hai ke main list mein nahi hoon. Kya karun?
 A: 1. Check which Google account is selected on your phone or browser. Sign out of the others or choose the right one.
-2. Check that this is the Gmail address your board gave when you were added. The Squad lists page shows only the names, not Gmail addresses; ask your Team Director to check.
+2. Check that this is the Gmail address your board gave when you were added. The board page shows only the names, not Gmail addresses; ask your Team Director to check.
 3. Reload the page and try again. Use Google Chrome if you can.
 4. If it still fails, write to handcricket.ihcc@gmail.com with your display name, your board, the page, and what the screen says. For an accessibility problem, use the subject "Accessibility problem".
 AU: 1. Dekhein ke aap ke phone ya browser mein kaun sa Google account chuna hua hai. Doosre accounts se sign out karein ya sahi account chunein.
-2. Dekhein ke yeh wohi Gmail hai jo aap ko shamil karte waqt board ne di thi. Squad lists page sirf naam dikhata hai, Gmail nahi; apne Team Director se check karwayen.
+2. Dekhein ke yeh wohi Gmail hai jo aap ko shamil karte waqt board ne di thi. Board page sirf naam dikhata hai, Gmail nahi; apne Team Director se check karwayen.
 3. Page reload kar ke dobara koshish karein. Mumkin ho to Google Chrome istemal karein.
 4. Phir bhi na chale to handcricket.ihcc@gmail.com ko apna display name, board, page aur screen par likha hua likhein. Accessibility ke masle ke liye subject "Accessibility problem" likhein.
 K: sign in problem google not on list cannot login error masla login nahi
@@ -60,8 +60,8 @@ K: search filter faq how to use keyword topic language
 @q keyboard-shortcuts
 Q: Are there keyboard shortcuts?
 QU: Kya keyboard shortcuts hain?
-A: Yes, on a computer keyboard in Google Chrome: hold Alt, press the letter, then let go. For example, Alt + H is Home, Alt + B is Boards, Alt + S is Squad lists, Alt + V is Elections, Alt + N is News, Alt + Q is FAQ and Alt + K opens the full list on the Keyboard shortcuts page. They are not available on phones or tablets. The menu and links always do the same thing (Keyboard shortcuts page).
-AU: Ji haan, computer keyboard par Google Chrome mein: Alt dabaye rakhein, harf dabayein, phir dono chhor dein. Maslan Alt + H Home, Alt + B Boards, Alt + S Squad lists, Alt + V Elections, Alt + N News, Alt + Q FAQ, aur Alt + K poori fehrist wala Keyboard shortcuts page kholta hai. Yeh phone ya tablet par nahi chalte. Menu aur links hamesha wohi kaam karte hain.
+A: Yes, on a computer keyboard in Google Chrome: hold Alt, press the letter, then let go. For example, Alt + H is Home, Alt + B is Boards, Alt + V is Elections, Alt + N is News, Alt + Q is FAQ and Alt + K opens the full list on the Keyboard shortcuts page. They are not available on phones or tablets. The menu and links always do the same thing (Keyboard shortcuts page).
+AU: Ji haan, computer keyboard par Google Chrome mein: Alt dabaye rakhein, harf dabayein, phir dono chhor dein. Maslan Alt + H Home, Alt + B Boards, Alt + V Elections, Alt + N News, Alt + Q FAQ, aur Alt + K poori fehrist wala Keyboard shortcuts page kholta hai. Yeh phone ya tablet par nahi chalte. Menu aur links hamesha wohi kaam karte hain.
 K: keyboard shortcuts alt keys computer chrome
 
 @q language-site

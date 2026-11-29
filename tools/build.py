@@ -164,3 +164,4 @@ open(REPO+'playing-regulations.txt','w').write('\n'.join(pl))
 
 import subprocess as _sp, sys as _sys
 _sp.run([_sys.executable, REPO+'tools/seo.py'], check=True)
+_sp.run([_sys.executable, REPO+'tools/nav.py'], check=True)
