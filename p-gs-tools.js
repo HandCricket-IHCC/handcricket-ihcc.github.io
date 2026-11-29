@@ -54,6 +54,7 @@
     var b = await sb().rpc("gs_board_names"); if (b.error) return;
     var sel = $("rsBoard"); sel.textContent = "";
     (b.data || []).forEach(function (n) { var o = el("option", n); o.value = n; sel.appendChild(o); });
+    var s2 = $("ldBoard"); if (s2) { s2.textContent = ""; (b.data || []).forEach(function (n) { var o = el("option", n); o.value = n; s2.appendChild(o); }); }
     boardsFilled = true;
   }
 
@@ -130,6 +131,27 @@
       c.appendChild(b); box.appendChild(c);
     });
   }
+
+  var ldRows = [];
+  $("ldLoad").addEventListener("click", async function () {
+    var r = await sb().rpc("gs_board_top12", { p_board: $("ldBoard").value });
+    if (r.error) { say(cleanErr(r.error.message), true); return; }
+    ldRows = r.data || [];
+    ["ldP1", "ldP2", "ldP3"].forEach(function (id) {
+      var s = $(id); s.textContent = "";
+      var o0 = el("option", "Choose"); o0.value = ""; s.appendChild(o0);
+      ldRows.forEach(function (p) { var o = el("option", p.position + ". " + p.display_name + " (" + p.real_name + ")" + (p.role === "director" ? ", Team Director" : p.role === "deputy" ? ", Deputy Director" : p.role === "media" ? ", Media Manager" : "")); o.value = p.id; s.appendChild(o); });
+    });
+    $("ldPick").hidden = false; $("ldP1").focus();
+  });
+  $("ldOpen").addEventListener("click", async function () {
+    if (busy) return; busy = true;
+    var r = await sb().rpc("gs_leader_remove_open", { p_board: $("ldBoard").value, p_target: $("ldTarget").value, p_p1: $("ldP1").value || null, p_p2: $("ldP2").value || null, p_p3: $("ldP3").value || null, p_reason: $("ldWhy").value });
+    busy = false;
+    if (r.error) { say(cleanErr(r.error.message), true); return; }
+    $("ldWhy").value = ""; $("ldPick").hidden = true;
+    say("The vote is open for forty-eight hours on the board page. Eight yes votes of the other eleven are needed. Tell the board that the vote is open.");
+  });
 
   window.__gsToolsLoad = function () { fillBoards(); loadBadges(); loadShort(); loadBoardReqs(); loadOrders(); };
 })();

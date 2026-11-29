@@ -21,7 +21,7 @@
   <div class="wrap">
     <h1>IHCC General Secretary desk</h1>
     <div id="who" aria-live="polite"></div>
-    <p><a href="core-signin">Back to the Core Committee sign-in</a> | <a href="gs-discipline">Sanctions, appeals, no confidence, interim measures</a></p>
+    <p><a href="core-signin">Back to the Core Committee sign-in</a> | <a href="gs-discipline">Sanctions, appeals, interim measures</a></p>
   </div>
 </header>
 <main id="main" class="wrap" tabindex="-1">
@@ -93,6 +93,20 @@
       <p>Constitution 13.8: call the meeting of the Directors with twenty-four hours' notice and write the notice in the Main Group. Then press the button.</p>
       <div id="moList"></div>
     </section>
+    <section aria-labelledby="ldH">
+      <h2 id="ldH">Open a vote to end the office of a Team Director or Deputy Director</h2>
+      <p id="ldInfo">Constitution 11.8B and Rule Book 2.38. Three Voting Members of one board (the first twelve) write to you together. You only check that the three are Voting Members of that board and open the vote. You do not decide it. It lasts forty-eight hours; eight yes votes of the other eleven end the office. It cannot be opened in the first ninety days of the term, nor between the closing of the Voting List and the election result, and not within thirty days after a vote on the same office failed.</p>
+      <div class="fieldrow"><label for="ldBoard">Board</label><select id="ldBoard"></select></div>
+      <div class="fieldrow"><label for="ldTarget">Office to end</label><select id="ldTarget"><option value="director">Team Director</option><option value="deputy">Deputy Director</option></select></div>
+      <p><button id="ldLoad" type="button" class="alt">Show the first twelve of this board</button></p>
+      <div id="ldPick" hidden>
+        <div class="fieldrow"><label for="ldP1">First Voting Member who asked</label><select id="ldP1"></select></div>
+        <div class="fieldrow"><label for="ldP2">Second Voting Member who asked</label><select id="ldP2"></select></div>
+        <div class="fieldrow"><label for="ldP3">Third Voting Member who asked</label><select id="ldP3"></select></div>
+        <div class="fieldrow"><label for="ldWhy">Reason they gave</label><input type="text" id="ldWhy" maxlength="300" autocomplete="off"></div>
+        <p><button id="ldOpen" type="button">Open the vote</button></p>
+      </div>
+    </section>
     <section aria-labelledby="brH">
       <h2 id="brH">Requests from the boards</h2>
       <p>Rule 8.9A. A move into the first twelve is decided by the vote of the board, not here. A player who left is removed and his badge name goes into the reserve. To reject, write the reason first.</p>
@@ -103,6 +117,6 @@
 </main>
 <script src="supabase-js-2.45.4.min.js"></script>
 <script src="p-gs-desk.js?v=4b9011f9"></script>
-<script src="p-gs-tools.js?v=6c3eb94f"></script>
+<script src="p-gs-tools.js?v=a16250e1"></script>
 </body>
 </html>

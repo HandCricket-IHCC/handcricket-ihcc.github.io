@@ -265,6 +265,25 @@
 
   // ---- squad vote (rules 2.27 to 2.29): only for signed-in Voting Members and the leaders ----
   function svWhen(x) { return new Date(x).toLocaleString("en-GB", { day: "numeric", month: "short", hour: "2-digit", minute: "2-digit" }); }
+  var SV_OFFICE = { director: "Team Director", deputy: "Deputy Director" };
+  function svIntro(v) {
+    if (v.kind === "first12_move") return "The Team Director or the Deputy Director has asked for a swap in the first twelve. " + v.name1 + " comes up from the places thirteen to thirty. " + v.name2 + " goes down from the first twelve.";
+    if (v.kind === "first12_remove") return "The Team Director or the Deputy Director has asked to remove " + v.name1 + ", a Voting Member, from the squad.";
+    if (v.kind === "order_remove") return "The Team Director or the Deputy Director has asked to remove " + v.name1 + " from the squad.";
+    return "A request has been opened to end the office of " + v.name1 + " as " + (SV_OFFICE[v.office] || "leader") + ". If it passes, he becomes an ordinary player and stays in the squad, and the Voting Members then vote for the new holder.";
+  }
+  function svRadios(box, name, rows) {
+    var fs = el("fieldset", "", ""); fs.appendChild(el("legend", "", rows.legend));
+    rows.items.forEach(function (o, n) {
+      var d = el("div", "ck"); var i = el("input"); i.type = "radio"; i.name = name; i.id = name + "-" + n; i.value = o[0];
+      var lb = el("label", "", o[1]); lb.setAttribute("for", i.id); d.appendChild(i); d.appendChild(lb); fs.appendChild(d);
+    });
+    box.appendChild(fs);
+  }
+  async function svAfter(sess, msg) {
+    var pr = await sb.rpc("public_board_page", { p_board: data.code }); if (!pr.error && pr.data && pr.data.open) { data = pr.data; render(); }
+    await loadBar(); await svRender(sess, msg); $("h-vote").focus();
+  }
   async function svRender(sess, doneText) {
     var sec = $("vote"), box = $("voteBox"); box.textContent = "";
     if (!sess || !sb || !data) { sec.hidden = !doneText; if (!doneText) return; }
@@ -274,36 +293,50 @@
     sec.hidden = false;
     if (doneText) box.appendChild(el("p", "", doneText));
     if (!v) { return; }
-    box.appendChild(el("p", "", "The Team Director or the Deputy Director has asked for a swap in the first twelve. " + v.in_name + " comes up from the places thirteen to thirty. " + v.out_name + " goes down from the first twelve."));
-    box.appendChild(el("p", "", "Reason of merit: " + v.reason));
+    if (v.type === "election") {
+      var off = SV_OFFICE[v.seat] || "leader";
+      box.appendChild(el("p", "", "The seat of the " + off + " is empty. The Voting Members choose the new holder. Round " + v.round + " closes " + svWhen(v.ends_at) + ". A player who gets " + v.need + " votes is elected at once. If nobody does, a new round of forty-eight hours begins."));
+      (v.prev || []).forEach(function (p) { box.appendChild(el("p", "muted small", "Round " + p.round + " ended: " + ((p.counts || []).map(function (c) { return c.name + " " + c.votes; }).join(", ") || "no votes") + ".")); });
+      if (v.my_vote) {
+        var nm = (v.candidates.filter(function (c) { return c.id === v.my_vote; })[0] || {}).name || "a player";
+        box.appendChild(el("p", "", "In this round you voted for " + nm + ". A vote is final. The count is shown after the round."));
+      } else if (v.can_vote) {
+        svRadios(box, "seChoice", { legend: "Your vote for the " + off, items: v.candidates.map(function (c) { return [c.id, c.position + ". " + c.name]; }) });
+        box.appendChild(el("p", "muted small", "Your vote is final for this round. The board sees only the count after the round, not who voted for whom."));
+        var gs = el("button", "", "Cast my vote"); gs.type = "button"; gs.id = "svGo";
+        gs.addEventListener("click", async function () {
+          var c = document.querySelector("input[name=seChoice]:checked");
+          if (!c) { say($("voteMsg"), "Choose a player first.", true); return; }
+          gs.disabled = true; var x = await sb.rpc("sv_seat_cast", { p_id: v.id, p_candidate: c.value }); gs.disabled = false;
+          if (x.error) { say($("voteMsg"), pjClean(x.error), true); return; }
+          await svAfter(sess, x.data && x.data.status === "done" ? "Your vote is recorded. A new " + off + " is elected." : "Your vote is recorded.");
+        });
+        box.appendChild(gs);
+      } else { box.appendChild(el("p", "", "Only the Voting Members of this board vote.")); }
+      return;
+    }
+    box.appendChild(el("p", "", svIntro(v)));
+    box.appendChild(el("p", "", "Reason: " + v.reason));
     box.appendChild(el("p", "", "The vote closes " + svWhen(v.due_at) + ". " + v.need + " yes votes of " + v.eligible + " Voting Members are needed. So far: " + v.yes + " yes, " + v.no + " no."));
     if (v.my_vote !== null && v.my_vote !== undefined) {
       box.appendChild(el("p", "", "You voted " + (v.my_vote ? "yes" : "no") + ". A vote is final."));
     } else if (v.can_vote) {
-      var fs = el("fieldset", "", ""); fs.appendChild(el("legend", "", "Your vote on this swap"));
-      [["yes", "Yes, make the swap"], ["no", "No, do not make the swap"]].forEach(function (o) {
-        var d = el("div", "ck"); var i = el("input"); i.type = "radio"; i.name = "svChoice"; i.id = "sv-" + o[0]; i.value = o[0];
-        var lb = el("label", "", o[1]); lb.setAttribute("for", i.id); d.appendChild(i); d.appendChild(lb); fs.appendChild(d);
-      });
-      box.appendChild(fs);
+      svRadios(box, "svChoice", { legend: "Your vote on this request", items: [["yes", "Yes"], ["no", "No"]] });
       box.appendChild(el("p", "muted small", "Your vote is final. The board sees only the count, not who voted how."));
       var go = el("button", "", "Cast my vote"); go.type = "button"; go.id = "svGo";
       go.addEventListener("click", async function () {
         var c = document.querySelector("input[name=svChoice]:checked");
         if (!c) { say($("voteMsg"), "Choose yes or no first.", true); return; }
-        go.disabled = true;
-        var x = await sb.rpc("sv_cast", { p_id: v.id, p_yes: c.value === "yes" });
-        go.disabled = false;
+        go.disabled = true; var x = await sb.rpc("sv_cast", { p_id: v.id, p_yes: c.value === "yes" }); go.disabled = false;
         if (x.error) { say($("voteMsg"), pjClean(x.error), true); return; }
         var st = x.data && x.data.status, msg = "Your vote is recorded.";
-        if (st === "applied") msg = "Your vote is recorded. The swap is made: the squad is updated.";
-        else if (st === "rejected") msg = "Your vote is recorded. The swap did not pass.";
-        var pr = await sb.rpc("public_board_page", { p_board: data.code }); if (!pr.error && pr.data && pr.data.open) { data = pr.data; render(); }
-        await svRender(sess, msg); $("h-vote").focus();
+        if (st === "applied") msg = "Your vote is recorded. The request passed and is done.";
+        else if (st === "rejected") msg = "Your vote is recorded. The request did not pass.";
+        await svAfter(sess, msg);
       });
       box.appendChild(go);
     } else {
-      box.appendChild(el("p", "", v.is_requester ? "You opened this request. You can take it back on the Management page." : "You cannot vote on this swap. Only the Voting Members of this board vote, and not the player who goes down."));
+      box.appendChild(el("p", "", v.is_target ? "This vote is about you, so you do not vote." : v.is_requester ? "You opened this request. You can take it back on the Management page." : "You cannot vote on this request. Only the Voting Members of this board vote, and not the player it is about."));
     }
   }
 

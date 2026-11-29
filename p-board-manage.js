@@ -190,7 +190,7 @@
     $("jrGender").value = ""; $("jrFinal").checked = false; $("jrStmt").checked = false;
     await jrLoad(); say(b, "Sent to the General Secretary, who decides within seven days.", false);
   });
-  $("removeBtn").addEventListener("click", function () { say($("closedMsg"), "Removal opens on 3 December 2026.", false); });
+  $("removeBtn").addEventListener("click", function () { say($("closedMsg"), "Removal by vote is open now. Use the form called Remove a player from the squad, below.", false); if ($("rmPlayer")) $("rmPlayer").focus(); });
   $("swapBtn").addEventListener("click", function () { say($("closedMsg"), "Swapping into the first twelve is open now. Use the form called Swap a player into the first twelve, below.", false); if ($("f12In")) $("f12In").focus(); });
   $("waSave").addEventListener("click", async function () {
     var b = $("waMsg"), on = $("waOn").checked, digits = $("waNum").value.replace(/\D/g, "");

@@ -98,7 +98,7 @@
       <h2 id="h-squad" tabindex="-1">Squad</h2>
       <div class="card mcard">
         <h3>Joining, removing and swapping players</h3>
-        <p class="muted small">Joining and removing open on 3 December 2026. Joining is also closed on the public page until then. Swapping a player into the first twelve and changing a place from thirteen to thirty are open now (see the order of the squad below).</p>
+        <p class="muted small">Joining opens on 3 December 2026, and it is also closed on the public page until then. Removing a player by vote, swapping a player into the first twelve, changing a place from thirteen to thirty and ending an office are open now (see the order of the squad below).</p>
         <button type="button" id="removeBtn" class="secondary">Remove a player</button>
         <button type="button" id="swapBtn" class="secondary">Swap players</button>
         <div id="closedMsg" class="msg" role="status" tabindex="-1" hidden></div>
@@ -128,7 +128,7 @@
       </div>
       <div class="card mcard" id="m-td">
         <h3>Order of the squad and players who leave</h3>
-        <p class="muted small">Only the Team Director and the Deputy Director. Changing a place and the swap vote are open now; the notice of a player who left and of a removed Media Manager open on 3 December 2026. Nothing is changed from the closing of the Voting List until the result of the election.</p>
+        <p class="muted small">Only the Team Director and the Deputy Director. Changing a place, the swap vote, the removal of a player and the vote to end an office are open now; the notice of a player who left and of a removed Media Manager open on 3 December 2026. Nothing is changed from the closing of the Voting List until the result of the election.</p>
         <h4>Change a place from thirteen to thirty (rule 2.26)</h4>
         <p class="muted small">One of you proposes, the other confirms. There is no limit on how often.</p>
         <div class="field"><label class="fl" for="ordPlayer">Player</label><select id="ordPlayer"></select></div>
@@ -141,6 +141,15 @@
         <div class="field"><label class="fl" for="f12Out">Player going down</label><select id="f12Out"></select></div>
         <div class="field"><label class="fl" for="f12Why">Reason (merit)</label><input type="text" id="f12Why" maxlength="300" autocomplete="off"></div>
         <button type="button" id="f12Send">Open the vote</button>
+        <h4>Remove a player from the squad (rule 2.29A)</h4>
+        <p class="muted small">The Voting Members vote on your board page for forty-eight hours. A player of the first twelve needs seven yes votes of the other eleven, and five no votes reject it. A player from thirteen to thirty needs seven yes votes of the twelve, and six no votes reject it. One of each in a month. The Team Director and the Deputy Director cannot be removed here; end the office first (below). Tell the Voting Members yourself: the website sends no mail.</p>
+        <div class="field"><label class="fl" for="rmPlayer">Player to remove</label><select id="rmPlayer"></select></div>
+        <div class="field"><label class="fl" for="rmWhy">Reason</label><input type="text" id="rmWhy" maxlength="300" autocomplete="off"></div>
+        <button type="button" id="rmSend">Open the removal vote</button>
+        <h4>End the office of the other leader (rule 2.38)</h4>
+        <p class="muted small" id="ldInfo">The Deputy Director may ask this against the Team Director, and the Team Director against the Deputy Director. The Voting Members, except the holder of the office, vote for forty-eight hours. Eight yes votes of the other eleven are needed, and four no votes reject it. It cannot be done in the first ninety days of the term, nor between the closing of the Voting List and the election result. If it passes, the holder becomes an ordinary player and the Voting Members at once vote for the new holder. If a vote fails, wait thirty days before asking again. Members who are not leaders write to the General Secretary together, three of them.</p>
+        <div class="field"><label class="fl" for="ldWhy">Reason</label><input type="text" id="ldWhy" maxlength="300" autocomplete="off"></div>
+        <button type="button" id="ldSend">Open the vote to end his office</button>
         <h4>A player has left (rule 8.9A)</h4>
         <p class="muted small">The player sent a written notice. The General Secretary removes him, moves the others up and keeps his badge name in the reserve.</p>
         <div class="field"><label class="fl" for="lvPlayer">Player</label><select id="lvPlayer"></select></div>
@@ -249,8 +258,8 @@
 <!--/SITEFOOT-->
 
 <script src="supabase-js-2.45.4.min.js"></script>
-<script src="p-board-td.js?v=ed9c5512"></script>
-<script src="p-board-manage.js?v=c42f7f2d"></script>
+<script src="p-board-td.js?v=e7a965c5"></script>
+<script src="p-board-manage.js?v=505d6983"></script>
 <script src="notice.js?v=3186a9d3"></script>
 </body>
 </html>
