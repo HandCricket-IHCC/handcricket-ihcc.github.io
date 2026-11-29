@@ -68,7 +68,7 @@
     var h = el("h2", "", (name === "result" ? "" : "Step " + (step + 1) + " of " + last + ": ") + TITLE[name]); h.id = "p10h"; h.tabIndex = -1; dlg.appendChild(h);
     var m = el("p", "p10msg msg err", ""); m.tabIndex = -1; m.hidden = true; m.setAttribute("role", "alert"); dlg.appendChild(m);
     var body = el("div"), get = null; dlg.appendChild(body);
-    if (name === "series") { var i1 = el("input"); i1.type = "text"; i1.maxLength = 100; i1.value = S.series; i1.autocomplete = "off"; body.appendChild(field("Series or tournament name, for example GFO Azadi Cup.. Season 2", i1)); get = function () { S.series = i1.value; return true; }; }
+    if (name === "series") { var i1 = el("input"); i1.type = "text"; i1.maxLength = 100; i1.value = S.series; i1.autocomplete = "off"; body.appendChild(field("Series or tournament name, for example T20 World Cup.. Season 1", i1)); get = function () { S.series = i1.value; return true; }; }
     if (name === "versus") {
       var s2 = el("select"); opt(s2, "", "Not written");
       BOARDS.forEach(function (b) { if (b[0] !== S.d.code) opt(s2, b[1], b[1]); }); s2.value = S.versus; body.appendChild(field("Playing against", s2)); get = function () { S.versus = s2.value; return true; };
