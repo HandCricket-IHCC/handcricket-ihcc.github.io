@@ -3,7 +3,7 @@
   var $ = function (id) { return document.getElementById(id); };
   function el(tag, text, cls) { var e = document.createElement(tag); if (text != null) e.textContent = text; if (cls) e.className = cls; return e; }
   function say(t, err) { var s = $("status"); s.textContent = t || ""; s.hidden = !t; s.className = "msg" + (err ? " err" : ""); if (t) s.focus(); }
-  function cleanErr(m) { var t = String(m || ""); if (/^E\|/.test(t)) t = t.split("|").slice(2).join("|"); return t; }
+  function cleanErr(m) { return window.IHCCErr.text(m); }
   function when(d) { var x = new Date(d); return isNaN(x) ? "" : x.toLocaleString("en-GB", { dateStyle: "medium", timeStyle: "short" }); }
   var busy = false, picked = null, boardsFilled = false;
 

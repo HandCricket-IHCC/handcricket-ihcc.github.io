@@ -59,6 +59,14 @@ sm = open('sitemap.xml', encoding='utf-8').read()
 for u in re.findall(r'<loc>https://handcricket-ihcc\.github\.io/([^<]*)</loc>', sm):
     if u.endswith('.html'): err('sitemap.xml', 'address ends in .html: ' + u)
     if u and not os.path.exists(u + '.html'): err('sitemap.xml', 'page not found: ' + u)
+# the shared error file must come before any script that uses it
+_uses = [f for f in glob.glob('*.js') if 'window.IHCCErr' in open(f, encoding='utf-8').read() and f != 'ihcc-errors.js']
+for _f in sorted(glob.glob('*.html')):
+    _s = open(_f, encoding='utf-8').read()
+    _i = _s.find('ihcc-errors.js')
+    for _u in _uses:
+        _j = _s.find('src="%s?' % _u)
+        if _j >= 0 and (_i < 0 or _i > _j): err(_f, '%s needs ihcc-errors.js loaded before it' % _u)
 # search engine tags on indexable pages
 _titles = {}
 for _f in sorted(glob.glob('*.html')):

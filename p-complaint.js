@@ -11,7 +11,7 @@
     var h = id === "panel" ? "formH" : (focusLogin ? "loginH" : null);
     if (h) { $(h).setAttribute("tabindex", "-1"); $(h).focus(); }
   }
-  function cleanErr(m) { var t = String(m || ""); if (/^E\|/.test(t)) t = t.split("|").slice(2).join("|"); return t; }
+  function cleanErr(m) { return window.IHCCErr.text(m); }
   function when(d) { var x = new Date(d); return isNaN(x) ? "" : x.toLocaleString("en-GB", { dateStyle: "medium", timeStyle: "short" }); }
   async function loadMine() {
     var r = await sb.rpc("cmp_my_list"); var ul = $("mine"); ul.textContent = "";

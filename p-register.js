@@ -36,11 +36,7 @@
     if (text != null) e.textContent = text;
     return e;
   }
-  function errText(e) {
-    var m = String((e && e.message) || e || "");
-    if (m.indexOf("E|") === 0) return m.split("|").slice(2).join("|");
-    return m || "Something went wrong. Please try again.";
-  }
+  function errText(e) { return window.IHCCErr.text(e); }
   async function rpc(name, args) {
     var r = await sb.rpc(name, args || {});
     if (r.error) throw new Error(r.error.message || "Request failed");

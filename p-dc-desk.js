@@ -12,7 +12,7 @@
     if (hid) { $(hid).setAttribute("tabindex", "-1"); $(hid).focus(); }
   }
   function el(tag, text, cls) { var e = document.createElement(tag); if (text != null) e.textContent = text; if (cls) e.className = cls; return e; }
-  function cleanErr(m) { var t = String(m || ""); var i = t.indexOf("|"); if (i >= 0) { t = t.split("|").slice(2).join("|") || t; } return t.replace(/^E\|/, ""); }
+  function cleanErr(m) { return window.IHCCErr.text(m); }
   function when(d) { var x = new Date(d); return isNaN(x) ? "" : x.toLocaleString("en-GB", { dateStyle: "medium", timeStyle: "short" }); }
 
   function renderCmp(items) {

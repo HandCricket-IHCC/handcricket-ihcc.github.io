@@ -8,8 +8,7 @@
   var $ = function (id) { return document.getElementById(id); };
   function el(tag, cls, text) { var e = document.createElement(tag); if (cls) e.className = cls; if (text != null) e.textContent = text; return e; }
   function say(box, text, isErr) { box.hidden = false; box.className = "msg" + (isErr ? " err" : ""); box.textContent = text; box.focus(); }
-  function errText(e) { var m = (e && (e.message || e.error_description)) || "Something went wrong."; return String(m).replace(/^.*?:\s*/, function (x) { return x.length < 30 ? "" : x; }); }
-
+  function errText(e) { return window.IHCCErr.text(e); }
   var params = new URLSearchParams(location.search);
   var stored = ""; try { stored = sessionStorage.getItem("ihcc_board") || ""; } catch (e) {}
   var code = (params.get("board") || stored || "").trim();

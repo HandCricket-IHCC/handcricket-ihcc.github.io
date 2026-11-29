@@ -39,10 +39,7 @@
     document.getElementById('h1').textContent = t ? 'IHCC Election, TEST' : 'IHCC Election';
     document.title = t ? 'TEST - Election - IHCC' : 'Election - IHCC';
   }
-  function errText(e) {
-    var m = (e && (e.message || e.error_description)) || 'Something went wrong.';
-    return m.replace(/^ERROR:\s*/, '');
-  }
+  function errText(e) { return window.IHCCErr.text(e); }
   function card(cls) { return el('section', { class: 'card' + (cls ? ' ' + cls : '') }); }
 
   function renderSignedOut() {

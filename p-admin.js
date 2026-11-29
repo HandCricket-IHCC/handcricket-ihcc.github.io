@@ -59,7 +59,7 @@
     if (!s.data.session) { show("loginView"); $("who").textContent = ""; return; }
     try {
       me = await rpc("admin_me");
-    } catch (e) { sayLive("Could not check your access: " + e.message, true); show("loginView"); return; }
+    } catch (e) { sayLive("Could not check your access: " + errMsg(e), true); show("loginView"); return; }
     var email = s.data.session.user.email || "";
     if (!me || !me.is_admin) {
       $("deniedText").textContent = "The account " + email + " is not an IHCC administrator. Sign out and sign in with the correct Google account, or ask the IHCC Owner to add you.";
@@ -132,7 +132,7 @@
       if (me.role === "owner" || me.role === "auditor") jobs.push(loadAudit());
       await Promise.all(jobs);
       sayLive("");
-    } catch (e) { say("Error: " + e.message, true); }
+    } catch (e) { say("Error: " + errMsg(e), true); }
   }
 
   async function loadSummary() {
@@ -208,7 +208,7 @@
         save.addEventListener("click", async function () {
           save.disabled = true;
           try { await rpc("admin_set_status", { p_id: e.id, p_status: sel.value, p_note: note.value }); say("Saved: " + e.display_name + " is now " + sel.value + "."); await Promise.all([loadEntries(), loadSummary(), loadStats()]); }
-          catch (er) { say("Could not save: " + er.message, true); }
+          catch (er) { say("Could not save: " + errMsg(er), true); }
           save.disabled = false;
         });
         tools.appendChild(l1); tools.appendChild(l2); tools.appendChild(save);
@@ -225,7 +225,7 @@
               var j = await res.json();
               say(j.ok ? "Confirmation email sent again to " + e.display_name + "." : "The email could not be sent.", !j.ok);
               await Promise.all([loadEntries(), loadStats()]);
-            } catch (er) { say("Could not send: " + er.message, true); }
+            } catch (er) { say("Could not send: " + errMsg(er), true); }
             rs.disabled = false;
           });
           tools.appendChild(rs);
@@ -237,7 +237,7 @@
             if (!armed) { armed = true; del.textContent = "Press again to confirm deleting " + e.display_name; return; }
             del.disabled = true;
             try { await rpc("admin_delete_entry", { p_id: e.id }); say("Deleted the entry of " + e.display_name + "."); await Promise.all([loadEntries(), loadSummary(), loadAudit(), loadStats()]); }
-            catch (er) { say("Could not delete: " + er.message, true); del.disabled = false; }
+            catch (er) { say("Could not delete: " + errMsg(er), true); del.disabled = false; }
           });
           tools.appendChild(del);
         }
@@ -279,7 +279,7 @@
     try {
       await rpc("admin_upsert_admin", { p_email: $("aEmail").value, p_role: $("aRole").value, p_board: $("aBoard").value || null, p_name: $("aName").value || null, p_active: $("aActive").value === "true" });
       say("Administrator saved: " + $("aEmail").value + "."); $("admForm").reset(); await Promise.all([loadAdmins(), loadAudit()]);
-    } catch (e) { say("Could not save the administrator: " + e.message, true); }
+    } catch (e) { say("Could not save the administrator: " + errMsg(e), true); }
   });
 
   function csvCell(v) { v = v == null ? "" : String(v); return /[",\n]/.test(v) ? '"' + v.replace(/"/g, '""') + '"' : v; }
@@ -305,7 +305,7 @@
     if (!j.ok && j.error) throw new Error(j.error);
     return j;
   }
-  function errMsg(e) { var m = String(e && e.message || e); return m.indexOf("E|") === 0 ? m.split("|").slice(2).join("|") : m; }
+  function errMsg(e) { return window.IHCCErr.text(e); }
   function btn(label, fn, cls, aria) { var b = document.createElement("button"); b.type = "button"; b.textContent = label; if (cls) b.className = cls; if (aria) b.setAttribute("aria-label", aria); b.addEventListener("click", fn); return b; }
 
   function downloadCsv(rows, cols, name) {

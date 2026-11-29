@@ -17,7 +17,7 @@
   function el(tag, cls, text) { var e = document.createElement(tag); if (cls) e.className = cls; if (text != null) e.textContent = text; return e; }
   var uid = 0; function nid(p) { uid += 1; return p + uid; }
   function say(text, err) { var b = $("spMsg"); b.hidden = !text; b.className = "msg" + (err ? " err" : ""); b.textContent = text || ""; if (text) b.focus(); }
-  function clean(e) { var t = String((e && (e.message || e.error_description)) || "Something went wrong."); return t.replace(/^E\|[a-z]+\|/, ""); }
+  function clean(e) { return window.IHCCErr.text(e); }
   function when(t) { return new Date(t).toLocaleString("en-GB", { day: "numeric", month: "long", year: "numeric", hour: "2-digit", minute: "2-digit", timeZone: "Asia/Karachi" }) + " PKT"; }
   function fmtDate(v) { var m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(v || ""); return m ? (parseInt(m[3], 10) + " " + MONTHS[parseInt(m[2], 10) - 1] + " " + m[1]) : ""; }
   function fmtTime(v) { var m = /^(\d{2}):(\d{2})/.exec(v || ""); if (!m) return ""; var h = parseInt(m[1], 10), ap = h >= 12 ? "PM" : "AM"; h = h % 12; if (h === 0) h = 12; return h + ":" + m[2] + " " + ap; }

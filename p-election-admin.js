@@ -19,7 +19,7 @@
     return n;
   }
   function msg(t, err, focus) { msgEl.textContent = t || ''; msgEl.className = err ? 'err' : ''; if (focus) msgEl.focus(); }
-  function errText(e) { return ((e && (e.message || e.error_description)) || 'Something went wrong.').replace(/^ERROR:\s*/, ''); }
+  function errText(e) { return window.IHCCErr.text(e); }
   async function rpc(name, args) {
     var r = await sb.rpc(name, args || {});
     if (r.error) { msg(errText(r.error), true, true); return null; }
