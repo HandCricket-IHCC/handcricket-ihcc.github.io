@@ -12,6 +12,7 @@
     if (hid) { $(hid).setAttribute("tabindex", "-1"); $(hid).focus(); }
   }
   function el(tag, text, cls) { var e = document.createElement(tag); if (text != null) e.textContent = text; if (cls) e.className = cls; return e; }
+  function ask(q, yes, no) { return window.IHCCDialog ? window.IHCCDialog.ask(q, yes, no) : Promise.resolve(window.confirm(q)); }
   function cleanErr(m) { return window.IHCCErr.text(m); }
   function when(d) { var x = new Date(d); return isNaN(x) ? "" : x.toLocaleString("en-GB", { dateStyle: "medium", timeStyle: "short" }); }
 
@@ -44,8 +45,10 @@
       var ta = document.createElement("textarea"); ta.id = "r" + n; ta.rows = 3; ta.maxLength = 500; card.appendChild(ta);
       var ap = el("button", "Approve " + it.display_name); ap.type = "button";
       var rj = el("button", "Reject " + it.display_name, "danger"); rj.type = "button";
-      function decide(approve) {
-        if (busy) return; busy = true; ap.disabled = rj.disabled = true;
+      async function decide(approve) {
+        if (busy) return;
+        if (!(await ask((approve ? "Approve " : "Reject ") + it.display_name + " (" + (it.board || "board") + ")? " + (approve ? "The player is added to the squad." : "The request ends here and the reason is saved in the log."), approve ? "Yes, approve" : "Yes, reject", "No, go back"))) return;
+        busy = true; ap.disabled = rj.disabled = true;
         sb.rpc("gs_join_decide", { p_id: it.id, p_approve: approve, p_reason: ta.value, p_cricketer: c1.checked, p_verified: c2.checked, p_cooling: c3.checked, p_sanction: c4.checked })
           .then(function (r) {
             busy = false;
@@ -80,8 +83,10 @@
       var p = el("p");
       function btn(label, step, cls) {
         var b = el("button", label, cls); b.type = "button"; b.setAttribute("aria-label", label + ", " + c.receipt);
-        b.addEventListener("click", function () {
-          if (busy) return; busy = true;
+        b.addEventListener("click", async function () {
+          if (busy) return;
+          if (!(await ask(label + " for complaint " + c.receipt + "? This is written in the log.", "Yes, " + label.toLowerCase(), "No, go back"))) return;
+          busy = true;
           sb.rpc("gs_cmp_step", { p_id: c.id, p_step: step, p_note: ta.value, p_investigator: step === "assign_investigator" ? ta.value : null }).then(function (r) {
             busy = false;
             if (r.error) { say(cleanErr(r.error.message), true); return; }

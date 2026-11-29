@@ -12,6 +12,7 @@
     if (hid) { $(hid).setAttribute("tabindex", "-1"); $(hid).focus(); }
   }
   function el(tag, text, cls) { var e = document.createElement(tag); if (text != null) e.textContent = text; if (cls) e.className = cls; return e; }
+  function ask(q, yes, no) { return window.IHCCDialog ? window.IHCCDialog.ask(q, yes, no) : Promise.resolve(window.confirm(q)); }
   function cleanErr(m) { return window.IHCCErr.text(m); }
   function when(d) { var x = new Date(d); return isNaN(x) ? "" : x.toLocaleString("en-GB", { dateStyle: "medium", timeStyle: "short" }); }
 
@@ -29,8 +30,10 @@
       var p = el("p");
       function btn(label, step, cls) {
         var b = el("button", label, cls); b.type = "button"; b.setAttribute("aria-label", label + ", " + s.office);
-        b.addEventListener("click", function () {
-          if (busy) return; busy = true;
+        b.addEventListener("click", async function () {
+          if (busy) return;
+          if (!(await ask(label + " for " + s.office + "? This is written in the log.", "Yes, " + label.toLowerCase(), "No, go back"))) return;
+          busy = true;
           sb.rpc("ch_silent_step", { p_id: s.id, p_step: step, p_note: inp.value }).then(function (r) {
             busy = false; if (r.error) { say(cleanErr(r.error.message), true); return; } say("Saved: " + label + ", " + s.office + "."); load(true);
           });

@@ -3,6 +3,7 @@
   var $ = function (id) { return document.getElementById(id); };
   function el(tag, text, cls) { var e = document.createElement(tag); if (text != null) e.textContent = text; if (cls) e.className = cls; return e; }
   function say(t, err) { var s = $("status"); s.textContent = t || ""; s.hidden = !t; s.className = "msg" + (err ? " err" : ""); if (t) s.focus(); }
+  function ask(q, yes, no) { return window.IHCCDialog ? window.IHCCDialog.ask(q, yes, no) : Promise.resolve(window.confirm(q)); }
   function cleanErr(m) { return window.IHCCErr.text(m); }
   function when(d) { var x = new Date(d); return isNaN(x) ? "" : x.toLocaleString("en-GB", { dateStyle: "medium", timeStyle: "short" }); }
   var busy = false, picked = null, boardsFilled = false;
@@ -38,6 +39,7 @@
       function btn(label, kind) {
         var x = el("button", label, "alt"); x.type = "button"; x.setAttribute("aria-label", label + ", " + b.board);
         x.addEventListener("click", async function () {
+          if (!(await ask(label + " to " + b.board + "? The board is told it must act before the notice ends.", "Yes, give the notice", "No, go back"))) return;
           var z = await sb().rpc("gs_notice_issue", { p_board: b.board, p_kind: kind, p_note: null });
           if (z.error) { say(cleanErr(z.error.message), true); return; } say("Notice given to " + b.board + ". It ends " + when(z.data.deadline_at) + ". Now tell the board in writing."); loadShort();
         });
@@ -75,7 +77,9 @@
     });
   });
   $("chgGo").addEventListener("click", async function () {
-    if (!picked || busy) return; busy = true;
+    if (!picked || busy) return;
+    if (!(await ask("Apply this change to " + picked.display_name + "? It is written in the log.", "Yes, apply the change", "No, go back"))) return;
+    busy = true;
     var r = await sb().rpc("gs_change_apply", { p_player: picked.id, p_kind: $("chgKind").value, p_new: $("chgNew").value, p_note: $("chgNote").value, p_identity: $("chgId").checked, p_not_frozen: $("chgFrozen").checked });
     busy = false;
     if (r.error) { say(cleanErr(r.error.message), true); return; }
@@ -103,7 +107,9 @@
       var yes = el("button", q.kind === "media_removed" ? "Noted" : "Approve", "alt"); yes.type = "button"; yes.setAttribute("aria-label", "Approve: " + KIND[q.kind] + ", " + q.board);
       var no = el("button", "Reject", "alt"); no.type = "button"; no.setAttribute("aria-label", "Reject: " + KIND[q.kind] + ", " + q.board);
       async function go(ok) {
-        if (busy) return; busy = true;
+        if (busy) return;
+        if (!(await ask((ok ? (q.kind === "media_removed" ? "Note " : "Approve ") : "Reject ") + KIND[q.kind] + " for " + q.board + "?", ok ? "Yes, " + (q.kind === "media_removed" ? "note it" : "approve") : "Yes, reject", "No, go back"))) return;
+        busy = true;
         var x = await sb().rpc("gs_board_request_decide", { p_id: q.id, p_approve: ok, p_note: inp.value });
         busy = false;
         if (x.error) { say(cleanErr(x.error.message), true); return; }
@@ -134,7 +140,9 @@
   }
 
   $("chGo").addEventListener("click", async function () {
-    if (busy) return; busy = true;
+    if (busy) return;
+    if (!(await ask("Clear the " + $("chKind").value + " link of this board? The board must add it again.", "Yes, clear the link", "No, go back"))) return;
+    busy = true;
     var r = await sb().rpc("gs_board_channel_clear", { p_board: $("chBoard").value, p_kind: $("chKind").value, p_reason: $("chWhy").value });
     busy = false;
     if (r.error) { say(cleanErr(r.error.message), true); return; }
@@ -153,7 +161,9 @@
     $("ldPick").hidden = false; $("ldP1").focus();
   });
   $("ldOpen").addEventListener("click", async function () {
-    if (busy) return; busy = true;
+    if (busy) return;
+    if (!(await ask("Open the removal of this leader? The Voting Members of the board then vote on it.", "Yes, open the removal", "No, go back"))) return;
+    busy = true;
     var r = await sb().rpc("gs_leader_remove_open", { p_board: $("ldBoard").value, p_target: $("ldTarget").value, p_p1: $("ldP1").value || null, p_p2: $("ldP2").value || null, p_p3: $("ldP3").value || null, p_reason: $("ldWhy").value });
     busy = false;
     if (r.error) { say(cleanErr(r.error.message), true); return; }

@@ -12,6 +12,7 @@
     if (hid) { $(hid).setAttribute("tabindex", "-1"); $(hid).focus(); }
   }
   function el(tag, text, cls) { var e = document.createElement(tag); if (text != null) e.textContent = text; if (cls) e.className = cls; return e; }
+  function ask(q, yes, no) { return window.IHCCDialog ? window.IHCCDialog.ask(q, yes, no) : Promise.resolve(window.confirm(q)); }
   function cleanErr(m) { return window.IHCCErr.text(m); }
   function when(d) { var x = new Date(d); return isNaN(x) ? "" : x.toLocaleString("en-GB", { dateStyle: "medium", timeStyle: "short" }); }
 
@@ -34,8 +35,10 @@
       var p = el("p");
       function btn(label, step, cls) {
         var b = el("button", label, cls); b.type = "button"; b.setAttribute("aria-label", label + ", " + c.receipt);
-        b.addEventListener("click", function () {
-          if (busy) return; busy = true;
+        b.addEventListener("click", async function () {
+          if (busy) return;
+          if (!(await ask(label + " for complaint " + c.receipt + "? This is written in the log.", "Yes, " + label.toLowerCase(), "No, go back"))) return;
+          busy = true;
           sb.rpc("dc_cmp_step", { p_id: c.id, p_step: step, p_note: ta.value, p_investigator: step === "assign_investigator" ? ta.value : null }).then(function (r) {
             busy = false;
             if (r.error) { say(cleanErr(r.error.message), true); return; }
@@ -70,8 +73,10 @@
       var p = el("p");
       function btn(label, step, cls) {
         var b = el("button", label, cls); b.type = "button"; b.setAttribute("aria-label", label + ", " + s.office);
-        b.addEventListener("click", function () {
-          if (busy) return; busy = true;
+        b.addEventListener("click", async function () {
+          if (busy) return;
+          if (!(await ask(label + " for " + s.office + "? This is written in the log.", "Yes, " + label.toLowerCase(), "No, go back"))) return;
+          busy = true;
           sb.rpc("dc_silent_step", { p_id: s.id, p_step: step, p_note: inp.value }).then(function (r) {
             busy = false; if (r.error) { say(cleanErr(r.error.message), true); return; } say("Saved: " + label + "."); load(true);
           });
@@ -84,8 +89,10 @@
       box.appendChild(card);
     });
   }
-  $("silOpen").addEventListener("click", function () {
-    if (busy) return; busy = true;
+  $("silOpen").addEventListener("click", async function () {
+    if (busy) return;
+    if (!(await ask("Record the silent-period notice? It starts the seven days the member has to answer.", "Yes, record the notice", "No, go back"))) return;
+    busy = true;
     sb.rpc("dc_silent_open", { p_note: $("silNote").value, p_fourteen: $("silTick").checked }).then(function (r) {
       busy = false; if (r.error) { say(cleanErr(r.error.message), true); return; }
       $("silNote").value = ""; $("silTick").checked = false; say("The notice is recorded. Send it to him by email and WhatsApp. He has seven days to answer."); load(true);
@@ -97,8 +104,10 @@
     rows.forEach(function (l) { ul.appendChild(el("li", l.from + " to " + l.to + (l.note ? ". " + l.note : "") + (l.cancelled ? ". Cancelled." : "."))); });
     box.appendChild(ul); if (!rows.length) box.appendChild(el("p", "No leave has been approved."));
   }
-  $("clGrant").addEventListener("click", function () {
-    if (busy) return; busy = true;
+  $("clGrant").addEventListener("click", async function () {
+    if (busy) return;
+    if (!(await ask("Approve the leave of the Chairman for the dates written?", "Yes, approve the leave", "No, go back"))) return;
+    busy = true;
     sb.rpc("dc_leave_chairman", { p_from: $("clFrom").value || null, p_to: $("clTo").value || null, p_note: $("clNote").value }).then(function (r) {
       busy = false; if (r.error) { say(cleanErr(r.error.message), true); return; }
       ["clFrom", "clTo", "clNote"].forEach(function (i) { $(i).value = ""; }); say("The leave of the Chairman is approved."); load(true);
