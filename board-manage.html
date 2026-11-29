@@ -202,9 +202,9 @@
         <div id="aboutMsg" class="msg" role="status" tabindex="-1" hidden></div>
       </div>
       <div class="card mcard" id="m-chan" hidden>
-        <h3>Our board's WhatsApp and YouTube channels</h3>
-        <p class="muted small">Only the Team Director or the Deputy Director. The links go live at once on your board page, and nobody has to approve them. Only WhatsApp and YouTube links are accepted, written in full and starting with https://, with nothing added after them. The General Secretary can remove a link at any time. Leave a box empty to remove that link. Every change is written in the Activity list.</p>
-        <div class="field"><label class="fl" for="chWa">WhatsApp channel or group link (https://whatsapp.com/channel/... or https://chat.whatsapp.com/...)</label><input type="url" id="chWa" maxlength="200" autocomplete="off" inputmode="url"></div>
+        <h3>Our board's WhatsApp channel and YouTube channel</h3>
+        <p class="muted small">Only the Team Director or the Deputy Director. The links go live at once on your board page, and nobody has to approve them. Only a WhatsApp channel link and a YouTube channel link are accepted, written in full and starting with https://, with nothing added after them. The General Secretary can remove a link at any time. Leave a box empty to remove that link. Every change is written in the Activity list.</p>
+        <div class="field"><label class="fl" for="chWa">WhatsApp channel link (https://whatsapp.com/channel/...). Groups and communities are not accepted</label><input type="url" id="chWa" maxlength="200" autocomplete="off" inputmode="url"></div>
         <div class="field"><label class="fl" for="chYt">YouTube channel link (https://www.youtube.com/@name)</label><input type="url" id="chYt" maxlength="200" autocomplete="off" inputmode="url"></div>
         <button type="button" id="chSave">Save the channel links</button>
         <div id="chMsg" class="msg" role="status" tabindex="-1" hidden></div>
@@ -255,8 +255,11 @@
     <div>
       <p class="fh">Contact</p>
       <p>Write to us: <a href="mailto:handcricket.ihcc@gmail.com">handcricket.ihcc@gmail.com</a></p>
-      <p><a class="wa" href="https://whatsapp.com/channel/0029Vb9By49EVccTOBSzb60T">Follow the WhatsApp channel</a></p>
-      <p><a class="wa alt" href="https://www.youtube.com/@IHCCHandCricket">Watch on YouTube</a></p>
+    </div>
+    <div>
+      <p class="fh">IHCC official channels</p>
+      <p><a class="wa" href="https://whatsapp.com/channel/0029Vb9By49EVccTOBSzb60T">Join the IHCC WhatsApp channel</a></p>
+      <p><a class="wa alt" href="https://www.youtube.com/@IHCCHandCricket">Watch the IHCC YouTube channel</a></p>
     </div>
   </div>
   <div class="legal">
@@ -267,7 +270,7 @@
 
 <script src="supabase-js-2.45.4.min.js"></script>
 <script src="p-board-td.js?v=e7a965c5"></script>
-<script src="p-board-manage.js?v=1e13cb83"></script>
+<script src="p-board-manage.js?v=0b31cbf1"></script>
 <script src="notice.js?v=3186a9d3"></script>
 </body>
 </html>

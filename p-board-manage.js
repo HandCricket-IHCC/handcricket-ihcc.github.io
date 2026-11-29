@@ -2,7 +2,7 @@
   "use strict";
   var URL_ = "https://krkrpcnovdobnscknfnw.supabase.co";
   var KEY = "sb_publishable_ZUJcEJgLgksBWY5Y3NUdKQ_xNIvs6t4";
-  var CH_WA = /^https:\/\/(www\.)?whatsapp\.com\/channel\/[A-Za-z0-9_-]{10,80}\/?$|^https:\/\/chat\.whatsapp\.com\/[A-Za-z0-9_-]{10,80}\/?$/;
+  var CH_WA = /^https:\/\/(www\.)?whatsapp\.com\/channel\/[A-Za-z0-9_-]{10,80}\/?$/;
   var CH_YT = /^https:\/\/(www\.|m\.)?youtube\.com\/(@[A-Za-z0-9._-]{3,60}|channel\/UC[A-Za-z0-9_-]{22}|c\/[A-Za-z0-9._-]{2,60})\/?$/;
   var ROLE_NAME = { director: "Team Director", deputy: "Deputy Director", media: "Media Manager" };
   var $ = function (id) { return document.getElementById(id); };
@@ -248,7 +248,7 @@
   }
   $("chSave").addEventListener("click", async function () {
     var b = $("chMsg"), w = $("chWa").value.trim(), y = $("chYt").value.trim();
-    if (w && !CH_WA.test(w)) { say(b, "The WhatsApp link must be a WhatsApp channel or group link, starting with https://, with nothing added after it.", true); return; }
+    if (w && !CH_WA.test(w)) { say(b, "The WhatsApp link must be a WhatsApp channel link (https://whatsapp.com/channel/...), starting with https://, with nothing added after it.", true); return; }
     if (y && !CH_YT.test(y)) { say(b, "The YouTube link must be a YouTube channel link like https://www.youtube.com/@name, with nothing added after it.", true); return; }
     var r = await sb.rpc("board_set_channels", { p_board: data.code, p_wa: w || null, p_yt: y || null });
     if (r.error) { say(b, errText(r.error), true); return; }
