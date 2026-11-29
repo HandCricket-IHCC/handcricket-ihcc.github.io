@@ -80,10 +80,10 @@
       var label = p.position + ", Display name, " + p.display_name + ". Real name, " + p.real_name;
       ["t20", "odi", "test"].forEach(function (f) {
         var cp = p.caps && p.caps[f], fn = f === "t20" ? "T20" : f === "odi" ? "ODI" : "Test";
-        if (cp === "captain") { li.appendChild(document.createTextNode(" ")); li.appendChild(el("span", "tag", fn + " Captain")); label += ". " + fn + " Captain"; }
-        if (cp === "vice") { li.appendChild(document.createTextNode(" ")); li.appendChild(el("span", "tag", fn + " Vice Captain")); label += ". " + fn + " Vice Captain"; }
+        if (cp === "captain") { li.appendChild(document.createTextNode(".. ")); li.appendChild(el("span", "tag", fn + " Captain")); label += ".. " + fn + " Captain"; }
+        if (cp === "vice") { li.appendChild(document.createTextNode(".. ")); li.appendChild(el("span", "tag", fn + " Vice Captain")); label += ".. " + fn + " Vice Captain"; }
       });
-      if (p.role) { li.appendChild(document.createTextNode(" ")); li.appendChild(el("span", "tag", ROLE_NAME[p.role])); label += ". " + ROLE_NAME[p.role]; }
+      if (p.role) { li.appendChild(document.createTextNode(".. ")); li.appendChild(el("span", "tag", ROLE_NAME[p.role])); label += ".. " + ROLE_NAME[p.role]; }
       li.setAttribute("aria-label", label); ol.appendChild(li);
     });
     showOnly("app"); showTab(tab, false); jrLoad(); pjQLoad(); if (window.__tdLoad) window.__tdLoad(sb, data.code, me);

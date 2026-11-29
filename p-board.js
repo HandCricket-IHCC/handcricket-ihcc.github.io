@@ -36,9 +36,9 @@
       var li = el("li"); li.appendChild(el("span", "n", String(x.n))).setAttribute("aria-hidden", "true"); li.appendChild(document.createTextNode(" "));
       var names = el("span", "names"); names.appendChild(el("span", "dn", p.display_name)); names.appendChild(document.createTextNode(".. ")); names.appendChild(el("br")); names.appendChild(el("span", "rn", "Real name: " + p.real_name)); li.appendChild(names);
       var label = x.n + ", Display name, " + p.display_name + ". Real name, " + p.real_name;
-      if (cp === "captain") { li.appendChild(document.createTextNode(" ")); li.appendChild(el("span", "tag", fn + " Captain")); label += ". " + fn + " Captain"; }
-      if (cp === "vice") { li.appendChild(document.createTextNode(" ")); li.appendChild(el("span", "tag", fn + " Vice Captain")); label += ". " + fn + " Vice Captain"; }
-      if (p.role) { li.appendChild(document.createTextNode(" ")); li.appendChild(el("span", "tag", ROLE_NAME[p.role])); label += ". " + ROLE_NAME[p.role]; }
+      if (cp === "captain") { li.appendChild(document.createTextNode(".. ")); li.appendChild(el("span", "tag", "Captain")); label += ".. Captain"; }
+      if (cp === "vice") { li.appendChild(document.createTextNode(".. ")); li.appendChild(el("span", "tag", "Vice Captain")); label += ".. Vice Captain"; }
+      if (p.role) { li.appendChild(document.createTextNode(".. ")); li.appendChild(el("span", "tag", ROLE_NAME[p.role])); label += ".. " + ROLE_NAME[p.role]; }
       li.setAttribute("aria-label", label); (p.position <= 12 ? ol : ol2).appendChild(li);
     });
     $("squadBox").hidden = !ol2.firstChild;
@@ -95,14 +95,14 @@
 
   function listText() {
     var fn = FMT_NAME[FMT], lines = [data.board, "IHCC board page", fn + " squad", ""];
-    fmtOrder().forEach(function (x) { var p = x.p, cp = p.caps && p.caps[FMT]; if (x.n === 1) lines.push("Voting Members"); if (x.n === 13) { lines.push(""); lines.push("Squad Players"); } lines.push("•" + x.n + ", Display name, " + p.display_name + ".. Real name, " + p.real_name + (cp === "captain" ? ".. " + fn + " Captain" : "") + (cp === "vice" ? ".. " + fn + " Vice Captain" : "") + (p.role ? ".. " + ROLE_NAME[p.role] : "")); });
+    fmtOrder().forEach(function (x) { var p = x.p, cp = p.caps && p.caps[FMT]; if (x.n === 1) lines.push("Voting Members"); if (x.n === 13) { lines.push(""); lines.push("Squad Players"); } lines.push("•" + x.n + ", Display name, " + p.display_name + ".. Real name, " + p.real_name + (cp === "captain" ? ".. Captain" : "") + (cp === "vice" ? ".. Vice Captain" : "") + (p.role ? ".. " + ROLE_NAME[p.role] : "")); });
     return lines.join("\n");
   }
   (function () {
     var tabs = Array.prototype.slice.call(document.querySelectorAll("#fmtTabs button"));
     function pick(b, focus) {
       FMT = b.getAttribute("data-fmt");
-      tabs.forEach(function (t) { var on = t === b; t.setAttribute("aria-selected", on ? "true" : "false"); t.tabIndex = on ? 0 : -1; });
+      tabs.forEach(function (t) { var on = t === b, nm = t.getAttribute("data-name"); t.setAttribute("aria-selected", on ? "true" : "false"); t.tabIndex = on ? 0 : -1; t.setAttribute("aria-label", nm + (on ? ", selected" : ", not selected")); if (on) t.setAttribute("aria-current", "true"); else t.removeAttribute("aria-current"); });
       $("fmtPanel").setAttribute("aria-labelledby", b.id);
       if (data) renderSquad(); if (focus) b.focus();
     }

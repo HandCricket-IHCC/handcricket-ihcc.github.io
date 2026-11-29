@@ -117,12 +117,12 @@
         <div id="joinMsg" class="msg" role="status" tabindex="-1" hidden></div>
       </div>
       <div class="fmt-tabs" role="tablist" aria-label="Squad by format" id="fmtTabs">
-        <button type="button" role="tab" id="fmt-t20" data-fmt="t20" aria-selected="true" aria-controls="fmtPanel">T20</button>
-        <button type="button" role="tab" id="fmt-odi" data-fmt="odi" aria-selected="false" aria-controls="fmtPanel" tabindex="-1">ODI</button>
-        <button type="button" role="tab" id="fmt-test" data-fmt="test" aria-selected="false" aria-controls="fmtPanel" tabindex="-1">Test</button>
+        <button type="button" role="tab" id="fmt-t20" data-fmt="t20" data-name="T20" aria-label="T20, selected" aria-current="true" aria-selected="true" aria-controls="fmtPanel">T20</button>
+        <button type="button" role="tab" id="fmt-odi" data-fmt="odi" data-name="ODI" aria-label="ODI, not selected" aria-selected="false" aria-controls="fmtPanel" tabindex="-1">ODI</button>
+        <button type="button" role="tab" id="fmt-test" data-fmt="test" data-name="Test" aria-label="Test, not selected" aria-selected="false" aria-controls="fmtPanel" tabindex="-1">Test</button>
       </div>
       <div id="fmtPanel" role="tabpanel" aria-labelledby="fmt-t20">
-      <p class="muted small" id="fmtNote">T20 squad. The T20 Captain and Vice Captain are listed first.</p>
+      <p class="muted small" id="fmtNote" role="status" aria-live="polite">T20 squad. The T20 Captain and Vice Captain are listed first.</p>
       <h3 id="h-voting">Voting Members</h3>
       <p class="muted small">The first 12 players of the squad. They vote in IHCC elections and can be Captain or Vice Captain.</p>
       <ol class="team" id="teamList"></ol>
@@ -169,7 +169,7 @@
 <!--/SITEFOOT-->
 
 <script src="supabase-js-2.45.4.min.js"></script>
-<script src="p-board.js?v=c56109b8"></script>
+<script src="p-board.js?v=357f7523"></script>
 <script src="notice.js?v=3186a9d3"></script>
 </body>
 </html>
