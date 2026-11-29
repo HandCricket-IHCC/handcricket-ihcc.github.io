@@ -32,7 +32,7 @@
     return b;
   }
   async function rpc(name, args) { var r = await sb().rpc(name, args || {}); if (r.error) throw r.error; return r.data; }
-  function pf(p) { return "Display name: " + String(p.display_name).replace(/\s*\u2B50\s*verified\s*/gi, "") + ".. Real name: " + p.real_name + ".."; }
+  function pf(p) { return "Display name: " + p.display_name + ".. Real name: " + p.real_name + ".."; }
   function who(o) { return pf(o) + (o.board === "outside" ? (o.org ? " (" + o.org + ")" : "") : " (" + (BOARDS[o.board] || o.board) + ")"); }
   function line(ul, label, value) { ul.appendChild(el("li", label + ": " + value)); }
 

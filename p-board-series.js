@@ -97,7 +97,7 @@
     renderDetail(); if (!noFocus) $("spTitle").focus();
   }
   function line(ul, label, value) { ul.appendChild(el("li", "", label + ": " + value)); }
-  function pf(p) { return "Display name: " + String(p.display_name).replace(/\s*\u2B50\s*verified\s*/gi, "") + ".. Real name: " + p.real_name + ".."; }
+  function pf(p) { return "Display name: " + p.display_name + ".. Real name: " + p.real_name + ".."; }
   function summary(sp) {
     var d = sp.data || {}, ul = el("ul", "log");
     line(ul, "Series name", d.name || "Not written yet");
