@@ -11,6 +11,7 @@
   var FORMATS = [["T20", "T20"], ["ODI", "ODI"], ["Test", "Test"]];
   var MONTHS = ["January", "February", "March", "April", "May", "June", "July", "August", "September", "October", "November", "December"];
   var ST = { sent: "Waiting for the other boards", changes: "A board asked for changes", with_gs: "Waiting for the General Secretary", approved: "Approved", refused: "Refused", lapsed: "Lapsed", withdrawn: "Withdrawn", cancelled: "Cancelled", stopped: "Stopped by the Chairman", declined: "Declined by a board" };
+  function ask(q, yes, no) { return window.IHCCDialog ? window.IHCCDialog.ask(q, yes, no) : Promise.resolve(window.confirm(q)); }
   function sb() { return window.__ihccSb; }
   function el(tag, text, cls) { var e = document.createElement(tag); if (text != null) e.textContent = text; if (cls) e.className = cls; return e; }
   function clean(m) { return window.IHCCErr.text(m); }
@@ -168,7 +169,7 @@
       box.appendChild(el("p", "If a board has told you that this series must be cancelled, write the reason and cancel it. This cannot be undone."));
       box.appendChild(field("Reason for cancelling (5 to 400 characters)", note));
       box.appendChild(btn("Cancel the series", async function () {
-        if (!confirm("Cancel this series?")) return;
+        if (!(await ask("Cancel this series? This cannot be undone.", "Yes, cancel the series", "No, keep it"))) return;
         await rpc("gs_series_cancel", { p_id: sp.id, p_note: note.value }); await open(sp.id); say("The series is cancelled.");
       }, "alt"));
     }
@@ -176,7 +177,7 @@
       box.appendChild(el("p", "Emergency power: you may stop this series. The Directors confirm it within fourteen days."));
       box.appendChild(field("Reason for stopping (5 to 400 characters)", note));
       box.appendChild(btn("Stop the series", async function () {
-        if (!confirm("Stop this series?")) return;
+        if (!(await ask("Stop this series? The Directors must confirm this within fourteen days.", "Yes, stop the series", "No, keep it"))) return;
         await rpc("chairman_series_stop", { p_id: sp.id, p_note: note.value }); await open(sp.id); say("The series is stopped. Tell the Directors.");
       }, "alt"));
     }

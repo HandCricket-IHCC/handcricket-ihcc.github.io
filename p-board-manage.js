@@ -6,6 +6,7 @@
   var CH_YT = /^https:\/\/(www\.|m\.)?youtube\.com\/(@[A-Za-z0-9._-]{3,60}|channel\/UC[A-Za-z0-9_-]{22}|c\/[A-Za-z0-9._-]{2,60})\/?$/;
   var ROLE_NAME = { director: "Team Director", deputy: "Deputy Director", media: "Media Manager" };
   var $ = function (id) { return document.getElementById(id); };
+  function ask(q, yes, no) { return window.IHCCDialog ? window.IHCCDialog.ask(q, yes, no) : Promise.resolve(window.confirm(q)); }
   function el(tag, cls, text) { var e = document.createElement(tag); if (cls) e.className = cls; if (text != null) e.textContent = text; return e; }
   function say(box, text, isErr) { box.hidden = false; box.className = "msg" + (isErr ? " err" : ""); box.textContent = text; box.focus(); }
   function errText(e) { return window.IHCCErr.text(e); }
@@ -98,7 +99,7 @@
     var b = el("button", "secondary", "Delete for everyone"); b.type = "button";
     b.setAttribute("aria-label", "Delete this announcement for everyone: " + a.body.slice(0, 40));
     b.addEventListener("click", async function () {
-      if (!confirm("Delete this announcement for everyone?")) return;
+      if (!(await ask("Delete this announcement for everyone? This cannot be undone.", "Yes, delete it", "No, keep it"))) return;
       var r = await sb.rpc("board_delete_announcement", { p_board: data.code, p_id: a.id });
       if (r.error) { say($("annMsg"), errText(r.error), true); return; }
       await refresh(); say($("annMsg"), "Deleted.", false);

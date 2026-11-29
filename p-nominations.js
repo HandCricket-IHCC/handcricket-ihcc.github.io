@@ -7,6 +7,7 @@
   var SESSION = null;
 
   var DISPLAY_NAMES = {"New Zealand Hand Cricket Board":"New Zealand Hand Cricket","England Hand Cricket Board":"England and Wales Hand Cricket Board","Australia Hand Cricket Board":"Hand Cricket Australia","Sri Lanka Hand Cricket Board":"Sri Lanka Hand Cricket","South Africa Hand Cricket Board":"Hand Cricket South Africa","UAE Hand Cricket Board":"Emirates Hand Cricket Board","USA Hand Cricket Board":"USA Hand Cricket","Nepal Hand Cricket Board":"Hand Cricket Association of Nepal","India Hand Cricket Board":"Board of Control for Hand Cricket in India"};
+  function ask(q, yes, no) { return window.IHCCDialog ? window.IHCCDialog.ask(q, yes, no) : Promise.resolve(window.confirm(q)); }
   function dispBoard(n) { return DISPLAY_NAMES[n] || n; }
   function el(tag, attrs, kids) {
     var n = document.createElement(tag);
@@ -113,7 +114,7 @@
                  : 'You are named as the seconder of ' + t.nominee + ' of the ' + dispBoard(t.board) + ' for ' + t.seat + '.';
         var li = el('li', { text: text + ' ' });
         if (open) li.appendChild(el('button', { type: 'button', text: T('Confirm as ' + t.role), onclick: async function () {
-          if (!window.confirm(T('Confirm as ' + t.role + ' for ' + t.nominee + ', ' + t.seat + '?'))) return;
+          if (!(await ask(T('Confirm as ' + t.role + ' for ' + t.nominee + ', ' + t.seat + '?'), T('Yes, confirm'), T('No, go back')))) return;
           var r = await call('nom_confirm', { p_nomination: t.id, p_role: t.role });
           if (r) { await load(); msg(T('Your confirmation is saved.'), false, true); }
         } }));
@@ -141,13 +142,13 @@
         if (!active.locked_at && open) {
           if (active.nominee_ok && active.proposer_ok && active.seconder_ok) {
             box.appendChild(el('button', { type: 'button', text: T('Lock this nomination'), onclick: async function () {
-              if (!window.confirm(T('Lock the nomination of ' + active.nominee + ' for ' + active.seat + '? You can withdraw it only within 24 hours.'))) return;
+              if (!(await ask(T('Lock the nomination of ' + active.nominee + ' for ' + active.seat + '? You can withdraw it only within 24 hours.'), T('Yes, lock it'), T('No, go back')))) return;
               var r = await call('nom_lock', { p_nomination: active.id });
               if (r) { await load(); msg(T('The nomination is locked.'), false, true); }
             } }));
           }
           box.appendChild(el('button', { type: 'button', class: 'secondary', text: T('Cancel this nomination (not yet locked)'), onclick: async function () {
-            if (!window.confirm(T('Cancel this nomination? It has not used an attempt.'))) return;
+            if (!(await ask(T('Cancel this nomination? It has not used an attempt.'), T('Yes, cancel it'), T('No, go back')))) return;
             var r = await call('nom_cancel', { p_nomination: active.id });
             if (r) { await load(); msg(T('The nomination is cancelled.'), false, true); }
           } }));
@@ -159,7 +160,7 @@
           } else if (new Date() < until && e.status === 'nominations') {
             box.appendChild(el('p', { class: 'muted', text: 'You can withdraw it until ' + pkt(until.toISOString()) + '. After that it is final.' }));
             box.appendChild(el('button', { type: 'button', class: 'danger', text: T('Withdraw this nomination'), onclick: async function () {
-              if (!window.confirm(T('Withdraw the nomination? Everything about it is removed and you will have one more attempt.'))) return;
+              if (!(await ask(T('Withdraw the nomination? Everything about it is removed and you will have one more attempt.'), T('Yes, withdraw it'), T('No, go back')))) return;
               var r = await call('nom_revoke', { p_nomination: active.id });
               if (r) { await load(); msg(T('The nomination is withdrawn. You have one more attempt if nominations are still open.'), false, true); }
             } }));
@@ -189,7 +190,7 @@
         app.appendChild(el('p', { class: 'muted', text: 'After you start, the nominee confirms first, then a proposer of your board, then the seconder you named. IHCC sends no email, so please tell them yourself.' }));
         app.appendChild(el('button', { type: 'button', text: T('Start nomination'), onclick: async function () {
           if (!seatSel.value || !nomSel.value || !secSel.value) { msg('Please choose the office, the nominee and the seconder.', true, true); return; }
-          if (!window.confirm(T('Start this nomination?'))) return;
+          if (!(await ask(T('Start this nomination?'), T('Yes, start it'), T('No, go back')))) return;
           var r = await call('nom_start', { p_election: e.id, p_seat: seatSel.value, p_nominee: nomSel.value, p_seconder: secSel.value });
           if (r) { await load(); msg(T('The nomination is started. Now the nominee must confirm.'), false, true); }
         } }));

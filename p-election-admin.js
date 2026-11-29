@@ -7,6 +7,7 @@
   var STATUSES = [['draft', 'Draft'], ['nominations', 'Nominations'], ['voting', 'Voting open'], ['stage1', 'Stage one (names only)'], ['closed', 'Closed (results)']];
 
   var DISPLAY_NAMES = {"New Zealand Hand Cricket Board":"New Zealand Hand Cricket","England Hand Cricket Board":"England and Wales Hand Cricket Board","Australia Hand Cricket Board":"Hand Cricket Australia","Sri Lanka Hand Cricket Board":"Sri Lanka Hand Cricket","South Africa Hand Cricket Board":"Hand Cricket South Africa","UAE Hand Cricket Board":"Emirates Hand Cricket Board","USA Hand Cricket Board":"USA Hand Cricket","Nepal Hand Cricket Board":"Hand Cricket Association of Nepal","India Hand Cricket Board":"Board of Control for Hand Cricket in India"};
+  function ask(q, yes, no) { return window.IHCCDialog ? window.IHCCDialog.ask(q, yes, no) : Promise.resolve(window.confirm(q)); }
   function dispBoard(n) { return DISPLAY_NAMES[n] || n; }
   function el(tag, attrs, kids) {
     var n = document.createElement(tag);
@@ -98,7 +99,7 @@
     app.appendChild(el('button', { type: 'button', text: 'Create election', onclick: async function () {
       var t = title.value.trim();
       if (t.length < 2) { msg('Please write a title.', true, true); return; }
-      if (!window.confirm('You are creating a REAL election. Continue?')) return;
+      if (!(await ask('You are creating a REAL election. Continue?', 'Yes, create it', 'No, go back'))) return;
       var r = await rpc('admin_election_create', { p_title: t, p_is_test: false });
       if (!r) return;
       SELECTED = r.data.id;
@@ -125,7 +126,7 @@
     STATUSES.forEach(function (s) {
       var b = el('button', { type: 'button', class: s[0] === stEff ? '' : 'secondary', text: (s[0] === stEff ? 'Current: ' : 'Set: ') + s[1], onclick: async function () {
         if (s[0] === stEff) return;
-        if (!window.confirm('Change status to "' + s[1] + '"?' + (!e.is_test && s[0] === 'voting' ? ' This freezes the voter list for good.' : ''))) return;
+        if (!(await ask('Change status to "' + s[1] + '"?' + (!e.is_test && s[0] === 'voting' ? ' This freezes the voter list for good.' : ''), 'Yes, change the status', 'No, go back'))) return;
         var r = await rpc('admin_election_status', { p_id: SELECTED, p_status: s[0] });
         if (r) renderElection();
       } });
@@ -154,7 +155,7 @@
     app.appendChild(ul);
     if (!e.voters_frozen) {
       app.appendChild(el('button', { type: 'button', class: 'secondary', text: 'Freeze the voter list now', onclick: async function () {
-        if (!window.confirm('Freeze the voter list as it is right now?')) return;
+        if (!(await ask('Freeze the voter list as it is right now?', 'Yes, freeze it', 'No, go back'))) return;
         var r = await rpc('admin_election_freeze', { p_id: SELECTED, p_frozen: true }); if (r) renderElection();
       } }));
     } else if (e.is_test) {
@@ -177,7 +178,7 @@
           li.appendChild(el('button', { type: 'button', class: 'danger', text: 'Remove ' + c.display_name, onclick: async function () {
             var why = e.is_test ? 'test' : window.prompt('Reason for removing ' + c.display_name + ' (required, it is written in the log):', '');
             if (why === null) return;
-            if (!window.confirm('Remove candidate ' + c.display_name + '?')) return;
+            if (!(await ask('Remove candidate ' + c.display_name + '?', 'Yes, remove the candidate', 'No, go back'))) return;
             var r = await rpc('admin_candidate_remove', { p_id: c.id, p_reason: why }); if (r) renderElection();
           } }));
         }
@@ -250,7 +251,7 @@
       app.appendChild(el('button', { type: 'button', text: 'Enter this vote', onclick: async function () {
         var choices = evSeats.filter(function (x) { return x.sel.value; }).map(function (x) { return { seat: x.seat, candidate: x.sel.value }; });
         if (!evSel.value || !choices.length || evNote.value.trim().length < 5) { msg('Choose the member, at least one candidate, and write a note of at least 5 letters.', true, true); return; }
-        if (!window.confirm('Enter this vote for ' + byEmail[evSel.value].display_name + '?')) return;
+        if (!(await ask('Enter this vote for ' + byEmail[evSel.value].display_name + '?', 'Yes, enter the vote', 'No, go back'))) return;
         var r = await rpc('admin_vote_enter', { p_election: SELECTED, p_voter_email: evSel.value, p_choices: choices, p_call_time: fromPktInput(evTime.value), p_note: evNote.value.trim() });
         if (r) { msg('Vote entered for ' + r.data.entered + ' office(s).', false, true); renderElection(); }
       } }));
@@ -266,7 +267,7 @@
         app.appendChild(el('button', { type: 'button', class: 'danger', text: a === 'pause' ? 'Pause voting now' : a === 'resume' ? 'Resume voting' : 'Close voting now', onclick: async function () {
           var why = window.prompt('Reason (required):', ''); if (why === null) return;
           if (why.trim().length < 5) { msg('Please write a reason of at least 5 letters.', true, true); return; }
-          if (!window.confirm('Really ' + a + ' the voting?')) return;
+          if (!(await ask('Really ' + a + ' the voting?', 'Yes, ' + a + ' the voting', 'No, go back'))) return;
           var r = await rpc('admin_emergency', { p_id: SELECTED, p_action: a, p_note: why.trim() });
           if (r) { msg('Done: ' + a + '. Please announce it in the Main Group.', false, true); renderElection(); }
         } }));

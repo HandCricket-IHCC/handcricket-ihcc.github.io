@@ -121,5 +121,17 @@
     setTimeout(function () { h.focus(); }, 60);
   }
 
-  window.IHCCDialog = { show: show, version: 1 };
+  /* Ask a yes or no question. Returns a Promise that is true for yes and false for no or Escape.
+     if (!(await IHCCDialog.ask("Cancel this series?", "Yes, cancel the series", "No, keep it"))) return;
+     The focus starts on the question, so a stray Enter cannot answer it. */
+  function ask(question, yes, no) {
+    return new Promise(function (resolve) {
+      show({ title: question, buttons: [
+        { label: yes || "Yes", onClick: function () { resolve(true); } },
+        { label: no || "No, go back", onClick: function () { resolve(false); } }
+      ] });
+    });
+  }
+
+  window.IHCCDialog = { show: show, ask: ask, version: 2 };
 })();

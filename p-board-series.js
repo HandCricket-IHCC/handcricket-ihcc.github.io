@@ -14,6 +14,7 @@
     approved: "Approved", refused: "Refused", lapsed: "Lapsed. It was not completed in time", withdrawn: "Withdrawn", cancelled: "Cancelled", stopped: "Stopped by the Chairman", declined: "Declined by a board"
   };
   var $ = function (id) { return document.getElementById(id); };
+  function ask(q, yes, no) { return window.IHCCDialog ? window.IHCCDialog.ask(q, yes, no) : Promise.resolve(window.confirm(q)); }
   function el(tag, cls, text) { var e = document.createElement(tag); if (cls) e.className = cls; if (text != null) e.textContent = text; return e; }
   var uid = 0; function nid(p) { uid += 1; return p + uid; }
   function say(text, err) { var b = $("spMsg"); b.hidden = !text; b.className = "msg" + (err ? " err" : ""); b.textContent = text || ""; if (text) b.focus(); }
@@ -162,7 +163,7 @@
         var note = el("textarea"); note.maxLength = 400; ac.appendChild(field("Or ask for changes, or decline. Write what should change, or why you decline (5 to 400 characters)", note));
         ac.appendChild(btn("Ask for changes", async function () { await rpc("sp_ask_changes", { p_id: sp.id, p_note: note.value }); await openProp(sp.id, true); say("Sent. The proposing board can now edit and send the proposal again.", false); }, "secondary"));
         ac.appendChild(btn("Decline this proposal", async function () {
-          if (!confirm("Decline this proposal? It ends here and the proposing board must write a new one.")) return;
+          if (!(await ask("Decline this proposal? It ends here and the proposing board must write a new one.", "Yes, decline it", "No, go back"))) return;
           await rpc("sp_decline", { p_id: sp.id, p_note: note.value }); await openProp(sp.id, true); say("The proposal is declined. The proposing board can see your reason.", false);
         }, "secondary"));
       } else {
@@ -173,7 +174,7 @@
     if (mine && (sp.status === "draft" || sp.status === "sent" || sp.status === "changes")) {
       any = true;
       ac.appendChild(btn(sp.status === "draft" ? "Delete this draft" : "Withdraw this proposal", async function () {
-        if (!confirm(sp.status === "draft" ? "Delete this draft?" : "Withdraw this proposal? It ends here and cannot be reopened.")) return;
+        if (!(await ask(sp.status === "draft" ? "Delete this draft?" : "Withdraw this proposal? It ends here and cannot be reopened.", sp.status === "draft" ? "Yes, delete the draft" : "Yes, withdraw it", "No, go back"))) return;
         await rpc("sp_withdraw", { p_id: sp.id }); await showList(); say("Done.", false);
       }, "secondary"));
     }
