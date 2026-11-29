@@ -136,8 +136,8 @@ K: join joining form register add player shamil kaise squad new player
 @q join-opens
 Q: When does joining open?
 QU: Joining kab khulti hai?
-A: The joining form is open now, on the page of each board. The first squad lists closed on 31 October 2026, and new players come in through the form after that. The approval of the General Secretary is needed for every new player, and his desk opens on 3 December 2026, so a request approved by the Team Director may wait for him until then.
-AU: Joining form ab khula hai, har board ke page par. Pehli squad lists 31 October 2026 ko band hui thin, aur us ke baad naye players form se aate hain. Har naye player ke liye General Secretary ki manzoori chahiye, aur us ka desk 3 December 2026 ko khulta hai, is liye Team Director se manzoor hui darkhwast tab tak intezar kar sakti hai.
+A: The joining form is open now, on the page of each board. The first squad lists closed on 31 October 2026, and new players come in through the form after that. Every new player needs two approvals: first the Team Director of the board, then the General Secretary.
+AU: Joining form ab khula hai, har board ke page par. Pehli squad lists 31 October 2026 ko band hui thin, aur us ke baad naye players form se aate hain. Har naye player ke liye do manzooriyan chahiye: pehle board ke Team Director ki, phir General Secretary ki.
 K: joining open date 3 december kab khulegi now abhi khuli
 
 @q who-can-fill-form
