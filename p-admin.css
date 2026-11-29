@@ -67,3 +67,5 @@ pre.mailpre { white-space: pre-wrap; overflow-wrap: anywhere; font: inherit; mar
 .mt36 { margin-top: 36px; }
 
 input[type=date], input[type=datetime-local] { min-height: 44px; padding: 8px 10px; border: 1.5px solid var(--line); border-radius: 8px; background: var(--surface); color: var(--fg); font: inherit; }
+
+section[hidden] { display: none; }

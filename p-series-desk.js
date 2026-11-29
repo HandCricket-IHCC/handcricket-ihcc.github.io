@@ -114,6 +114,7 @@
       var pb = el("p", pend.length + (pend.length === 1 ? " proposal is" : " proposals are") + " waiting for the General Secretary. The nearest decision must be made before " + when(soon) + ". After that the proposal is refused automatically.", "msg");
       pb.setAttribute("role", "status"); box.appendChild(pb);
     }
+    if (window.__deskNavBadge) window.__deskNavBadge("srH", pend.length ? pend.length + " waiting" : "");
     var ul = el("ul");
     rows.forEach(function (x) {
       var li = el("li", (x.name || "Unnamed series") + " (" + x.code + "): " + ST[x.status] + ". " + x.boards + ". " + (x.sponsor ? "With a sponsor. " : "") + (x.first_match_ts ? "First match " + when(x.first_match_ts) + "." : "") + (x.decision_note ? " Note: " + x.decision_note : ""));
