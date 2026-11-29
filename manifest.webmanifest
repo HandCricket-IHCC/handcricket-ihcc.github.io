@@ -2,7 +2,7 @@
   "name": "International Hand Cricket Council",
   "short_name": "IHCC",
   "description": "The governing body of Hand Cricket.",
-  "start_url": "/index.html",
+  "start_url": "/",
   "scope": "/",
   "display": "minimal-ui",
   "background_color": "#0f3324",

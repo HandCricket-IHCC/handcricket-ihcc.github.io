@@ -395,7 +395,7 @@
 
   // auth
   $("signInBtn").addEventListener("click", function () {
-    sb.auth.signInWithOAuth({ provider: "google", options: { redirectTo: window.location.origin + window.location.pathname, queryParams: { prompt: "select_account" } } });
+    sb.auth.signInWithOAuth({ provider: "google", options: { redirectTo: window.location.origin + (window.location.pathname === "/" || /\.html$/.test(window.location.pathname) ? window.location.pathname : window.location.pathname + ".html"), queryParams: { prompt: "select_account" } } });
   });
   async function out() { await sb.auth.signOut(); me = null; players = []; editingId = null; mode = "list"; say("You are signed out."); show("loginView"); }
   $("signOut").addEventListener("click", out); $("signOutDenied").addEventListener("click", out);

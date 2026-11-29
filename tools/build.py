@@ -11,8 +11,8 @@ def link_refs(t, doc):
     def run(m):
         pre=m.group(1) or ''; kind=m.group(2); lst=m.group(3)
         const = pre.strip()=='Constitution'
-        if doc=='c': base=('rulebook.html#r-' if kind.startswith('rule') else '#c-')
-        else: base=('constitution.html#c-' if (const or kind.startswith('clause')) else '#r-')
+        if doc=='c': base=('rulebook#r-' if kind.startswith('rule') else '#c-')
+        else: base=('constitution#c-' if (const or kind.startswith('clause')) else '#r-')
         def one(n):
             return '<a href="%s%s">%s</a>'%(base,n.group(0).replace('.','-'),n.group(0))
         return pre+kind+' '+re.sub(NUM,one,lst)
@@ -20,7 +20,7 @@ def link_refs(t, doc):
     def art(m):
         pre=m.group(1) or ''
         if doc=='c': href='#art-'+m.group(3)
-        else: href='constitution.html#art-'+m.group(3)
+        else: href='constitution#art-'+m.group(3)
         return pre+'<a href="%s">Article %s</a>'%(href,m.group(3))
     t=re.sub(r'(Constitution )?(Article )(\d+[A-Z]?)\b',art,t)
     return t
@@ -112,12 +112,12 @@ def build(doc, lines, title, h1, desc, fname, txtname, draftline, intro, other):
     head=re.sub(r'(<link rel="stylesheet" href="notice\.css\?v=[A-Za-z0-9]+">)',r'\1\n<link rel="stylesheet" href="doc.css?v=0">',head,count=1)
     head=head.replace('<h1>Questions and answers</h1>','<h1>%s</h1>'%esc(h1))
     head=re.sub(r'<p class="lede">.*?</p>','<p class="lede">%s</p>'%esc(desc),head,flags=re.S)
-    head=head.replace('<a href="faq.html" aria-current="page"','<a href="faq.html"')
-    head=head.replace('<a href="%s"'%fname,'<a href="%s" aria-current="page"'%fname,1)
+    head=head.replace('<a href="faq" aria-current="page"','<a href="faq"')
+    head=head.replace('<a href="%s"'%fname[:-5],'<a href="%s" aria-current="page"'%fname[:-5],1)
     box=('<section class="draftbox" aria-labelledby="dbx"><h2 id="dbx">DRAFT: not yet in force</h2>'
       '<p>%s</p>'
       '<p>Words in <span class="tbd">[square brackets]</span> are still to be decided. <span class="lk">[Locked]</span> after a number means the Boards decided it in a meeting.</p>'
-      '<p><a href="%s" download>Download this draft as a plain text file</a>. <a href="%s">%s</a></p></section>')%(esc(draftline),txtname,other[0],esc(other[1]))
+      '<p><a href="%s" download>Download this draft as a plain text file</a>. <a href="%s">%s</a></p></section>')%(esc(draftline),txtname,other[0][:-5],esc(other[1]))
     main=('<main id="main" class="wrap docpage" tabindex="-1" data-doc="'+doc+'">\n'+box+TOOLS+
       '\n<nav aria-labelledby="tocH" class="doctoc"><h2 id="tocH">Contents</h2><ul>\n'+tocs+'\n</ul></nav>\n'+'\n'.join(body)+'\n</main>\n')
     open(REPO+fname,'w').write(head+main+foot)

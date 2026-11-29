@@ -58,7 +58,7 @@
   }
   function signIn(mode) {
     setMode(mode);
-    sb.auth.signInWithOAuth({ provider: 'google', options: { redirectTo: location.origin + location.pathname } })
+    sb.auth.signInWithOAuth({ provider: 'google', options: { redirectTo: location.origin + (location.pathname === "/" || /\.html$/.test(location.pathname) ? location.pathname : location.pathname + ".html") } })
       .then(function (r) { if (r.error) msg(errText(r.error), true, true); });
   }
   function signOut() { sb.auth.signOut().then(function () { SESSION = null; renderSignedOut(); }); }

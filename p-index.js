@@ -11,7 +11,7 @@
       li.querySelector(".bar i").style.width = Math.min(100, Math.round(c / MIN * 100)) + "%";
       if (r.new_code && !li.querySelector("a")) {
         var nm = li.querySelector("strong").textContent, a = document.createElement("a");
-        a.href = "board.html?board=" + encodeURIComponent(r.new_code); a.textContent = "Open the board page"; a.style.fontWeight = "700";
+        a.href = "board?board=" + encodeURIComponent(r.new_code); a.textContent = "Open the board page"; a.style.fontWeight = "700";
         a.setAttribute("aria-label", "Open the board page of " + nm);
         li.insertBefore(a, li.querySelector(".bar"));
       }

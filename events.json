@@ -5,7 +5,7 @@
     "label": "Just held",
     "title": "Election result",
     "text": "The result of the First General Election is published. Until the evening of Monday 16 November 2026, a member may say that a vote under his name was not cast by him.",
-    "link": "result.html",
+    "link": "result",
     "linkText": "See the result"
   },
   {
@@ -14,7 +14,7 @@
     "label": "Coming up",
     "title": "Directors' vote",
     "text": "The Board of Directors elects the CEO, the CFO and the Women's Director live on Google Meet on Saturday 21 November 2026 at 9:00 PM, Pakistan time.",
-    "link": "core.html",
+    "link": "core",
     "linkText": "See the Core Committee"
   },
   {
@@ -23,7 +23,7 @@
     "label": "Just held",
     "title": "Directors' Election Result",
     "text": "The Board of Directors has elected the CEO, the CFO and the Women's Director. The page shows how each board voted.",
-    "link": "directors-result.html",
+    "link": "directors-result",
     "linkText": "See the result"
   },
   {
@@ -32,7 +32,7 @@
     "label": "Open for reading",
     "title": "Constitution and Rule Book drafts",
     "text": "The drafts can still change until 30 November 2026. They come into force on 3 December 2026.",
-    "link": "constitution.html",
+    "link": "constitution",
     "linkText": "Read the Constitution"
   },
   {
@@ -41,7 +41,7 @@
     "label": "Coming up",
     "title": "3 December 2026",
     "text": "The Constitution and the Rule Book come into force, and the first terms of the Core Committee begin.",
-    "link": "core.html",
+    "link": "core",
     "linkText": "See the Core Committee"
   }
 ]

@@ -18,7 +18,7 @@
   var data = null, me = null, notifSeen = false, tab = "ann";
 
   function status(text, isErr) { var s = $("status"); s.hidden = false; s.className = "msg" + (isErr ? " err" : ""); s.textContent = text; }
-  function pubHref() { return "board.html?board=" + encodeURIComponent(code); }
+  function pubHref() { return "board?board=" + encodeURIComponent(code); }
 
   function showOnly(which) {
     $("status").hidden = true;
@@ -139,7 +139,7 @@
   $("signInBtn").addEventListener("click", async function () {
     if (!sb) { say($("signMsg"), "Sign-in could not load. Please reload the page.", true); return; }
     try { await sb.auth.signOut({ scope: "global" }); } catch (e) {}
-    sb.auth.signInWithOAuth({ provider: "google", options: { redirectTo: location.origin + location.pathname, queryParams: { prompt: "select_account" } } });
+    sb.auth.signInWithOAuth({ provider: "google", options: { redirectTo: location.origin + (location.pathname === "/" || /\.html$/.test(location.pathname) ? location.pathname : location.pathname + ".html"), queryParams: { prompt: "select_account" } } });
   });
   $("signOutBtn").addEventListener("click", async function () {
     try { await sb.auth.signOut({ scope: "global" }); } catch (e) {}

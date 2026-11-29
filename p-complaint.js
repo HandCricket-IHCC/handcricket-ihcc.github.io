@@ -47,7 +47,7 @@
     $("status").setAttribute("tabindex", "-1"); $("status").focus();
   });
   $("signIn").addEventListener("click", function () {
-    sb.auth.signInWithOAuth({ provider: "google", options: { redirectTo: window.location.origin + window.location.pathname, queryParams: { prompt: "select_account" } } });
+    sb.auth.signInWithOAuth({ provider: "google", options: { redirectTo: window.location.origin + (window.location.pathname === "/" || /\.html$/.test(window.location.pathname) ? window.location.pathname : window.location.pathname + ".html"), queryParams: { prompt: "select_account" } } });
   });
   $("signOut").addEventListener("click", async function () { await sb.auth.signOut({ scope: "global" }); $("who").textContent = ""; say("You are signed out."); show("login", true); });
   sb.auth.onAuthStateChange(function (evt) { if (evt === "SIGNED_IN") start(); });

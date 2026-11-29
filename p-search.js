@@ -22,7 +22,7 @@
           var li = document.createElement("li");
           var n = document.createElement("span"); n.className = "sn"; n.textContent = p.display_name; li.appendChild(n);
           var m = document.createElement("span"); m.className = "sm"; m.textContent = ". Real name: " + (p.real_name || "not given") + ". Board: "; li.appendChild(m);
-          var a = document.createElement("a"); a.href = "board.html?board=" + encodeURIComponent(p.code); a.textContent = p.board; li.appendChild(a);
+          var a = document.createElement("a"); a.href = "board?board=" + encodeURIComponent(p.code); a.textContent = p.board; li.appendChild(a);
           var pos = document.createElement("span"); pos.className = "sm"; pos.textContent = ". Place in the squad: " + p.position + "."; li.appendChild(pos);
           list.appendChild(li);
         });

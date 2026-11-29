@@ -35,6 +35,8 @@ for f in pages:
         path, frag = m.group(1), m.group(2)
         if re.match(r'^(https?:|mailto:|tel:|data:|javascript:)', path) or path.startswith('//'): continue
         if path.startswith('/'): path = path[1:]
+        if path.endswith('.html'): err(f, 'link still ends in .html: ' + path)
+        if path != '' and '.' not in path and os.path.exists(path + '.html'): path = path + '.html'
         target = f if path == '' else path
         if path != '' and not os.path.exists(target): err(f, 'broken link: ' + path); continue
         if frag and len(frag) > 1 and target.endswith('.html') and frag[1:] not in ids_of.get(target, set()):
@@ -55,7 +57,8 @@ except Exception as ex:
 # sitemap
 sm = open('sitemap.xml', encoding='utf-8').read()
 for u in re.findall(r'<loc>https://handcricket-ihcc\.github\.io/([^<]*)</loc>', sm):
-    if u and not os.path.exists(u): err('sitemap.xml', 'page not found: ' + u)
+    if u.endswith('.html'): err('sitemap.xml', 'address ends in .html: ' + u)
+    if u and not os.path.exists(u + '.html'): err('sitemap.xml', 'page not found: ' + u)
 # version numbers
 r = subprocess.run([sys.executable, 'tools/stamp.py', '--check'], capture_output=True, text=True)
 if r.returncode != 0: err('versions', r.stdout.strip() + ' (run: python3 tools/stamp.py)')

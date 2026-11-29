@@ -2,7 +2,7 @@
   var API = "https://krkrpcnovdobnscknfnw.supabase.co/rest/v1/rpc/public_news";
   var KEY = "sb_publishable_ZUJcEJgLgksBWY5Y3NUdKQ_xNIvs6t4";
   var MONTHS = ["January", "February", "March", "April", "May", "June", "July", "August", "September", "October", "November", "December"];
-  var OKURL = /^(https:\/\/[^\s()<>"']+|[a-z0-9-]+\.html)$/i;
+  var OKURL = /^(https:\/\/[^\s()<>"']+|[a-z0-9-]+(\.html)?)$/i;
   function fmtDate(iso) {
     var m = /^(\d{4})-(\d{2})-(\d{2})/.exec(String(iso || ""));
     return m ? (parseInt(m[3], 10) + " " + MONTHS[parseInt(m[2], 10) - 1] + " " + m[1]) : "";

@@ -58,7 +58,7 @@
     app.innerHTML = '';
     msg('Sign in with your admin Google account.');
     app.appendChild(el('button', { type: 'button', text: 'Sign in with Google', onclick: function () {
-      sb.auth.signInWithOAuth({ provider: 'google', options: { redirectTo: location.origin + location.pathname } });
+      sb.auth.signInWithOAuth({ provider: 'google', options: { redirectTo: location.origin + (location.pathname === "/" || /\.html$/.test(location.pathname) ? location.pathname : location.pathname + ".html") } });
     } }));
   }
 

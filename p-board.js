@@ -204,7 +204,7 @@
   $("joinSign").addEventListener("click", async function () {
     try { sessionStorage.setItem("ihcc_join", "1"); sessionStorage.setItem("ihcc_board", data.code); } catch (e) {}
     try { await sb.auth.signOut({ scope: "global" }); } catch (e) {}
-    sb.auth.signInWithOAuth({ provider: "google", options: { redirectTo: location.origin + location.pathname, queryParams: { prompt: "select_account" } } });
+    sb.auth.signInWithOAuth({ provider: "google", options: { redirectTo: location.origin + (location.pathname === "/" || /\.html$/.test(location.pathname) ? location.pathname : location.pathname + ".html"), queryParams: { prompt: "select_account" } } });
   });
   $("pjOut").addEventListener("click", async function () { try { await sb.auth.signOut({ scope: "global" }); } catch (e) {} await pjLoad(false); say($("joinMsg"), "You are signed out.", false); });
   $("pjSend").addEventListener("click", async function () {
@@ -224,7 +224,7 @@
     try {
       var bar = $("leaderBar"); bar.textContent = "";
       if (!data.leaders_set) { bar.hidden = true; return; }
-      var link = "board-manage.html?board=" + encodeURIComponent(data.code);
+      var link = "board-manage?board=" + encodeURIComponent(data.code);
       var role = null, email = "", fresh = 0;
       try {
         var s = await sb.auth.getSession();

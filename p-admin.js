@@ -353,7 +353,7 @@
   $("fSearch").addEventListener("input", render);
   $("reloadBtn").addEventListener("click", loadAll);
   $("signIn").addEventListener("click", function () {
-    sb.auth.signInWithOAuth({ provider: "google", options: { redirectTo: window.location.origin + window.location.pathname, queryParams: { prompt: "select_account" } } });
+    sb.auth.signInWithOAuth({ provider: "google", options: { redirectTo: window.location.origin + (window.location.pathname === "/" || /\.html$/.test(window.location.pathname) ? window.location.pathname : window.location.pathname + ".html"), queryParams: { prompt: "select_account" } } });
   });
   async function out() { await sb.auth.signOut({ scope: "global" }); me = null; entries = []; sayLive("You are signed out."); show("loginView", true); $("who").textContent = ""; }
   $("signOut").addEventListener("click", out); $("signOut2").addEventListener("click", out);

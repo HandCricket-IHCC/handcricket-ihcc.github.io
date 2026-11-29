@@ -13,7 +13,7 @@
     var h = document.createElement("h2"); h.id = "eventH"; h.textContent = ev.title;
     var p = document.createElement("p"); p.textContent = ev.text;
     s.appendChild(l); s.appendChild(h); s.appendChild(p);
-    if (ev.link && /^[a-z0-9\-]+\.html$/.test(ev.link)) {
+    if (ev.link && /^[a-z0-9\-]+(\.html)?$/.test(ev.link)) {
       var a = document.createElement("a"); a.className = "nbtn"; a.href = ev.link; a.textContent = ev.linkText || "Read more";
       s.appendChild(a);
     }
