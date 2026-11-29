@@ -35,11 +35,11 @@
   }
 
   // ---- tabs ----
-  function allowedTabs() { return me && (me.role === "director" || me.role === "deputy") ? ["ann", "squad", "cap", "brand", "wa", "act"] : ["ann", "squad", "brand", "wa", "act"]; }
+  function allowedTabs() { return me && (me.role === "director" || me.role === "deputy") ? ["ann", "squad", "cap", "series", "brand", "wa", "act"] : ["ann", "squad", "brand", "wa", "act"]; }
   function showTab(name, focus) {
     if (allowedTabs().indexOf(name) < 0) name = "ann";
     tab = name; try { sessionStorage.setItem("ihcc_mtab", name); } catch (e) {}
-    ["ann", "squad", "cap", "brand", "wa", "act"].forEach(function (k) { $("p-" + k).hidden = k !== name; });
+    ["ann", "squad", "cap", "series", "brand", "wa", "act"].forEach(function (k) { $("p-" + k).hidden = k !== name; });
     Array.prototype.forEach.call($("tabs").querySelectorAll("button"), function (b) {
       if (b.getAttribute("data-tab") === name) b.setAttribute("aria-current", "true"); else b.removeAttribute("aria-current");
     });
@@ -54,7 +54,7 @@
     $("whoNote").textContent = "Signed in as the " + ROLE_NAME[me.role] + " (" + me.email + ").";
     var isTop = me.role === "director" || me.role === "deputy";
     $("m-chan").hidden = !isTop; if (isTop) loadChan();
-    $("tabCap").parentNode.hidden = !isTop; $("m-logo").hidden = me.role !== "director";
+    $("tabCap").parentNode.hidden = !isTop; $("tabSeries").parentNode.hidden = !isTop; $("m-logo").hidden = me.role !== "director";
     $("waNum").value = me.wa_digits ? "+" + me.wa_digits : ""; $("waOn").checked = !!me.wa_on;
     $("aboutEdit").value = me.about || (data && data.about) || ""; $("aboutCount").textContent = $("aboutEdit").value.length + " of 250 characters";
     $("annQuota").textContent = "Today the board has put " + me.posts_used + " of 3 announcements live.";
@@ -89,7 +89,7 @@
       if (p.role) { li.appendChild(document.createTextNode(".. ")); li.appendChild(el("span", "tag", ROLE_NAME[p.role])); label += ".. " + ROLE_NAME[p.role]; }
       li.setAttribute("aria-label", label); ol.appendChild(li);
     });
-    showOnly("app"); showTab(tab, false); jrLoad(); pjQLoad(); if (window.__tdLoad) window.__tdLoad(sb, data.code, me);
+    showOnly("app"); showTab(tab, false); jrLoad(); pjQLoad(); if (window.__tdLoad) window.__tdLoad(sb, data.code, me); if (window.__spLoad) window.__spLoad(sb, data.code, me);
   }
   function annItem(a) {
     var li = el("li", "card");

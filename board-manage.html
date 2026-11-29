@@ -9,7 +9,7 @@
 <meta name="theme-color" content="#0f3324">
 <title>Board management - IHCC</title>
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Ccircle cx='32' cy='32' r='30' fill='%231b5e43'/%3E%3Cpath d='M12 20c10 8 10 16 0 24M52 20c-10 8-10 16 0 24' fill='none' stroke='%23fff' stroke-width='3' stroke-linecap='round'/%3E%3C/svg%3E">
-<link rel="stylesheet" href="p-board-manage.css?v=ed009b69">
+<link rel="stylesheet" href="p-board-manage.css?v=51fb86d7">
 <link rel="stylesheet" href="notice.css?v=f5bb7a62">
 <script src="frame-guard.js?v=2af19751"></script>
 <script src="/clean-url.js?v=1"></script>
@@ -71,6 +71,7 @@
         <li><button type="button" data-tab="ann">Announcements</button></li>
         <li><button type="button" data-tab="squad">Squad</button></li>
         <li><button type="button" data-tab="cap" id="tabCap">Captain and Vice Captain</button></li>
+        <li><button type="button" data-tab="series" id="tabSeries">Series</button></li>
         <li><button type="button" data-tab="brand">Logo and About</button></li>
         <li><button type="button" data-tab="wa">My WhatsApp</button></li>
         <li><button type="button" data-tab="act">Activity</button></li>
@@ -191,6 +192,13 @@
       </div>
     </section>
 
+    <section class="panel" id="p-series" aria-labelledby="h-series" hidden>
+      <h2 id="h-series" tabindex="-1">Series proposals</h2>
+      <p class="muted small">Propose a series with another board, or read and accept a proposal sent to your board. Only the Team Director and the Deputy Director can use this tab.</p>
+      <div id="spMsg" class="msg" role="status" tabindex="-1" hidden></div>
+      <div id="spRoot"></div>
+    </section>
+
     <section class="panel" id="p-brand" aria-labelledby="h-brand" hidden>
       <h2 id="h-brand" tabindex="-1">Logo and About</h2>
       <div class="card mcard" id="m-about">
@@ -250,7 +258,7 @@
     </div>
     <nav aria-label="Footer">
       <p class="fh">Explore</p>
-      <ul><li><a href="/" data-sk="H" aria-keyshortcuts="Alt+H">Home</a></li><li><a href="squad" data-sk="S" aria-keyshortcuts="Alt+S">Squad lists</a></li><li><a href="boards" data-sk="B" aria-keyshortcuts="Alt+B">Boards</a></li><li><a href="elections" data-sk="V" aria-keyshortcuts="Alt+V">Elections</a></li><li><a href="core">Core Committee</a></li><li><a href="constitution">Constitution</a></li><li><a href="rulebook">Rule Book</a></li><li><a href="playing-regulations">Playing Regulations</a></li><li><a href="news" data-sk="N" aria-keyshortcuts="Alt+N">News</a></li><li><a href="faq" data-sk="Q" aria-keyshortcuts="Alt+Q">FAQ</a></li><li><a href="privacy" data-sk="P" aria-keyshortcuts="Alt+P">Privacy</a></li><li><a href="keyboard-shortcuts" data-sk="K" aria-keyshortcuts="Alt+K">Keyboard shortcuts</a></li><li><a href="accessibility">Accessibility</a></li><li><a href="contact">Help and contact</a></li><li><a href="https://play.google.com/store/apps/details?id=com.csrwithmk.mktournamenthub" rel="noopener">Get the MK Tournament Hub app</a></li></ul>
+      <ul><li><a href="/" data-sk="H" aria-keyshortcuts="Alt+H">Home</a></li><li><a href="squad" data-sk="S" aria-keyshortcuts="Alt+S">Squad lists</a></li><li><a href="boards" data-sk="B" aria-keyshortcuts="Alt+B">Boards</a></li><li><a href="series">Series</a></li><li><a href="elections" data-sk="V" aria-keyshortcuts="Alt+V">Elections</a></li><li><a href="core">Core Committee</a></li><li><a href="constitution">Constitution</a></li><li><a href="rulebook">Rule Book</a></li><li><a href="playing-regulations">Playing Regulations</a></li><li><a href="news" data-sk="N" aria-keyshortcuts="Alt+N">News</a></li><li><a href="faq" data-sk="Q" aria-keyshortcuts="Alt+Q">FAQ</a></li><li><a href="privacy" data-sk="P" aria-keyshortcuts="Alt+P">Privacy</a></li><li><a href="keyboard-shortcuts" data-sk="K" aria-keyshortcuts="Alt+K">Keyboard shortcuts</a></li><li><a href="accessibility">Accessibility</a></li><li><a href="contact">Help and contact</a></li><li><a href="https://play.google.com/store/apps/details?id=com.csrwithmk.mktournamenthub" rel="noopener">Get the MK Tournament Hub app</a></li></ul>
     </nav>
     <div>
       <p class="fh">Contact</p>
@@ -270,7 +278,8 @@
 
 <script src="supabase-js-2.45.4.min.js"></script>
 <script src="p-board-td.js?v=e7a965c5"></script>
-<script src="p-board-manage.js?v=0b31cbf1"></script>
+<script src="p-board-series.js?v=7bca953c"></script>
+<script src="p-board-manage.js?v=551f1036"></script>
 <script src="notice.js?v=3186a9d3"></script>
 </body>
 </html>
