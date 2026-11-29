@@ -67,7 +67,7 @@ ARTICLE 1: NAME, STATUS AND DEFINITIONS
     (l) "IHCC Management" means the temporary management that runs IHCC until the hand-over under Article 32.
     (m) "Badge" means the verification badge of a verified display name in the Hand Cricket application.
     (n) "Reserve account" means the account of IHCC in which badges are kept under clause 9.13.
-1.5 The numbers "more than half" and "more than two-thirds" are always worked out from the number of Member Boards, Directors or Voting Members at the time. Where a Director cannot vote on a matter because of an interest, the number is worked out from the Directors who can vote on it (for example, of eleven, more than two-thirds is eight).
+1.5 The numbers "more than half" and "more than two-thirds" are always worked out from the number of Member Boards, Directors or Voting Members at the time. Where a Director cannot vote on a matter because of an interest, the number is worked out from the Directors who can vote on it (for example, of eleven, more than two-thirds is eight). A vacant seat, and a Director of a Member Board whose rights are suspended, are not counted in the number.
 1.6 All dates and times in this Constitution, in the Rule Book and in the Playing Regulations are in Pakistan time (UTC plus five hours), whatever the country of the person concerned. A day runs from 12:00 midnight to the next 12:00 midnight. A period of days is counted from the day after the event, and its last day ends at 11:59 p.m. A month and a year are those of the Gregorian calendar. A period of twenty-four hours or forty-eight hours is counted from the exact time of the event.
 
 ARTICLE 2: OBJECTS
