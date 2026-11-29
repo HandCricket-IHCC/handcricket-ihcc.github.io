@@ -70,11 +70,15 @@
     ]);
   }
 
+  function netFail(retry) { window.IHCCLoad.failure(msgEl, 'The election page could not be loaded.', 'loading the election page', retry); msgEl.focus(); }
   async function load(afterMsg) {
     clearApp();
     applyChrome();
     msg('Loading...');
-    var r = await sb.rpc('elect_current', { p_test: isTest() });
+    var r;
+    try { r = await sb.rpc('elect_current', { p_test: isTest() }); }
+    catch (x) { if (window.IHCCLoad.isNetwork(x)) { netFail(function () { load(afterMsg); }); return; } throw x; }
+    if (r.error && window.IHCCLoad.isNetwork(r.error)) { netFail(function () { load(afterMsg); }); return; }
     if (r.error) { msg(errText(r.error), true, true); return; }
     var d = r.data || {};
     CUR = d;
@@ -145,6 +149,7 @@
       sb.rpc('elect_ballot', { p_election: e.id }),
       sb.rpc('elect_results', { p_election: e.id })
     ]);
+    if (both[0].error && window.IHCCLoad.isNetwork(both[0].error)) { netFail(function () { load(afterMsg); }); return; }
     if (both[0].error) { msg(errText(both[0].error), true, true); return; }
     var ballot = both[0].data;
     var res = both[1].error ? null : both[1].data;

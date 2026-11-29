@@ -73,12 +73,16 @@
     ]);
   }
 
+  function netFail(retry) { window.IHCCLoad.failure(msgEl, 'The nominations page could not be loaded.', 'loading the nominations page', retry); msgEl.focus(); }
   async function load() {
     app.innerHTML = '';
     chrome();
     app.appendChild(topBar());
     msg('Loading...');
-    var r = await sb.rpc('nom_current', { p_test: isTest() });
+    var r;
+    try { r = await sb.rpc('nom_current', { p_test: isTest() }); }
+    catch (x) { if (window.IHCCLoad.isNetwork(x)) { netFail(load); return; } throw x; }
+    if (r.error && window.IHCCLoad.isNetwork(r.error)) { netFail(load); return; }
     if (r.error) { msg(errText(r.error), true, true); return; }
     var d = r.data || {};
     if (d.state === 'signed_out') { renderSignedOut(); return; }
