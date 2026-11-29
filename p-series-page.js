@@ -13,7 +13,7 @@
   function el(tag, text, cls) { var e = document.createElement(tag); if (text != null) e.textContent = text; if (cls) e.className = cls; return e; }
   function fmtDate(v) { var m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(v || ""); return m ? (parseInt(m[3], 10) + " " + MONTHS[parseInt(m[2], 10) - 1] + " " + m[1]) : ""; }
   function fmtTime(v) { var m = /^(\d{2}):(\d{2})/.exec(v || ""); if (!m) return ""; var h = parseInt(m[1], 10), ap = h >= 12 ? "PM" : "AM"; h = h % 12; if (h === 0) h = 12; return h + ":" + m[2] + " " + ap; }
-  function pf(p) { return "Display name: " + p.display_name + ".. Real name: " + p.real_name + ".."; }
+  function pf(p) { return "Display name: " + String(p.display_name).replace(/\s*\u2B50\s*verified\s*/gi, "") + ".. Real name: " + p.real_name + ".."; }
   function who(o) { return pf(o) + (o.board === "outside" ? (o.org ? " (" + o.org + ")" : "") : " (" + (BOARDS[o.board] || o.board) + ")"); }
   function line(ul, label, value) { ul.appendChild(el("li", label + ": " + value)); }
   function listText(a) { return a.length <= 1 ? (a[0] || "") : a.slice(0, -1).join(", ") + " and " + a[a.length - 1]; }
