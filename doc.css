@@ -1,6 +1,6 @@
-.draftbox { margin: 22px 0; padding: 16px 18px; border: 2px solid var(--gold); border-radius: 12px; background: var(--surface); }
-.draftbox h2 { margin: 0 0 8px; font: 700 28px/1.1 var(--font-display); letter-spacing: .04em; }
-.draftbox p { margin: 8px 0; }
+.docbox { margin: 22px 0; padding: 16px 18px; border: 2px solid var(--gold); border-radius: 12px; background: var(--surface); }
+.docbox h2 { margin: 0 0 8px; font: 700 28px/1.1 var(--font-display); letter-spacing: .04em; }
+.docbox p { margin: 8px 0; }
 .docpage h2 { font: 700 30px/1.1 var(--font-display); margin: 40px 0 10px; padding-top: 14px; border-top: 3px solid var(--brand); scroll-margin-top: 80px; }
 .docpage h3 { font: 700 23px/1.2 var(--font-display); margin: 28px 0 8px; color: var(--brand); scroll-margin-top: 80px; }
 .docpage .doctoc h2 { border-top: 0; margin-top: 12px; padding-top: 0; }
@@ -22,7 +22,7 @@ button.cpy:hover { border-color: var(--brand); }
 .pn { display: flex; flex-wrap: wrap; gap: 6px 18px; margin: 18px 0 0; padding-top: 10px; border-top: 1px dashed var(--line); font-weight: 600; }
 .pn a { padding: 6px 0; }
 .docpage :focus { outline: 3px solid var(--focus); outline-offset: 3px; }
-.docpage .draftbox h2 { border-top: 0; margin: 0 0 8px; padding-top: 0; }
+.docpage .docbox h2 { border-top: 0; margin: 0 0 8px; padding-top: 0; }
 .dock { position: fixed; right: max(14px, env(safe-area-inset-right, 0px)); bottom: max(14px, env(safe-area-inset-bottom, 0px)); z-index: 20; display: flex; gap: 8px; }
 .dock[hidden] { display: none; }
 .dock button { min-height: 48px; min-width: 64px; padding: 0 18px; border: 2px solid var(--gold); border-radius: 999px; background: var(--brand); color: var(--brand-fg); font: 700 17px/1 var(--font-body, inherit); box-shadow: 0 6px 18px rgba(0,0,0,.28); cursor: pointer; }

@@ -106,18 +106,18 @@ def build(doc, lines, title, h1, desc, fname, txtname, draftline, intro, other):
     foot='<!--SITEFOOT-->'+page.split('<!--SITEFOOT-->',1)[1]
     foot=re.sub(r'(<script src="notice\.js\?v=[A-Za-z0-9]+"></script>)',r'\1\n<script src="doc.js?v=0"></script>',foot,count=1)
     head=re.sub(r'<meta name="description" content="[^"]*">','<meta name="description" content="%s">'%esc(desc),head)
-    head=head.replace('FAQ - IHCC',title+' (Draft) - IHCC')
+    head=head.replace('FAQ - IHCC',title+' - IHCC')
+    head=head.replace('https://handcricket-ihcc.github.io/faq','https://handcricket-ihcc.github.io/'+fname[:-5])
     head=re.sub(r'<meta property="og:description" content="[^"]*">','<meta property="og:description" content="%s">'%esc(desc),head)
-    head=head.replace('<meta name="theme-color"','<meta name="robots" content="noindex">\n<meta name="theme-color"')
     head=re.sub(r'(<link rel="stylesheet" href="notice\.css\?v=[A-Za-z0-9]+">)',r'\1\n<link rel="stylesheet" href="doc.css?v=0">',head,count=1)
     head=head.replace('<h1>Questions and answers</h1>','<h1>%s</h1>'%esc(h1))
     head=re.sub(r'<p class="lede">.*?</p>','<p class="lede">%s</p>'%esc(desc),head,flags=re.S)
     head=head.replace('<a href="faq" aria-current="page"','<a href="faq"')
     head=head.replace('<a href="%s"'%fname[:-5],'<a href="%s" aria-current="page"'%fname[:-5],1)
-    box=('<section class="draftbox" aria-labelledby="dbx"><h2 id="dbx">DRAFT: not yet in force</h2>'
+    box=('<section class="docbox" aria-labelledby="dbx"><h2 id="dbx">In force from 3 December 2026</h2>'
       '<p>%s</p>'
-      '<p>Words in <span class="tbd">[square brackets]</span> are still to be decided. <span class="lk">[Locked]</span> after a number means the Boards decided it in a meeting.</p>'
-      '<p><a href="%s" download>Download this draft as a plain text file</a>. <a href="%s">%s</a></p></section>')%(esc(draftline),txtname,other[0][:-5],esc(other[1]))
+      '<p>Words in <span class="tbd">[square brackets]</span> are matters that the Board of Directors will decide and add.</p>'
+      '<p><a href="%s" download>Download this text as a plain text file</a>. <a href="%s">%s</a></p></section>')%(esc(draftline),txtname,other[0][:-5],esc(other[1]))
     main=('<main id="main" class="wrap docpage" tabindex="-1" data-doc="'+doc+'">\n'+box+TOOLS+
       '\n<nav aria-labelledby="tocH" class="doctoc"><h2 id="tocH">Contents</h2><ul>\n'+tocs+'\n</ul></nav>\n'+'\n'.join(body)+'\n</main>\n')
     open(REPO+fname,'w').write(head+main+foot)
@@ -136,8 +136,8 @@ TOOLS='''<section class="doctools" aria-labelledby="toolsH"><h2 id="toolsH">Find
 <form id="djump" class="sform"><div><label for="dn">Go to clause number, for example 8.19</label><input id="dn" type="text" inputmode="decimal" autocomplete="off"></div><button class="go" type="submit">Go</button><button class="go" type="button" id="dcopy">Copy link</button></form>
 <p id="dstat" role="status" aria-live="polite" class="field-hint"></p>
 <ol id="dres" class="sres"></ol></section>'''
-build('c',c[ci:],'The IHCC Constitution','The IHCC Constitution','The Constitution of the International Hand Cricket Council. This is a draft that is still being made.','constitution.html','constitution-draft.txt','This is a DRAFT. The text is still being made and changes every day. The last day for changes is 30 November 2026. It comes into force on 3 December 2026.',intro_c,('rulebook.html','Read the Rule Book draft'))
-open(REPO+'constitution-draft.txt','w').write('\n'.join(c).replace('Draft 6 (14 November 2026).','DRAFT (14 November 2026).'))
+build('c',c[ci:],'The IHCC Constitution','The IHCC Constitution','The Constitution of the International Hand Cricket Council.','constitution.html','constitution.txt','The Constitution of the International Hand Cricket Council comes into force on 3 December 2026.',intro_c,('rulebook.html','Read the Rule Book'))
+open(REPO+'constitution.txt','w').write('\n'.join(c))
 # Rule book
 TITLES.clear()
 r1=open(OUT+'rb1.txt').read().split('\n'); r2=open(OUT+'rb2.txt').read().split('\n')
@@ -150,13 +150,13 @@ TOOLS='''<section class="doctools" aria-labelledby="toolsH"><h2 id="toolsH">Find
 <form id="djump" class="sform"><div><label for="dn">Go to clause number, for example 8.19</label><input id="dn" type="text" inputmode="decimal" autocomplete="off"></div><button class="go" type="submit">Go</button><button class="go" type="button" id="dcopy">Copy link</button></form>
 <p id="dstat" role="status" aria-live="polite" class="field-hint"></p>
 <ol id="dres" class="sres"></ol></section>'''
-build('r',r1[ri:]+r2[r2i:],'The IHCC Rule Book','The IHCC Rule Book','The detailed rules of the International Hand Cricket Council. This is a draft that is still being made.','rulebook.html','rulebook-draft.txt','This is a DRAFT. The text is still being made and changes every day. The last day for changes is 30 November 2026. It comes into force on 3 December 2026 together with the Constitution.',intro_r,('constitution.html','Read the Constitution draft'))
-open(REPO+'rulebook-draft.txt','w').write('\n'.join(r1+r2[r2i-0:]) if False else ('\n'.join(r1)+'\n'+'\n'.join(r2[2:])).replace('Draft 5 (14 November 2026), Part 1 of 2: Chapters 1 to 7.','DRAFT (14 November 2026).').replace(' Part 2 holds Chapters 8 to 13.',''))
+build('r',r1[ri:]+r2[r2i:],'The IHCC Rule Book','The IHCC Rule Book','The detailed rules of the International Hand Cricket Council.','rulebook.html','rulebook.txt','The Rule Book of the International Hand Cricket Council comes into force on 3 December 2026, together with the Constitution.',intro_r,('constitution.html','Read the Constitution'))
+open(REPO+'rulebook.txt','w').write('\n'.join(r1+r2[r2i-0:]) if False else ('\n'.join(r1)+'\n'+'\n'.join(r2[2:])).replace('Part 1 of 2: Chapters 1 to 7. ','').replace(' Part 2 holds Chapters 8 to 13.',''))
 
 # Playing Regulations
 TITLES.clear()
 pl=open(OUT+'playing.txt').read().split('\n')
 pi=[i for i,l in enumerate(pl) if l.startswith('Part A: ') and i>5][0]
 grab(pl)
-build('r',pl[pi:],'The IHCC Playing Regulations','The IHCC Playing Regulations','The standard rules of play for every IHCC series and tournament. This is a draft that is still being made.','playing-regulations.html','playing-regulations-draft.txt','This is a DRAFT. The text is still being made and changes every day. The last day for changes is 30 November 2026. It comes into force on 3 December 2026 together with the Constitution and the Rule Book.',pl[1],('rulebook.html','Read the Rule Book draft'))
-open(REPO+'playing-regulations-draft.txt','w').write('\n'.join(pl).replace('Draft (27 November 2026).','DRAFT (27 November 2026).'))
+build('r',pl[pi:],'The IHCC Playing Regulations','The IHCC Playing Regulations','The standard rules of play for every IHCC series and tournament.','playing-regulations.html','playing-regulations.txt','The Playing Regulations apply from 3 December 2026, together with the Constitution and the Rule Book.',pl[1],('rulebook.html','Read the Rule Book'))
+open(REPO+'playing-regulations.txt','w').write('\n'.join(pl))
