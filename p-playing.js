@@ -94,7 +94,7 @@
       squad().forEach(function (p) {
         if (pid(p) === S.captain || pid(p) === S.vice) return;
         var row = el("div", "p10r"), cb = el("input"), id = "p10p" + pid(p), l = el("label", "", p.position + ". " + p.display_name + " (" + p.real_name + ")");
-        cb.type = "checkbox"; cb.id = id; cb.setAttribute("aria-label", l.textContent); cb.value = pid(p); cb.checked = S.players.indexOf(pid(p)) > -1; l.setAttribute("for", id); row.appendChild(cb); row.appendChild(l); fs.appendChild(row); boxes.push(cb);
+        cb.type = "checkbox"; cb.id = id; cb.setAttribute("aria-label", l.textContent); l.setAttribute("aria-hidden", "true"); cb.value = pid(p); cb.checked = S.players.indexOf(pid(p)) > -1; l.setAttribute("for", id); row.appendChild(cb); row.appendChild(l); fs.appendChild(row); boxes.push(cb);
       });
       if (!boxes.length) fs.appendChild(el("p", "", "There are no other players in the squad."));
       var cnt = el("p", "p10cnt", ""); cnt.setAttribute("role", "status");
