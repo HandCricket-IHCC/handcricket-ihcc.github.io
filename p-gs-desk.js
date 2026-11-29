@@ -36,10 +36,10 @@
       if (a.in_other_squad) notes.push("WARNING: this Gmail address is already in a squad.");
       if (a.recently_removed) notes.push("Note: this Gmail address was removed from a squad in the last year. Check the cooling-off rules 8.17 to 8.20.");
       card.appendChild(el("p", notes.join(" ")));
-      var c1 = checkbox(card, "c1" + n, "The display name is the name of a real cricketer who has played for the country of this board (rule 2.12).");
-      var c2 = checkbox(card, "c2" + n, "The name is verified on the verification page of the Hand Cricket application (rule 2.12).");
-      var c3 = checkbox(card, "c3" + n, "The player is not in another squad and the cooling-off period is over (rule 2.21 a and b).");
-      var c4 = checkbox(card, "c4" + n, "No sanction is in force against the player and the squad stays within thirty (rule 2.21 c and d).");
+      var c1 = checkbox(card, "c1" + n, "The display name is the name of a real cricketer who has played for the country of this board.");
+      var c2 = checkbox(card, "c2" + n, "The name is verified on the verification page of the Hand Cricket application.");
+      var c3 = checkbox(card, "c3" + n, "The player is not in another squad and the cooling-off period is over.");
+      var c4 = checkbox(card, "c4" + n, "No sanction is in force against the player and the squad stays within thirty.");
       var rl = el("label", "Reason (needed if you reject)"); rl.htmlFor = "r" + n; card.appendChild(rl);
       var ta = document.createElement("textarea"); ta.id = "r" + n; ta.rows = 3; ta.maxLength = 500; card.appendChild(ta);
       var ap = el("button", "Approve " + it.display_name); ap.type = "button";
