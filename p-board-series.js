@@ -2,12 +2,7 @@
   "use strict";
   var ask = window.IHCC.ask, fmtDate = window.IHCC.fmtDate, fmtTime = window.IHCC.fmtTime, pf = window.IHCC.pf;
   var sb = null, myCode = "", cur = null, busy = false, squads = {}, started = false;
-  var BOARDS = [
-    ["AHCB", "Afghanistan Hand Cricket Board"], ["BHCB", "Bangladesh Hand Cricket Board"], ["BCHCI", "Board of Control for Hand Cricket in India"],
-    ["EHCB", "Emirates Hand Cricket Board"], ["EWHCB", "England and Wales Hand Cricket Board"], ["HCAN", "Hand Cricket Association of Nepal"],
-    ["HCA", "Hand Cricket Australia"], ["HCSA", "Hand Cricket South Africa"], ["NZHC", "New Zealand Hand Cricket"],
-    ["PHCB", "Pakistan Hand Cricket Board"], ["SLHC", "Sri Lanka Hand Cricket"], ["USAHC", "USA Hand Cricket"]
-  ];
+  var BOARDS = window.IHCC.codePairs();
   var FORMATS = [["T20", "T20", "21:30"], ["ODI", "ODI", "21:15"], ["Test", "Test", "21:15"]];
   var MONTHS = ["January", "February", "March", "April", "May", "June", "July", "August", "September", "October", "November", "December"];
   var ST = {

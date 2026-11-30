@@ -7,10 +7,49 @@
   var KEY = "sb_publishable_ZUJcEJgLgksBWY5Y3NUdKQ_xNIvs6t4";
   var MONTHS = ["January", "February", "March", "April", "May", "June", "July", "August", "September", "October", "November", "December"];
 
+  /* The 13 Member Boards (same as the boards and board_names tables). name = the database name,
+     code = short code, display = official name shown to people, join = short label, active = false for a board that is not playing now.
+     NEW BOARD: add one line here, in the database (boards, board_names) and nowhere else. */
+  var BOARDS = [
+    { name: "Afghanistan Hand Cricket Board", code: "AHCB", display: "Afghanistan Hand Cricket Board", join: "Afghanistan", active: true },
+    { name: "Australia Hand Cricket Board", code: "HCA", display: "Hand Cricket Australia", join: "Australia", active: true },
+    { name: "Bangladesh Hand Cricket Board", code: "BHCB", display: "Bangladesh Hand Cricket Board", join: "Bangladesh", active: true },
+    { name: "England Hand Cricket Board", code: "EWHCB", display: "England and Wales Hand Cricket Board", join: "England and Wales", active: true },
+    { name: "Germany Hand Cricket Board", code: "GHCF", display: "German Hand Cricket Federation", join: "Germany", active: false },
+    { name: "India Hand Cricket Board", code: "BCHCI", display: "Board of Control for Hand Cricket in India", join: "India", active: true },
+    { name: "Nepal Hand Cricket Board", code: "HCAN", display: "Hand Cricket Association of Nepal", join: "Nepal", active: true },
+    { name: "New Zealand Hand Cricket Board", code: "NZHC", display: "New Zealand Hand Cricket", join: "New Zealand", active: true },
+    { name: "Pakistan Hand Cricket Board", code: "PHCB", display: "Pakistan Hand Cricket Board", join: "Pakistan", active: true },
+    { name: "South Africa Hand Cricket Board", code: "HCSA", display: "Hand Cricket South Africa", join: "South Africa", active: true },
+    { name: "Sri Lanka Hand Cricket Board", code: "SLHC", display: "Sri Lanka Hand Cricket", join: "Sri Lanka", active: true },
+    { name: "UAE Hand Cricket Board", code: "EHCB", display: "Emirates Hand Cricket Board", join: "UAE", active: true },
+    { name: "USA Hand Cricket Board", code: "USAHC", display: "USA Hand Cricket", join: "USA", active: true }
+  ];
+  function byName(n) { for (var i = 0; i < BOARDS.length; i++) if (BOARDS[i].name === n) return BOARDS[i]; return null; }
+  function byCode(c) { for (var i = 0; i < BOARDS.length; i++) if (BOARDS[i].code === c) return BOARDS[i]; return null; }
+  /* active boards sorted by official name, then the inactive ones (the order the series pages always used) */
+  function sortedBoards() {
+    var a = BOARDS.filter(function (b) { return b.active; }).sort(function (x, y) { return x.display < y.display ? -1 : x.display > y.display ? 1 : 0; });
+    return a.concat(BOARDS.filter(function (b) { return !b.active; }));
+  }
+
   window.IHCC = {
     URL: URL,
     KEY: KEY,
     MONTHS: MONTHS,
+    BOARDS: BOARDS,
+    /* official name for a database board name ("Australia Hand Cricket Board" gives "Hand Cricket Australia") */
+    boardDisplay: function (name) { var b = byName(name); return b ? b.display : name; },
+    /* official name for a short code ("HCA" gives "Hand Cricket Australia") */
+    codeDisplay: function (code) { var b = byCode(code); return b ? b.display : code; },
+    /* database board name for a short code */
+    codeName: function (code) { var b = byCode(code); return b ? b.name : code; },
+    /* active boards as [code, official name], sorted by official name (series forms) */
+    codePairs: function () { return sortedBoards().filter(function (b) { return b.active; }).map(function (b) { return [b.code, b.display]; }); },
+    /* object code to official name for all boards, active first */
+    codeMap: function () { var o = {}; sortedBoards().forEach(function (b) { o[b.code] = b.display; }); return o; },
+    /* all database board names */
+    boardNames: function () { return BOARDS.map(function (b) { return b.name; }); },
     /* address of a public RPC called with fetch, for example rpcUrl("public_core") */
     rpcUrl: function (name) { return URL + "/rest/v1/rpc/" + name; },
     /* make an element: el("p", "text", "class") */

@@ -4,11 +4,7 @@
   var API = window.IHCC.rpcUrl("public_series_list");
   var KEY = window.IHCC.KEY;
   var MONTHS = ["January", "February", "March", "April", "May", "June", "July", "August", "September", "October", "November", "December"];
-  var BOARDS = {
-    AHCB: "Afghanistan Hand Cricket Board", BHCB: "Bangladesh Hand Cricket Board", BCHCI: "Board of Control for Hand Cricket in India", EHCB: "Emirates Hand Cricket Board",
-    EWHCB: "England and Wales Hand Cricket Board", HCAN: "Hand Cricket Association of Nepal", HCA: "Hand Cricket Australia", HCSA: "Hand Cricket South Africa",
-    NZHC: "New Zealand Hand Cricket", PHCB: "Pakistan Hand Cricket Board", SLHC: "Sri Lanka Hand Cricket", USAHC: "USA Hand Cricket", GHCF: "German Hand Cricket Federation"
-  };
+  var BOARDS = window.IHCC.codeMap();
   var FORMATS = ["T20", "ODI", "Test"];
   var $ = function (id) { return document.getElementById(id); };
   function who(o) { return pf(o) + (o.board === "outside" ? (o.org ? " (" + o.org + ")" : "") : " (" + (BOARDS[o.board] || o.board) + ")"); }

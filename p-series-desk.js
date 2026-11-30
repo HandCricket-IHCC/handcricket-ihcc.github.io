@@ -4,11 +4,7 @@
   var box = document.getElementById("srBox"), panel = document.getElementById("panel");
   if (!box || !panel) return;
   var mode = box.getAttribute("data-mode"), busy = false, loaded = false;
-  var BOARDS = {
-    AHCB: "Afghanistan Hand Cricket Board", BHCB: "Bangladesh Hand Cricket Board", BCHCI: "Board of Control for Hand Cricket in India", EHCB: "Emirates Hand Cricket Board",
-    EWHCB: "England and Wales Hand Cricket Board", HCAN: "Hand Cricket Association of Nepal", HCA: "Hand Cricket Australia", HCSA: "Hand Cricket South Africa",
-    NZHC: "New Zealand Hand Cricket", PHCB: "Pakistan Hand Cricket Board", SLHC: "Sri Lanka Hand Cricket", USAHC: "USA Hand Cricket", GHCF: "German Hand Cricket Federation"
-  };
+  var BOARDS = window.IHCC.codeMap();
   var FORMATS = [["T20", "T20"], ["ODI", "ODI"], ["Test", "Test"]];
   var MONTHS = ["January", "February", "March", "April", "May", "June", "July", "August", "September", "October", "November", "December"];
   var ST = { sent: "Waiting for the other boards", changes: "A board asked for changes", with_gs: "Waiting for the General Secretary", approved: "Approved", refused: "Refused", lapsed: "Lapsed", withdrawn: "Withdrawn", cancelled: "Cancelled", stopped: "Stopped by the Chairman", declined: "Declined by a board" };

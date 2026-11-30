@@ -1,12 +1,7 @@
 (function () {
   "use strict";
   var fmtTime = window.IHCC.fmtTime, pf = window.IHCC.pf;
-  var BOARDS = [
-    ["AHCB", "Afghanistan Hand Cricket Board"], ["BHCB", "Bangladesh Hand Cricket Board"], ["BCHCI", "Board of Control for Hand Cricket in India"],
-    ["EHCB", "Emirates Hand Cricket Board"], ["EWHCB", "England and Wales Hand Cricket Board"], ["HCAN", "Hand Cricket Association of Nepal"],
-    ["HCA", "Hand Cricket Australia"], ["HCSA", "Hand Cricket South Africa"], ["NZHC", "New Zealand Hand Cricket"],
-    ["PHCB", "Pakistan Hand Cricket Board"], ["SLHC", "Sri Lanka Hand Cricket"], ["USAHC", "USA Hand Cricket"]
-  ];
+  var BOARDS = window.IHCC.codePairs();
   var MONTHS = ["January", "February", "March", "April", "May", "June", "July", "August", "September", "October", "November", "December"];
   var DAYS = ["Sunday", "Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday"];
   var btn = document.getElementById("p10Btn");

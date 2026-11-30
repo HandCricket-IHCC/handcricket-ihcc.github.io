@@ -16,14 +16,7 @@
     "Nepal Hand Cricket Board": ["\uD83C\uDDF3\uD83C\uDDF5", "#dc143c"],
     "India Hand Cricket Board": ["\uD83C\uDDEE\uD83C\uDDF3", "#e07b00"]
   };
-  var DISPLAY = {
-    "New Zealand Hand Cricket Board": "New Zealand Hand Cricket", "England Hand Cricket Board": "England and Wales Hand Cricket Board",
-    "Pakistan Hand Cricket Board": "Pakistan Hand Cricket Board", "Bangladesh Hand Cricket Board": "Bangladesh Hand Cricket Board",
-    "Afghanistan Hand Cricket Board": "Afghanistan Hand Cricket Board", "Australia Hand Cricket Board": "Hand Cricket Australia",
-    "Sri Lanka Hand Cricket Board": "Sri Lanka Hand Cricket", "South Africa Hand Cricket Board": "Hand Cricket South Africa",
-    "UAE Hand Cricket Board": "Emirates Hand Cricket Board", "USA Hand Cricket Board": "USA Hand Cricket", "Nepal Hand Cricket Board": "Hand Cricket Association of Nepal",
-    "India Hand Cricket Board": "Board of Control for Hand Cricket in India"
-  };
+  var DISPLAY = {}; window.IHCC.BOARDS.forEach(function (b) { DISPLAY[b.name] = b.display; });
   var names = Object.keys(BOARD_STYLE);
   var OPEN = [], LAST = null;
   var list = document.getElementById("list");
