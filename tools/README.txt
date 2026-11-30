@@ -12,3 +12,8 @@ ihcc-load.js: one shared way to load data on a page (Loading line, plain error s
 ihcc-errors.js: one place that turns any error into a plain sentence (window.IHCCErr.text). Page scripts call it; check.py makes sure pages load it first.
 
 check.py extra checks (30 Nov 2026): duplicate ids; for/aria-labelledby/aria-describedby/aria-controls pointing to a missing id; form fields with no label; buttons and links with no name; local scripts and styles without ?v= (files with a version number in the name are exempt); headings that skip a level.
+
+Shared files (added 30 Nov 2026)
+tokens.css: the ONE place for colours, shadows and site fonts. Every page loads it first. Change a colour there only.
+ihcc-core.js: the Supabase address and key (IHCC.URL, IHCC.KEY, IHCC.rpcUrl) and the small helpers many scripts used to copy (el, when, fmtDate, fmtTime, pf, ask, errText, netCheck, say). Loaded before every page script; check.py fails if the order is wrong.
+New page: add the tokens.css link before the other stylesheets and ihcc-core.js before the first p-/ihcc- script.
