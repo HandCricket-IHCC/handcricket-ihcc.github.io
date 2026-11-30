@@ -17,3 +17,7 @@ Shared files (added 30 Nov 2026)
 tokens.css: the ONE place for colours, shadows and site fonts. Every page loads it first. Change a colour there only.
 ihcc-core.js: the Supabase address and key (IHCC.URL, IHCC.KEY, IHCC.rpcUrl) and the small helpers many scripts used to copy (el, when, fmtDate, fmtTime, pf, ask, errText, netCheck, say). Loaded before every page script; check.py fails if the order is wrong.
 New page: add the tokens.css link before the other stylesheets and ihcc-core.js before the first p-/ihcc- script.
+
+Smoke test and rollback
+- python3 tools/smoke.py    opens every page in a browser and reports script errors (needs playwright)
+- tools/ROLLBACK.txt        how to go back after a bad change (git revert, about 2 minutes)

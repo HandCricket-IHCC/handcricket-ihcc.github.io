@@ -1,0 +1,29 @@
+IHCC WEBSITE: HOW TO GO BACK IF A CHANGE BREAKS THE SITE
+(about 2 minutes; GitHub Pages republishes by itself in 1 to 2 minutes)
+
+Website only. The database (Supabase) is not touched by this; see "Database" at the end.
+
+A. Find the bad change
+   git log --oneline | head -10
+   The newest line is the latest change. Note its first 7 letters (example: cfd829d).
+
+B. Undo that one change (safe, keeps history)
+   git revert --no-edit cfd829d
+   git push
+   Undo the last 2 changes: git revert --no-edit HEAD~1..HEAD   then   git push
+   If git stops with a conflict: git revert --abort, and ask for help.
+
+C. Check
+   Wait 2 minutes, open the site, then run:   python3 tools/smoke.py
+   It opens all pages and says "Smoke test passed" or lists the page with a problem.
+   Also run:   python3 tools/check.py
+
+D. If the change touched pages and a version number (?v=) looks old on a phone
+   Run   python3 tools/stamp.py   then commit and push. Phones fetch the new files at once.
+
+NEVER use "git push --force" and never "git reset --hard" on main. Revert only.
+
+Before any big change: run   python3 tools/check.py   and   python3 tools/smoke.py   first.
+
+Database (Supabase) changes are not undone by git. Every database change is a migration; to undo one,
+write a new migration that reverses it. Take a backup note of the old function text before replacing it.
