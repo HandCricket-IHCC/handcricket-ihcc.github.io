@@ -1,7 +1,8 @@
 (function () {
   "use strict";
-  var API = "https://krkrpcnovdobnscknfnw.supabase.co/rest/v1/rpc/public_series_list";
-  var KEY = "sb_publishable_ZUJcEJgLgksBWY5Y3NUdKQ_xNIvs6t4";
+  var el = window.IHCC.el, fmtDate = window.IHCC.fmtDate, fmtTime = window.IHCC.fmtTime, pf = window.IHCC.pf;
+  var API = window.IHCC.rpcUrl("public_series_list");
+  var KEY = window.IHCC.KEY;
   var MONTHS = ["January", "February", "March", "April", "May", "June", "July", "August", "September", "October", "November", "December"];
   var BOARDS = {
     AHCB: "Afghanistan Hand Cricket Board", BHCB: "Bangladesh Hand Cricket Board", BCHCI: "Board of Control for Hand Cricket in India", EHCB: "Emirates Hand Cricket Board",
@@ -10,10 +11,6 @@
   };
   var FORMATS = ["T20", "ODI", "Test"];
   var $ = function (id) { return document.getElementById(id); };
-  function el(tag, text, cls) { var e = document.createElement(tag); if (text != null) e.textContent = text; if (cls) e.className = cls; return e; }
-  function fmtDate(v) { var m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(v || ""); return m ? (parseInt(m[3], 10) + " " + MONTHS[parseInt(m[2], 10) - 1] + " " + m[1]) : ""; }
-  function fmtTime(v) { var m = /^(\d{2}):(\d{2})/.exec(v || ""); if (!m) return ""; var h = parseInt(m[1], 10), ap = h >= 12 ? "PM" : "AM"; h = h % 12; if (h === 0) h = 12; return h + ":" + m[2] + " " + ap; }
-  function pf(p) { return "Display name: " + p.display_name + ".. Real name: " + p.real_name + ".."; }
   function who(o) { return pf(o) + (o.board === "outside" ? (o.org ? " (" + o.org + ")" : "") : " (" + (BOARDS[o.board] || o.board) + ")"); }
   function line(ul, label, value) { ul.appendChild(el("li", label + ": " + value)); }
   function listText(a) { return a.length <= 1 ? (a[0] || "") : a.slice(0, -1).join(", ") + " and " + a[a.length - 1]; }

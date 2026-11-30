@@ -1,6 +1,7 @@
 (function () {
-  var SB_URL = 'https://krkrpcnovdobnscknfnw.supabase.co';
-  var SB_KEY = 'sb_publishable_ZUJcEJgLgksBWY5Y3NUdKQ_xNIvs6t4';
+  var errText = window.IHCC.errText;
+  var SB_URL = window.IHCC.URL;
+  var SB_KEY = window.IHCC.KEY;
   var sb = supabase.createClient(SB_URL, SB_KEY);
   var app = document.getElementById('app');
   var msgEl = document.getElementById('msg');
@@ -39,7 +40,6 @@
     document.getElementById('h1').textContent = t ? 'IHCC Election, TEST' : 'IHCC Election';
     document.title = t ? 'TEST - Election - IHCC' : 'Election - IHCC';
   }
-  function errText(e) { return window.IHCCErr.text(e); }
   function card(cls) { return el('section', { class: 'card' + (cls ? ' ' + cls : '') }); }
 
   function renderSignedOut() {

@@ -100,15 +100,23 @@ for u in re.findall(r'<loc>https://handcricket-ihcc\.github\.io/([^<]*)</loc>', 
     if u.endswith('.html'): err('sitemap.xml', 'address ends in .html: ' + u)
     if u and not os.path.exists(u + '.html'): err('sitemap.xml', 'page not found: ' + u)
 # the shared error file must come before any script that uses it
-_uses = [f for f in glob.glob('*.js') if 'window.IHCCErr' in open(f, encoding='utf-8').read() and f != 'ihcc-errors.js']
+_uses = [f for f in glob.glob('*.js') if 'window.IHCCErr' in open(f, encoding='utf-8').read() and f not in ('ihcc-errors.js', 'ihcc-core.js')]
 for _f in sorted(glob.glob('*.html')):
     _s = open(_f, encoding='utf-8').read()
     _i = _s.find('ihcc-errors.js')
     for _u in _uses:
         _j = _s.find('src="%s?' % _u)
         if _j >= 0 and (_i < 0 or _i > _j): err(_f, '%s needs ihcc-errors.js loaded before it' % _u)
+# the shared core file must come before any script that uses window.IHCC.
+_uses3 = [f for f in glob.glob('p-*.js') if 'window.IHCC.' in open(f, encoding='utf-8').read()]
+for _f in sorted(glob.glob('*.html')):
+    _s = open(_f, encoding='utf-8').read()
+    _i = _s.find('ihcc-core.js')
+    for _u in _uses3:
+        _j = _s.find('src="%s?' % _u)
+        if _j >= 0 and (_i < 0 or _i > _j): err(_f, '%s needs ihcc-core.js loaded before it' % _u)
 # the shared loading file must come before any script that uses it
-_uses2 = [f for f in glob.glob('*.js') if 'window.IHCCLoad' in open(f, encoding='utf-8').read() and f != 'ihcc-load.js']
+_uses2 = [f for f in glob.glob('*.js') if 'window.IHCCLoad' in open(f, encoding='utf-8').read() and f not in ('ihcc-load.js', 'ihcc-core.js')]
 for _f in sorted(glob.glob('*.html')):
     _s = open(_f, encoding='utf-8').read()
     _i = _s.find('ihcc-load.js')

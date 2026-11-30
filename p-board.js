@@ -1,14 +1,14 @@
 (function () {
   "use strict";
-  var URL_ = "https://krkrpcnovdobnscknfnw.supabase.co";
-  var KEY = "sb_publishable_ZUJcEJgLgksBWY5Y3NUdKQ_xNIvs6t4";
+  var errText = window.IHCC.errText;
+  var URL_ = window.IHCC.URL;
+  var KEY = window.IHCC.KEY;
   var CH_WA = /^https:\/\/(www\.)?whatsapp\.com\/channel\/[A-Za-z0-9_-]{10,80}\/?$/;
   var CH_YT = /^https:\/\/(www\.|m\.)?youtube\.com\/(@[A-Za-z0-9._-]{3,60}|channel\/UC[A-Za-z0-9_-]{22}|c\/[A-Za-z0-9._-]{2,60})\/?$/;
   var ROLE_NAME = { director: "Team Director", deputy: "Deputy Director", media: "Media Manager" };
   var $ = function (id) { return document.getElementById(id); };
   function el(tag, cls, text) { var e = document.createElement(tag); if (cls) e.className = cls; if (text != null) e.textContent = text; return e; }
   function say(box, text, isErr) { box.hidden = false; box.className = "msg" + (isErr ? " err" : ""); box.textContent = text; box.focus(); }
-  function errText(e) { return window.IHCCErr.text(e); }
   var params = new URLSearchParams(location.search);
   var stored = ""; try { stored = sessionStorage.getItem("ihcc_board") || ""; } catch (e) {}
   var code = (params.get("board") || stored || "").trim();

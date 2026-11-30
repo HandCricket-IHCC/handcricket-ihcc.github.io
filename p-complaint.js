@@ -1,6 +1,7 @@
 (function () {
-  var URL_ = "https://krkrpcnovdobnscknfnw.supabase.co";
-  var KEY = "sb_publishable_ZUJcEJgLgksBWY5Y3NUdKQ_xNIvs6t4";
+  var cleanErr = window.IHCC.errText, when = window.IHCC.when;
+  var URL_ = window.IHCC.URL;
+  var KEY = window.IHCC.KEY;
   var sb = window.supabase.createClient(URL_, KEY, { auth: { persistSession: true, autoRefreshToken: true, detectSessionInUrl: true, lock: function (name, timeout, fn) { return fn(); } } });
   var $ = function (id) { return document.getElementById(id); };
   var busy = false;
@@ -11,8 +12,6 @@
     var h = id === "panel" ? "formH" : (focusLogin ? "loginH" : null);
     if (h) { $(h).setAttribute("tabindex", "-1"); $(h).focus(); }
   }
-  function cleanErr(m) { return window.IHCCErr.text(m); }
-  function when(d) { var x = new Date(d); return isNaN(x) ? "" : x.toLocaleString("en-GB", { dateStyle: "medium", timeStyle: "short" }); }
   async function loadMine() {
     var r = await sb.rpc("cmp_my_list"); var ul = $("mine"); ul.textContent = "";
     if (r.error && window.IHCCLoad.isNetwork(r.error)) { var ne = new Error("network"); ne.net = true; throw ne; }

@@ -1,6 +1,6 @@
 (function () {
-  var API = "https://krkrpcnovdobnscknfnw.supabase.co/rest/v1/rpc/public_player_search";
-  var KEY = "sb_publishable_ZUJcEJgLgksBWY5Y3NUdKQ_xNIvs6t4";
+  var API = window.IHCC.rpcUrl("public_player_search");
+  var KEY = window.IHCC.KEY;
   var form = document.getElementById("sform"), q = document.getElementById("sq"), stat = document.getElementById("sstat"), list = document.getElementById("sres");
   if (!form) return;
   var busy = false;

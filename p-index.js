@@ -1,6 +1,6 @@
 (function () {
-  var API = "https://krkrpcnovdobnscknfnw.supabase.co/rest/v1/rpc/public_board_progress";
-  var KEY = "sb_publishable_ZUJcEJgLgksBWY5Y3NUdKQ_xNIvs6t4", MIN = 12;
+  var API = window.IHCC.rpcUrl("public_board_progress");
+  var KEY = window.IHCC.KEY, MIN = 12;
   function draw(rows) {
     var by = {}, done = 0, total = 0;
     rows.forEach(function (r) { by[String(r.board).replace(/ Hand Cricket Board$/, "")] = r; });

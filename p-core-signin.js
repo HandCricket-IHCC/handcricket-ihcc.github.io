@@ -1,10 +1,10 @@
 (function () {
-  var URL_ = "https://krkrpcnovdobnscknfnw.supabase.co";
-  var KEY = "sb_publishable_ZUJcEJgLgksBWY5Y3NUdKQ_xNIvs6t4";
+  var say = window.IHCC.say;
+  var URL_ = window.IHCC.URL;
+  var KEY = window.IHCC.KEY;
   var sb = window.supabase.createClient(URL_, KEY, { auth: { persistSession: true, autoRefreshToken: true, detectSessionInUrl: true, lock: function (name, timeout, fn) { return fn(); } } });
   var $ = function (id) { return document.getElementById(id); };
   var busy = false;
-  function say(t, err) { var s = $("status"); s.textContent = t || ""; s.hidden = !t; s.className = "msg" + (err ? " err" : ""); if (t) s.focus(); }
   function show(id, focusIt) {
     ["loginView", "deniedView", "panel"].forEach(function (v) { $(v).hidden = v !== id; });
     var hid = id === "panel" ? "seatH" : id === "deniedView" ? "deniedH" : (focusIt ? "loginH" : null);

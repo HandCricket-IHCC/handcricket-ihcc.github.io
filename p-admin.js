@@ -1,6 +1,7 @@
 (function () {
-  var URL = "https://krkrpcnovdobnscknfnw.supabase.co";
-  var KEY = "sb_publishable_ZUJcEJgLgksBWY5Y3NUdKQ_xNIvs6t4";
+  var el = window.IHCC.el;
+  var URL = window.IHCC.URL;
+  var KEY = window.IHCC.KEY;
   var BOARDS = ["Afghanistan Hand Cricket Board","Australia Hand Cricket Board","Bangladesh Hand Cricket Board","England Hand Cricket Board","India Hand Cricket Board","Nepal Hand Cricket Board","New Zealand Hand Cricket Board","Pakistan Hand Cricket Board","Scotland Hand Cricket Board","South Africa Hand Cricket Board","Sri Lanka Hand Cricket Board","UAE Hand Cricket Board","USA Hand Cricket Board","Zimbabwe Hand Cricket Board"];
   var sb = window.supabase.createClient(URL, KEY, { auth: { persistSession: true, autoRefreshToken: true, detectSessionInUrl: true, lock: function (name, timeout, fn) { return fn(); } } });
   var $ = function (id) { return document.getElementById(id); };
@@ -320,7 +321,6 @@
   }
   function isOwner() { return me && me.role === "owner"; }
   function isOC() { return me && (me.role === "owner" || me.role === "core"); }
-  function el(tag, text, cls) { var e = document.createElement(tag); if (text != null) e.textContent = text; if (cls) e.className = cls; return e; }
   function plural(n, one, many) { return n + " " + (n === 1 ? one : many); }
   (function () {
     if (/Mac|iPhone|iPad/.test(navigator.platform || "")) return;

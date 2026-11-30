@@ -1,6 +1,6 @@
 (function () {
-  var API = "https://krkrpcnovdobnscknfnw.supabase.co/rest/v1/rpc/public_turnout";
-  var KEY = "sb_publishable_ZUJcEJgLgksBWY5Y3NUdKQ_xNIvs6t4";
+  var API = window.IHCC.rpcUrl("public_turnout");
+  var KEY = window.IHCC.KEY;
   var main = document.getElementById("tmain"), sub = document.getElementById("tsub"), note = document.getElementById("tnote"), btn = document.getElementById("tref");
   if (!main) return;
   var BASE = note.textContent, timer = null;

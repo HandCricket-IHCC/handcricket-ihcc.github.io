@@ -1,5 +1,6 @@
 (function () {
   "use strict";
+  var fmtTime = window.IHCC.fmtTime, pf = window.IHCC.pf;
   var BOARDS = [
     ["AHCB", "Afghanistan Hand Cricket Board"], ["BHCB", "Bangladesh Hand Cricket Board"], ["BCHCI", "Board of Control for Hand Cricket in India"],
     ["EHCB", "Emirates Hand Cricket Board"], ["EWHCB", "England and Wales Hand Cricket Board"], ["HCAN", "Hand Cricket Association of Nepal"],
@@ -17,13 +18,11 @@
   function field(label, ctl) { var d = el("div", "p10f"), id = "p10c" + (++uid), l = el("label", "", label); ctl.id = id; l.setAttribute("for", id); d.appendChild(l); d.appendChild(ctl); return d; }
   function two(n) { return n < 10 ? "0" + n : String(n); }
   function dot(t) { t = String(t).trim(); return /[.]$/.test(t) ? t : t + ".."; }
-  function fmtTime(v) { var m = /^(\d{2}):(\d{2})/.exec(v || ""); if (!m) return ""; var h = parseInt(m[1], 10), ap = h >= 12 ? "PM" : "AM"; h = h % 12; if (h === 0) h = 12; return h + ":" + m[2] + " " + ap; }
   function fmtDate(v) {
     var m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(v || ""); if (!m) return "";
     var d = new Date(Date.UTC(+m[1], +m[2] - 1, +m[3]));
     return DAYS[d.getUTCDay()] + ", " + MONTHS[+m[2] - 1] + " " + m[3] + ", " + m[1];
   }
-  function pf(p) { return "Display name: " + p.display_name + ".. Real name: " + p.real_name + ".."; }
 
   var dlg = null, S = null, step = 0, last = null;
   var STEPS = ["captain", "vice", "players", "series", "versus", "format", "number", "date", "time", "result"];

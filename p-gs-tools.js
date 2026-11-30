@@ -1,11 +1,7 @@
 (function () {
+  var el = window.IHCC.el, say = window.IHCC.say, ask = window.IHCC.ask, cleanErr = window.IHCC.errText, when = window.IHCC.when;
   var sb = function () { return window.__ihccSb; };
   var $ = function (id) { return document.getElementById(id); };
-  function el(tag, text, cls) { var e = document.createElement(tag); if (text != null) e.textContent = text; if (cls) e.className = cls; return e; }
-  function say(t, err) { var s = $("status"); s.textContent = t || ""; s.hidden = !t; s.className = "msg" + (err ? " err" : ""); if (t) s.focus(); }
-  function ask(q, yes, no) { return window.IHCCDialog ? window.IHCCDialog.ask(q, yes, no) : Promise.resolve(window.confirm(q)); }
-  function cleanErr(m) { return window.IHCCErr.text(m); }
-  function when(d) { var x = new Date(d); return isNaN(x) ? "" : x.toLocaleString("en-GB", { dateStyle: "medium", timeStyle: "short" }); }
   var busy = false, picked = null, boardsFilled = false;
 
   async function loadBadges() {

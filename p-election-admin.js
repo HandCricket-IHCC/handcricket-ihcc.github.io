@@ -1,5 +1,6 @@
 (function () {
-  var sb = supabase.createClient('https://krkrpcnovdobnscknfnw.supabase.co', 'sb_publishable_ZUJcEJgLgksBWY5Y3NUdKQ_xNIvs6t4');
+  var ask = window.IHCC.ask, errText = window.IHCC.errText;
+  var sb = supabase.createClient(window.IHCC.URL, window.IHCC.KEY);
   var app = document.getElementById('app');
   var msgEl = document.getElementById('msg');
   var ME = null;
@@ -7,7 +8,6 @@
   var STATUSES = [['draft', 'Draft'], ['nominations', 'Nominations'], ['voting', 'Voting open'], ['stage1', 'Stage one (names only)'], ['closed', 'Closed (results)']];
 
   var DISPLAY_NAMES = {"New Zealand Hand Cricket Board":"New Zealand Hand Cricket","England Hand Cricket Board":"England and Wales Hand Cricket Board","Australia Hand Cricket Board":"Hand Cricket Australia","Sri Lanka Hand Cricket Board":"Sri Lanka Hand Cricket","South Africa Hand Cricket Board":"Hand Cricket South Africa","UAE Hand Cricket Board":"Emirates Hand Cricket Board","USA Hand Cricket Board":"USA Hand Cricket","Nepal Hand Cricket Board":"Hand Cricket Association of Nepal","India Hand Cricket Board":"Board of Control for Hand Cricket in India"};
-  function ask(q, yes, no) { return window.IHCCDialog ? window.IHCCDialog.ask(q, yes, no) : Promise.resolve(window.confirm(q)); }
   function dispBoard(n) { return DISPLAY_NAMES[n] || n; }
   function el(tag, attrs, kids) {
     var n = document.createElement(tag);
@@ -22,7 +22,6 @@
   var lastNet = false;
   function netFail(retry) { window.IHCCLoad.failure(msgEl, "The page could not be loaded.", "loading the page", retry); }
   function msg(t, err, focus) { msgEl.textContent = t || ''; msgEl.className = err ? 'err' : ''; if (focus) msgEl.focus(); }
-  function errText(e) { return window.IHCCErr.text(e); }
   async function rpc(name, args) {
     var r = await sb.rpc(name, args || {});
     lastNet = !!(r.error && window.IHCCLoad.isNetwork(r.error));

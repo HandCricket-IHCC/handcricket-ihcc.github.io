@@ -1,19 +1,16 @@
 (function () {
-  var URL_ = "https://krkrpcnovdobnscknfnw.supabase.co";
-  var KEY = "sb_publishable_ZUJcEJgLgksBWY5Y3NUdKQ_xNIvs6t4";
+  var say = window.IHCC.say, el = window.IHCC.el, cleanErr = window.IHCC.errText, when = window.IHCC.when, netCheck = window.IHCC.netCheck;
+  var URL_ = window.IHCC.URL;
+  var KEY = window.IHCC.KEY;
   var sb = window.supabase.createClient(URL_, KEY, { auth: { persistSession: true, autoRefreshToken: true, detectSessionInUrl: true, lock: function (name, timeout, fn) { return fn(); } } });
   var $ = function (id) { return document.getElementById(id); };
   var busy = false;
   window.__ihccSb = sb;
-  function say(t, err) { var s = $("status"); s.textContent = t || ""; s.hidden = !t; s.className = "msg" + (err ? " err" : ""); if (t) s.focus(); }
   function show(id, focusLogin) {
     ["loginView", "deniedView", "panel"].forEach(function (v) { $(v).hidden = v !== id; });
     var hid = id === "panel" ? "wcH" : id === "deniedView" ? "deniedH" : (focusLogin ? "loginH" : null);
     if (hid) { $(hid).setAttribute("tabindex", "-1"); $(hid).focus(); }
   }
-  function el(tag, text, cls) { var e = document.createElement(tag); if (text != null) e.textContent = text; if (cls) e.className = cls; return e; }
-  function cleanErr(m) { return window.IHCCErr.text(m); }
-  function when(d) { var x = new Date(d); return isNaN(x) ? "" : x.toLocaleString("en-GB", { dateStyle: "medium", timeStyle: "short" }); }
 
   var ST = { open: "Open", with_core: "With the Core Committee", closed: "Closed" };
   function act(fn, args, done, reset) {
@@ -50,7 +47,6 @@
   $("wcAdd").addEventListener("click", function () { act("wd_case_add", { p_summary: $("wcSum").value }, "Added.", ["wcSum"]); });
   $("wpSave").addEventListener("click", function () { act("wd_part_set", { p_board: $("wpBoard").value, p_count: $("wpCount").value === "" ? null : parseInt($("wpCount").value, 10), p_note: $("wpNote").value }, "Saved.", ["wpBoard", "wpCount", "wpNote"]); });
   $("rpSend").addEventListener("click", function () { act("report_add", { p_office: "Women's Director", p_kind: $("rpKind").value, p_body: $("rpBody").value }, "Saved for the Board of Directors.", ["rpBody"]); });
-  function netCheck(r) { if (r && r.error && window.IHCCLoad.isNetwork(r.error)) throw r.error; }
   var clearFail = null, afterRetry = false;
   function netFail(retry) {
     if (clearFail) clearFail();

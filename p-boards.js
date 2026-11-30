@@ -1,6 +1,6 @@
 (function () {
-  var API = "https://krkrpcnovdobnscknfnw.supabase.co/rest/v1/rpc/public_board_progress";
-  var KEY = "sb_publishable_ZUJcEJgLgksBWY5Y3NUdKQ_xNIvs6t4";
+  var API = window.IHCC.rpcUrl("public_board_progress");
+  var KEY = window.IHCC.KEY;
   var MIN = 12;
   var BOARD_STYLE = {
     "New Zealand Hand Cricket Board": ["\uD83C\uDDF3\uD83C\uDDFF", "#1d4e89"],

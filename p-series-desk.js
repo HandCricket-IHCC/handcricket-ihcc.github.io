@@ -1,5 +1,6 @@
 (function () {
   "use strict";
+  var ask = window.IHCC.ask, el = window.IHCC.el, fmtDate = window.IHCC.fmtDate, fmtTime = window.IHCC.fmtTime, pf = window.IHCC.pf;
   var box = document.getElementById("srBox"), panel = document.getElementById("panel");
   if (!box || !panel) return;
   var mode = box.getAttribute("data-mode"), busy = false, loaded = false;
@@ -11,13 +12,9 @@
   var FORMATS = [["T20", "T20"], ["ODI", "ODI"], ["Test", "Test"]];
   var MONTHS = ["January", "February", "March", "April", "May", "June", "July", "August", "September", "October", "November", "December"];
   var ST = { sent: "Waiting for the other boards", changes: "A board asked for changes", with_gs: "Waiting for the General Secretary", approved: "Approved", refused: "Refused", lapsed: "Lapsed", withdrawn: "Withdrawn", cancelled: "Cancelled", stopped: "Stopped by the Chairman", declined: "Declined by a board" };
-  function ask(q, yes, no) { return window.IHCCDialog ? window.IHCCDialog.ask(q, yes, no) : Promise.resolve(window.confirm(q)); }
   function sb() { return window.__ihccSb; }
-  function el(tag, text, cls) { var e = document.createElement(tag); if (text != null) e.textContent = text; if (cls) e.className = cls; return e; }
   function clean(m) { return window.IHCCErr.text(m); }
   function when(t) { return new Date(t).toLocaleString("en-GB", { day: "numeric", month: "long", year: "numeric", hour: "2-digit", minute: "2-digit", timeZone: "Asia/Karachi" }) + " PKT"; }
-  function fmtDate(v) { var m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(v || ""); return m ? (parseInt(m[3], 10) + " " + MONTHS[parseInt(m[2], 10) - 1] + " " + m[1]) : ""; }
-  function fmtTime(v) { var m = /^(\d{2}):(\d{2})/.exec(v || ""); if (!m) return ""; var h = parseInt(m[1], 10), ap = h >= 12 ? "PM" : "AM"; h = h % 12; if (h === 0) h = 12; return h + ":" + m[2] + " " + ap; }
   function listText(a) { return a.length <= 1 ? (a[0] || "") : a.slice(0, -1).join(", ") + " and " + a[a.length - 1]; }
   function say(t, err) {
     var s = document.getElementById("status"); if (!s) return;
@@ -33,7 +30,6 @@
     return b;
   }
   async function rpc(name, args) { var r = await sb().rpc(name, args || {}); if (r.error) throw r.error; return r.data; }
-  function pf(p) { return "Display name: " + p.display_name + ".. Real name: " + p.real_name + ".."; }
   function who(o) { return pf(o) + (o.board === "outside" ? (o.org ? " (" + o.org + ")" : "") : " (" + (BOARDS[o.board] || o.board) + ")"); }
   function line(ul, label, value) { ul.appendChild(el("li", label + ": " + value)); }
 

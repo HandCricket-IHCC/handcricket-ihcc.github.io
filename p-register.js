@@ -1,6 +1,7 @@
 (function () {
-  var URL_ = "https://krkrpcnovdobnscknfnw.supabase.co";
-  var KEY = "sb_publishable_ZUJcEJgLgksBWY5Y3NUdKQ_xNIvs6t4";
+  var errText = window.IHCC.errText;
+  var URL_ = window.IHCC.URL;
+  var KEY = window.IHCC.KEY;
   var FN = URL_ + "/functions/v1/rep-squad";
   var CONSENT = "I confirm that I have permission from every player I add, that the details are correct, and I agree to the data terms of this form. Along with the details I type, IHCC also notes technical details such as my IP address and device, only to keep registration and elections fair.";
   var sb = window.supabase.createClient(URL_, KEY, { auth: { persistSession: true, autoRefreshToken: true, detectSessionInUrl: true, lock: function (name, timeout, fn) { return fn(); } } });
@@ -36,7 +37,6 @@
     if (text != null) e.textContent = text;
     return e;
   }
-  function errText(e) { return window.IHCCErr.text(e); }
   async function rpc(name, args) {
     var r = await sb.rpc(name, args || {});
     if (r.error) throw new Error(r.error.message || "Request failed");

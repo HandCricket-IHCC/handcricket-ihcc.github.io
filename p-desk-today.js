@@ -1,11 +1,11 @@
 (function () {
   "use strict";
+  var el = window.IHCC.el;
   var panel = document.getElementById("panel"), sec = document.getElementById("todayBox");
   if (!panel || !sec) return;
   var office = panel.getAttribute("data-office") || "", loaded = false;
   var body = document.getElementById("todayBody");
   function sb() { return window.__ihccSb; }
-  function el(tag, text, cls) { var e = document.createElement(tag); if (text != null) e.textContent = text; if (cls) e.className = cls; return e; }
   function when(t) { return new Date(t).toLocaleString("en-GB", { day: "numeric", month: "long", year: "numeric", hour: "2-digit", minute: "2-digit", timeZone: "Asia/Karachi" }) + " PKT"; }
   async function rpc(name) { var r = await sb().rpc(name); if (r.error) throw r.error; return r.data; }
   // A refusal or a missing list is shown as "nothing"; a problem with the internet is not hidden, it stops the load so Try again can appear.

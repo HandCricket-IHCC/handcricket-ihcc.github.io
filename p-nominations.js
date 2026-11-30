@@ -1,5 +1,6 @@
 (function () {
-  var sb = supabase.createClient('https://krkrpcnovdobnscknfnw.supabase.co', 'sb_publishable_ZUJcEJgLgksBWY5Y3NUdKQ_xNIvs6t4');
+  var ask = window.IHCC.ask, errText = window.IHCC.errText;
+  var sb = supabase.createClient(window.IHCC.URL, window.IHCC.KEY);
   var app = document.getElementById('app');
   var msgEl = document.getElementById('msg');
   var MODE = 'main'; // practice (TEST) mode removed on 5 Nov 2026
@@ -7,7 +8,6 @@
   var SESSION = null;
 
   var DISPLAY_NAMES = {"New Zealand Hand Cricket Board":"New Zealand Hand Cricket","England Hand Cricket Board":"England and Wales Hand Cricket Board","Australia Hand Cricket Board":"Hand Cricket Australia","Sri Lanka Hand Cricket Board":"Sri Lanka Hand Cricket","South Africa Hand Cricket Board":"Hand Cricket South Africa","UAE Hand Cricket Board":"Emirates Hand Cricket Board","USA Hand Cricket Board":"USA Hand Cricket","Nepal Hand Cricket Board":"Hand Cricket Association of Nepal","India Hand Cricket Board":"Board of Control for Hand Cricket in India"};
-  function ask(q, yes, no) { return window.IHCCDialog ? window.IHCCDialog.ask(q, yes, no) : Promise.resolve(window.confirm(q)); }
   function dispBoard(n) { return DISPLAY_NAMES[n] || n; }
   function el(tag, attrs, kids) {
     var n = document.createElement(tag);
@@ -20,7 +20,6 @@
     return n;
   }
   function msg(t, err, focus) { msgEl.textContent = t || ''; msgEl.className = err ? 'err' : ''; if (focus) msgEl.focus(); }
-  function errText(e) { return window.IHCCErr.text(e); }
   function isTest() { return MODE === 'test'; }
   function T(s) { return (isTest() ? 'TEST: ' : '') + s; }
   function setMode(m) { MODE = m; try { localStorage.setItem('ihcc_el_mode', m); } catch (e) {} }

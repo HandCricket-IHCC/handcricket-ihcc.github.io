@@ -1,5 +1,6 @@
 (function () {
   "use strict";
+  var ask = window.IHCC.ask, fmtDate = window.IHCC.fmtDate, fmtTime = window.IHCC.fmtTime, pf = window.IHCC.pf;
   var sb = null, myCode = "", cur = null, busy = false, squads = {}, started = false;
   var BOARDS = [
     ["AHCB", "Afghanistan Hand Cricket Board"], ["BHCB", "Bangladesh Hand Cricket Board"], ["BCHCI", "Board of Control for Hand Cricket in India"],
@@ -14,14 +15,11 @@
     approved: "Approved", refused: "Refused", lapsed: "Lapsed. It was not completed in time", withdrawn: "Withdrawn", cancelled: "Cancelled", stopped: "Stopped by the Chairman", declined: "Declined by a board"
   };
   var $ = function (id) { return document.getElementById(id); };
-  function ask(q, yes, no) { return window.IHCCDialog ? window.IHCCDialog.ask(q, yes, no) : Promise.resolve(window.confirm(q)); }
   function el(tag, cls, text) { var e = document.createElement(tag); if (cls) e.className = cls; if (text != null) e.textContent = text; return e; }
   var uid = 0; function nid(p) { uid += 1; return p + uid; }
   function say(text, err) { var b = $("spMsg"); b.hidden = !text; b.className = "msg" + (err ? " err" : ""); b.textContent = text || ""; if (text) b.focus(); }
   function clean(e) { return window.IHCCErr.text(e); }
   function when(t) { return new Date(t).toLocaleString("en-GB", { day: "numeric", month: "long", year: "numeric", hour: "2-digit", minute: "2-digit", timeZone: "Asia/Karachi" }) + " PKT"; }
-  function fmtDate(v) { var m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(v || ""); return m ? (parseInt(m[3], 10) + " " + MONTHS[parseInt(m[2], 10) - 1] + " " + m[1]) : ""; }
-  function fmtTime(v) { var m = /^(\d{2}):(\d{2})/.exec(v || ""); if (!m) return ""; var h = parseInt(m[1], 10), ap = h >= 12 ? "PM" : "AM"; h = h % 12; if (h === 0) h = 12; return h + ":" + m[2] + " " + ap; }
   function bname(code) { for (var i = 0; i < BOARDS.length; i++) if (BOARDS[i][0] === code) return BOARDS[i][1]; return code; }
   function listText(a) { return a.length <= 1 ? (a[0] || "") : a.slice(0, -1).join(", ") + " and " + a[a.length - 1]; }
   function opt(sel, value, text) { var o = el("option", "", text); o.value = value; sel.appendChild(o); return o; }
@@ -98,7 +96,6 @@
     renderDetail(); if (!noFocus) $("spTitle").focus();
   }
   function line(ul, label, value) { ul.appendChild(el("li", "", label + ": " + value)); }
-  function pf(p) { return "Display name: " + p.display_name + ".. Real name: " + p.real_name + ".."; }
   function summary(sp) {
     var d = sp.data || {}, ul = el("ul", "log");
     line(ul, "Series name", d.name || "Not written yet");
