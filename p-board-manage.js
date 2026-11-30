@@ -16,7 +16,7 @@
   var code = (params.get("board") || stored || "").trim();
   if (params.get("board")) { try { sessionStorage.setItem("ihcc_board", code); } catch (e) {} }
 
-  var sb = window.supabase ? window.supabase.createClient(URL_, KEY, { auth: { persistSession: true, autoRefreshToken: true, detectSessionInUrl: true, lock: function (n, t, fn) { return fn(); } } }) : null;
+  var sb = window.supabase ? window.supabase.createClient(URL_, KEY, { global: { fetch: window.IHCC.timedFetch }, auth: { persistSession: true, autoRefreshToken: true, detectSessionInUrl: true, lock: function (n, t, fn) { return fn(); } } }) : null;
   var data = null, me = null, notifSeen = false, tab = "ann";
 
   function status(text, isErr) { var s = $("status"); s.hidden = false; s.className = "msg" + (isErr ? " err" : ""); s.textContent = text; }

@@ -4,7 +4,7 @@
   var DAILY = 240;
   async function callMail(action, data) {
     var ses = await sb.auth.getSession();
-    var r = await fetch(URL + "/functions/v1/owner-mail", { method: "POST",
+    var r = await window.IHCC.timedFetch(URL + "/functions/v1/owner-mail", { method: "POST",
       headers: { "Content-Type": "application/json", Authorization: "Bearer " + ses.data.session.access_token, apikey: KEY },
       body: JSON.stringify(Object.assign({ action: action }, data || {})) });
     var j = await r.json().catch(function () { return { ok: false, error: "Unexpected reply." }; });

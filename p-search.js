@@ -11,7 +11,7 @@
     if (v.length < 3) { stat.textContent = "Please type at least 3 letters."; q.focus(); return; }
     if (busy) return;
     busy = true; stat.textContent = "Searching.";
-    fetch(API, { method: "POST", headers: { apikey: KEY, "Content-Type": "application/json" }, body: JSON.stringify({ p_q: v }) })
+    window.IHCC.timedFetch(API, { method: "POST", headers: { apikey: KEY, "Content-Type": "application/json" }, body: JSON.stringify({ p_q: v }) })
       .then(function (r) { return r.json(); })
       .then(function (d) {
         if (!d || !Array.isArray(d.results)) throw new Error("bad");

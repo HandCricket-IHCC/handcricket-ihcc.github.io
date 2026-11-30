@@ -2,7 +2,7 @@
   var errText = window.IHCC.errText;
   var SB_URL = window.IHCC.URL;
   var SB_KEY = window.IHCC.KEY;
-  var sb = supabase.createClient(SB_URL, SB_KEY);
+  var sb = supabase.createClient(SB_URL, SB_KEY, { global: { fetch: window.IHCC.timedFetch } });
   var app = document.getElementById('app');
   var msgEl = document.getElementById('msg');
   var MODE = 'main'; // practice (TEST) mode removed on 5 Nov 2026; only the real election exists
@@ -377,7 +377,7 @@
   }
 
   setInterval(async function () {
-    if (!SESSION || !CUR || !CUR.election) return;
+    if (document.hidden || !SESSION || !CUR || !CUR.election) return;
     try {
       var r = await sb.rpc('elect_current', { p_test: isTest() });
       if (r.error || !r.data || !r.data.election) return;

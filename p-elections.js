@@ -29,7 +29,7 @@
     if (t.stage === "voting") timer = setInterval(function () { if (!document.hidden) get(); }, 60000);
   }
   function get() {
-    fetch(API, { method: "POST", headers: { apikey: KEY, "Content-Type": "application/json" }, body: "{}" })
+    window.IHCC.timedFetch(API, { method: "POST", headers: { apikey: KEY, "Content-Type": "application/json" }, body: "{}" })
       .then(function (r) { return r.json(); }).then(function (d) { show(d); })
       .catch(function () { main.textContent = "The turnout is not available right now."; sub.textContent = "Please try again in a moment."; });
   }

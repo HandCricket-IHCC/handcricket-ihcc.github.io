@@ -14,7 +14,7 @@
   var code = (params.get("board") || stored || "").trim();
   if (params.get("board")) { try { sessionStorage.setItem("ihcc_board", code); } catch (e) {} }
 
-  var sb = window.supabase ? window.supabase.createClient(URL_, KEY, { auth: { persistSession: true, autoRefreshToken: true, detectSessionInUrl: true, lock: function (n, t, fn) { return fn(); } } }) : null;
+  var sb = window.supabase ? window.supabase.createClient(URL_, KEY, { global: { fetch: window.IHCC.timedFetch }, auth: { persistSession: true, autoRefreshToken: true, detectSessionInUrl: true, lock: function (n, t, fn) { return fn(); } } }) : null;
   var data = null;
   var FMT = "t20", FMT_NAME = { t20: "T20", odi: "ODI", test: "Test" };
   // squad in the order of the chosen format: Captain first, Vice Captain second, the rest in squad order (numbers 1 to 12 stay the same 12 players)

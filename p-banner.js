@@ -2,7 +2,7 @@
 (function () {
   var wrap = document.querySelector(".hero.home .wrap");
   if (!wrap) return;
-  fetch("events.json", { cache: "no-cache" }).then(function (r) { return r.json(); }).then(function (list) {
+  window.IHCC.timedFetch("events.json", { cache: "no-cache" }).then(function (r) { return r.json(); }).then(function (list) {
     var now = Date.now();
     var ev = (list || []).filter(function (e) { return Date.parse(e.from) <= now && now < Date.parse(e.to); })[0];
     if (!ev) return;

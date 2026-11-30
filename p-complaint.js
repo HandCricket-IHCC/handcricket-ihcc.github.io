@@ -2,7 +2,7 @@
   var cleanErr = window.IHCC.errText, when = window.IHCC.when;
   var URL_ = window.IHCC.URL;
   var KEY = window.IHCC.KEY;
-  var sb = window.supabase.createClient(URL_, KEY, { auth: { persistSession: true, autoRefreshToken: true, detectSessionInUrl: true, lock: function (name, timeout, fn) { return fn(); } } });
+  var sb = window.supabase.createClient(URL_, KEY, { global: { fetch: window.IHCC.timedFetch }, auth: { persistSession: true, autoRefreshToken: true, detectSessionInUrl: true, lock: function (name, timeout, fn) { return fn(); } } });
   var $ = function (id) { return document.getElementById(id); };
   var busy = false;
   var STATUS = { received: "Received. Waiting for the written receipt.", acknowledged: "Acknowledged. The accused has been told and has three days to answer.", answered: "The accused has answered.", investigation: "With the investigating officer.", report_in: "The report is in. The Core Committee decides.", decided: "Decided.", closed: "Closed.", withdrawn: "Withdrawn." };

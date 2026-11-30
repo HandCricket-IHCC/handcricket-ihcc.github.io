@@ -25,7 +25,7 @@
       document.getElementById("playL").textContent = total === 1 ? "player registered so far" : "players registered so far";
     }
   }
-  fetch(API, { method: "POST", headers: { apikey: KEY, "Content-Type": "application/json" }, body: "{}" })
+  window.IHCC.timedFetch(API, { method: "POST", headers: { apikey: KEY, "Content-Type": "application/json" }, body: "{}" })
     .then(function (r) { return r.json(); }).then(function (d) { if (Array.isArray(d)) draw(d); }).catch(function () {});
 })();
 

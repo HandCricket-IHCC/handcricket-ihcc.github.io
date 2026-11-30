@@ -7,6 +7,22 @@
   var KEY = "sb_publishable_ZUJcEJgLgksBWY5Y3NUdKQ_xNIvs6t4";
   var MONTHS = ["January", "February", "March", "April", "May", "June", "July", "August", "September", "October", "November", "December"];
 
+  /* fetch with a time limit: if the server does not answer in 30 seconds the call fails with "timeout",
+     which the pages treat as "no internet" (plain sentence plus a Try again button). */
+  var NET_LIMIT_MS = 30000;
+  function timedFetch(url, opts) {
+    opts = opts || {};
+    if (typeof AbortController === "undefined") return fetch(url, opts);
+    var ctl = new AbortController(), timedOut = false;
+    var t = setTimeout(function () { timedOut = true; ctl.abort(); }, NET_LIMIT_MS);
+    if (opts.signal) { try { opts.signal.addEventListener("abort", function () { ctl.abort(); }); } catch (e) {} }
+    var o = {}; for (var k in opts) o[k] = opts[k]; o.signal = ctl.signal;
+    return fetch(url, o).then(function (r) { clearTimeout(t); return r; }, function (e) {
+      clearTimeout(t);
+      throw timedOut ? new Error("timeout") : e;
+    });
+  }
+
   /* The 13 Member Boards (same as the boards and board_names tables). name = the database name,
      code = short code, display = official name shown to people, join = short label, active = false for a board that is not playing now.
      NEW BOARD: add one line here, in the database (boards, board_names) and nowhere else. */
@@ -37,6 +53,7 @@
     URL: URL,
     KEY: KEY,
     MONTHS: MONTHS,
+    timedFetch: timedFetch,
     BOARDS: BOARDS,
     /* official name for a database board name ("Australia Hand Cricket Board" gives "Hand Cricket Australia") */
     boardDisplay: function (name) { var b = byName(name); return b ? b.display : name; },

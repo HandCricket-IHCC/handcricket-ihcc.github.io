@@ -3,7 +3,7 @@
   var URL = window.IHCC.URL;
   var KEY = window.IHCC.KEY;
   var BOARDS = window.IHCC.boardNames();
-  var sb = window.supabase.createClient(URL, KEY, { auth: { persistSession: true, autoRefreshToken: true, detectSessionInUrl: true, lock: function (name, timeout, fn) { return fn(); } } });
+  var sb = window.supabase.createClient(URL, KEY, { global: { fetch: window.IHCC.timedFetch }, auth: { persistSession: true, autoRefreshToken: true, detectSessionInUrl: true, lock: function (name, timeout, fn) { return fn(); } } });
   var $ = function (id) { return document.getElementById(id); };
   var me = null, entries = [], boardCounts = {};
 
@@ -86,7 +86,7 @@
     for (var i = 0; i < vs.options.length; i++) { if (!vs.options[i].disabled) { vs.selectedIndex = i; break; } }
     setView();
     startIdle();
-    if (me.role === "owner" || me.role === "core") { M.refreshNoteBadge(); if (!window.__noteTimer) window.__noteTimer = setInterval(function () { M.refreshNoteBadge(); }, 120000); }
+    if (me.role === "owner" || me.role === "core") { M.refreshNoteBadge(); if (!window.__noteTimer) window.__noteTimer = setInterval(function () { if (!document.hidden) M.refreshNoteBadge(); }, 120000); }
     await loadAll();
   }
 
@@ -225,7 +225,7 @@
             rs.disabled = true;
             try {
               var ses = await sb.auth.getSession();
-              var res = await fetch(URL + "/functions/v1/submit-squad-player", { method: "POST", headers: { "content-type": "application/json", "authorization": "Bearer " + ses.data.session.access_token, "apikey": KEY }, body: JSON.stringify({ action: "resend", id: e.id }) });
+              var res = await window.IHCC.timedFetch(URL + "/functions/v1/submit-squad-player", { method: "POST", headers: { "content-type": "application/json", "authorization": "Bearer " + ses.data.session.access_token, "apikey": KEY }, body: JSON.stringify({ action: "resend", id: e.id }) });
               var j = await res.json();
               say(j.ok ? "Confirmation email sent again to " + e.display_name + "." : "The email could not be sent.", !j.ok);
               await Promise.all([loadEntries(), loadStats()]);
@@ -302,7 +302,7 @@
   function fmt(d) { return d ? new Date(d).toLocaleString("en-GB", { timeZone: "Asia/Karachi", dateStyle: "medium", timeStyle: "short" }) + " PKT" : "Never"; }
   async function callFn(action, data) {
     var ses = await sb.auth.getSession();
-    var r = await fetch(URL + "/functions/v1/rep-squad", { method: "POST",
+    var r = await window.IHCC.timedFetch(URL + "/functions/v1/rep-squad", { method: "POST",
       headers: { "Content-Type": "application/json", Authorization: "Bearer " + ses.data.session.access_token, apikey: KEY },
       body: JSON.stringify(Object.assign({ action: action }, data || {})) });
     var j = await r.json().catch(function () { return { ok: false, error: "Unexpected reply." }; });

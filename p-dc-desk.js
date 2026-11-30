@@ -2,7 +2,7 @@
   var say = window.IHCC.say, el = window.IHCC.el, ask = window.IHCC.ask, cleanErr = window.IHCC.errText, when = window.IHCC.when, netCheck = window.IHCC.netCheck;
   var URL_ = window.IHCC.URL;
   var KEY = window.IHCC.KEY;
-  var sb = window.supabase.createClient(URL_, KEY, { auth: { persistSession: true, autoRefreshToken: true, detectSessionInUrl: true, lock: function (name, timeout, fn) { return fn(); } } });
+  var sb = window.supabase.createClient(URL_, KEY, { global: { fetch: window.IHCC.timedFetch }, auth: { persistSession: true, autoRefreshToken: true, detectSessionInUrl: true, lock: function (name, timeout, fn) { return fn(); } } });
   var $ = function (id) { return document.getElementById(id); };
   var busy = false;
   window.__ihccSb = sb;
