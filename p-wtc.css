@@ -1,0 +1,12 @@
+.wtc .wttable { width: 100%; border-collapse: collapse; margin: 12px 0; }
+.wtc .wttable caption { text-align: left; font-weight: 700; padding: 6px 0; }
+.wtc .wttable th, .wtc .wttable td { border: 1px solid var(--line); padding: 8px 10px; text-align: left; }
+.wtc .wttable thead th { background: var(--brand-soft); }
+.wtc .wttable tbody th { font-weight: 700; }
+.wtc .wtlist { padding-left: 20px; }
+.wtc .wtlist li { padding: 8px 0; border-top: 1px solid var(--line); }
+.wtc .wtlist li p { margin: 4px 0; }
+.wtc nav ul { padding-left: 20px; }
+.wtc nav li { margin: 6px 0; }
+.wtc a:focus-visible { outline: 3px solid var(--focus); outline-offset: 2px; }
+@media (max-width: 640px) { .wtc .wttable { display: block; overflow-x: auto; } }

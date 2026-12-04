@@ -26,7 +26,7 @@
   <div class="in">
     <a class="brand" href="/"><svg viewBox="0 0 120 120" aria-hidden="true" focusable="false"><circle cx="60" cy="60" r="57" fill="#0c2e21" stroke="#e8c97a" stroke-width="4"/><circle cx="60" cy="56" r="34" fill="#1b5e43" stroke="#f4e3b0" stroke-width="3"/><path d="M43 30c9 11 9 31 0 44M77 30c-9 11-9 31 0 44" fill="none" stroke="#f4e3b0" stroke-width="3" stroke-linecap="round"/><rect x="26" y="90" width="68" height="20" rx="5" fill="#e8c97a"/></svg><span>IHCC<small>Hand Cricket Council</small></span></a>
     <button class="menubtn" id="menuBtn" type="button" aria-expanded="false" aria-controls="siteNav" data-sk="M" aria-keyshortcuts="Alt+M">Menu</button>
-    <nav class="sitenav" id="siteNav" aria-label="Main" data-open="false"><ul><li><a href="/" data-sk="H" aria-keyshortcuts="Alt+H">Home</a></li><li><a href="boards" data-sk="B" aria-keyshortcuts="Alt+B">Boards</a></li><li><a href="series">Series</a></li><li><a href="elections" data-sk="V" aria-keyshortcuts="Alt+V">Elections</a></li><li><a href="core">Core Committee</a></li><li class="navgroup"><button type="button" class="groupbtn" aria-expanded="false" aria-controls="ng-rules">Rules</button><ul id="ng-rules" data-open="false"><li><a href="constitution">Constitution</a></li><li><a href="rulebook">Rule Book</a></li><li><a href="playing-regulations">Playing Regulations</a></li></ul></li><li class="navgroup"><button type="button" class="groupbtn" aria-expanded="false" aria-controls="ng-more">More</button><ul id="ng-more" data-open="false"><li><a href="news" data-sk="N" aria-keyshortcuts="Alt+N">News</a></li><li><a href="faq" data-sk="Q" aria-keyshortcuts="Alt+Q">FAQ</a></li><li><a href="privacy" data-sk="P" aria-keyshortcuts="Alt+P">Privacy</a></li></ul></li></ul></nav>
+    <nav class="sitenav" id="siteNav" aria-label="Main" data-open="false"><ul><li><a href="/" data-sk="H" aria-keyshortcuts="Alt+H">Home</a></li><li><a href="boards" data-sk="B" aria-keyshortcuts="Alt+B">Boards</a></li><li><a href="series">Series</a></li><li><a href="wtc">WTC</a></li><li><a href="elections" data-sk="V" aria-keyshortcuts="Alt+V">Elections</a></li><li><a href="core">Core Committee</a></li><li class="navgroup"><button type="button" class="groupbtn" aria-expanded="false" aria-controls="ng-rules">Rules</button><ul id="ng-rules" data-open="false"><li><a href="constitution">Constitution</a></li><li><a href="rulebook">Rule Book</a></li><li><a href="playing-regulations">Playing Regulations</a></li></ul></li><li class="navgroup"><button type="button" class="groupbtn" aria-expanded="false" aria-controls="ng-more">More</button><ul id="ng-more" data-open="false"><li><a href="news" data-sk="N" aria-keyshortcuts="Alt+N">News</a></li><li><a href="faq" data-sk="Q" aria-keyshortcuts="Alt+Q">FAQ</a></li><li><a href="privacy" data-sk="P" aria-keyshortcuts="Alt+P">Privacy</a></li></ul></li></ul></nav>
   </div>
 </div>
 <script src="menu.js?v=d3a751e7"></script>
@@ -75,6 +75,7 @@
         <li><button type="button" data-tab="squad">Squad</button></li>
         <li><button type="button" data-tab="cap" id="tabCap">Captain and Vice Captain</button></li>
         <li><button type="button" data-tab="series" id="tabSeries">Series</button></li>
+        <li><button type="button" data-tab="wtc" id="tabWtc">World Test Championship</button></li>
         <li><button type="button" data-tab="brand">Logo and About</button></li>
         <li><button type="button" data-tab="wa">My WhatsApp</button></li>
         <li><button type="button" data-tab="act">Activity</button></li>
@@ -202,6 +203,13 @@
       <div id="spRoot"></div>
     </section>
 
+    <section class="panel" id="p-wtc" aria-labelledby="h-wtc" hidden>
+      <h2 id="h-wtc" tabindex="-1">World Test Championship</h2>
+      <p class="muted small">Propose a Test series with a board of your group, accept a proposal sent to your board, see your matches and results, and say if a result is wrong. Only the Team Director and the Deputy Director can use this tab. <a href="wtc">Open the public World Test Championship page.</a></p>
+      <div id="wtMsg" class="msg" role="status" tabindex="-1" hidden></div>
+      <div id="wtRoot"></div>
+    </section>
+
     <section class="panel" id="p-brand" aria-labelledby="h-brand" hidden>
       <h2 id="h-brand" tabindex="-1">Logo and About</h2>
       <div class="card mcard" id="m-about">
@@ -261,7 +269,7 @@
     </div>
     <nav aria-label="Footer">
       <p class="fh">Explore</p>
-      <ul><li><a href="/" data-sk="H" aria-keyshortcuts="Alt+H">Home</a></li><li><a href="boards" data-sk="B" aria-keyshortcuts="Alt+B">Boards</a></li><li><a href="series">Series</a></li><li><a href="elections" data-sk="V" aria-keyshortcuts="Alt+V">Elections</a></li><li><a href="core">Core Committee</a></li><li><a href="constitution">Constitution</a></li><li><a href="rulebook">Rule Book</a></li><li><a href="playing-regulations">Playing Regulations</a></li><li><a href="news" data-sk="N" aria-keyshortcuts="Alt+N">News</a></li><li><a href="faq" data-sk="Q" aria-keyshortcuts="Alt+Q">FAQ</a></li><li><a href="privacy" data-sk="P" aria-keyshortcuts="Alt+P">Privacy</a></li><li><a href="keyboard-shortcuts" data-sk="K" aria-keyshortcuts="Alt+K">Keyboard shortcuts</a></li><li><a href="accessibility">Accessibility</a></li><li><a href="contact">Help and contact</a></li><li><a href="https://play.google.com/store/apps/details?id=com.csrwithmk.mktournamenthub" rel="noopener">Get the MK Tournament Hub app</a></li></ul>
+      <ul><li><a href="/" data-sk="H" aria-keyshortcuts="Alt+H">Home</a></li><li><a href="boards" data-sk="B" aria-keyshortcuts="Alt+B">Boards</a></li><li><a href="series">Series</a></li><li><a href="wtc">WTC</a></li><li><a href="elections" data-sk="V" aria-keyshortcuts="Alt+V">Elections</a></li><li><a href="core">Core Committee</a></li><li><a href="constitution">Constitution</a></li><li><a href="rulebook">Rule Book</a></li><li><a href="playing-regulations">Playing Regulations</a></li><li><a href="news" data-sk="N" aria-keyshortcuts="Alt+N">News</a></li><li><a href="faq" data-sk="Q" aria-keyshortcuts="Alt+Q">FAQ</a></li><li><a href="privacy" data-sk="P" aria-keyshortcuts="Alt+P">Privacy</a></li><li><a href="keyboard-shortcuts" data-sk="K" aria-keyshortcuts="Alt+K">Keyboard shortcuts</a></li><li><a href="accessibility">Accessibility</a></li><li><a href="contact">Help and contact</a></li><li><a href="https://play.google.com/store/apps/details?id=com.csrwithmk.mktournamenthub" rel="noopener">Get the MK Tournament Hub app</a></li></ul>
     </nav>
     <div>
       <p class="fh">Contact</p>
@@ -285,8 +293,9 @@
 <script src="p-board-td.js?v=ff15e06e"></script>
 <script src="dialog.js?v=6c3eb771"></script>
 <script src="p-board-series.js?v=601be508"></script>
+<script src="p-board-wtc.js?v=4999b59d"></script>
 <script src="ihcc-load.js?v=6ce0aa35"></script>
-<script src="p-board-manage.js?v=45d62acf"></script>
+<script src="p-board-manage.js?v=b1c53226"></script>
 <script src="notice.js?v=3186a9d3"></script>
 </body>
 </html>

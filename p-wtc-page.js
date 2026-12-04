@@ -1,0 +1,171 @@
+(function () {
+  "use strict";
+  var el = window.IHCC.el;
+  var API = window.IHCC.rpcUrl("public_wtc");
+  var KEY = window.IHCC.KEY;
+  var main = document.getElementById("main");
+  var page = main.getAttribute("data-wtc");
+  var box = document.getElementById("wtBox");
+  var MONTHS = ["January", "February", "March", "April", "May", "June", "July", "August", "September", "October", "November", "December"];
+  function dateOnly(iso) { var a = /^(\d{4})-(\d{2})-(\d{2})/.exec(iso || ""); return a ? (+a[3]) + " " + MONTHS[+a[2] - 1] + " " + a[1] : ""; }
+  function pkt(t) { return new Date(t).toLocaleString("en-GB", { weekday: "long", day: "numeric", month: "long", year: "numeric", hour: "2-digit", minute: "2-digit", timeZone: "Asia/Karachi" }) + " PKT (Pakistan time)"; }
+  function local(t) { try { return new Date(t).toLocaleString(undefined, { weekday: "long", day: "numeric", month: "long", year: "numeric", hour: "numeric", minute: "2-digit", timeZoneName: "short" }); } catch (e) { return ""; } }
+  function link(text, href) { var a = el("a", text); a.href = href; return a; }
+  function resultText(m) {
+    var w = m.winner === m.a ? m.a_display : m.b_display;
+    var t = m.result === "win" ? w + " won" : m.result === "walkover" ? w + " won by walkover" : m.result === "tie" ? "Tied" : m.result === "draw" ? "Drawn" : "";
+    if (m.score_a || m.score_b) t += ". Scores: " + m.a_display + " " + (m.score_a || "-") + ", " + m.b_display + " " + (m.score_b || "-");
+    return t;
+  }
+  function matchLine(m) { return m.a_display + " and " + m.b_display + ", Test " + m.no + " of 3"; }
+
+  var PAGES = [
+    ["wtc", "World Test Championship home", "Short information, the top three boards and links to every page."],
+    ["wtc-table", "Points table", "All 12 boards: rank, group, played, won, lost, drawn, tied and points."],
+    ["wtc-upcoming", "Upcoming matches", "The Tests that are still to be played, with date and time."],
+    ["wtc-results", "Completed matches", "Every Test that has a result."],
+    ["wtc-series", "Series results", "The result of each pair of boards, for example 1 win, 1 win and 1 draw."],
+    ["wtc-groups", "Groups", "Group A and Group B, and who plays whom."],
+    ["wtc-rules", "Rules", "Points, tie-break, the final and how a series is arranged."]
+  ];
+  function pageNav(current) {
+    var n = el("nav"); n.setAttribute("aria-label", "World Test Championship pages");
+    n.appendChild(el("h2", "World Test Championship pages"));
+    var ul = el("ul");
+    PAGES.forEach(function (p) {
+      var li = el("li");
+      if (p[0] === current) { li.appendChild(el("strong", p[1])); li.appendChild(document.createTextNode(" (this page)")); }
+      else { li.appendChild(link(p[1], p[0])); li.appendChild(document.createTextNode(". " + p[2])); }
+      ul.appendChild(li);
+    });
+    n.appendChild(ul); return n;
+  }
+  function backLink() { var p = el("p"); p.appendChild(link("Back to the World Test Championship home", "wtc")); return p; }
+  function progress(j) { return j.done + " of " + j.expected_total + " Tests have a result."; }
+
+  function tableEl(rows, all) {
+    var t = el("table", null, "wttable");
+    t.appendChild(el("caption", "World Test Championship points table, 12 boards"));
+    var thead = el("thead"), hr = el("tr");
+    ["Rank", "Board", "Group", "Played", "Won", "Lost", "Drawn", "Tied", "Points"].forEach(function (h) { var th = el("th", h); th.scope = "col"; hr.appendChild(th); });
+    thead.appendChild(hr); t.appendChild(thead);
+    var tb = el("tbody");
+    var any = rows.some(function (r) { return r.played > 0; });
+    rows.forEach(function (r) {
+      var tr = el("tr"), rk = el("th", !any ? "Not ranked yet" : String(r.rank) + (r.shared ? " (shared)" : "")); rk.scope = "row"; tr.appendChild(rk);
+      tr.appendChild(el("td", r.display)); tr.appendChild(el("td", r.grp));
+      [r.played, r.won, r.lost, r.drawn, r.tied, r.points].forEach(function (v) { tr.appendChild(el("td", String(v))); });
+      tb.appendChild(tr);
+    });
+    t.appendChild(tb);
+    return t;
+  }
+
+  function renderHub(j) {
+    var s = el("section"); s.setAttribute("aria-labelledby", "h-about"); var h = el("h2", "About the championship"); h.id = "h-about"; s.appendChild(h);
+    s.appendChild(el("p", "The World Test Championship is played by 12 Member Boards in two groups of six. Every board plays 3 Tests against each of the other five boards of its own group, so 15 Tests for each board and 90 Tests in all. The cycle runs from " + dateOnly(j.config.start) + " to " + dateOnly(j.config.end) + ". The top two boards of the single points table play a final of 5 Tests."));
+    s.appendChild(el("p", progress(j)));
+    main.querySelector("#wtBox").appendChild(s);
+    var t = el("section"); t.setAttribute("aria-labelledby", "h-top"); var th = el("h2", "Top three boards"); th.id = "h-top"; t.appendChild(th);
+    var played = j.table.some(function (r) { return r.played > 0; });
+    if (!played) t.appendChild(el("p", "No Test has been played yet. The table starts when the first result is entered."));
+    else {
+      var ol = el("ol");
+      j.table.filter(function (r) { return r.rank <= 3; }).slice(0, 4).forEach(function (r) { ol.appendChild(el("li", "Rank " + r.rank + ": " + r.display + " (Group " + r.grp + "), " + r.points + " points from " + r.played + " Tests.")); });
+      t.appendChild(ol);
+      var p = el("p"); p.appendChild(link("See the full points table", "wtc-table")); t.appendChild(p);
+    }
+    box.appendChild(t);
+    box.appendChild(pageNav("wtc"));
+  }
+  function renderTable(j) {
+    box.appendChild(backLink());
+    var s = el("section"); s.setAttribute("aria-labelledby", "h-pt"); var h = el("h2", "Points table"); h.id = "h-pt"; s.appendChild(h);
+    s.appendChild(el("p", "Win 6 points, tie 3, draw 2, loss 0. Boards are ranked by points, then by Tests won, then by the points they took against each other if both are in the same group. Boards still equal share the rank. " + progress(j)));
+    s.appendChild(tableEl(j.table, j.all_done));
+    var tie = j.all_done ? j.table.filter(function (r) { return r.final_line_tie; }) : [];
+    if (tie.length) s.appendChild(el("p", "Tied for a place in the final: " + tie.map(function (r) { return r.display; }).join(", ") + ". A playoff Test decides it."));
+    box.appendChild(s); box.appendChild(pageNav("wtc-table"));
+  }
+  function renderMatches(j, done) {
+    box.appendChild(backLink());
+    var list = j.matches.filter(function (m) { return done ? !!m.result : !m.result; });
+    list.sort(function (a, b) { return done ? new Date(b.ts) - new Date(a.ts) : new Date(a.ts) - new Date(b.ts); });
+    var s = el("section"); s.setAttribute("aria-labelledby", "h-ml"); var h = el("h2", done ? "Completed matches" : "Upcoming matches"); h.id = "h-ml"; s.appendChild(h);
+    s.appendChild(el("p", done ? "Every Test that has a result, the newest first." : "The approved Tests that are still to be played, the nearest first. Times are in Pakistan time (PKT) and in the time of your own device."));
+    if (!list.length) s.appendChild(el("p", done ? "No Test has a result yet." : "No Test is scheduled now. A series appears here after the Deputy Chairman approves it."));
+    var ol = el("ol", null, "wtlist");
+    list.forEach(function (m) {
+      var li = el("li"); li.appendChild(el("strong", matchLine(m)));
+      if (m.series_name) li.appendChild(el("p", "Series: " + m.series_name + " (Group " + m.grp + ")"));
+      li.appendChild(el("p", pkt(m.ts))); var lt = local(m.ts); if (lt && !done) li.appendChild(el("p", "Your device time: " + lt));
+      if (done) li.appendChild(el("p", "Result: " + resultText(m)));
+      ol.appendChild(li);
+    });
+    s.appendChild(ol); box.appendChild(s); box.appendChild(pageNav(done ? "wtc-results" : "wtc-upcoming"));
+  }
+  function renderSeries(j) {
+    box.appendChild(backLink());
+    ["A", "B"].forEach(function (g) {
+      var s = el("section"); s.setAttribute("aria-labelledby", "h-g" + g); var h = el("h2", "Group " + g + " series"); h.id = "h-g" + g; s.appendChild(h);
+      var ul = el("ul", null, "wtlist");
+      j.pairs.filter(function (p) { return p.grp === g; }).forEach(function (p) {
+        var ms = j.matches.filter(function (m) { return m.a === p.a && m.b === p.b; });
+        var aw = 0, bw = 0, dr = 0, play = 0;
+        ms.forEach(function (m) { if (!m.result) return; play++; if (m.result === "win" || m.result === "walkover") { if (m.winner === p.a) aw++; else bw++; } else dr++; });
+        var t;
+        if (p.status === "none") t = "Not scheduled yet.";
+        else if (p.status === "proposed") t = "A series is proposed and waiting for approval.";
+        else if (!play) t = "Approved. No Test has a result yet. " + ms.length + " Tests scheduled.";
+        else t = p.a_display + " won " + aw + ", " + p.b_display + " won " + bw + ", tied or drawn " + dr + ". " + play + " of 3 Tests played" + (play === 3 ? (aw > bw ? ". " + p.a_display + " won the series." : bw > aw ? ". " + p.b_display + " won the series." : ". The series is level.") : ".");
+        var li = el("li"); li.appendChild(el("strong", p.a_display + " and " + p.b_display)); li.appendChild(el("p", t)); ul.appendChild(li);
+      });
+      s.appendChild(ul); box.appendChild(s);
+    });
+    box.appendChild(pageNav("wtc-series"));
+  }
+  function renderGroups(j) {
+    box.appendChild(backLink());
+    ["A", "B"].forEach(function (g) {
+      var s = el("section"); s.setAttribute("aria-labelledby", "h-gr" + g); var h = el("h2", "Group " + g); h.id = "h-gr" + g; s.appendChild(h);
+      var ul = el("ul"); j.table.filter(function (r) { return r.grp === g; }).sort(function (a, b) { return a.display < b.display ? -1 : 1; }).forEach(function (r) { ul.appendChild(el("li", r.display)); });
+      s.appendChild(ul); s.appendChild(el("p", "Each board plays 3 Tests against each of the other five boards of Group " + g + "."));
+      box.appendChild(s);
+    });
+    var n = el("p", "The groups are equal and are not based on the strength of the boards. At the next cycle the groups may be drawn again by ranking. A board that joins during a cycle plays from the next cycle."); box.appendChild(n);
+    box.appendChild(pageNav("wtc-groups"));
+  }
+  function renderRules(j) {
+    box.appendChild(backLink());
+    function sec(id, title, lines) {
+      var s = el("section"); s.setAttribute("aria-labelledby", id); var h = el("h2", title); h.id = id; s.appendChild(h);
+      var ul = el("ul"); lines.forEach(function (l) { ul.appendChild(el("li", l)); }); s.appendChild(ul); box.appendChild(s);
+    }
+    sec("r1", "The Test and the points", ["A Test is 50 overs with 4 innings. Declaration and follow-on are allowed, so a Test can be won, lost, tied or drawn.", "Win 6 points. Tie 3 points each. Draw 2 points each. Loss 0 points. Runs and run rate are not used."]);
+    sec("r2", "Ranking and tie-break", ["One points table for all 12 boards.", "Equal points: the board with more Test wins is higher.", "Still equal: if both boards are in the same group, the points they took against each other decide.", "Still equal for a place in the final: one playoff Test is played. If it is drawn or tied, a super over decides.", "Other equal boards share the rank."]);
+    sec("r3", "How a series is arranged", ["The Team Director or the Deputy Director of a board proposes a series of exactly 3 Tests to a board of its own group. All three Tests must be inside 21 days.", "The other board accepts. Then the Deputy Chairman approves or refuses.", "A pair of boards plays one series only. A board can play only one series at a time.", "The first Test must be at least three days away when the proposal is sent. If the other board does not accept in 7 days, or the Deputy Chairman does not decide two days before the first Test, the proposal ends."]);
+    sec("r4", "Results", ["The Deputy Chairman enters the result after the match. The table changes at once.", "The Directors and Deputy Directors of both boards get an email. They have 48 hours to say the result is wrong, with a note. The Deputy Chairman decides. After 48 hours the result is locked and only the Core Committee can change it, with a reason.", "A board that drops out or is disqualified keeps its earlier results. Its remaining opponents get a walkover win of 6 points for each unplayed Test."]);
+    sec("r5", "The cycle and the final", ["The cycle runs from " + dateOnly(j.config.start) + " to " + dateOnly(j.config.end) + ". Any Test not played by then is scheduled by the Core Committee in October and is compulsory.", "The top two boards play a final of 5 Tests, in October or November. How a tie in the final is settled is decided at that time."]);
+    var p = el("p", "The full text is in the "); p.appendChild(link("Rule Book", "rulebook")); p.appendChild(document.createTextNode(" and the ")); p.appendChild(link("Constitution", "constitution")); p.appendChild(document.createTextNode(".")); box.appendChild(p);
+    box.appendChild(pageNav("wtc-rules"));
+  }
+  function render(j) {
+    if (!j || !Array.isArray(j.table)) return false;
+    box.textContent = "";
+    if (page === "hub") renderHub(j);
+    else if (page === "table") renderTable(j);
+    else if (page === "upcoming") renderMatches(j, false);
+    else if (page === "results") renderMatches(j, true);
+    else if (page === "series") renderSeries(j);
+    else if (page === "groups") renderGroups(j);
+    else renderRules(j);
+  }
+  window.IHCCLoad.run({
+    box: document.getElementById("wtMsg"),
+    loading: "Loading the World Test Championship.",
+    failed: "The World Test Championship could not be loaded.",
+    what: "loading the World Test Championship",
+    load: window.IHCCLoad.rpc(API, KEY, {}),
+    done: function (j) { return render(j); }
+  });
+})();

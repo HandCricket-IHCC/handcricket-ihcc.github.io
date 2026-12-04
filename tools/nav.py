@@ -9,6 +9,7 @@ MENU = [
  ('Home', '/', 'H'),
  ('Boards', 'boards', 'B'),
  ('Series', 'series', None),
+ ('WTC', 'wtc', None),
  ('Elections', 'elections', 'V'),
  ('Core Committee', 'core', None),
  ('Rules', [('Constitution', 'constitution', None), ('Rule Book', 'rulebook', None), ('Playing Regulations', 'playing-regulations', None)]),
