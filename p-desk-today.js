@@ -40,6 +40,14 @@
       if (jn) L.push(jn.length + (jn.length === 1 ? " joining request is" : " joining requests are") + " waiting for your decision.");
       body.appendChild(list(L, "The complaint and joining lists could not be loaded."));
     }
+    if (office === "Deputy Chairman") {
+      body.appendChild(el("h3", "World Test Championship"));
+      try {
+        var w = await rpc("dc_wtc_work");
+        var oo = (w.open || []).filter(function (m) { return (m.objections || []).some(function (x) { return x.status === "open"; }); }).length;
+        body.appendChild(list([(w.pending_proposals || 0) + " series waiting for your decision.", (w.due || []).length + " matches are past the start time and wait for a result.", oo + " objections wait for your decision."], ""));
+      } catch (e) { lost(e); body.appendChild(el("p", "The World Test Championship work could not be loaded.")); }
+    }
     if (others.length) { body.appendChild(el("h3", "Due for other offices")); body.appendChild(list(others.map(function (x) { return x.office + ": " + line(x); }), "")); }
     var b = el("button", "Reload", "alt"); b.type = "button"; b.addEventListener("click", function () { load().catch(failed); }); body.appendChild(b);
   }

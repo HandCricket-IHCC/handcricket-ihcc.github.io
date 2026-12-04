@@ -33,7 +33,6 @@
     if (!m.result) return "No result yet";
     var w = m.winner === m.a ? m.a_display : m.b_display;
     var t = m.result === "win" ? w + " won" : m.result === "walkover" ? w + " won by walkover" : m.result === "tie" ? "Tied" : "Drawn";
-    if (m.score_a || m.score_b) t += ". Scores: " + m.a_display + " " + (m.score_a || "-") + ", " + m.b_display + " " + (m.score_b || "-");
     return t;
   }
 

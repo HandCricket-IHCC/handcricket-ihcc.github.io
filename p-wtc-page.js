@@ -14,8 +14,26 @@
   function resultText(m) {
     var w = m.winner === m.a ? m.a_display : m.b_display;
     var t = m.result === "win" ? w + " won" : m.result === "walkover" ? w + " won by walkover" : m.result === "tie" ? "Tied" : m.result === "draw" ? "Drawn" : "";
-    if (m.score_a || m.score_b) t += ". Scores: " + m.a_display + " " + (m.score_a || "-") + ", " + m.b_display + " " + (m.score_b || "-");
     return t;
+  }
+  function two(n) { return (n < 10 ? "0" : "") + n; }
+  function icsStamp(ms) { var d = new Date(ms); return d.getUTCFullYear() + two(d.getUTCMonth() + 1) + two(d.getUTCDate()) + "T" + two(d.getUTCHours()) + two(d.getUTCMinutes()) + "00Z"; }
+  function icsText(t) { return String(t).replace(/\\/g, "\\\\").replace(/;/g, "\\;").replace(/,/g, "\\,").replace(/\r?\n/g, "\\n"); }
+  function mTitle(m) { return "IHCC World Test Championship: " + m.a_display + " and " + m.b_display + ", Test " + m.no + " of 3"; }
+  function icsOne(m) {
+    var ms = new Date(m.ts).getTime();
+    return ["BEGIN:VCALENDAR", "VERSION:2.0", "PRODID:-//IHCC//WTC//EN", "CALSCALE:GREGORIAN", "BEGIN:VEVENT", "UID:wtc-" + m.id + "@ihcc", "DTSTAMP:" + icsStamp(Date.now()), "DTSTART:" + icsStamp(ms), "DTEND:" + icsStamp(ms + 2 * 3600000),
+      "SUMMARY:" + icsText(mTitle(m)), "DESCRIPTION:" + icsText("IHCC World Test Championship. Time on the page is Pakistan time (PKT). https://handcricket-ihcc.github.io/wtc-upcoming"), "END:VEVENT", "END:VCALENDAR"].join("\r\n") + "\r\n";
+  }
+  function gcal(m) { var ms = new Date(m.ts).getTime(); return "https://calendar.google.com/calendar/render?action=TEMPLATE&text=" + encodeURIComponent(mTitle(m)) + "&dates=" + icsStamp(ms) + "/" + icsStamp(ms + 2 * 3600000) + "&details=" + encodeURIComponent("IHCC World Test Championship. https://handcricket-ihcc.github.io/wtc-upcoming"); }
+  function download(name, text, type) {
+    var u = URL.createObjectURL(new Blob([text], { type: type })), a = document.createElement("a");
+    a.href = u; a.download = name; document.body.appendChild(a); a.click(); a.remove(); setTimeout(function () { URL.revokeObjectURL(u); }, 4000);
+  }
+  function csv(rows) { return rows.map(function (r) { return r.map(function (v) { v = String(v == null ? "" : v); return /[",\n]/.test(v) ? '"' + v.replace(/"/g, '""') + '"' : v; }).join(","); }).join("\r\n") + "\r\n"; }
+  function csvButton(text, name, rowsFn) {
+    var b = el("button", text); b.type = "button"; b.addEventListener("click", function () { download(name, "\ufeff" + csv(rowsFn()), "text/csv;charset=utf-8"); });
+    var p = el("p", null, "sract"); p.appendChild(b); return p;
   }
   function matchLine(m) { return m.a_display + " and " + m.b_display + ", Test " + m.no + " of 3"; }
 
@@ -83,6 +101,10 @@
     var s = el("section"); s.setAttribute("aria-labelledby", "h-pt"); var h = el("h2", "Points table"); h.id = "h-pt"; s.appendChild(h);
     s.appendChild(el("p", "Win 6 points, tie 3, draw 2, loss 0. Boards are ranked by points, then by Tests won, then by the points they took against each other if both are in the same group. Boards still equal share the rank. " + progress(j)));
     s.appendChild(tableEl(j.table, j.all_done));
+    s.appendChild(csvButton("Download the points table as CSV", "ihcc-wtc-points-table.csv", function () {
+      var any = j.table.some(function (r) { return r.played > 0; });
+      return [["Rank", "Board", "Group", "Played", "Won", "Lost", "Drawn", "Tied", "Points"]].concat(j.table.map(function (r) { return [any ? r.rank : "", r.display, r.grp, r.played, r.won, r.lost, r.drawn, r.tied, r.points]; }));
+    }));
     var tie = j.all_done ? j.table.filter(function (r) { return r.final_line_tie; }) : [];
     if (tie.length) s.appendChild(el("p", "Tied for a place in the final: " + tie.map(function (r) { return r.display; }).join(", ") + ". A playoff Test decides it."));
     box.appendChild(s); box.appendChild(pageNav("wtc-table"));
@@ -100,9 +122,20 @@
       if (m.series_name) li.appendChild(el("p", "Series: " + m.series_name + " (Group " + m.grp + ")"));
       li.appendChild(el("p", pkt(m.ts))); var lt = local(m.ts); if (lt && !done) li.appendChild(el("p", "Your device time: " + lt));
       if (done) li.appendChild(el("p", "Result: " + resultText(m)));
+      else {
+        var act = el("p", null, "sract");
+        var b1 = el("button", "Add to calendar"); b1.type = "button"; b1.setAttribute("aria-label", "Add to calendar: " + matchLine(m));
+        b1.addEventListener("click", function () { download("ihcc-wtc-test-" + m.no + "-" + m.id.slice(0, 6) + ".ics", icsOne(m), "text/calendar;charset=utf-8"); });
+        var g = el("a", "Google Calendar"); g.href = gcal(m); g.target = "_blank"; g.rel = "noopener noreferrer"; g.setAttribute("aria-label", "Google Calendar, opens in a new tab: " + matchLine(m));
+        act.appendChild(b1); act.appendChild(document.createTextNode(" ")); act.appendChild(g); li.appendChild(act);
+      }
       ol.appendChild(li);
     });
-    s.appendChild(ol); box.appendChild(s); box.appendChild(pageNav(done ? "wtc-results" : "wtc-upcoming"));
+    s.appendChild(ol);
+    if (done && list.length) s.appendChild(csvButton("Download the results as CSV", "ihcc-wtc-results.csv", function () {
+      return [["Group", "Series", "Test", "Board A", "Board B", "Date and time (PKT)", "Result"]].concat(list.map(function (m) { return [m.grp, m.series_name || "", m.no, m.a_display, m.b_display, new Date(m.ts).toLocaleString("en-GB", { timeZone: "Asia/Karachi" }), resultText(m)]; }));
+    }));
+    box.appendChild(s); box.appendChild(pageNav(done ? "wtc-results" : "wtc-upcoming"));
   }
   function renderSeries(j) {
     box.appendChild(backLink());
