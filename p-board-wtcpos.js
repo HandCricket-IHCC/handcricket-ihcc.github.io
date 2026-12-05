@@ -16,7 +16,7 @@
     box.appendChild(p); sec.hidden = false;
   }
   function go() {
-    var m = /^([A-Za-z0-9]+)\s/.exec(line.textContent || ""); if (!m || done) return; done = true;
+    var m = /^([A-Za-z0-9]+)\s·\s/.exec(line.textContent || ""); if (!m || done) return; done = true;
     var code = m[1].toUpperCase();
     window.IHCCLoad.rpc(API, KEY, {})().then(function (j) { if (j && Array.isArray(j.table)) show(j, code); }, function () {});
   }
