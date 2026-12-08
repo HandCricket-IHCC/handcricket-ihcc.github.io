@@ -184,7 +184,7 @@
 
   // ---- join (closed for now) ----
   function pjClean(e) { return errText(e).replace(/^E\|[a-z]+\|/, ""); }
-  var PJ_NAME = { td_pending: "Waiting for the Team Director", sent: "Approved by the Team Director, waiting for the General Secretary", approved: "Approved. You are in the squad", rejected: "Not approved", withdrawn: "Withdrawn" };
+  var PJ_NAME = { td_pending: "Waiting for the Team Director or Deputy Director", sent: "Approved by the board, waiting for the General Secretary", approved: "Approved. You are in the squad", rejected: "Not approved", withdrawn: "Withdrawn" };
   async function pjLoad(focusTitle) {
     var box = $("joinBox"); box.hidden = false;
     var sess = null;
@@ -222,7 +222,7 @@
     if (r.error) { say($("joinMsg"), pjClean(r.error), true); return; }
     ["pjDisplay", "pjReal", "pjCity", "pjCountry", "pjEmail", "pjWa"].forEach(function (i) { $(i).value = ""; });
     if (g) g.checked = false; $("pjFinal").checked = false; $("pjStmt").checked = false;
-    await pjLoad(false); say($("joinMsg"), "Sent to the Team Director, who has seven days to decide. Then the General Secretary also has seven days.", false);
+    await pjLoad(false); say($("joinMsg"), "Sent to the Team Director and Deputy Director. Either of them has seven days to decide. Then the General Secretary also has seven days.", false);
   });
 
   // ---- leader bar: login link for leaders, Management link when signed in ----

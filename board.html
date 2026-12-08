@@ -107,7 +107,7 @@
       <button type="button" id="copyBtn">Copy list</button>
       <button type="button" id="dlBtn" class="secondary">Download list</button>
       <div id="copyMsg" class="msg" role="status" tabindex="-1" hidden></div>
-      <p class="muted small">New players join in two steps: the Team Director of the board approves first, then the IHCC General Secretary. Removing and swapping players is done by the board's leaders, from their Management page, from 3 December 2026.</p>
+      <p class="muted small">New players join in two steps: the Team Director or the Deputy Director of the board approves first, then the IHCC General Secretary. Removing and swapping players is done by the board's leaders, from their Management page, from 3 December 2026.</p>
       <button type="button" id="joinBtn" class="secondary">Join</button>
       <div id="closedMsg" class="msg" role="status" tabindex="-1" hidden></div>
       <div class="card" id="joinBox" hidden>
@@ -123,14 +123,14 @@
           <div class="field"><label class="fl" for="pjCity">City</label><input type="text" id="pjCity" maxlength="60" autocomplete="address-level2"></div>
           <div class="field"><label class="fl" for="pjCountry">Country</label><input type="text" id="pjCountry" maxlength="60" autocomplete="country-name"></div>
           <div class="field"><label class="fl" for="pjWa">WhatsApp number with the country code</label><input type="tel" id="pjWa" maxlength="25" autocomplete="tel"></div>
-          <div class="field"><label class="fl" for="pjEmail">Gmail address of the player</label><input type="email" id="pjEmail" maxlength="254" autocomplete="off" inputmode="email" aria-describedby="pjEmailHelp"><p class="muted small" id="pjEmailHelp">Write the Gmail address of the player who is joining. It can be different from the Gmail you signed in with, for example if you are filling this form for a friend. The Team Director and the General Secretary will check it.</p></div>
+          <div class="field"><label class="fl" for="pjEmail">Gmail address of the player</label><input type="email" id="pjEmail" maxlength="254" autocomplete="off" inputmode="email" aria-describedby="pjEmailHelp"><p class="muted small" id="pjEmailHelp">Write the Gmail address of the player who is joining. It can be different from the Gmail you signed in with, for example if you are filling this form for a friend. The Team Director or Deputy Director, and then the General Secretary, will check it.</p></div>
           <fieldset class="field"><legend class="fl">Gender (required)</legend>
             <div class="ck"><input type="radio" name="pjGender" id="pjMale" value="male"><label for="pjMale">Male</label></div>
             <div class="ck"><input type="radio" name="pjGender" id="pjFemale" value="female"><label for="pjFemale">Female</label></div>
           </fieldset>
           <div class="ck"><input type="checkbox" id="pjFinal"><label for="pjFinal">I submit the final form: I agree to the IHCC Constitution, to the sale of my badge to IHCC, and to pay the fines decided under Article 25 (Constitution clause 9.6). IHCC keeps this as a record, with the Gmail address I signed in with and the Gmail address of the player.</label></div>
           <div class="ck"><input type="checkbox" id="pjStmt"><label for="pjStmt">I have given my statement to IHCC.</label></div>
-          <button type="button" id="pjSend">Send my request to the Team Director</button>
+          <button type="button" id="pjSend">Send my request to the Team Director or Deputy Director</button>
           <button type="button" id="pjOut" class="secondary">Sign out</button>
           <h4>My requests on this board</h4>
           <ul id="pjList" class="plain"></ul>
@@ -196,7 +196,7 @@
 <script src="ihcc-core.js?v=b07650b7"></script>
 <script src="ihcc-errors.js?v=d556652b"></script>
 <script src="ihcc-load.js?v=6ce0aa35"></script>
-<script src="p-board.js?v=ebaa3269"></script>
+<script src="p-board.js?v=47d3cae5"></script>
 <script src="p-board-wtcpos.js?v=f0581eae"></script>
 <script src="p-playing.js?v=85396467"></script>
 <script src="notice.js?v=3186a9d3"></script>
