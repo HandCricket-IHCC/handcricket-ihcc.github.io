@@ -191,7 +191,7 @@
     try { var s = await sb.auth.getSession(); sess = s.data && s.data.session; } catch (e) {}
     $("joinSignedOut").hidden = !!sess; $("joinForm").hidden = !sess;
     if (sess) {
-      $("joinWho").textContent = "Signed in as " + (sess.user.email || "") + ". Your request will use this Gmail address.";
+      $("joinWho").textContent = "Signed in as " + (sess.user.email || "") + ". You can fill this form for yourself or for another player. Write the player\u2019s own Gmail address in the Gmail box.";
       var ul = $("pjList"); ul.textContent = "";
       var r = await sb.rpc("pj_my", { p_board: data.code });
       var rows = (!r.error && r.data) || [];
@@ -217,10 +217,10 @@
   $("pjOut").addEventListener("click", async function () { try { await sb.auth.signOut({ scope: "global" }); } catch (e) {} await pjLoad(false); say($("joinMsg"), "You are signed out.", false); });
   $("pjSend").addEventListener("click", async function () {
     var g = document.querySelector("input[name=pjGender]:checked");
-    var r = await sb.rpc("pj_submit", { p_board: data.code, p_display: $("pjDisplay").value, p_real: $("pjReal").value, p_city: $("pjCity").value, p_country: $("pjCountry").value,
+    var r = await sb.rpc("pj_submit", { p_board: data.code, p_display: $("pjDisplay").value, p_real: $("pjReal").value, p_city: $("pjCity").value, p_country: $("pjCountry").value, p_email: $("pjEmail").value,
       p_whatsapp: $("pjWa").value, p_gender: g ? g.value : "", p_final: $("pjFinal").checked, p_statement: $("pjStmt").checked });
     if (r.error) { say($("joinMsg"), pjClean(r.error), true); return; }
-    ["pjDisplay", "pjReal", "pjCity", "pjCountry", "pjWa"].forEach(function (i) { $(i).value = ""; });
+    ["pjDisplay", "pjReal", "pjCity", "pjCountry", "pjEmail", "pjWa"].forEach(function (i) { $(i).value = ""; });
     if (g) g.checked = false; $("pjFinal").checked = false; $("pjStmt").checked = false;
     await pjLoad(false); say($("joinMsg"), "Sent to the Team Director, who has seven days to decide. Then the General Secretary also has seven days.", false);
   });
