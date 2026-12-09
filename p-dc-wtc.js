@@ -42,6 +42,19 @@
     li("First Test", when(sp.first_match_ts));
     return ul;
   }
+
+  async function annBlock(id) {
+    var wrap = el("div"), ta = document.createElement("textarea");
+    ta.readOnly = true; ta.rows = 14; ta.style.width = "100%"; ta.value = await rpc("wtc_announcement", { p_id: id });
+    wrap.appendChild(el("h4", "Official announcement"));
+    wrap.appendChild(el("p", "Copy this notification and send it in the Main Group, the public channel and the Match Operations group."));
+    wrap.appendChild(field("Announcement text", ta));
+    wrap.appendChild(btn("Copy the announcement", async function () {
+      try { await navigator.clipboard.writeText(ta.value); } catch (e) { ta.focus(); ta.select(); try { document.execCommand("copy"); } catch (e2) {} }
+      say("The announcement is copied.");
+    }));
+    return wrap;
+  }
   async function openProposal(item, holder) {
     var sp = await rpc("wtc_get", { p_id: item.id });
     holder.textContent = ""; holder.appendChild(propSummary(sp));
@@ -71,6 +84,7 @@
       }, "danger", "Cancel the series " + sp.code));
       holder.appendChild(p2);
     }
+    if (sp.status === "approved") { try { holder.appendChild(await annBlock(sp.id)); } catch (e) { holder.appendChild(el("p", "The announcement could not be made. " + clean(e && e.message))); } }
   }
   function propCards(parent, list) {
     list.forEach(function (it) {
