@@ -1,0 +1,57 @@
+/* Words for the translated Playing Regulations pages. Written by tools/build.py from tools/langs.py; do not edit by hand. */
+window.DOCSTR = {
+ "roman-urdu": {
+  "clause": "Rule",
+  "min2": "Kam az kam 2 harf likhein.",
+  "none": "{q} ke liye kuch nahi mila.",
+  "res1": "1 nateeja.",
+  "resN": "{n} nateeje.",
+  "more": " Pehle {n} dikha rahe hain. Mazeed lafz likh kar talash tang karein.",
+  "badnum": "Rule number likhein, jaise 8.3.",
+  "nonum": "Is document mein rule {num} nahi hai.",
+  "moved": "Rule {num} par aa gaye.",
+  "copied": "Rule {num} ka link copy ho gaya.",
+  "copyfail": "Copy nahi ho saka. Link yeh hai: {link}",
+  "copy": "Link copy karein",
+  "copyaria": "Rule {num} ka link copy karein",
+  "dock": "Page ke shortcuts",
+  "dockToc": "Fehrist",
+  "dockTop": "Upar"
+ },
+ "urdu": {
+  "clause": "Rule",
+  "min2": "کم از کم 2 حروف لکھیں۔",
+  "none": "{q} کے لیے کچھ نہیں ملا۔",
+  "res1": "1 نتیجہ۔",
+  "resN": "{n} نتائج۔",
+  "more": " پہلے {n} دکھا رہے ہیں۔ مزید الفاظ لکھ کر تلاش تنگ کریں۔",
+  "badnum": "Rule number لکھیں، جیسے 8.3۔",
+  "nonum": "اس document میں rule {num} نہیں ہے۔",
+  "moved": "Rule {num} پر آ گئے۔",
+  "copied": "Rule {num} کا link copy ہو گیا۔",
+  "copyfail": "Copy نہیں ہو سکا۔ Link یہ ہے: {link}",
+  "copy": "Link copy کریں",
+  "copyaria": "Rule {num} کا link copy کریں",
+  "dock": "Page کے shortcuts",
+  "dockToc": "فہرست",
+  "dockTop": "اوپر"
+ },
+ "hindi": {
+  "clause": "Rule",
+  "min2": "कम से कम 2 अक्षर लिखें।",
+  "none": "{q} के लिए कुछ नहीं मिला।",
+  "res1": "1 नतीजा।",
+  "resN": "{n} नतीजे।",
+  "more": " पहले {n} दिखा रहे हैं। और शब्द लिखकर खोज छोटी करें।",
+  "badnum": "Rule number लिखें, जैसे 8.3।",
+  "nonum": "इस document में rule {num} नहीं है।",
+  "moved": "Rule {num} पर आ गए।",
+  "copied": "Rule {num} का link copy हो गया।",
+  "copyfail": "Copy नहीं हो सका। Link यह है: {link}",
+  "copy": "Link copy करें",
+  "copyaria": "Rule {num} का link copy करें",
+  "dock": "Page के shortcuts",
+  "dockToc": "विषय सूची",
+  "dockTop": "ऊपर"
+ }
+};

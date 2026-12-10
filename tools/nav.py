@@ -40,6 +40,7 @@ def foot(page, prefix):
 n = 0
 for f in sorted(glob.glob(os.path.join(ROOT, '*.html'))):
     s = open(f, encoding='utf-8').read(); page = os.path.basename(f)[:-5]
+    if page.startswith('playing-regulations-'): page = 'playing-regulations'
     if '<!--SITEBAR-->' not in s: continue
     # 404 uses addresses from the root; other pages use plain relative names, as before
     prefix = '/' if page == '404' else ''

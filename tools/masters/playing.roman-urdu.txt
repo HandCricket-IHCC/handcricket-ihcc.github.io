@@ -1,0 +1,135 @@
+THE IHCC PLAYING REGULATIONS (Roman Urdu nuskha)
+27 November 2026 ko tamam Member Boards aur Core Committee ne ise mutafiqa tor par manzoor kiya. Yeh har IHCC series aur tournament ke liye khel ke standard rules hain. Yeh captains, vice-captains, players aur match officials ke liye hain, aur Rule Book inka hawala deti hai. Part A mein khel ke bunyadi rules hain. Koi series aur koi tournament inhein nahi badal sakta. Inhein sirf Board of Directors badal sakta hai, aur sirf tamam Directors ke do tihai se zyada vote se. Part B mein match ke standard tareeqe hain. Do taraf ki (bilateral) series ya tournament Part B ke kisi rule mein chhoti si tabdili sirf General Secretary ki ijazat se kar sakta hai, jo series ya tournament shuru hone se pehle li jaye, aur tabdili series ya tournament ke saath announce ki jaye. Agar General Secretary maujood na ho to Deputy Chairman ijazat deta hai, aur woh bhi maujood na ho to Chairman deta hai. Ijazat dene wala apna naam aur tareekh likhta hai aur Core Committee ko bata deta hai. Is ijazat ke bagair Part B ke rules waise hi laagu hote hain jaise likhe hain. Board of Directors khud bhi Part B ko, tamam series aur tournaments ke liye, tamam Directors ke aadhe se zyada vote se badal sakta hai. Playing Regulations Rule Book ka annex (zameema) hain aur uska hissa hain.
+
+FEHRIST
+Part A: Khel ke bunyadi rules
+Chapter 1: Formats
+Chapter 2: Teams aur players
+Chapter 3: Batting
+Chapter 4: Bowling
+Chapter 5: Kam players wali teams
+Chapter 6: Points
+Part B: Match ke standard tareeqe
+Chapter 7: Timer
+Chapter 8: Captains
+Chapter 9: Playing list
+Chapter 10: Switching
+Chapter 11: Recording
+Chapter 12: Match time, room, shamil hona, live broadcast aur scorecards
+Chapter 13: Match group aur paigham
+Chapter 14: Technical masle, na-tay shuda maamle aur bahar ki hui teams
+Chapter 15: Faisle aur shikayatein
+
+Part A: Khel ke bunyadi rules, jinhein koi series ya tournament nahi badal sakta
+
+CHAPTER 1: Formats
+1.1 T20: har innings mein 12 overs aur 10 wickets hote hain.
+1.2 ODI: har innings mein 16 overs aur 10 wickets hote hain.
+1.3 Test: har innings mein 50 overs aur 10 wickets hote hain.
+1.4 T20 ya ODI match mein agar scores barabar hon to application khud ba khud super over khelati hai. Agar super over bhi barabar ho to application ek aur super over khelati hai, aur yeh tab tak chalta hai jab tak nateeja na aa jaye. Test match mein scores barabar hon to match tie hota hai.
+
+CHAPTER 2: Teams aur players
+2.1 Har team T20, ODI aur Test mein das players ke saath khelti hai. Reserve players nahi hote.
+2.2 Har player ka display name us player ka verified display name hona chahiye (maslan board ke cricketer ka verified naam), aur email wahi honi chahiye jo squad mein darj hai aur board ne jama karwayi hai. Match mein koi aur display name aur koi aur email istemal nahi ho sakti.
+2.3 Match tabhi shuru ho sakta hai jab team ke kam az kam chaar players maujood hon.
+
+CHAPTER 3: Batting
+3.1 Ek player ek innings mein zyada se zyada do baar bat kar sakta hai. Player ko out hone ke fauran baad dobara bheja ja sakta hai.
+3.2 Agar koi player teesri baar bat kare to us teesri baari mein us player ke banaye hue tamam runs team score se minus kar diye jate hain.
+3.3 Sirf teesri baari ke runs minus hote hain, is liye team score us se neeche nahi ja sakta jo us baari se pehle tha. Agar player teesri baari mein out ho jaye to woh wicket team ka wicket ginta jata hai.
+3.4 Agar jo batter khel raha hai woh technical error ki wajah se connection kho de aur application ke room se nikal jaye, to yeh lagoo hota hai. Yeh is par munhasir hai ke us baari mein batter ne kitne runs banaye, us se pehle ki kisi baari mein nahi.
+    (a) Agar us baari mein usne 20 ya us se kam runs banaye hon, to captain use team ke kisi aise player se badal sakta hai jis ki apni baari pehli ya doosri ho, teesri nahi. Jo runs usne banaye woh team score mein rehte hain.
+    (b) Agar us baari mein usne 21 ya zyada runs banaye hon, to use badla nahi ja sakta. Innings baaqi players ke saath jaari rehti hai. Jab nau wickets gir jayein aur woh akela batter reh jaye, to use long press se strike par laya jata hai aur zero par out de diya jata hai, kyunke timer bagair throw ke khatam ho jata hai. Yeh uska wicket hai, aur ginta jata hai.
+3.5 Rule 3.4 alag hai rule 3.2 se, jo teesri baari ke bare mein hai.
+
+CHAPTER 4: Bowling
+4.1 Ek innings mein team ko kam az kam chaar bowlers istemal karne hote hain. Hadd yeh hai: T20 innings mein teen overs, ODI innings mein chaar overs, aur Test innings mein har 20 overs ke block mein paanch overs (overs 1 se 20, 21 se 40, aur 41 se 50). Har 20 overs ke block ke baad har bowler ki ginti dobara zero se shuru hoti hai.
+4.2 Agar koi bowler hadd se zyada overs kare, to extra over ki har ball violation ball hai, aur yeh lagoo hota hai:
+    (a) Jis violation ball par koi wicket na gire, us par series ya tournament mein bowling team ke overall runs se teen runs minus kiye jate hain, yani us total se jis se uska run rate nikala jata hai. Match ke scorecard se kuch minus nahi hota.
+    (b) Jis violation ball par wicket gire, us par batting team ko har aise wicket ke badle 20 runs diye jate hain. Yeh runs match ke scoreboard par uske score mein jod diye jate hain. (a) ki katauti is ball par lagoo nahi hoti.
+4.3 Misaal. T20 match mein batting team ne 150 runs banaye hain. Ek bowler chautha over kare aur uski pehli ball par wicket le. Batting team ko 20 runs diye jate hain, uska score 170 ho jata hai, aur doosri team ka target 171 hota hai. Us over ki har doosri ball par jis par wicket na gire, series ya tournament mein bowling team ke overall runs se teen runs minus kiye jate hain.
+4.4 Violation over mein liya hua wicket bowler ke record mein ginta hai aur minus nahi hota. Jo batter out hua woh out ginta jata hai. Rule 4.2(b) ke tahat diye gaye 20 runs team ke hain: woh team score aur team record mein jode jate hain, lekin kisi individual player ke record mein nahi.
+4.5 Agar koi bowler technical error ki wajah se connection kho de aur application ke room se nikal jaye, to captain use team ke kisi doosre bowler se badal sakta hai, jo us over ki baaqi balls karta hai. Pehle bowler ki kar chuki balls uske record aur uske quota mein rehti hain. Agar pehla bowler dobara active ho jaye to woh apne quota ke baaqi overs baad mein kar sakta hai. Agar na ho, to jo overs woh nahi kar saka woh doosre bowlers karte hain, har ek apne quota ke andar. Misaal ke taur par, ek bowler ne ek over aur teen balls ki hain jab uska connection toot jata hai. Doosra bowler us over ki baaqi balls karta hai, aur agar pehla bowler wapas na aaye to uske baaqi overs doosre bowlers karte hain.
+
+CHAPTER 5: Kam players wali teams
+5.1 Chunke har player do baar bat kar sakta hai, is liye chhe ya zyada players wali team bagair kisi tabdili ke das wickets poore kar sakti hai.
+5.2 Paanch players wali team ke nau wickets batting se gir sakte hain. Aakhri wicket captain zero press kar ke throw karta hai.
+5.3 Chaar players wali team ke saat wickets batting se gir sakte hain. Aakhri teen wickets captain zero press kar ke throw karta hai.
+5.4 Zero press kar ke throw kiye gaye wickets match record mein wickets ginte jate hain.
+5.5 Wicket us player ki teesri baari mein throw hota hai jo throw kar raha hai. Bowler zero karta hai, aur jo batter aata hai, jo captain, vice-captain ya koi aur player ho sakta hai, woh bhi zero press karta hai aur out ho jata hai.
+5.6 Agar throw karne wala player 2, 4 ya 6 press kare, to woh runs rule 3.2 ke tahat team score se minus hote hain, aur woh out nahi hota. Agli ball par woh wicket throw karne ke liye zero press karta hai.
+5.7 Agar throw karne wala player 1, 3 ya 5 press kare, to strike active player ke paas chali jati, jo us waqt nahi ho sakta jab wickets throw hone baaqi hon. Runs minus kiye jate hain, score usi jagah lock ho jata hai, aur baaqi tamam wickets, active players ke wickets samet, gire hue ginte jate hain. Innings khatam ho jati hai.
+5.8 Agar koi wicket abhi throw hona baaqi ho, lekin throw karne wala player non-striker's end par ho, to strike par maujood active player normal tareeqe se batting jaari rakhta hai. Aisa maslan tab ho sakta hai jab wicket over ki aakhri ball par throw ho, ya jab aakhri wicket over ki aakhri ball par gire. Jab throw karne wale player ko strike mil jaye to woh zero press karta hai.
+
+CHAPTER 6: Points
+6.1 Jeetne wali team ko do points milte hain. Haarne wali team ko koi point nahi milta.
+6.2 Agar ek team tayyar ho aur doosri na ho, to tayyar team walkover se jeet jati hai aur do points leti hai.
+6.3 Agar dono teams na khelne par razi hon, to kisi team ko koi point nahi milta.
+6.4 Agar Test match tie ho to har team ko ek point milta hai.
+
+Part B: Match ke standard tareeqe, jinmein General Secretary ki ijazat se chhoti tabdili ho sakti hai
+
+CHAPTER 7: Timer
+7.1 Har format mein aur har match mein har ball ka waqt 30 seconds plus 5 seconds hai.
+
+CHAPTER 8: Captains
+8.1 Har board har format (T20, ODI aur Test) ke liye alag captain aur vice-captain rakh sakta hai, ya teeno formats ke liye wahi do players, ya do formats ke liye wahi aur teesre ke liye doosre players. Match mein us format ka captain aur vice-captain hi team ka captain aur vice-captain hota hai. Board kisi khaas series ya tournament ke liye bhi captain aur vice-captain de sakta hai. Board ka diya hua captain aur vice-captain uske squad ke pehle 12 players mein se hona zaroori hai.
+8.2 Match mein captain team ki captaincy karta hai. Agar captain nahi khel raha to vice-captain team ki captaincy karta hai.
+8.3 Ek ya do matches ke liye, kisi wajah se, playing ten ka koi aur player captain banaya ja sakta hai. Yeh sirf us match ke liye hai, aur isse board ka diya hua captain ya vice-captain nahi badalta. Yeh aadatan nahi kiya ja sakta. Agar aadatan kiya jaye to match officials Core Committee ko report kar sakte hain, jo tay karti hai ke aage kya hoga.
+8.4 Agar captain ko technical problem ho to captaincy vice-captain ke paas chali jati hai. Agar vice-captain ko bhi problem ho to First Official us team ke kisi bhi player ko captain bana sakta hai.
+
+CHAPTER 9: Playing list
+9.1 Captain ya vice-captain playing ten ki list match time se kam az kam ek ghanta pehle match group mein bhejta hai.
+9.2 Sirf list mein maujood players khel sakte hain. Squad ka koi aur player us match mein nahi khel sakta.
+9.3 Agar list der se bheji jaye to match time se ginte hue yeh lagoo hota hai:
+    (a) Match time se ek ghante pehle tak: list bagair kisi nateeje ke qabool ki jati hai.
+    (b) Match time se ek ghante se 15 minute pehle tak: list qabool ki jati hai. Agar wahi captain ek hi series ya tournament mein ek se zyada baar aisa kare, to match officials Core Committee ko report kar sakte hain, jo tay karti hai ke aage kya hoga.
+    (c) Match time se 15 minute se 5 minute pehle tak: list qabool ki jati hai, lekin match officials Core Committee ko report karte hain, jo tay karti hai ke aage kya hoga.
+    (d) Agar match time se 5 minute pehle tak list nahi bheji gayi, to match opponent team ko de diya jata hai.
+9.4 List bhejne ke baad captain match time se 15 minute pehle tak use badal kar dobara bhej sakta hai. Us ke baad koi tabdili ki ijazat nahi.
+9.5 Agar list mein na hone wala player ghalati se chun liya jaye, to agar lobby mein match se pehle yeh nazar aa jaye to official use select nahi karta. Agar match shuru hone ke baad nazar aaye to official use khelne nahi deta.
+9.6 Agar list mein na hone wala player khel gaya aur match ke dauran yeh nazar nahi aaya, to us player ke runs aur wickets us match se minus kar diye jate hain, aur nateeja ulta ja sakta hai. Is ki shikayat match khatam hone ke 24 ghante ke andar karni hogi.
+
+CHAPTER 10: Switching
+10.1 Agar striker aur non-striker ek hi player nazar aayein to captain ko dobara switch karna hoga.
+10.2 Bowler ya batter ko timer ke aakhri aath seconds mein switch karna hoga, taake darkhwast opponent captain tak na pahunche.
+10.3 Agar darkhwast aakhri aath seconds se pehle ki jaye to opponent captain use radd nahi kar sakta. Agar opponent captain radd kar de to team ke nuqsan ko match officials theek karte hain.
+10.4 Jo player match shuru hote waqt room mein tha lekin uska connection stable nahi raha, use switch kiya jata hai. Agar uska connection wapas aa jaye to woh apni baari jaari rakh sakta hai.
+
+CHAPTER 11: Recording
+11.1 Captain ya vice-captain match ki recording karta hai, kisi bhi shakl mein (audio, video ya screen recording). Technical problem ki surat mein match officials recording istemal karte hain. Jis team ke paas recording nahi, woh us team ko challenge nahi kar sakti jis ke paas saboot hai. First Official aur Second Official maujood saboot par faisla karte hain.
+11.2 Recording match ke baad 7 din tak rakhni hogi. Agar 7 din ke baad bhi match ki koi shikayat khuli ho, to recording us waqt tak rakhni hogi jab tak shikayat ka faisla na ho jaye. Uske baad use mita dena hoga.
+11.3 Recording sirf us match ke match officials, CEO, Core Committee aur us match ke dono captains ko dikhayi ja sakti hai. Use publish nahi kiya ja sakta.
+
+CHAPTER 12: Match time, room, shamil hona, live broadcast aur scorecards
+12.1 Match time wahi waqt hai jo match ke liye announce kiya gaya hai. Match time par match officials room banate hain aur link match group mein bhejte hain. In regulations mein jahan bhi match shuru hone se pehle ya baad ka waqt ginna ho, woh match time se ginta jata hai, us lamhe se nahi jab khel asal mein shuru hota hai.
+12.2 Standard tareeqa woh room hai jis mein teams link ke zariye shamil hoti hain. Series ya tournament istisna ke taur par open room istemal kar sakta hai, jo application mein nazar aata hai.
+12.3 Teams ko match time ke 10 minute ke andar shamil hona hoga. Match time ke 10 minute baad match official maujood players ke saath match shuru kar deta hai, agar har team ke kam az kam chaar players hon. Team ko das ke das players ka intezar nahi karna parta.
+12.4 Match official kisi wajah se thori der intezar kar sakta hai, agar captain kahe, maslan ek minute aur kyunke ek aur player aa raha hai. Yeh match official ka faisla hai.
+12.5 Agar match time ke 10 minute baad kisi team ke chaar se kam players hon, to captain 5 minute aur maang sakta hai, aur match official de sakta hai. Match phir match time ke 15 minute ke andar shuru ho jana chahiye.
+12.6 Agar us waqt bhi kisi team ke chaar se kam players hon, to match walkover se opponent team ko de diya jata hai.
+12.7 Jis series ya tournament ka live broadcast ho, us mein jis team ka us din match hai uska captain match se pehle Google Meet par shamil ho, us waqt par jo series ya tournament announce kare (default taur par match time se 20 minute pehle). Agar captain shamil na ho sake to vice-captain shamil ho. Match ke baad dono captains aur Player of the Match shamil hon. Agar koi captain der se aaye aur yeh usi series ya tournament mein dohraya jaye, to match officials Core Committee ko report kar sakte hain, jo tay karti hai ke aage kya hoga.
+12.8 Har match ke baad CSV format mein teen scorecards match group mein match khatam hone ke ek ghante ke andar bhejne hain: ek har team ki taraf se (captain ya vice-captain bheje), aur ek officials ki taraf se (First ya Second Official bheje).
+12.9 Agar First Official maujood na ho to Second Official room banata hai. Agar dono officials maujood na hon, to dono captains mein se koi ek match group mein paigham bhej kar naya official dhoondta hai, jo fauran room banata hai aur match karwata hai. Agar paanch se saat minute tak koi official jawab na de, to dono captains aapas ki razamandi se khud room bana kar in regulations ke mutabiq match mukammal kar sakte hain.
+12.10 Jis match mein captains ne rule 12.9 ke tahat khud room banaya ho, wahan dono captains milkar koi bhi violation pakadte hain. Har team apna scorecard (CSV) bhejti hai. Officials ke scorecard ki jagah dono captains milkar score aur kisi bhi violation ki tahreeri tasdeeq bhejte hain.
+12.11 Toss, aur toss jeetne wali team ka batting ya bowling ka intikhab, application par bilkul waise hi hote hain jaise application deti hai.
+
+CHAPTER 13: Match group aur paigham
+13.1 Match group mein tamam captains, vice-captains, match officials aur Core Committee hoti hai. Match ka link, CSV files aur match ke bare mein tamam baat-cheet isi group mein hoti hai.
+13.2 Match group mein sirf official maamlat ki ijazat hai. Koi off-topic, zaati ya gair-zaroori paigham ki ijazat nahi. Group mein koi jhagra ya shikayat ki ijazat nahi; aise maamlat officials ke saath alag se discuss kiye jate hain.
+13.3 Lobby mein sirf captains, vice-captains aur officials paigham bhej sakte hain. Match shuru hone ke baad public paigham aur voice notes sirf unhi ko ijazat hain. Private paigham sab ko ijazat hain, lekin unhein achhe akhlaq ke daayre mein rehna hoga, aur koi bhi apni team ke kisi player ke saath badtameezi nahi karega.
+13.4 Match shuru hone se pehle, jismein lobby aur toss shamil hain, koi bhi kisi qism ka emoji nahi bhej sakta. Match shuru hone ke baad private emoji, jo sirf bhejne wale ki apni team ko jata hai, allowed hai. Public emoji, jo dono teams ko jata hai, kisi ko bhi allowed nahi.
+
+CHAPTER 14: Technical masle, na-tay shuda maamle aur bahar ki hui teams
+14.1 Agar kisi violation ki wajah se baaqi score ya overs poore karna zaroori ho jaye aur maamla in rules se tay na ho sake, to baaqi overs aur wickets poore karne ke liye usi waqt naya room banaya ja sakta hai.
+14.2 Agar koi team kisi bhi wajah se bahar ho jaye ya disqualify ho jaye, to uske pehle ke matches ke nateeje nahi badalte. Jin teams ko baad ke matches mein us se khelna tha, unhein do do points milte hain.
+14.3 Agar match ke 1.3 overs (ek over aur teen balls) khele jane se pehle koi technical glitch ho jaye, maslan room sab players ko nazar na aaye, ya tamam players out ho jayein, aur dono officials manzoor karein, to naya room banaya jata hai aur match shuru se dobara khela jata hai. Yeh hadd T20, ODI aur Test teeno mein ek jaisi hai.
+14.4 Agar 1.3 overs ke baad technical glitch ho, to match dobara nahi khela jata. Woh usi position se jaari rehta hai, aur maamla match officials in regulations ke mutabiq tay karte hain.
+14.5 Jo naya room match mukammal karne ke liye banaya jaye, chahe match ke beech mein, uske aakhir mein, ya kisi violation ki adjustment ki wajah se, woh zero se shuru hota hai. Match mukammal hone par match officials pehle room ke scores naye room ke scorecard (CSV) mein jod dete hain. Yeh adjustment match officials ki zimmedari hai.
+14.6 Agar room jaari rahe lekin ek official ka connection toot jaye aur woh room se nikal jaye, to match jaari rehta hai, aur doosra official sab sambhalta hai. Agar dono officials ka connection toot jaye, tab bhi match jaari rehta hai, kyunke dono teams in regulations ko jaanti hain. Officials jaise hi ho sake wapas shamil hote hain, aur rule 14.5 ke tahat jo adjustment zaroori ho woh karte hain.
+
+CHAPTER 15: Faisle aur shikayatein
+15.1 Match ke dauran faisla match officials ka hota hai. Tournament mein organisers bhi match officials ke saath milkar faisla karte hain.
+15.2 Kisi official ke ghalat faisle ke khilaf shikayat ko pehle CEO dekhta hai (rule 15.4). Agar koi team CEO ka faisla na maane, to woh General Secretary ko shikayat kar sakti hai, aur Core Committee us par faisla karti hai.
+15.3 Officials batting aur bowling violations par apne tamam faisle match ke fauran baad, aur uske khatam hone ke ek ghante ke andar dete hain. Match in faislon ke mutabiq poora hota hai. Agar dono captains unhein maan lein to match final hai.
+15.4 Agar koi team kisi official ka faisla nahi maanti aur samajhti hai ke woh ghalat hai, to woh usi ek ghante ke andar CEO ke paas ja sakti hai, kyunke CEO scorecards (CSV) aur records rakhta hai.

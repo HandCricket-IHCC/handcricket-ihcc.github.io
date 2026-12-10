@@ -1,6 +1,20 @@
 (function () {
   var main = document.getElementById("main");
   if (!main) return;
+  /* Words shown by this script. English by default; a translated page loads doc-str.js first and names its language in data-lang. */
+  var EN = {
+    clause: "Clause", min2: "Please type at least 2 letters.", none: "Nothing found for {q}.", res1: "1 result.", resN: "{n} results.",
+    more: " Showing the first {n}. Type more words to narrow it down.", badnum: "Please type a clause number like 8.19.",
+    nonum: "There is no clause {num} in this document.", moved: "Moved to clause {num}.", copied: "Link to clause {num} copied.",
+    copyfail: "Could not copy. The link is {link}", copy: "Copy link", copyaria: "Copy link to clause {num}",
+    dock: "Page shortcuts", dockToc: "Contents", dockTop: "Top"
+  };
+  var D = (window.DOCSTR && window.DOCSTR[main.getAttribute("data-lang")]) || {};
+  function T(k, v) {
+    var t = D[k] != null ? D[k] : EN[k];
+    if (v) for (var x in v) t = t.split("{" + x + "}").join(v[x]);
+    return t;
+  }
   var stat = document.getElementById("dstat");
   var list = document.getElementById("dres");
   function say(t) { stat.textContent = ""; setTimeout(function () { stat.textContent = t; }, 30); }
@@ -24,7 +38,7 @@
     var n = nodes[i];
     if (n.id === "dbx" || n.id === "tocH" || n.id === "toolsH") continue;
     if (n.classList.contains("sub")) { if (last) last.text += " " + n.textContent; continue; }
-    var label = n.classList.contains("cl") ? "Clause " + n.querySelector(".num").textContent : n.textContent;
+    var label = n.classList.contains("cl") ? T("clause") + " " + n.querySelector(".num").textContent : n.textContent;
     last = { id: n.id, label: label, text: n.textContent };
     items.push(last);
   }
@@ -34,7 +48,7 @@
     ev.preventDefault();
     var q = document.getElementById("dq").value.trim().toLowerCase();
     list.textContent = "";
-    if (q.length < 2) { say("Please type at least 2 letters."); return; }
+    if (q.length < 2) { say(T("min2")); return; }
     var words = q.split(/\s+/);
     var found = [];
     for (var i = 0; i < items.length; i++) {
@@ -42,9 +56,9 @@
       for (var w = 0; w < words.length; w++) if (t.indexOf(words[w]) < 0) { ok = false; break; }
       if (ok) found.push(items[i]);
     }
-    if (!found.length) { say("Nothing found for " + q + "."); return; }
+    if (!found.length) { say(T("none", { q: q })); return; }
     var shown = found.slice(0, 40);
-    say(found.length + (found.length === 1 ? " result." : " results.") + (found.length > shown.length ? " Showing the first " + shown.length + ". Type more words to narrow it down." : ""));
+    say((found.length === 1 ? T("res1") : T("resN", { n: found.length })) + (found.length > shown.length ? T("more", { n: shown.length }) : ""));
     shown.forEach(function (it) {
       var li = document.createElement("li");
       var a = document.createElement("a"); a.href = "#" + it.id; a.textContent = it.label; a.className = "sn"; li.appendChild(a);
@@ -60,9 +74,9 @@
   var dn = document.getElementById("dn");
   function target() {
     var v = dn.value.trim().toUpperCase().replace(/[^0-9A-Z.]/g, "");
-    if (!/^\d+\.\d+[A-Z]?$/.test(v)) { say("Please type a clause number like 8.19."); dn.focus(); return null; }
+    if (!/^\d+\.\d+[A-Z]?$/.test(v)) { say(T("badnum")); dn.focus(); return null; }
     var id = keyOf(v);
-    if (!document.getElementById(id)) { say("There is no clause " + v + " in this document."); dn.focus(); return null; }
+    if (!document.getElementById(id)) { say(T("nonum", { num: v })); dn.focus(); return null; }
     return id;
   }
   jform.addEventListener("submit", function (ev) {
@@ -70,7 +84,7 @@
     var id = target(); if (!id) return;
     history.pushState(null, "", "#" + id);
     focusId(id);
-    say("Moved to clause " + dn.value.trim() + ".");
+    say(T("moved", { num: dn.value.trim() }));
   });
   function copyText(t, done) {
     function fallback() {
@@ -84,7 +98,7 @@
   function linkFor(id) { return location.origin + location.pathname + "#" + id; }
   document.getElementById("dcopy").addEventListener("click", function () {
     var id = target(); if (!id) return;
-    copyText(linkFor(id), function (ok) { say(ok ? "Link to clause " + dn.value.trim() + " copied." : "Could not copy. The link is " + linkFor(id)); });
+    copyText(linkFor(id), function (ok) { say(ok ? T("copied", { num: dn.value.trim() }) : T("copyfail", { link: linkFor(id) })); });
   });
   /* A Copy link button on every clause */
   var cls = main.querySelectorAll("p.cl");
@@ -92,10 +106,10 @@
     (function (p) {
       var num = p.querySelector(".num").textContent;
       var b = document.createElement("button");
-      b.type = "button"; b.className = "cpy"; b.textContent = "Copy link";
-      b.setAttribute("aria-label", "Copy link to clause " + num);
+      b.type = "button"; b.className = "cpy"; b.textContent = T("copy");
+      b.setAttribute("aria-label", T("copyaria", { num: num }));
       b.addEventListener("click", function () {
-        copyText(linkFor(p.id), function (ok) { say(ok ? "Link to clause " + num + " copied." : "Could not copy. The link is " + linkFor(p.id)); });
+        copyText(linkFor(p.id), function (ok) { say(ok ? T("copied", { num: num }) : T("copyfail", { link: linkFor(p.id) })); });
       });
       p.appendChild(document.createTextNode(" "));
       p.appendChild(b);
@@ -103,13 +117,13 @@
   }
   /* Floating shortcuts: Contents and Top, shown after the reader has scrolled down */
   var dock = document.createElement("nav");
-  dock.className = "dock"; dock.setAttribute("aria-label", "Page shortcuts"); dock.hidden = true;
+  dock.className = "dock"; dock.setAttribute("aria-label", T("dock")); dock.hidden = true;
   function dbtn(label, fn) {
     var b = document.createElement("button"); b.type = "button"; b.textContent = label;
     b.addEventListener("click", fn); dock.appendChild(b);
   }
-  dbtn("Contents", function () { history.pushState(null, "", "#tocH"); focusId("tocH"); });
-  dbtn("Top", function () {
+  dbtn(T("dockToc"), function () { history.pushState(null, "", "#tocH"); focusId("tocH"); });
+  dbtn(T("dockTop"), function () {
     window.scrollTo(0, 0);
     main.setAttribute("tabindex", "-1");
     main.focus({ preventScroll: true });

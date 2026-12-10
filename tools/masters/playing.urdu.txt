@@ -1,0 +1,135 @@
+THE IHCC PLAYING REGULATIONS (اردو نسخہ)
+27 نومبر 2026 کو تمام Member Boards اور Core Committee نے اسے متفقہ طور پر منظور کیا۔ یہ ہر IHCC series اور tournament کے لیے کھیل کے standard rules ہیں۔ یہ captains، vice-captains، players اور match officials کے لیے ہیں، اور Rule Book ان کا حوالہ دیتی ہے۔ Part A میں کھیل کے بنیادی rules ہیں۔ کوئی series اور کوئی tournament انہیں نہیں بدل سکتا۔ انہیں صرف Board of Directors بدل سکتا ہے، اور صرف تمام Directors کے دو تہائی سے زیادہ ووٹ سے۔ Part B میں match کے standard طریقے ہیں۔ دو طرفہ (bilateral) series یا tournament، Part B کے کسی rule میں چھوٹی سی تبدیلی صرف General Secretary کی اجازت سے کر سکتا ہے، جو series یا tournament شروع ہونے سے پہلے لی جائے، اور تبدیلی series یا tournament کے ساتھ announce کی جائے۔ اگر General Secretary موجود نہ ہو تو Deputy Chairman اجازت دیتا ہے، اور اگر وہ بھی موجود نہ ہو تو Chairman دیتا ہے۔ اجازت دینے والا اپنا نام اور تاریخ لکھتا ہے اور Core Committee کو بتاتا ہے۔ اس اجازت کے بغیر Part B کے rules ویسے ہی لاگو ہوتے ہیں جیسے لکھے ہیں۔ Board of Directors خود بھی Part B کو، تمام series اور tournaments کے لیے، تمام Directors کے آدھے سے زیادہ ووٹ سے بدل سکتا ہے۔ Playing Regulations، Rule Book کا annex (ضمیمہ) ہیں اور اس کا حصہ ہیں۔
+
+فہرست
+Part A: کھیل کے بنیادی rules
+Chapter 1: Formats
+Chapter 2: Teams اور players
+Chapter 3: Batting
+Chapter 4: Bowling
+Chapter 5: کم players والی teams
+Chapter 6: Points
+Part B: Match کے standard طریقے
+Chapter 7: Timer
+Chapter 8: Captains
+Chapter 9: Playing list
+Chapter 10: Switching
+Chapter 11: Recording
+Chapter 12: Match time، room، شامل ہونا، live broadcast اور scorecards
+Chapter 13: Match group اور پیغامات
+Chapter 14: Technical مسائل، طے نہ ہونے والے معاملات اور باہر ہونے والی teams
+Chapter 15: فیصلے اور شکایات
+
+Part A: کھیل کے بنیادی rules، جنہیں کوئی series یا tournament نہیں بدل سکتا
+
+CHAPTER 1: Formats
+1.1 T20: ہر innings میں 12 overs اور 10 wickets ہوتے ہیں۔
+1.2 ODI: ہر innings میں 16 overs اور 10 wickets ہوتے ہیں۔
+1.3 Test: ہر innings میں 50 overs اور 10 wickets ہوتے ہیں۔
+1.4 T20 یا ODI match میں اگر scores برابر ہوں تو application خود بخود super over کھیلتی ہے۔ اگر super over بھی برابر ہو تو application ایک اور super over کھیلتی ہے، اور یہ تب تک چلتا ہے جب تک نتیجہ نہ آ جائے۔ Test match میں scores برابر ہوں تو match tie ہوتا ہے۔
+
+CHAPTER 2: Teams اور players
+2.1 ہر team T20، ODI اور Test میں دس players کے ساتھ کھیلتی ہے۔ Reserve players نہیں ہوتے۔
+2.2 ہر player کا display name اس player کا verified display name ہونا چاہیے (مثلاً board کے cricketer کا verified نام)، اور email وہی ہونی چاہیے جو squad میں درج ہے اور board نے جمع کروائی ہے۔ Match میں کوئی اور display name اور کوئی اور email استعمال نہیں ہو سکتی۔
+2.3 Match تبھی شروع ہو سکتا ہے جب team کے کم از کم چار players موجود ہوں۔
+
+CHAPTER 3: Batting
+3.1 ایک player ایک innings میں زیادہ سے زیادہ دو بار bat کر سکتا ہے۔ Player کو out ہونے کے فوراً بعد دوبارہ بھیجا جا سکتا ہے۔
+3.2 اگر کوئی player تیسری بار bat کرے تو اس تیسری باری میں اس player کے بنائے ہوئے تمام runs team score سے minus کر دیے جاتے ہیں۔
+3.3 صرف تیسری باری کے runs minus ہوتے ہیں، اس لیے team score اس سے نیچے نہیں جا سکتا جو اس باری سے پہلے تھا۔ اگر player تیسری باری میں out ہو جائے تو وہ wicket team کا wicket گنا جاتا ہے۔
+3.4 اگر جو batter کھیل رہا ہے وہ technical error کی وجہ سے connection کھو دے اور application کے room سے نکل جائے، تو یہ لاگو ہوتا ہے۔ یہ اس پر منحصر ہے کہ اس باری میں batter نے کتنے runs بنائے، اس سے پہلے کی کسی باری میں نہیں۔
+    (a) اگر اس باری میں اس نے 20 یا اس سے کم runs بنائے ہوں، تو captain اسے team کے کسی ایسے player سے بدل سکتا ہے جس کی اپنی باری پہلی یا دوسری ہو، تیسری نہیں۔ جو runs اس نے بنائے وہ team score میں رہتے ہیں۔
+    (b) اگر اس باری میں اس نے 21 یا زیادہ runs بنائے ہوں، تو اسے بدلا نہیں جا سکتا۔ Innings باقی players کے ساتھ جاری رہتی ہے۔ جب نو wickets گر جائیں اور وہ اکیلا batter رہ جائے، تو اسے long press سے strike پر لایا جاتا ہے اور zero پر out دے دیا جاتا ہے، کیونکہ timer بغیر throw کے ختم ہو جاتا ہے۔ یہ اس کا wicket ہے، اور گنا جاتا ہے۔
+3.5 Rule 3.4، rule 3.2 سے الگ ہے، جو تیسری باری کے بارے میں ہے۔
+
+CHAPTER 4: Bowling
+4.1 ایک innings میں team کو کم از کم چار bowlers استعمال کرنے ہوتے ہیں۔ حد یہ ہے: T20 innings میں تین overs، ODI innings میں چار overs، اور Test innings میں ہر 20 overs کے block میں پانچ overs (overs 1 سے 20، 21 سے 40، اور 41 سے 50)۔ ہر 20 overs کے block کے بعد ہر bowler کی گنتی دوبارہ zero سے شروع ہوتی ہے۔
+4.2 اگر کوئی bowler حد سے زیادہ overs کرے، تو extra over کی ہر ball violation ball ہے، اور یہ لاگو ہوتا ہے:
+    (a) جس violation ball پر کوئی wicket نہ گرے، اس پر series یا tournament میں bowling team کے overall runs سے تین runs minus کیے جاتے ہیں، یعنی اس total سے جس سے اس کا run rate نکالا جاتا ہے۔ Match کے scorecard سے کچھ minus نہیں ہوتا۔
+    (b) جس violation ball پر wicket گرے، اس پر batting team کو ہر ایسے wicket کے بدلے 20 runs دیے جاتے ہیں۔ یہ runs match کے scoreboard پر اس کے score میں جوڑ دیے جاتے ہیں۔ (a) کی کٹوتی اس ball پر لاگو نہیں ہوتی۔
+4.3 مثال۔ T20 match میں batting team نے 150 runs بنائے ہیں۔ ایک bowler چوتھا over کرے اور اس کی پہلی ball پر wicket لے۔ Batting team کو 20 runs دیے جاتے ہیں، اس کا score 170 ہو جاتا ہے، اور دوسری team کا target 171 ہوتا ہے۔ اس over کی ہر دوسری ball پر جس پر wicket نہ گرے، series یا tournament میں bowling team کے overall runs سے تین runs minus کیے جاتے ہیں۔
+4.4 Violation over میں لیا ہوا wicket bowler کے record میں گنا جاتا ہے اور minus نہیں ہوتا۔ جو batter out ہوا وہ out گنا جاتا ہے۔ Rule 4.2(b) کے تحت دیے گئے 20 runs team کے ہیں: وہ team score اور team record میں جوڑے جاتے ہیں، لیکن کسی individual player کے record میں نہیں۔
+4.5 اگر کوئی bowler technical error کی وجہ سے connection کھو دے اور application کے room سے نکل جائے، تو captain اسے team کے کسی دوسرے bowler سے بدل سکتا ہے، جو اس over کی باقی balls کرتا ہے۔ پہلے bowler کی کر چکی balls اس کے record اور اس کے quota میں رہتی ہیں۔ اگر پہلا bowler دوبارہ active ہو جائے تو وہ اپنے quota کے باقی overs بعد میں کر سکتا ہے۔ اگر نہ ہو، تو جو overs وہ نہیں کر سکا وہ دوسرے bowlers کرتے ہیں، ہر ایک اپنے quota کے اندر۔ مثال کے طور پر، ایک bowler نے ایک over اور تین balls کی ہیں جب اس کا connection ٹوٹ جاتا ہے۔ دوسرا bowler اس over کی باقی balls کرتا ہے، اور اگر پہلا bowler واپس نہ آئے تو اس کے باقی overs دوسرے bowlers کرتے ہیں۔
+
+CHAPTER 5: کم players والی teams
+5.1 چونکہ ہر player دو بار bat کر سکتا ہے، اس لیے چھ یا زیادہ players والی team بغیر کسی تبدیلی کے دس wickets پورے کر سکتی ہے۔
+5.2 پانچ players والی team کے نو wickets batting سے گر سکتے ہیں۔ آخری wicket captain zero press کر کے throw کرتا ہے۔
+5.3 چار players والی team کے سات wickets batting سے گر سکتے ہیں۔ آخری تین wickets captain zero press کر کے throw کرتا ہے۔
+5.4 Zero press کر کے throw کیے گئے wickets match record میں wickets گنے جاتے ہیں۔
+5.5 Wicket اس player کی تیسری باری میں throw ہوتا ہے جو throw کر رہا ہے۔ Bowler zero کرتا ہے، اور جو batter آتا ہے، جو captain، vice-captain یا کوئی اور player ہو سکتا ہے، وہ بھی zero press کرتا ہے اور out ہو جاتا ہے۔
+5.6 اگر throw کرنے والا player 2، 4 یا 6 press کرے، تو وہ runs rule 3.2 کے تحت team score سے minus ہوتے ہیں، اور وہ out نہیں ہوتا۔ اگلی ball پر وہ wicket throw کرنے کے لیے zero press کرتا ہے۔
+5.7 اگر throw کرنے والا player 1، 3 یا 5 press کرے، تو strike active player کے پاس چلی جاتی، جو اس وقت نہیں ہو سکتا جب wickets throw ہونے باقی ہوں۔ Runs minus کیے جاتے ہیں، score اسی جگہ lock ہو جاتا ہے، اور باقی تمام wickets، active players کے wickets سمیت، گرے ہوئے گنے جاتے ہیں۔ Innings ختم ہو جاتی ہے۔
+5.8 اگر کوئی wicket ابھی throw ہونا باقی ہو، لیکن throw کرنے والا player non-striker's end پر ہو، تو strike پر موجود active player normal طریقے سے batting جاری رکھتا ہے۔ ایسا مثلاً تب ہو سکتا ہے جب wicket over کی آخری ball پر throw ہو، یا جب آخری wicket over کی آخری ball پر گرے۔ جب throw کرنے والے player کو strike مل جائے تو وہ zero press کرتا ہے۔
+
+CHAPTER 6: Points
+6.1 جیتنے والی team کو دو points ملتے ہیں۔ ہارنے والی team کو کوئی point نہیں ملتا۔
+6.2 اگر ایک team تیار ہو اور دوسری نہ ہو، تو تیار team walkover سے جیت جاتی ہے اور دو points لیتی ہے۔
+6.3 اگر دونوں teams نہ کھیلنے پر راضی ہوں، تو کسی team کو کوئی point نہیں ملتا۔
+6.4 اگر Test match tie ہو تو ہر team کو ایک point ملتا ہے۔
+
+Part B: Match کے standard طریقے، جن میں General Secretary کی اجازت سے چھوٹی تبدیلی ہو سکتی ہے
+
+CHAPTER 7: Timer
+7.1 ہر format میں اور ہر match میں ہر ball کا وقت 30 seconds plus 5 seconds ہے۔
+
+CHAPTER 8: Captains
+8.1 ہر board ہر format (T20، ODI اور Test) کے لیے الگ captain اور vice-captain رکھ سکتا ہے، یا تینوں formats کے لیے وہی دو players، یا دو formats کے لیے وہی اور تیسرے کے لیے دوسرے players۔ Match میں اس format کا captain اور vice-captain ہی team کا captain اور vice-captain ہوتا ہے۔ Board کسی خاص series یا tournament کے لیے بھی captain اور vice-captain دے سکتا ہے۔ Board کا دیا ہوا captain اور vice-captain اس کے squad کے پہلے 12 players میں سے ہونا ضروری ہے۔
+8.2 Match میں captain team کی captaincy کرتا ہے۔ اگر captain نہیں کھیل رہا تو vice-captain team کی captaincy کرتا ہے۔
+8.3 ایک یا دو matches کے لیے، کسی وجہ سے، playing ten کا کوئی اور player captain بنایا جا سکتا ہے۔ یہ صرف اس match کے لیے ہے، اور اس سے board کا دیا ہوا captain یا vice-captain نہیں بدلتا۔ یہ عادتاً نہیں کیا جا سکتا۔ اگر عادتاً کیا جائے تو match officials Core Committee کو report کر سکتے ہیں، جو طے کرتی ہے کہ آگے کیا ہوگا۔
+8.4 اگر captain کو technical problem ہو تو captaincy vice-captain کے پاس چلی جاتی ہے۔ اگر vice-captain کو بھی problem ہو تو First Official اس team کے کسی بھی player کو captain بنا سکتا ہے۔
+
+CHAPTER 9: Playing list
+9.1 Captain یا vice-captain playing ten کی list match time سے کم از کم ایک گھنٹہ پہلے match group میں بھیجتا ہے۔
+9.2 صرف list میں موجود players کھیل سکتے ہیں۔ Squad کا کوئی اور player اس match میں نہیں کھیل سکتا۔
+9.3 اگر list دیر سے بھیجی جائے تو match time سے گنتے ہوئے یہ لاگو ہوتا ہے:
+    (a) Match time سے ایک گھنٹہ پہلے تک: list بغیر کسی نتیجے کے قبول کی جاتی ہے۔
+    (b) Match time سے ایک گھنٹے سے 15 منٹ پہلے تک: list قبول کی جاتی ہے۔ اگر وہی captain ایک ہی series یا tournament میں ایک سے زیادہ بار ایسا کرے، تو match officials Core Committee کو report کر سکتے ہیں، جو طے کرتی ہے کہ آگے کیا ہوگا۔
+    (c) Match time سے 15 منٹ سے 5 منٹ پہلے تک: list قبول کی جاتی ہے، لیکن match officials Core Committee کو report کرتے ہیں، جو طے کرتی ہے کہ آگے کیا ہوگا۔
+    (d) اگر match time سے 5 منٹ پہلے تک list نہیں بھیجی گئی، تو match opponent team کو دے دیا جاتا ہے۔
+9.4 List بھیجنے کے بعد captain match time سے 15 منٹ پہلے تک اسے بدل کر دوبارہ بھیج سکتا ہے۔ اس کے بعد کوئی تبدیلی کی اجازت نہیں۔
+9.5 اگر list میں نہ ہونے والا player غلطی سے چن لیا جائے، تو اگر lobby میں match سے پہلے یہ نظر آ جائے تو official اسے select نہیں کرتا۔ اگر match شروع ہونے کے بعد نظر آئے تو official اسے کھیلنے نہیں دیتا۔
+9.6 اگر list میں نہ ہونے والا player کھیل گیا اور match کے دوران یہ نظر نہیں آیا، تو اس player کے runs اور wickets اس match سے minus کر دیے جاتے ہیں، اور نتیجہ الٹا جا سکتا ہے۔ اس کی شکایت match ختم ہونے کے 24 گھنٹے کے اندر کرنی ہوگی۔
+
+CHAPTER 10: Switching
+10.1 اگر striker اور non-striker ایک ہی player نظر آئیں تو captain کو دوبارہ switch کرنا ہوگا۔
+10.2 Bowler یا batter کو timer کے آخری آٹھ seconds میں switch کرنا ہوگا، تاکہ درخواست opponent captain تک نہ پہنچے۔
+10.3 اگر درخواست آخری آٹھ seconds سے پہلے کی جائے تو opponent captain اسے رد نہیں کر سکتا۔ اگر opponent captain رد کر دے تو team کے نقصان کو match officials ٹھیک کرتے ہیں۔
+10.4 جو player match شروع ہوتے وقت room میں تھا لیکن اس کا connection stable نہیں رہا، اسے switch کیا جاتا ہے۔ اگر اس کا connection واپس آ جائے تو وہ اپنی باری جاری رکھ سکتا ہے۔
+
+CHAPTER 11: Recording
+11.1 Captain یا vice-captain match کی recording کرتا ہے، کسی بھی شکل میں (audio، video یا screen recording)۔ Technical problem کی صورت میں match officials recording استعمال کرتے ہیں۔ جس team کے پاس recording نہیں، وہ اس team کو challenge نہیں کر سکتی جس کے پاس ثبوت ہے۔ First Official اور Second Official موجود ثبوت پر فیصلہ کرتے ہیں۔
+11.2 Recording match کے بعد 7 دن تک رکھنی ہوگی۔ اگر 7 دن کے بعد بھی match کی کوئی شکایت کھلی ہو، تو recording اس وقت تک رکھنی ہوگی جب تک شکایت کا فیصلہ نہ ہو جائے۔ اس کے بعد اسے مٹا دینا ہوگا۔
+11.3 Recording صرف اس match کے match officials، CEO، Core Committee اور اس match کے دونوں captains کو دکھائی جا سکتی ہے۔ اسے publish نہیں کیا جا سکتا۔
+
+CHAPTER 12: Match time، room، شامل ہونا، live broadcast اور scorecards
+12.1 Match time وہی وقت ہے جو match کے لیے announce کیا گیا ہے۔ Match time پر match officials room بناتے ہیں اور link match group میں بھیجتے ہیں۔ ان regulations میں جہاں بھی match شروع ہونے سے پہلے یا بعد کا وقت گننا ہو، وہ match time سے گنا جاتا ہے، اس لمحے سے نہیں جب کھیل اصل میں شروع ہوتا ہے۔
+12.2 Standard طریقہ وہ room ہے جس میں teams link کے ذریعے شامل ہوتی ہیں۔ Series یا tournament استثنا کے طور پر open room استعمال کر سکتا ہے، جو application میں نظر آتا ہے۔
+12.3 Teams کو match time کے 10 منٹ کے اندر شامل ہونا ہوگا۔ Match time کے 10 منٹ بعد match official موجود players کے ساتھ match شروع کر دیتا ہے، اگر ہر team کے کم از کم چار players ہوں۔ Team کو دس کے دس players کا انتظار نہیں کرنا پڑتا۔
+12.4 Match official کسی وجہ سے تھوڑی دیر انتظار کر سکتا ہے، اگر captain کہے، مثلاً ایک منٹ اور کیونکہ ایک اور player آ رہا ہے۔ یہ match official کا فیصلہ ہے۔
+12.5 اگر match time کے 10 منٹ بعد کسی team کے چار سے کم players ہوں، تو captain 5 منٹ اور مانگ سکتا ہے، اور match official دے سکتا ہے۔ Match پھر match time کے 15 منٹ کے اندر شروع ہو جانا چاہیے۔
+12.6 اگر اس وقت بھی کسی team کے چار سے کم players ہوں، تو match walkover سے opponent team کو دے دیا جاتا ہے۔
+12.7 جس series یا tournament کا live broadcast ہو، اس میں جس team کا اس دن match ہے اس کا captain match سے پہلے Google Meet پر شامل ہو، اس وقت پر جو series یا tournament announce کرے (default طور پر match time سے 20 منٹ پہلے)۔ اگر captain شامل نہ ہو سکے تو vice-captain شامل ہو۔ Match کے بعد دونوں captains اور Player of the Match شامل ہوں۔ اگر کوئی captain دیر سے آئے اور یہ اسی series یا tournament میں دہرایا جائے، تو match officials Core Committee کو report کر سکتے ہیں، جو طے کرتی ہے کہ آگے کیا ہوگا۔
+12.8 ہر match کے بعد CSV format میں تین scorecards match group میں match ختم ہونے کے ایک گھنٹے کے اندر بھیجنے ہیں: ایک ہر team کی طرف سے (captain یا vice-captain بھیجے)، اور ایک officials کی طرف سے (First یا Second Official بھیجے)۔
+12.9 اگر First Official موجود نہ ہو تو Second Official room بناتا ہے۔ اگر دونوں officials موجود نہ ہوں، تو دونوں captains میں سے کوئی ایک match group میں پیغام بھیج کر نیا official ڈھونڈتا ہے، جو فوراً room بناتا ہے اور match کرواتا ہے۔ اگر پانچ سے سات منٹ تک کوئی official جواب نہ دے، تو دونوں captains آپس کی رضامندی سے خود room بنا کر ان regulations کے مطابق match مکمل کر سکتے ہیں۔
+12.10 جس match میں captains نے rule 12.9 کے تحت خود room بنایا ہو، وہاں دونوں captains مل کر کوئی بھی violation پکڑتے ہیں۔ ہر team اپنا scorecard (CSV) بھیجتی ہے۔ Officials کے scorecard کی جگہ دونوں captains مل کر score اور کسی بھی violation کی تحریری تصدیق بھیجتے ہیں۔
+12.11 Toss، اور toss جیتنے والی team کا batting یا bowling کا انتخاب، application پر بالکل ویسے ہی ہوتے ہیں جیسے application دیتی ہے۔
+
+CHAPTER 13: Match group اور پیغامات
+13.1 Match group میں تمام captains، vice-captains، match officials اور Core Committee ہوتی ہے۔ Match کا link، CSV files اور match کے بارے میں تمام بات چیت اسی group میں ہوتی ہے۔
+13.2 Match group میں صرف official معاملات کی اجازت ہے۔ کوئی off-topic، ذاتی یا غیر ضروری پیغام کی اجازت نہیں۔ Group میں کوئی جھگڑا یا شکایت کی اجازت نہیں؛ ایسے معاملات officials کے ساتھ الگ سے discuss کیے جاتے ہیں۔
+13.3 Lobby میں صرف captains، vice-captains اور officials پیغام بھیج سکتے ہیں۔ Match شروع ہونے کے بعد public پیغامات اور voice notes صرف انہی کو اجازت ہیں۔ Private پیغامات سب کو اجازت ہیں، لیکن انہیں اچھے اخلاق کے دائرے میں رہنا ہوگا، اور کوئی بھی اپنی team کے کسی player کے ساتھ بدتمیزی نہیں کرے گا۔
+13.4 Match شروع ہونے سے پہلے، جس میں lobby اور toss شامل ہیں، کوئی بھی کسی قسم کا emoji نہیں بھیج سکتا۔ Match شروع ہونے کے بعد private emoji، جو صرف بھیجنے والے کی اپنی team کو جاتا ہے، allowed ہے۔ Public emoji، جو دونوں teams کو جاتا ہے، کسی کو بھی allowed نہیں۔
+
+CHAPTER 14: Technical مسائل، طے نہ ہونے والے معاملات اور باہر ہونے والی teams
+14.1 اگر کسی violation کی وجہ سے باقی score یا overs پورے کرنا ضروری ہو جائے اور معاملہ ان rules سے طے نہ ہو سکے، تو باقی overs اور wickets پورے کرنے کے لیے اسی وقت نیا room بنایا جا سکتا ہے۔
+14.2 اگر کوئی team کسی بھی وجہ سے باہر ہو جائے یا disqualify ہو جائے، تو اس کے پہلے کے matches کے نتیجے نہیں بدلتے۔ جن teams کو بعد کے matches میں اس سے کھیلنا تھا، انہیں دو دو points ملتے ہیں۔
+14.3 اگر match کے 1.3 overs (ایک over اور تین balls) کھیلے جانے سے پہلے کوئی technical glitch ہو جائے، مثلاً room سب players کو نظر نہ آئے، یا تمام players out ہو جائیں، اور دونوں officials منظور کریں، تو نیا room بنایا جاتا ہے اور match شروع سے دوبارہ کھیلا جاتا ہے۔ یہ حد T20، ODI اور Test تینوں میں ایک جیسی ہے۔
+14.4 اگر 1.3 overs کے بعد technical glitch ہو، تو match دوبارہ نہیں کھیلا جاتا۔ وہ اسی position سے جاری رہتا ہے، اور معاملہ match officials ان regulations کے مطابق طے کرتے ہیں۔
+14.5 جو نیا room match مکمل کرنے کے لیے بنایا جائے، چاہے match کے بیچ میں، اس کے آخر میں، یا کسی violation کی adjustment کی وجہ سے، وہ zero سے شروع ہوتا ہے۔ Match مکمل ہونے پر match officials پہلے room کے scores نئے room کے scorecard (CSV) میں جوڑ دیتے ہیں۔ یہ adjustment match officials کی ذمہ داری ہے۔
+14.6 اگر room جاری رہے لیکن ایک official کا connection ٹوٹ جائے اور وہ room سے نکل جائے، تو match جاری رہتا ہے، اور دوسرا official سب سنبھالتا ہے۔ اگر دونوں officials کا connection ٹوٹ جائے، تب بھی match جاری رہتا ہے، کیونکہ دونوں teams ان regulations کو جانتی ہیں۔ Officials جیسے ہی ہو سکے واپس شامل ہوتے ہیں، اور rule 14.5 کے تحت جو adjustment ضروری ہو وہ کرتے ہیں۔
+
+CHAPTER 15: فیصلے اور شکایات
+15.1 Match کے دوران فیصلہ match officials کا ہوتا ہے۔ Tournament میں organisers بھی match officials کے ساتھ مل کر فیصلہ کرتے ہیں۔
+15.2 کسی official کے غلط فیصلے کے خلاف شکایت کو پہلے CEO دیکھتا ہے (rule 15.4)۔ اگر کوئی team CEO کا فیصلہ نہ مانے، تو وہ General Secretary کو شکایت کر سکتی ہے، اور Core Committee اس پر فیصلہ کرتی ہے۔
+15.3 Officials batting اور bowling violations پر اپنے تمام فیصلے match کے فوراً بعد، اور اس کے ختم ہونے کے ایک گھنٹے کے اندر دیتے ہیں۔ Match ان فیصلوں کے مطابق پورا ہوتا ہے۔ اگر دونوں captains انہیں مان لیں تو match final ہے۔
+15.4 اگر کوئی team کسی official کا فیصلہ نہیں مانتی اور سمجھتی ہے کہ وہ غلط ہے، تو وہ اسی ایک گھنٹے کے اندر CEO کے پاس جا سکتی ہے، کیونکہ CEO scorecards (CSV) اور records رکھتا ہے۔

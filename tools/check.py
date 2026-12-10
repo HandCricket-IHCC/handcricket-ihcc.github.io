@@ -141,7 +141,7 @@ for _f in sorted(glob.glob('*.html')):
 r = subprocess.run([sys.executable, 'tools/stamp.py', '--check'], capture_output=True, text=True)
 if r.returncode != 0: err('versions', r.stdout.strip() + ' (run: python3 tools/stamp.py)')
 # generated pages must match the masters
-before = {f: open(f, 'rb').read() for f in ['constitution.html', 'rulebook.html', 'playing-regulations.html', 'constitution.txt', 'rulebook.txt', 'playing-regulations.txt']}
+before = {f: open(f, 'rb').read() for f in ['constitution.html', 'rulebook.html', 'playing-regulations.html', 'constitution.txt', 'rulebook.txt', 'playing-regulations.txt'] + [p + e for p in ('playing-regulations-roman-urdu', 'playing-regulations-urdu', 'playing-regulations-hindi') for e in ('.html', '.txt')] + ['playing-regulations.csv']}
 subprocess.run([sys.executable, 'tools/build.py'], check=True, capture_output=True)
 subprocess.run([sys.executable, 'tools/seo.py'], check=True, capture_output=True)
 subprocess.run([sys.executable, 'tools/nav.py'], check=True, capture_output=True)

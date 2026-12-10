@@ -28,4 +28,22 @@ button.cpy:hover { border-color: var(--brand); }
 .dock button { min-height: 48px; min-width: 64px; padding: 0 18px; border: 2px solid var(--gold); border-radius: 999px; background: var(--brand); color: var(--brand-fg); font: 700 17px/1 var(--font-body, inherit); box-shadow: 0 6px 18px rgba(0,0,0,.28); cursor: pointer; }
 .dock button:hover { filter: brightness(1.12); }
 .dock button:focus-visible { outline: 3px solid var(--focus); outline-offset: 3px; }
+/* Language switcher and downloads (Playing Regulations) */
+.langsw { margin: 18px 0 0; padding: 12px 18px; border: 1px solid var(--line); border-radius: 12px; background: var(--surface); }
+.langsw .lswh { margin: 0 0 6px; font-weight: 700; }
+.langsw ul, .dllist { list-style: none; padding: 0; margin: 0; display: flex; flex-wrap: wrap; gap: 6px 10px; }
+.langsw a { display: inline-block; min-height: 44px; line-height: 44px; padding: 0 16px; border: 2px solid var(--field); border-radius: 999px; font-weight: 600; text-decoration: none; }
+.langsw a[aria-current="page"] { background: var(--brand); color: var(--brand-fg); border-color: var(--gold); }
+.dllist { flex-direction: column; margin-top: 10px; }
+.dllist a { display: inline-block; padding: 6px 0; }
+/* Right-to-left (Urdu) and other scripts: no letter spacing, roomier lines, mirrored indents */
+.docpage[dir="rtl"] .sub { margin-left: 0; margin-right: 26px; }
+.docpage[dir="rtl"] .cl .num { margin-right: 0; margin-left: 4px; }
+.docpage[dir="rtl"] .doctoc .toc2 { padding-left: 0; padding-right: 18px; }
+.docpage[dir="rtl"] button.cpy { margin-left: 0; margin-right: 6px; }
+.docpage[lang="ur"], .docpage[lang="ur"] * { letter-spacing: 0 !important; }
+.docpage[lang="ur"] { font-family: "Noto Nastaliq Urdu", "Noto Naskh Arabic", "Jameel Noori Nastaleeq", "Segoe UI", Tahoma, sans-serif; line-height: 2; }
+.docpage[lang="ur"] h2, .docpage[lang="ur"] h3 { font-family: "Noto Nastaliq Urdu", "Noto Naskh Arabic", "Segoe UI", Tahoma, sans-serif; line-height: 1.9; }
+.docpage[lang="hi"] { font-family: "Noto Sans Devanagari", "Nirmala UI", "Mangal", sans-serif; line-height: 1.7; }
+.docpage[lang="hi"] h2, .docpage[lang="hi"] h3 { font-family: "Noto Sans Devanagari", "Nirmala UI", "Mangal", sans-serif; line-height: 1.5; letter-spacing: 0; }
 @media print { .dock, .cpy { display: none !important; } .docpage h2, .docpage h3 { break-after: avoid; } .cl, .sub { break-inside: avoid; } }
