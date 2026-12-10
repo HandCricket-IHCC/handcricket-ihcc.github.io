@@ -121,6 +121,7 @@ CHAPTER 13: Match group اور پیغامات
 13.2 Match group میں صرف official معاملات کی اجازت ہے۔ کوئی off-topic، ذاتی یا غیر ضروری پیغام کی اجازت نہیں۔ Group میں کوئی جھگڑا یا شکایت کی اجازت نہیں؛ ایسے معاملات officials کے ساتھ الگ سے discuss کیے جاتے ہیں۔
 13.3 Lobby میں صرف captains، vice-captains اور officials پیغام بھیج سکتے ہیں۔ Match شروع ہونے کے بعد public پیغامات اور voice notes صرف انہی کو اجازت ہیں۔ Private پیغامات سب کو اجازت ہیں، لیکن انہیں اچھے اخلاق کے دائرے میں رہنا ہوگا، اور کوئی بھی اپنی team کے کسی player کے ساتھ بدتمیزی نہیں کرے گا۔
 13.4 Match شروع ہونے سے پہلے، جس میں lobby اور toss شامل ہیں، کوئی بھی کسی قسم کا emoji نہیں بھیج سکتا۔ Match شروع ہونے کے بعد private emoji، جو صرف بھیجنے والے کی اپنی team کو جاتا ہے، allowed ہے۔ Public emoji، جو دونوں teams کو جاتا ہے، کسی کو بھی allowed نہیں۔
+13.5 Rule 13.4 کا ایک استثنا ہے۔ Captains، vice-captains، match officials اور commentators thumbs up emoji public میں بھیج سکتے ہیں، match شروع ہونے سے پہلے یا بعد، یہ بتانے کے لیے کہ ان کی team ready ہے اور match شروع کیا جا سکتا ہے۔
 
 CHAPTER 14: Technical مسائل، طے نہ ہونے والے معاملات اور باہر ہونے والی teams
 14.1 اگر کسی violation کی وجہ سے باقی score یا overs پورے کرنا ضروری ہو جائے اور معاملہ ان rules سے طے نہ ہو سکے، تو باقی overs اور wickets پورے کرنے کے لیے اسی وقت نیا room بنایا جا سکتا ہے۔
