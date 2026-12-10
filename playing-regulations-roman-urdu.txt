@@ -121,7 +121,7 @@ CHAPTER 13: Match group aur paigham
 13.2 Match group mein sirf official maamlat ki ijazat hai. Koi off-topic, zaati ya gair-zaroori paigham ki ijazat nahi. Group mein koi jhagra ya shikayat ki ijazat nahi; aise maamlat officials ke saath alag se discuss kiye jate hain.
 13.3 Lobby mein sirf captains, vice-captains aur officials paigham bhej sakte hain. Match shuru hone ke baad public paigham aur voice notes sirf unhi ko ijazat hain. Private paigham sab ko ijazat hain, lekin unhein achhe akhlaq ke daayre mein rehna hoga, aur koi bhi apni team ke kisi player ke saath badtameezi nahi karega.
 13.4 Match shuru hone se pehle, jismein lobby aur toss shamil hain, koi bhi kisi qism ka emoji nahi bhej sakta. Match shuru hone ke baad private emoji, jo sirf bhejne wale ki apni team ko jata hai, allowed hai. Public emoji, jo dono teams ko jata hai, kisi ko bhi allowed nahi.
-13.5 Rule 13.4 ka ek istisna hai. Captains, vice-captains, match officials aur commentators thumbs up emoji public mein bhej sakte hain, match shuru hone se pehle ya baad, yeh batane ke liye ke unki team ready hai aur match shuru kiya ja sakta hai.
+13.5 Rule 13.4 ke bawajood, match shuru hone se pehle captains, vice-captains, match officials aur commentators ko hurry up emoji bhejne ki ijazat hai.
 
 CHAPTER 14: Technical masle, na-tay shuda maamle aur bahar ki hui teams
 14.1 Agar kisi violation ki wajah se baaqi score ya overs poore karna zaroori ho jaye aur maamla in rules se tay na ho sake, to baaqi overs aur wickets poore karne ke liye usi waqt naya room banaya ja sakta hai.
