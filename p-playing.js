@@ -2,7 +2,7 @@
   "use strict";
   var fmtTime = window.IHCC.fmtTime, pf = window.IHCC.pf;
   var BOARDS = window.IHCC.codePairs();
-  var P10NAME = { EHCB: "UAE Hand Cricket Board" };
+  var P10NAME = { AHCB: "Afghanistan", HCA: "Australia", BHCB: "Bangladesh", EWHCB: "England", BCHCI: "India", HCAN: "Nepal", NZHC: "New Zealand", PHCB: "Pakistan", HCSA: "South Africa", SLHC: "Sri Lanka", EHCB: "UAE", USAHC: "USA" };
   function pn(code, name) { return P10NAME[code] || name; }
   var MONTHS = ["January", "February", "March", "April", "May", "June", "July", "August", "September", "October", "November", "December"];
   var DAYS = ["Sunday", "Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday"];
