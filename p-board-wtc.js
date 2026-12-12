@@ -258,10 +258,10 @@
     })();
 
     card.appendChild(el("h4", "", "Officials, commentators and broadcast"));
-    card.appendChild(el("p", "muted small", "Add at least two officials. An official may belong to any board, also to a board that plays, or to no board."));
+    card.appendChild(el("p", "muted small", "Add at least two officials. An official must not belong to either board that plays."));
     var offBox = el("div"), offs = []; card.appendChild(offBox);
-    card.appendChild(btn("Add an official", function () { personRow(offBox, offs, "Official", []); }, "secondary"));
-    (d.officials && d.officials.length ? d.officials : [null, null]).forEach(function (o) { personRow(offBox, offs, "Official", [], o); });
+    card.appendChild(btn("Add an official", function () { personRow(offBox, offs, "Official", codes); }, "secondary"));
+    (d.officials && d.officials.length ? d.officials : [null, null]).forEach(function (o) { personRow(offBox, offs, "Official", codes, o); });
     var payIn = el("select"); opt(payIn, "vol", "Volunteers. No cost."); opt(payIn, "paid", "Paid"); payIn.value = d.pay === "paid" ? "paid" : "vol"; card.appendChild(field("Are the officials volunteers or paid?", payIn));
     var payTxt = inp("text", 200, d.pay_text || ""); var payBox = field("The amount, and which board pays how much (IHCC pays nothing)", payTxt); payBox.hidden = payIn.value !== "paid"; card.appendChild(payBox);
     payIn.addEventListener("change", function () { payBox.hidden = payIn.value !== "paid"; });
