@@ -274,7 +274,7 @@
       });
     }
     var offs = (d.officials || []).slice(), coms = (d.commentators || []).slice();
-    peopleEditor(host, "Officials", offs, codes); peopleEditor(host, "Commentators", coms, []);
+    peopleEditor(host, "Officials", offs, []); peopleEditor(host, "Commentators", coms, []);
     var payIn = document.createElement("select"); opt(payIn, "vol", "Volunteers. No cost."); opt(payIn, "paid", "Paid"); payIn.value = d.pay === "paid" ? "paid" : "vol"; host.appendChild(field("Are the officials volunteers or paid?", payIn));
     var payTxt = inp("text", 200, d.pay_text || ""); host.appendChild(field("If paid: the amount and who pays", payTxt));
     var bcIn = document.createElement("select"); opt(bcIn, "no", "No live broadcast"); opt(bcIn, "yes", "Live broadcast"); bcIn.value = d.broadcast && d.broadcast.yes ? "yes" : "no"; host.appendChild(field("Live broadcast", bcIn));
