@@ -2,7 +2,7 @@
   "use strict";
   var box = document.getElementById("wtcBox"), panel = document.getElementById("panel");
   if (!box || !panel) return;
-  var el = window.IHCC.el, ask = window.IHCC.ask, busy = false, loaded = false, uid = 0, S = null, partIx = 0;
+  var el = window.IHCC.el, ask = window.IHCC.ask, busy = false, loaded = false, uid = 0, S = null, partIx = 0; var autoOpen = null;
   var ST = { sent: "Waiting for the other board", changes: "The other board asked for changes", with_dc: "Waiting for you", approved: "Approved", refused: "Refused", lapsed: "Lapsed", withdrawn: "Withdrawn", cancelled: "Cancelled", declined: "Declined by the other board" };
   var PARTS = ["Waiting for me", "Series proposals", "Matches waiting for a result", "Upcoming matches", "Completed matches", "Objections", "Pairs without a series", "Walkover for a board that left"];
   function sb() { return window.__ihccSb; }
@@ -66,7 +66,7 @@
       p.appendChild(btn("Approve the series", async function () {
         if (!(await ask("Approve " + sp.code + "? Three matches are created and both boards are told.", "Yes, approve", "No, go back"))) return;
         await rpc("dc_wtc_decide", { p_id: sp.id, p_approve: true, p_note: note.value || null, p_sponsor_ok: sp.sponsor ? tick.checked : false });
-        say("Approved: " + sp.code + "."); await reload();
+        autoOpen = sp.id; partIx = 1; say("Approved: " + sp.code + ". The official announcement is below. Copy it and send it."); await reload();
       }, "", "Approve the series " + sp.code));
       p.appendChild(document.createTextNode(" "));
       p.appendChild(btn("Refuse the series", async function () {
@@ -93,6 +93,7 @@
       c.appendChild(el("p", "First Test: " + when(it.first_match_ts) + (it.decision_note ? ". Note: " + it.decision_note : "") + "."));
       var holder = el("div"); holder.setAttribute("aria-live", "polite");
       c.appendChild(btn("Open", function () { return openProposal(it, holder); }, "alt", "Open " + it.code)); c.appendChild(holder); parent.appendChild(c);
+      if (autoOpen && it.id === autoOpen) { autoOpen = null; openProposal(it, holder).then(function () { var h = holder.querySelector("h4"); if (h) { h.tabIndex = -1; h.focus(); } }).catch(function (e) { say(clean(e && e.message), true); }); }
     });
   }
 
