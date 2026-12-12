@@ -2,6 +2,8 @@
   "use strict";
   var fmtTime = window.IHCC.fmtTime, pf = window.IHCC.pf;
   var BOARDS = window.IHCC.codePairs();
+  var P10NAME = { EHCB: "UAE Hand Cricket Board" };
+  function pn(code, name) { return P10NAME[code] || name; }
   var MONTHS = ["January", "February", "March", "April", "May", "June", "July", "August", "September", "October", "November", "December"];
   var DAYS = ["Sunday", "Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday"];
   var btn = document.getElementById("p10Btn");
@@ -41,8 +43,8 @@
     if (s.date) L.push(fmtDate(s.date) + "..");
     var m = []; if (s.number.trim()) m.push("Match " + s.number.trim()); if (s.time) m.push(fmtTime(s.time));
     if (m.length) L.push(m.join(", ") + "..");
-    if (s.versus) L.push(s.d.board + ".. VS " + s.versus + "..");
-    L.push("Today's " + s.d.board + " Playing " + (2 + chosen.length) + "..");
+    if (s.versus) L.push(pn(s.d.code, s.d.board) + ".. VS " + s.versus + "..");
+    L.push("Today's " + pn(s.d.code, s.d.board) + " Playing " + (2 + chosen.length) + "..");
     L.push("•1, Captain: " + pf(cap)); L.push("•2, Vice Captain: " + pf(vice));
     chosen.forEach(function (p, i) { L.push("•" + (i + 3) + ", " + pf(p)); });
     return L.join("\n");
@@ -66,7 +68,7 @@
     if (name === "series") { var i1 = el("input"); i1.type = "text"; i1.maxLength = 100; i1.value = S.series; i1.autocomplete = "off"; body.appendChild(field("Series or tournament name, for example T20 World Cup.. Season 1", i1)); get = function () { S.series = i1.value; return true; }; }
     if (name === "versus") {
       var s2 = el("select"); opt(s2, "", "Not written");
-      BOARDS.forEach(function (b) { if (b[0] !== S.d.code) opt(s2, b[1], b[1]); }); s2.value = S.versus; body.appendChild(field("Playing against", s2)); get = function () { S.versus = s2.value; return true; };
+      BOARDS.forEach(function (b) { if (b[0] !== S.d.code) opt(s2, pn(b[0], b[1]), pn(b[0], b[1])); }); s2.value = S.versus; body.appendChild(field("Playing against", s2)); get = function () { S.versus = s2.value; return true; };
     }
     if (name === "format") {
       var s3 = el("select"); opt(s3, "", "Not written"); ["T20", "ODI", "Test"].forEach(function (f) { opt(s3, f, f); }); s3.value = S.format; body.appendChild(field("Format", s3)); get = function () { S.format = s3.value; return true; };
