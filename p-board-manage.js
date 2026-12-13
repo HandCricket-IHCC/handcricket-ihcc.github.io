@@ -160,9 +160,24 @@
       var li = el("li", "", x.display_name + " (" + x.real_name + "), " + x.city + ", " + x.country + ". " + (x.gender === "female" ? "Female" : "Male") + ". Gmail: " + x.email + ". WhatsApp: " + x.whatsapp + ". Sent " + when(x.created_at) + "." + (x.filled_by ? (!x.other_filler ? " The player filled the form himself or herself." : " WARNING: the form was filled by another Gmail address: " + x.filled_by + ". Check with the player that this request is real.") : "") + (x.in_other_squad ? " WARNING: this Gmail is already in a squad." : "") + (x.overdue ? " The seven days are over." : ""));
       var rs = el("input", ""); rs.type = "text"; rs.maxLength = 300; rs.id = "pjr" + x.id; rs.setAttribute("aria-label", "Reason for refusing " + x.display_name);
       var a = el("button", "", "Approve"); a.type = "button"; a.setAttribute("aria-label", "Approve " + x.display_name + " and send to the General Secretary");
-      a.addEventListener("click", async function () { var d = await sb.rpc("td_join_decide", { p_id: x.id, p_approve: true, p_reason: null }); if (d.error) { say($("pjQMsg"), jrClean(d.error), true); return; } await pjQLoad(); say($("pjQMsg"), x.display_name + " is approved and sent to the General Secretary.", false); });
+      var pjBusy = false;
+      a.addEventListener("click", async function () {
+        if (pjBusy) return;
+        if (!(await ask("Approve " + x.display_name + "? The request goes to the General Secretary.", "Yes, approve " + x.display_name, "No, go back"))) return;
+        pjBusy = true; a.disabled = n.disabled = true;
+        var d = await sb.rpc("td_join_decide", { p_id: x.id, p_approve: true, p_reason: null });
+        if (d.error) { pjBusy = false; a.disabled = n.disabled = false; say($("pjQMsg"), jrClean(d.error), true); return; }
+        await pjQLoad(); say($("pjQMsg"), x.display_name + " is approved and sent to the General Secretary.", false);
+      });
       var n = el("button", "secondary", "Refuse"); n.type = "button"; n.setAttribute("aria-label", "Refuse " + x.display_name + ". Write the reason in the box before this button");
-      n.addEventListener("click", async function () { var d = await sb.rpc("td_join_decide", { p_id: x.id, p_approve: false, p_reason: rs.value }); if (d.error) { say($("pjQMsg"), jrClean(d.error), true); rs.focus(); return; } await pjQLoad(); say($("pjQMsg"), x.display_name + " is refused.", false); });
+      n.addEventListener("click", async function () {
+        if (pjBusy) return;
+        if (!(await ask("Refuse " + x.display_name + "? The request ends here and your reason is saved.", "Yes, refuse " + x.display_name, "No, go back"))) return;
+        pjBusy = true; a.disabled = n.disabled = true;
+        var d = await sb.rpc("td_join_decide", { p_id: x.id, p_approve: false, p_reason: rs.value });
+        if (d.error) { pjBusy = false; a.disabled = n.disabled = false; say($("pjQMsg"), jrClean(d.error), true); rs.focus(); return; }
+        await pjQLoad(); say($("pjQMsg"), x.display_name + " is refused.", false);
+      });
       li.appendChild(document.createElement("br")); li.appendChild(rs); li.appendChild(a); li.appendChild(n);
       ul.appendChild(li);
     });

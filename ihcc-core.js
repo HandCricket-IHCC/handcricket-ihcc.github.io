@@ -49,6 +49,36 @@
     return a.concat(BOARDS.filter(function (b) { return !b.active; }));
   }
 
+
+  /* Desk messages (14 Dec 2026). An error, or a message after a form, still takes focus. After a button on a queue card
+     (Approve, Reject and the like) the result is only announced by the polite status line, and focus moves to the heading of the
+     card that takes the place of the one just handled, or to the status line when the queue is empty. The page does not jump to the top. */
+  var lastCard = null;
+  document.addEventListener("click", function (e) {
+    var b = e.target && e.target.closest ? e.target.closest("button") : null;
+    var card = b && b.closest ? b.closest("section.card") : null;
+    if (card && card.parentNode) lastCard = { parent: card.parentNode, idx: Array.prototype.indexOf.call(card.parentNode.children, card), at: Date.now() };
+    else if (b && !(b.closest && b.closest("dialog"))) lastCard = null; /* a button of a dialog keeps the card that opened it */
+  }, true);
+  function cardHeading(c) { var id = c.getAttribute("aria-labelledby"); return (id && document.getElementById(id)) || c.querySelector("h2,h3,h4"); }
+  function say(t, err) {
+    var s = document.getElementById("status"); if (!s) return;
+    var wasHidden = s.hidden, cur = lastCard; lastCard = null; if (cur && Date.now() - cur.at > 120000) cur = null;
+    s.className = "msg" + (err ? " err" : ""); s.hidden = !t;
+    if (!t) { s.textContent = ""; return; }
+    if (err || !cur || !cur.parent.isConnected) { s.textContent = t; s.focus(); return; }
+    if (wasHidden) { s.textContent = ""; setTimeout(function () { s.textContent = t; }, 120); } else s.textContent = t;
+    var done = false, mo = null;
+    function land() {
+      if (done) return; done = true; if (mo) mo.disconnect();
+      var cards = cur.parent.querySelectorAll(":scope > section.card");
+      var h = cards.length ? cardHeading(cards[Math.min(cur.idx, cards.length - 1)]) : null;
+      if (h) { h.setAttribute("tabindex", "-1"); h.focus(); } else { s.setAttribute("tabindex", "-1"); s.focus(); }
+    }
+    if (window.MutationObserver) { mo = new MutationObserver(land); mo.observe(cur.parent, { childList: true }); }
+    setTimeout(function () { if (!done) { done = true; if (mo) mo.disconnect(); } }, 8000);
+  }
+
   window.IHCC = {
     URL: URL,
     KEY: KEY,
@@ -86,6 +116,6 @@
     /* throw when a result failed only because of the network, so the page can show Try again */
     netCheck: function (r) { if (r && r.error && window.IHCCLoad.isNetwork(r.error)) throw r.error; },
     /* the status line of a page (element with id "status") */
-    say: function (t, err) { var s = document.getElementById("status"); s.textContent = t || ""; s.hidden = !t; s.className = "msg" + (err ? " err" : ""); if (t) s.focus(); }
+    say: say
   };
 }());
