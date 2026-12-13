@@ -117,6 +117,11 @@
     BOARDS: BOARDS,
     /* official name for a database board name ("Australia Hand Cricket Board" gives "Hand Cricket Australia") */
     /* One flag helper for every page: flag(board name or short name) gives a decorative <img> (alt empty, the board name is always written next to it), or null. */
+    boardColour: function (name) {
+      var cols = { "Afghanistan": "#b01e2d", "Australia": "#b8860b", "Bangladesh": "#006a4e", "England": "#c8102e", "India": "#e07b00", "Nepal": "#dc143c", "New Zealand": "#1d4e89", "Pakistan": "#01411c", "South Africa": "#007749", "Sri Lanka": "#8d153a", "UAE": "#00732f", "USA": "#3c3b6e" };
+      var s = String(name || ""); for (var k in cols) if (cols.hasOwnProperty(k) && s.indexOf(k) === 0) return cols[k];
+      return null;
+    },
     flag: function (name) {
       var map = { "Afghanistan": "afghanistan", "Australia": "australia", "Bangladesh": "bangladesh", "England": "gb", "India": "india", "Nepal": "nepal", "New Zealand": "new-zealand", "Pakistan": "pakistan", "South Africa": "south-africa", "Sri Lanka": "sri-lanka", "UAE": "uae", "USA": "usa" };
       var s = String(name || ""), k = null;

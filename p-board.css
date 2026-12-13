@@ -84,3 +84,8 @@ fieldset.field .ck { margin:6px 0; }
 .herocta button { margin:0; background:#e8c97a; color:#0c2e21; border-color:#e8c97a; }
 .herocta button:hover { filter:brightness(1.06); }
 .herocta button:focus-visible { outline-color:#fff; }
+
+/* Board page v2: hero takes the board colour, the on-this-page bar sticks under the site bar */
+.hero { background: repeating-linear-gradient(90deg, rgba(255,255,255,.035) 0 56px, rgba(255,255,255,0) 56px 112px), linear-gradient(160deg, color-mix(in srgb, var(--bc, var(--band2)) 38%, var(--band)), var(--band)); border-bottom: 4px solid var(--bc, var(--gold)); }
+.hero .code .flagimg { margin-inline-end: 8px; }
+nav.jump { position: sticky; top: 0; z-index: 20; background: var(--surface); border-bottom: 1px solid var(--line); }

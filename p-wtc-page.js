@@ -46,6 +46,20 @@
     ["wtc-groups", "Groups", "Group A and Group B, and who plays whom."],
     ["wtc-rules", "Rules", "Points, tie-break, the final and how a series is arranged."]
   ];
+  /* sticky sub-nav under the hero: every WTC page one tap away (a quick jump bar; the full page list stays at the bottom) */
+  (function () {
+    var hd = document.querySelector("header.hero"); if (!hd || document.getElementById("wtcSub")) return;
+    hd.classList.add("compact");
+    var short = { "wtc": "Overview", "wtc-table": "Table", "wtc-upcoming": "Fixtures", "wtc-results": "Results", "wtc-series": "Series", "wtc-groups": "Groups", "wtc-rules": "Rules" };
+    var n = el("nav", null, "wtcsub"); n.id = "wtcSub"; n.setAttribute("aria-label", "World Test Championship sections");
+    var ul = el("ul");
+    PAGES.forEach(function (p) {
+      var li = el("li"), a = link(short[p[0]], p[0]);
+      if (p[0] === page) a.setAttribute("aria-current", "page");
+      li.appendChild(a); ul.appendChild(li);
+    });
+    n.appendChild(ul); hd.parentNode.insertBefore(n, hd.nextSibling);
+  }());
   function pageNav(current) {
     var n = el("nav"); n.setAttribute("aria-label", "World Test Championship pages");
     n.appendChild(el("h2", "World Test Championship pages"));

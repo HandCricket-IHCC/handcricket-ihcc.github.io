@@ -66,3 +66,5 @@
 .sitefoot .themebar select { font: inherit; min-height: 44px; padding: 6px 12px; border-radius: 10px; border: 2px solid var(--band-muted); background: var(--band); color: var(--band-fg); }
 .sitefoot .themebar select:focus-visible { outline: 3px solid #fff; outline-offset: 2px; }
 :root[data-theme="contrast"] .sitebar, :root[data-theme="contrast"] .sitefoot, :root[data-theme="contrast"] .card, :root[data-theme="contrast"] .bcard { border: 2px solid #fff; }
+
+.flagimg { width: 28px; height: 20px; object-fit: cover; border-radius: 3px; box-shadow: 0 0 0 1px rgba(0,0,0,.25); margin-inline-end: 8px; vertical-align: -3px; flex: none; }

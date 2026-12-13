@@ -48,7 +48,7 @@
   function render() {
     window.__boardData = data;
     document.title = data.board + " - IHCC";
-    $("boardTitle").textContent = data.board;
+    $("boardTitle").textContent = data.board; (function () { var bc = window.IHCC.boardColour(data.board), h = document.querySelector("header.hero"); if (bc && h) h.style.setProperty("--bc", bc); var f = window.IHCC.flag(data.board), cl = $("codeLine"); if (f && cl && !cl.querySelector("img")) cl.insertBefore(f, cl.firstChild); }());
     $("codeLine").textContent = data.code + " · Member Board";
     $("ini").textContent = data.code.slice(0, 5);
     $("joinBtn").textContent = "Join " + (data.join_label || data.board);
@@ -354,7 +354,7 @@
   async function afterPage(r) {
     if (r.error || !r.data) { status("This board was not found. Please open a board from the Boards page.", true); return; }
     if (!r.data.open) {
-      document.title = r.data.board + " - IHCC"; $("boardTitle").textContent = r.data.board; $("codeLine").textContent = r.data.code + " · Member Board";
+      document.title = r.data.board + " - IHCC"; $("boardTitle").textContent = r.data.board; $("codeLine").textContent = r.data.code + " · Member Board"; (function () { var f = window.IHCC.flag(r.data.board), cl = $("codeLine"); if (f && cl) cl.insertBefore(f, cl.firstChild); }());
       status("The page of this board is not open yet. It opens after the board reports its election to IHCC.", false); return;
     }
     data = r.data; render(); await loadNews(true); await loadBar();

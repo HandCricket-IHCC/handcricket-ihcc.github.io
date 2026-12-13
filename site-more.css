@@ -41,5 +41,3 @@ details p.ur { border-left: 3px solid var(--brand); padding-left: 12px; color: v
 .sform input { width: 100%; }
 .sform .go { flex: 0 0 auto; width: auto; margin-top: 0; padding: 0 34px; }
 .wrap.wide { max-width: 960px; }
-
-.flagimg { width: 28px; height: 20px; object-fit: cover; border-radius: 3px; box-shadow: 0 0 0 1px rgba(0,0,0,.25); margin-inline-end: 8px; vertical-align: -3px; flex: none; }
