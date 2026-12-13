@@ -3,18 +3,18 @@
   var KEY = window.IHCC.KEY;
   var MIN = 12;
   var BOARD_STYLE = {
-    "New Zealand Hand Cricket Board": ["\uD83C\uDDF3\uD83C\uDDFF", "#1d4e89"],
-    "England Hand Cricket Board": ["\uD83C\uDDEC\uD83C\uDDE7", "#c8102e"],
-    "Pakistan Hand Cricket Board": ["\uD83C\uDDF5\uD83C\uDDF0", "#01411c"],
-    "Bangladesh Hand Cricket Board": ["\uD83C\uDDE7\uD83C\uDDE9", "#006a4e"],
-    "Afghanistan Hand Cricket Board": ["\uD83C\uDDE6\uD83C\uDDEB", "#b01e2d"],
-    "Australia Hand Cricket Board": ["\uD83C\uDDE6\uD83C\uDDFA", "#b8860b"],
-    "Sri Lanka Hand Cricket Board": ["\uD83C\uDDF1\uD83C\uDDF0", "#8d153a"],
-    "South Africa Hand Cricket Board": ["\uD83C\uDDFF\uD83C\uDDE6", "#007749"],
-    "UAE Hand Cricket Board": ["\uD83C\uDDE6\uD83C\uDDEA", "#00732f"],
-    "USA Hand Cricket Board": ["\uD83C\uDDFA\uD83C\uDDF8", "#3c3b6e"],
-    "Nepal Hand Cricket Board": ["\uD83C\uDDF3\uD83C\uDDF5", "#dc143c"],
-    "India Hand Cricket Board": ["\uD83C\uDDEE\uD83C\uDDF3", "#e07b00"]
+    "New Zealand Hand Cricket Board": [null, "#1d4e89"],
+    "England Hand Cricket Board": [null, "#c8102e"],
+    "Pakistan Hand Cricket Board": [null, "#01411c"],
+    "Bangladesh Hand Cricket Board": [null, "#006a4e"],
+    "Afghanistan Hand Cricket Board": [null, "#b01e2d"],
+    "Australia Hand Cricket Board": [null, "#b8860b"],
+    "Sri Lanka Hand Cricket Board": [null, "#8d153a"],
+    "South Africa Hand Cricket Board": [null, "#007749"],
+    "UAE Hand Cricket Board": [null, "#00732f"],
+    "USA Hand Cricket Board": [null, "#3c3b6e"],
+    "Nepal Hand Cricket Board": [null, "#dc143c"],
+    "India Hand Cricket Board": [null, "#e07b00"]
   };
   var DISPLAY = {}; window.IHCC.BOARDS.forEach(function (b) { DISPLAY[b.name] = b.display; });
   var names = Object.keys(BOARD_STYLE);
@@ -36,7 +36,7 @@
     order.forEach(function (n) {
       var r = by[n], c = r ? r.count : 0; total += c;
       var li = document.createElement("li"); li.className = "bcard"; li.style.setProperty("--bc", BOARD_STYLE[n][1]);
-      var t = document.createElement("strong"); t.textContent = BOARD_STYLE[n][0] + " " + DISPLAY[n];
+      var t = document.createElement("strong"); t.textContent = DISPLAY[n]; var fl = window.IHCC.flag(n); if (fl) t.insertBefore(fl, t.firstChild);
       if (r && OPEN.indexOf(r.new_code) > -1) { var lk = document.createElement("a"); lk.href = "board?board=" + encodeURIComponent(r.new_code); lk.textContent = "Open the board page"; lk.setAttribute("aria-label", "Open the board page of " + DISPLAY[n]); lk.style.fontWeight = "700"; li.__lk = lk; }
       var s = document.createElement("span"); s.textContent = rows ? describe(c) : "Not available right now.";
       li.appendChild(t); li.appendChild(s); if (li.__lk) li.appendChild(li.__lk); list.appendChild(li);

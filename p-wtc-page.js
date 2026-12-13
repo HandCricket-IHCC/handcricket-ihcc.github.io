@@ -103,7 +103,7 @@
     var any = rows.some(function (r) { return r.played > 0; });
     rows.forEach(function (r) {
       var tr = el("tr"), rk = el("th", !any ? "Not ranked yet" : String(r.rank) + (r.shared ? " (shared)" : "")); rk.scope = "row"; tr.appendChild(rk);
-      tr.appendChild(el("td", r.display)); tr.appendChild(el("td", r.grp));
+      var bt = el("td", r.display); var fg = window.IHCC && window.IHCC.flag ? window.IHCC.flag(SHORT[r.code] || r.display) : null; if (fg) bt.insertBefore(fg, bt.firstChild); tr.appendChild(bt); tr.appendChild(el("td", r.grp));
       [r.played, r.won, r.lost, r.drawn, r.tied, r.points].forEach(function (v) { tr.appendChild(el("td", String(v))); });
       tb.appendChild(tr);
     });

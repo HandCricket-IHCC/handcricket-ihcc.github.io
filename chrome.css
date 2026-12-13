@@ -60,3 +60,9 @@
 
 /* a form error sentence after its field (IHCC.form) */
 .ferr { color: var(--error); font-weight: 600; margin: 4px 0 10px; }
+
+/* theme switch in the footer */
+.sitefoot .themebar { grid-column: 1 / -1; margin: 18px 0 0; padding-top: 12px; border-top: 1px solid var(--band2); display: flex; flex-wrap: wrap; align-items: center; gap: 8px 10px; }
+.sitefoot .themebar select { font: inherit; min-height: 44px; padding: 6px 12px; border-radius: 10px; border: 2px solid var(--band-muted); background: var(--band); color: var(--band-fg); }
+.sitefoot .themebar select:focus-visible { outline: 3px solid #fff; outline-offset: 2px; }
+:root[data-theme="contrast"] .sitebar, :root[data-theme="contrast"] .sitefoot, :root[data-theme="contrast"] .card, :root[data-theme="contrast"] .bcard { border: 2px solid #fff; }

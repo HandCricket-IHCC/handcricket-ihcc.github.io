@@ -21,4 +21,20 @@
     }
     if (n.getAttribute("data-open") === "true") { set(false); b.focus(); }
   });
+  /* Theme switch in the footer: System, Light, Dark, High contrast. Remembered on this device only. */
+  (function () {
+    var foot = document.querySelector(".sitefoot .in"); if (!foot || document.getElementById("themeSel")) return;
+    var p = document.createElement("p"); p.className = "themebar";
+    var l = document.createElement("label"); l.htmlFor = "themeSel"; l.textContent = "Colour theme";
+    var s = document.createElement("select"); s.id = "themeSel";
+    [["", "System"], ["light", "Light"], ["dark", "Dark"], ["contrast", "High contrast"]].forEach(function (o) { var e = document.createElement("option"); e.value = o[0]; e.textContent = o[1]; s.appendChild(e); });
+    var cur = ""; try { cur = localStorage.getItem("ihcc-theme") || ""; } catch (e) {}
+    s.value = cur;
+    s.addEventListener("change", function () {
+      var v = s.value;
+      if (v) document.documentElement.setAttribute("data-theme", v); else document.documentElement.removeAttribute("data-theme");
+      try { if (v) localStorage.setItem("ihcc-theme", v); else localStorage.removeItem("ihcc-theme"); } catch (e) {}
+    });
+    p.appendChild(l); p.appendChild(document.createTextNode(" ")); p.appendChild(s); foot.appendChild(p);
+  }());
 })();

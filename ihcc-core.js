@@ -116,6 +116,15 @@
     timedFetch: timedFetch,
     BOARDS: BOARDS,
     /* official name for a database board name ("Australia Hand Cricket Board" gives "Hand Cricket Australia") */
+    /* One flag helper for every page: flag(board name or short name) gives a decorative <img> (alt empty, the board name is always written next to it), or null. */
+    flag: function (name) {
+      var map = { "Afghanistan": "afghanistan", "Australia": "australia", "Bangladesh": "bangladesh", "England": "gb", "India": "india", "Nepal": "nepal", "New Zealand": "new-zealand", "Pakistan": "pakistan", "South Africa": "south-africa", "Sri Lanka": "sri-lanka", "UAE": "uae", "USA": "usa" };
+      var s = String(name || ""), k = null;
+      for (var key in map) if (map.hasOwnProperty(key) && s.indexOf(key) === 0) { k = map[key]; break; }
+      if (!k) return null;
+      var i = document.createElement("img"); i.src = "flags/" + k + ".svg"; i.alt = ""; i.width = 28; i.height = 20; i.className = "flagimg"; i.setAttribute("aria-hidden", "true"); i.decoding = "async";
+      return i;
+    },
     boardDisplay: function (name) { var b = byName(name); return b ? b.display : name; },
     /* official name for a short code ("HCA" gives "Hand Cricket Australia") */
     codeDisplay: function (code) { var b = byCode(code); return b ? b.display : code; },

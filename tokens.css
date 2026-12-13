@@ -21,19 +21,29 @@
 }
 @media (prefers-color-scheme: dark) {
   :root:not([data-theme="light"]) {
-    --bg: #0b130f; --surface: #14201a; --fg: #e8f0eb; --muted: #a8bbb0; --line: #2b3f34; --field: #6f8b7b;
-    --brand: #55c192; --brand-fg: #07140d; --brand-soft: #193026;
+    --bg: #08110c; --surface: #142620; --fg: #e9f2ec; --muted: #a9bcb1; --line: #3a5547; --field: #7f9c8b;
+    --brand: #5fd0a0; --brand-fg: #07140d; --brand-soft: #193026;
     --gold: #e0b252; --gold-ui: #e0b252; --gold-soft: #3a3014; --gold-fg: #fff3b0;
-    --band: #07140d; --band2: #0e2a1d; --band-fg: #e8f0eb; --band-muted: #9fb8a9;
-    --error: #ff8a80; --warn: #f0c060; --warn-soft: #3a1a13; --focus: #8ab4f8;
-    --wa: #4fd18b; --wa-fg: #07140d; --testbg: #4a3d00; --testfg: #fff3b0; --shadow: none; color-scheme: dark;
+    --band: #0f3022; --band2: #153a2a; --band-fg: #e9f2ec; --band-muted: #a9c4b4;
+    --error: #ff8a80; --warn: #f0c060; --warn-soft: #3a1a13; --focus: #ffd166;
+    --wa: #4fd18b; --wa-fg: #07140d; --testbg: #4a3d00; --testfg: #fff3b0; --shadow: 0 0 0 1px rgba(255,255,255,.04); color-scheme: dark;
   }
 }
 :root[data-theme="dark"] {
-  --bg: #0b130f; --surface: #14201a; --fg: #e8f0eb; --muted: #a8bbb0; --line: #2b3f34; --field: #6f8b7b;
-  --brand: #55c192; --brand-fg: #07140d; --brand-soft: #193026;
+  --bg: #08110c; --surface: #142620; --fg: #e9f2ec; --muted: #a9bcb1; --line: #3a5547; --field: #7f9c8b;
+  --brand: #5fd0a0; --brand-fg: #07140d; --brand-soft: #193026;
   --gold: #e0b252; --gold-ui: #e0b252; --gold-soft: #3a3014; --gold-fg: #fff3b0;
-  --band: #07140d; --band2: #0e2a1d; --band-fg: #e8f0eb; --band-muted: #9fb8a9;
-  --error: #ff8a80; --warn: #f0c060; --warn-soft: #3a1a13; --focus: #8ab4f8;
-  --wa: #4fd18b; --wa-fg: #07140d; --testbg: #4a3d00; --testfg: #fff3b0; --shadow: none; color-scheme: dark;
+  --band: #0f3022; --band2: #153a2a; --band-fg: #e9f2ec; --band-muted: #a9c4b4;
+  --error: #ff8a80; --warn: #f0c060; --warn-soft: #3a1a13; --focus: #ffd166;
+  --wa: #4fd18b; --wa-fg: #07140d; --testbg: #4a3d00; --testfg: #fff3b0; --shadow: 0 0 0 1px rgba(255,255,255,.04); color-scheme: dark;
+}
+
+/* High contrast (chosen in the footer): black and white with a gold focus ring; every border is full strength. */
+:root[data-theme="contrast"] {
+  --bg: #000000; --surface: #000000; --fg: #ffffff; --muted: #e6e6e6; --line: #ffffff; --field: #ffffff;
+  --brand: #7dffc0; --brand-fg: #000000; --brand-soft: #0a2a1c;
+  --gold: #ffd166; --gold-ui: #ffd166; --gold-soft: #2a2200; --gold-fg: #ffe9a8;
+  --band: #000000; --band2: #000000; --band-fg: #ffffff; --band-muted: #e6e6e6;
+  --error: #ff9a90; --warn: #ffd166; --warn-soft: #2a1000; --focus: #ffd166;
+  --wa: #7dffc0; --wa-fg: #000000; --testbg: #2a2200; --testfg: #ffe9a8; --shadow: none; color-scheme: dark;
 }
