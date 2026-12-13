@@ -52,6 +52,7 @@
     $("codeLine").textContent = data.code + " · Member Board";
     $("ini").textContent = data.code.slice(0, 5);
     $("joinBtn").textContent = "Join " + (data.join_label || data.board);
+    $("joinTop").textContent = $("joinBtn").textContent; $("joinTop").hidden = false;
     showLogo();
     var chips = $("chips"); chips.textContent = "";
     var nv = Math.min(12, data.squad.length), no = data.squad.length - nv;
@@ -209,6 +210,7 @@
     if (focusTitle) $("joinTitle").focus();
   }
   $("joinBtn").addEventListener("click", function () { if (!sb || !data) return; pjLoad(true); });
+  $("joinTop").addEventListener("click", function () { $("joinBtn").click(); });
   $("joinSign").addEventListener("click", async function () {
     try { sessionStorage.setItem("ihcc_join", "1"); sessionStorage.setItem("ihcc_board", data.code); } catch (e) {}
     try { await sb.auth.signOut({ scope: "global" }); } catch (e) {}

@@ -4,7 +4,7 @@
   var groups = n.querySelectorAll(".navgroup");
   function setGroup(g, o) { var btn = g.querySelector(".groupbtn"); g.querySelector("ul").setAttribute("data-open", o ? "true" : "false"); btn.setAttribute("aria-expanded", o ? "true" : "false"); }
   function closeGroups(except) { for (var i = 0; i < groups.length; i++) if (groups[i] !== except) setGroup(groups[i], false); }
-  function set(o) { n.setAttribute("data-open", o ? "true" : "false"); b.setAttribute("aria-expanded", o ? "true" : "false"); b.textContent = o ? "Close menu" : "Menu"; if (!o) closeGroups(null); }
+  function set(o) { n.setAttribute("data-open", o ? "true" : "false"); b.setAttribute("aria-expanded", o ? "true" : "false"); if (!o) closeGroups(null); }
   b.addEventListener("click", function () { set(n.getAttribute("data-open") !== "true"); });
   Array.prototype.forEach.call(groups, function (g) {
     var btn = g.querySelector(".groupbtn");
