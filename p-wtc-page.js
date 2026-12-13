@@ -67,20 +67,66 @@
   function shortName(r) { return SHORT[r.code] || r.join || r.display; }
   function anyPlayed(rows) { return rows.some(function (r) { return r.played > 0; }); }
   function rankedRows(rows) { var a = rows.slice(), any = anyPlayed(rows); if (any) a.sort(function (x, y) { return (x.rank - y.rank) || (shortName(x) < shortName(y) ? -1 : 1); }); return a; }
-  function lineText(r, any) {
+  var sentence = window.IHCC.sentence, rowItem = window.IHCC.rowItem;
+  /* the spoken line of one board: every fact is its own sentence (IHCC.sentence), same order as the table */
+  function rowSay(r, any) {
+    var parts = [];
+    if (any) parts.push(String(r.rank) + (r.shared ? ", shared" : ""));
+    parts.push(shortName(r), "Group " + r.grp, r.points + " points");
+    if (r.played > 0) parts.push("Played " + r.played + ", won " + r.won + ", lost " + r.lost + ", drawn " + r.drawn + ", tied " + r.tied);
+    else parts.push("No Test played yet");
+    if (any && r.rank <= 2) parts.push("In the final places");
+    return sentence(parts);
+  }
+  /* text for WhatsApp: Moosa keeps the double dots here on purpose (share-text) */
+  function lineText(r, any) { /* share-text */
     var rk = any ? String(r.rank) + (r.shared ? ", shared" : "") : "No rank yet";
-    return rk + ".. " + shortName(r) + ".. Group " + r.grp + ".. " + r.points + " points.. Played " + r.played + ", won " + r.won + ", lost " + r.lost + ", tied " + r.tied + ", drawn " + r.drawn + "..";
+    return rk + ".. " + shortName(r) + ".. Group " + r.grp + ".. " + r.points + " points.. Played " + r.played + ", won " + r.won + ", lost " + r.lost + ", drawn " + r.drawn + ", tied " + r.tied + ".."; /* share-text */
   }
   function seriesApproved(j) { return (j.pairs || []).filter(function (x) { return x.status && x.status !== "none" && x.status !== "proposed"; }).length; }
   function shareText(j) {
-    var any = anyPlayed(j.table), L = ["IHCC World Test Championship.. Points Table..", "Tests played: " + j.done + " of " + j.expected_total + "..", "Series approved: " + seriesApproved(j) + " of " + (j.pairs || []).length + ".."];
+    var any = anyPlayed(j.table), L = ["IHCC World Test Championship.. Points Table..", "Tests played: " + j.done + " of " + j.expected_total + "..", "Series approved: " + seriesApproved(j) + " of " + (j.pairs || []).length + ".."]; /* share-text */
     rankedRows(j.table).forEach(function (r) { L.push(lineText(r, any)); });
     return L.join("\n");
   }
-  function lineList(j) {
-    var d = el("div", null, "srlist"), any = anyPlayed(j.table); d.setAttribute("role", "group"); d.setAttribute("aria-label", "Points table in rank order, one line for each of the " + j.table.length + " boards");
-    rankedRows(j.table).forEach(function (r) { d.appendChild(el("p", lineText(r, any))); });
-    return d;
+  function flagImg(r) {
+    var f = String(SHORT[r.code] || "").toLowerCase().replace(/ /g, "-"); if (!f) return null;
+    var i = document.createElement("img"); i.className = "fl"; i.src = "flags/" + f + ".svg"; i.alt = ""; i.width = 28; i.height = 21; return i;
+  }
+  /* the points table as a list: one row, one swipe (rows.css) */
+  function standings(j) {
+    var any = anyPlayed(j.table), rows = rankedRows(j.table), w = el("div");
+    var cap = el("p", any ? "Points table: " + rows.length + " boards in rank order. The top two play the final." : "Points table: " + rows.length + " boards. No Test has a result yet, so no board has a rank.", "rcap"); cap.id = "pt-cap"; w.appendChild(cap);
+    var head = el("div", null, "rhead"); head.setAttribute("aria-hidden", "true");
+    ["#", "Board", "Grp", "P", "W", "L", "D", "T", "Pts"].forEach(function (h, i) { head.appendChild(el("span", h, "c c-" + ["pos", "board", "grp", "p", "w", "l", "d", "t", "pts"][i])); });
+    w.appendChild(head);
+    var ol = el("ol", null, "rlist rtab"); ol.setAttribute("role", "list"); ol.setAttribute("aria-labelledby", "pt-cap");
+    rows.forEach(function (r, i) {
+      var fin = any && r.rank <= 2, next = rows[i + 1], nm = el("span"), fl = flagImg(r);
+      if (fl) { nm.appendChild(fl); nm.appendChild(document.createTextNode(" ")); } nm.appendChild(document.createTextNode(shortName(r)));
+      ol.appendChild(rowItem({
+        say: rowSay(r, any),
+        cls: (any && i === 0 ? "is-lead " : "") + (fin ? "is-final " : "") + (fin && (!next || next.rank > 2) ? "is-cut" : ""),
+        cells: [["c-pos", any ? r.rank : "-"], ["c-board", nm], ["c-grp", r.grp], ["c-p", r.played], ["c-w", r.won], ["c-l", r.lost], ["c-d", r.drawn], ["c-t", r.tied], ["c-pts", r.points]]
+      }));
+    });
+    w.appendChild(ol); return w;
+  }
+  /* "Data table view": the real table with column headings, off by default; the choice is remembered */
+  var VIEW_KEY = "ihcc-wtc-table-view";
+  function wantsTable() { try { return localStorage.getItem(VIEW_KEY) === "table"; } catch (e) { return false; } }
+  function viewSwitch(j, holder) {
+    var p = el("p", null, "sract"), b = el("button", "Data table view"); b.type = "button";
+    var note = el("p", null, "rnote"); note.setAttribute("role", "status");
+    var on = wantsTable();
+    function draw(announce) {
+      holder.textContent = ""; holder.appendChild(on ? tableEl(rankedRows(j.table), j.all_done) : standings(j));
+      b.setAttribute("aria-pressed", on ? "true" : "false");
+      if (announce) note.textContent = on ? "Showing the table with column headings." : "Showing the list, one line for each board.";
+    }
+    b.addEventListener("click", function () { on = !on; try { localStorage.setItem(VIEW_KEY, on ? "table" : "rows"); } catch (e) {} draw(true); });
+    p.appendChild(b); draw(false);
+    var d = el("div"); d.appendChild(p); d.appendChild(note); return d;
   }
   async function copyText(text) {
     try { await navigator.clipboard.writeText(text); return true; } catch (e) {}
@@ -122,8 +168,7 @@
     box.appendChild(backLink());
     var s = el("section"); s.setAttribute("aria-labelledby", "h-pt"); var h = el("h2", "Points table"); h.id = "h-pt"; s.appendChild(h);
     s.appendChild(el("p", "Win 6 points, tie 3, draw 2, loss 0. Boards are ranked by points, then by Tests won, then by the points they took against each other if both are in the same group. Boards still equal share the rank. " + progress(j)));
-    var tbl = tableEl(j.table, j.all_done); tbl.setAttribute("aria-hidden", "true");
-    s.appendChild(lineList(j)); s.appendChild(tbl);
+    var holder = el("div"); s.appendChild(viewSwitch(j, holder)); s.appendChild(holder);
     s.appendChild(copyButton(j));
     s.appendChild(csvButton("Download the points table as CSV", "ihcc-wtc-points-table.csv", function () {
       var any = j.table.some(function (r) { return r.played > 0; });
@@ -140,20 +185,22 @@
     var s = el("section"); s.setAttribute("aria-labelledby", "h-ml"); var h = el("h2", done ? "Completed matches" : "Upcoming matches"); h.id = "h-ml"; s.appendChild(h);
     s.appendChild(el("p", done ? "Every Test that has a result, the newest first." : "The approved Tests that are still to be played, the nearest first. Times are in Pakistan time (PKT) and in the time of your own device."));
     if (!list.length) s.appendChild(el("p", done ? "No Test has a result yet." : "No Test is scheduled now. A series appears here after the Deputy Chairman approves it."));
-    var ol = el("ol", null, "wtlist");
+    var ol = el("ol", null, "rlist wtrows"); ol.setAttribute("role", "list");
     list.forEach(function (m) {
-      var li = el("li"); li.appendChild(el("strong", matchLine(m)));
-      if (m.series_name) li.appendChild(el("p", "Series: " + m.series_name + " (Group " + m.grp + ")"));
-      li.appendChild(el("p", pkt(m.ts))); var lt = local(m.ts); if (lt && !done) li.appendChild(el("p", "Your device time: " + lt));
-      if (done) li.appendChild(el("p", "Result: " + resultText(m)));
-      else {
-        var act = el("p", null, "sract");
+      var parts = [matchLine(m)];
+      if (m.series_name) parts.push("Series " + m.series_name + ", Group " + m.grp);
+      parts.push(pkt(m.ts)); var lt = local(m.ts); if (lt && !done) parts.push("Your device time " + lt);
+      if (done) parts.push("Result " + resultText(m));
+      var cells = [["mt", matchLine(m)]]; if (m.series_name) cells.push(["ms", m.series_name + " (Group " + m.grp + ")"]);
+      cells.push(["mw", pkt(m.ts)]); if (lt && !done) cells.push(["ml", "Your device time: " + lt]); if (done) cells.push(["mr", "Result: " + resultText(m)]);
+      var acts = [];
+      if (!done) {
         var b1 = el("button", "Add to calendar"); b1.type = "button"; b1.setAttribute("aria-label", "Add to calendar: " + matchLine(m));
         b1.addEventListener("click", function () { download("ihcc-wtc-test-" + m.no + "-" + m.id.slice(0, 6) + ".ics", icsOne(m), "text/calendar;charset=utf-8"); });
         var g = el("a", "Google Calendar"); g.href = gcal(m); g.target = "_blank"; g.rel = "noopener noreferrer"; g.setAttribute("aria-label", "Google Calendar, opens in a new tab: " + matchLine(m));
-        act.appendChild(b1); act.appendChild(document.createTextNode(" ")); act.appendChild(g); li.appendChild(act);
+        acts = [b1, g];
       }
-      ol.appendChild(li);
+      ol.appendChild(rowItem({ say: sentence(parts), cells: cells, actions: acts, cls: "mrow" }));
     });
     s.appendChild(ol);
     if (done && list.length) s.appendChild(csvButton("Download the results as CSV", "ihcc-wtc-results.csv", function () {
@@ -165,7 +212,7 @@
     box.appendChild(backLink());
     ["A", "B"].forEach(function (g) {
       var s = el("section"); s.setAttribute("aria-labelledby", "h-g" + g); var h = el("h2", "Group " + g + " series"); h.id = "h-g" + g; s.appendChild(h);
-      var ul = el("ul", null, "wtlist");
+      var ul = el("ul", null, "rlist wtrows"); ul.setAttribute("role", "list");
       j.pairs.filter(function (p) { return p.grp === g; }).forEach(function (p) {
         var ms = j.matches.filter(function (m) { return m.a === p.a && m.b === p.b; });
         var aw = 0, bw = 0, dr = 0, play = 0;
@@ -175,7 +222,7 @@
         else if (p.status === "proposed") t = "A series is proposed and waiting for approval.";
         else if (!play) t = "Approved. No Test has a result yet. " + ms.length + " Tests scheduled.";
         else t = p.a_display + " won " + aw + ", " + p.b_display + " won " + bw + ", tied or drawn " + dr + ". " + play + " of 3 Tests played" + (play === 3 ? (aw > bw ? ". " + p.a_display + " won the series." : bw > aw ? ". " + p.b_display + " won the series." : ". The series is level.") : ".");
-        var li = el("li"); li.appendChild(el("strong", p.a_display + " and " + p.b_display)); li.appendChild(el("p", t)); ul.appendChild(li);
+        ul.appendChild(rowItem({ say: sentence([p.a_display + " and " + p.b_display, t]), cells: [["mt", p.a_display + " and " + p.b_display], ["mr", t]], cls: "mrow" }));
       });
       s.appendChild(ul); box.appendChild(s);
     });

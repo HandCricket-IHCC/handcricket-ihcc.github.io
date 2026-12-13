@@ -1,6 +1,6 @@
 (function () {
   "use strict";
-  var fmtTime = window.IHCC.fmtTime, pf = window.IHCC.pf;
+  var fmtTime = window.IHCC.fmtTime, pf = window.IHCC.pfShare;
   var BOARDS = window.IHCC.codePairs();
   var P10NAME = { AHCB: "Afghanistan", HCA: "Australia", BHCB: "Bangladesh", EWHCB: "England", BCHCI: "India", HCAN: "Nepal", NZHC: "New Zealand", PHCB: "Pakistan", HCSA: "South Africa", SLHC: "Sri Lanka", EHCB: "UAE", USAHC: "USA" };
   function pn(code, name) { return P10NAME[code] || name; }
@@ -14,7 +14,7 @@
   var uid = 0;
   function field(label, ctl) { var d = el("div", "p10f"), id = "p10c" + (++uid), l = el("label", "", label); ctl.id = id; l.setAttribute("for", id); d.appendChild(l); d.appendChild(ctl); return d; }
   function two(n) { return n < 10 ? "0" + n : String(n); }
-  function dot(t) { t = String(t).trim(); return /[.]$/.test(t) ? t : t + ".."; }
+  function dot(t) { t = String(t).trim(); return /[.]$/.test(t) ? t : t + ".."; } /* share-text */
   function fmtDate(v) {
     var m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(v || ""); if (!m) return "";
     var d = new Date(Date.UTC(+m[1], +m[2] - 1, +m[3]));
@@ -39,12 +39,12 @@
     var s = S, cap = byId(s.captain), vice = byId(s.vice), L = [];
     var chosen = squad().filter(function (p) { return s.players.indexOf(pid(p)) > -1; });
     if (s.series.trim()) L.push(dot(s.series));
-    if (s.format) L.push(s.format + " Series..");
-    if (s.date) L.push(fmtDate(s.date) + "..");
+    if (s.format) L.push(s.format + " Series.."); /* share-text */
+    if (s.date) L.push(fmtDate(s.date) + ".."); /* share-text */
     var m = []; if (s.number.trim()) m.push("Match " + s.number.trim()); if (s.time) m.push(fmtTime(s.time));
-    if (m.length) L.push(m.join(", ") + "..");
-    if (s.versus) L.push(pn(s.d.code, s.d.board) + ".. VS " + s.versus + "..");
-    L.push("Today's " + pn(s.d.code, s.d.board) + " Playing " + (2 + chosen.length) + "..");
+    if (m.length) L.push(m.join(", ") + ".."); /* share-text */
+    if (s.versus) L.push(pn(s.d.code, s.d.board) + ".. VS " + s.versus + ".."); /* share-text */
+    L.push("Today's " + pn(s.d.code, s.d.board) + " Playing " + (2 + chosen.length) + ".."); /* share-text */
     L.push("•1, Captain: " + pf(cap)); L.push("•2, Vice Captain: " + pf(vice));
     chosen.forEach(function (p, i) { L.push("•" + (i + 3) + ", " + pf(p)); });
     return L.join("\n");
@@ -65,7 +65,7 @@
     var h = el("h2", "", (name === "result" ? "" : (step < 3 ? "Step " + (step + 1) + " of 3: " : "Extra step " + (step - 2) + " of 6: ")) + TITLE[name]); h.id = "p10h"; h.tabIndex = -1; dlg.appendChild(h);
     var m = el("p", "p10msg msg err", ""); m.tabIndex = -1; m.hidden = true; m.setAttribute("role", "alert"); dlg.appendChild(m);
     var body = el("div"), get = null; dlg.appendChild(body);
-    if (name === "series") { var i1 = el("input"); i1.type = "text"; i1.maxLength = 100; i1.value = S.series; i1.autocomplete = "off"; body.appendChild(field("Series or tournament name, for example T20 World Cup.. Season 1", i1)); get = function () { S.series = i1.value; return true; }; }
+    if (name === "series") { var i1 = el("input"); i1.type = "text"; i1.maxLength = 100; i1.value = S.series; i1.autocomplete = "off"; body.appendChild(field("Series or tournament name, for example T20 World Cup, Season 1", i1)); get = function () { S.series = i1.value; return true; }; }
     if (name === "versus") {
       var s2 = el("select"); opt(s2, "", "Not written");
       BOARDS.forEach(function (b) { if (b[0] !== S.d.code) opt(s2, pn(b[0], b[1]), pn(b[0], b[1])); }); s2.value = S.versus; body.appendChild(field("Playing against", s2)); get = function () { S.versus = s2.value; return true; };

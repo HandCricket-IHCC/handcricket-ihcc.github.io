@@ -1,6 +1,6 @@
 (function () {
   "use strict";
-  var el = window.IHCC.el, fmtDate = window.IHCC.fmtDate, fmtTime = window.IHCC.fmtTime, pf = window.IHCC.pf;
+  var sentence = window.IHCC.sentence, rowItem = window.IHCC.rowItem, el = window.IHCC.el, fmtDate = window.IHCC.fmtDate, fmtTime = window.IHCC.fmtTime, pf = window.IHCC.pf;
   var API = window.IHCC.rpcUrl("public_series_list");
   var KEY = window.IHCC.KEY;
   var MONTHS = ["January", "February", "March", "April", "May", "June", "July", "August", "September", "October", "November", "December"];
@@ -60,19 +60,15 @@
       if (cancelled) sec.appendChild(el("p", "This series is cancelled. Do not add it to your calendar.", "msg err"));
       if (list.length && !cancelled) {
         sec.appendChild(el("h4", "Matches"));
-        var ol = el("ol", null, "srmatches");
+        var ol = el("ol", null, "rlist srrows"); ol.setAttribute("role", "list");
         list.forEach(function (m) {
-          var li = el("li"), st = status(m, now);
-          li.appendChild(el("strong", m.f + " match " + m.n + " of " + m.of));
-          li.appendChild(el("span", " " + st, "srtag"));
-          var p1 = el("p", dayName(m.d) + " " + fmtDate(m.d) + ", " + fmtTime(m.t) + " PKT (Pakistan time)");
-          li.appendChild(p1);
-          var lt = localText(m.ms); if (lt) li.appendChild(el("p", "Your device time: " + lt));
-          var act = el("p", null, "sract");
+          var st = status(m, now), when = dayName(m.d) + " " + fmtDate(m.d) + ", " + fmtTime(m.t) + " PKT (Pakistan time)", lt = localText(m.ms);
+          var title = m.f + " match " + m.n + " of " + m.of;
+          var cells = [["mt", title], ["srtag", st], ["mw", when]]; if (lt) cells.push(["ml", "Your device time: " + lt]);
           var b1 = el("button", "Add to calendar"); b1.type = "button"; b1.setAttribute("aria-label", "Add to calendar: " + matchTitle(x, m) + ", " + fmtDate(m.d));
           b1.addEventListener("click", function () { download("ihcc-" + m.f.toLowerCase() + "-match-" + m.n + "-" + m.d + ".ics", ics(x, [m])); });
           var g = el("a", "Google Calendar"); g.href = gcal(x, m); g.target = "_blank"; g.rel = "noopener noreferrer"; g.setAttribute("aria-label", "Google Calendar, opens in a new tab: " + matchTitle(x, m) + ", " + fmtDate(m.d));
-          act.appendChild(b1); act.appendChild(document.createTextNode(" ")); act.appendChild(g); li.appendChild(act); ol.appendChild(li);
+          ol.appendChild(rowItem({ say: sentence([title, st, when, lt ? "Your device time " + lt : ""]), cells: cells, actions: [b1, g], cls: "mrow" }));
         });
         sec.appendChild(ol);
         if (list.length > 1) { var all = el("button", "Add all " + list.length + " matches to calendar"); all.type = "button"; all.className = "go"; all.addEventListener("click", function () { download("ihcc-" + x.name.toLowerCase().replace(/[^a-z0-9]+/g, "-") + ".ics", ics(x, list)); }); sec.appendChild(el("p", null)).appendChild(all); }

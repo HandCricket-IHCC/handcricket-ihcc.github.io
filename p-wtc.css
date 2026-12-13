@@ -11,4 +11,43 @@
 .wtc a:focus-visible { outline: 3px solid var(--focus); outline-offset: 2px; }
 @media (max-width: 640px) { .wtc .wttable { display: block; overflow-x: auto; } }
 
-.wtc .srlist { position: absolute; width: 1px; height: 1px; margin: -1px; padding: 0; overflow: hidden; clip: rect(0 0 0 0); clip-path: inset(50%); white-space: nowrap; border: 0; }
+/* Points table as rows (13 Dec 2026): see rows.css */
+.wtc .rnote { margin: 4px 0 8px; color: var(--muted); font-size: 15px; }
+.wtc .rnote:empty { display: none; }
+.wtc .rhead, .wtc .rtab .rcells { display: grid; grid-template-columns: 2.2rem minmax(8rem, 1fr) 2.8rem repeat(5, 2.4rem) 3.2rem; align-items: center; column-gap: 4px; padding: 8px 10px; }
+.wtc .rhead { font-weight: 700; font-size: .85rem; letter-spacing: .04em; text-transform: uppercase; color: var(--muted); background: var(--brand-soft); border-radius: 10px 10px 0 0; }
+.wtc .rtab { border: 1px solid var(--line); border-top: 0; border-radius: 0 0 10px 10px; overflow: hidden; }
+.wtc .rtab .rrow { border-top: 1px solid var(--line); }
+.wtc .rtab .rrow:first-child { border-top: 0; }
+.wtc .rtab .rrow:nth-child(even) .rcells { background: var(--brand-soft); }
+.wtc .rtab .c-p, .wtc .rtab .c-w, .wtc .rtab .c-l, .wtc .rtab .c-d, .wtc .rtab .c-t, .wtc .rhead .c-p, .wtc .rhead .c-w, .wtc .rhead .c-l, .wtc .rhead .c-d, .wtc .rhead .c-t, .wtc .rhead .c-grp, .wtc .rtab .c-grp { text-align: center; font-variant-numeric: tabular-nums; }
+.wtc .rtab .c-pos, .wtc .rhead .c-pos { text-align: center; font-weight: 800; font-variant-numeric: tabular-nums; }
+.wtc .rtab .c-pts, .wtc .rhead .c-pts { text-align: right; font-weight: 800; font-variant-numeric: tabular-nums; }
+.wtc .rtab .c-pts { color: var(--brand); font-size: 1.1rem; }
+.wtc .rtab .c-board { font-weight: 700; display: flex; align-items: center; gap: 8px; min-width: 0; overflow-wrap: anywhere; }
+.wtc .rtab .fl { flex: none; border-radius: 3px; box-shadow: 0 0 0 1px var(--line); }
+.wtc .rtab .is-final .rcells { background: var(--gold-soft); box-shadow: inset 5px 0 0 var(--gold-ui); }
+.wtc .rtab .is-lead .c-pos { background: var(--gold-ui); color: var(--brand-fg); border-radius: 50%; width: 1.9rem; height: 1.9rem; line-height: 1.9rem; padding: 0; }
+.wtc .rtab .is-cut { border-bottom: 2px dotted var(--gold-ui); }
+@media (max-width: 559px) {
+  .wtc .rhead { display: none; }
+  .wtc .rtab { border-top: 1px solid var(--line); border-radius: 10px; }
+  .wtc .rtab .rcells { grid-template-columns: 2rem minmax(0, 1fr) 2.3rem 2.3rem 3rem; grid-template-areas: "pos board p w pts" ". grp l d t"; row-gap: 2px; }
+  .wtc .rtab .c-pos { grid-area: pos; } .wtc .rtab .c-board { grid-area: board; } .wtc .rtab .c-p { grid-area: p; } .wtc .rtab .c-w { grid-area: w; } .wtc .rtab .c-pts { grid-area: pts; }
+  .wtc .rtab .c-grp { grid-area: grp; text-align: left; color: var(--muted); font-size: .9rem; } .wtc .rtab .c-l { grid-area: l; } .wtc .rtab .c-d { grid-area: d; } .wtc .rtab .c-t { grid-area: t; }
+  .wtc .rtab .c-grp::before { content: "Group "; } .wtc .rtab .c-p::before { content: "P "; } .wtc .rtab .c-w::before { content: "W "; }
+  .wtc .rtab .c-l::before { content: "L "; } .wtc .rtab .c-d::before { content: "D "; } .wtc .rtab .c-t::before { content: "T "; }
+  .wtc .rtab .c-p, .wtc .rtab .c-w, .wtc .rtab .c-l, .wtc .rtab .c-d, .wtc .rtab .c-t { font-size: .9rem; }
+}
+
+/* matches and series rows: one row, one swipe */
+.wtc .wtrows { list-style: none; margin: 10px 0 0; padding: 0; display: grid; gap: 8px; }
+.wtc .wtrows .rcells { display: grid; gap: 2px; background: var(--surface); border: 1px solid var(--line); border-radius: 12px; padding: 10px 14px; }
+.wtc .wtrows .mt { font-weight: 800; }
+.wtc .wtrows .ms, .wtc .wtrows .ml { color: var(--muted); font-size: .93rem; }
+.wtc .wtrows .mr { font-weight: 700; }
+.wtc .wtrows .racts { margin-top: 6px; }
+.wtc .wtrows .racts { display: flex; flex-wrap: wrap; gap: 8px; }
+.wtc .wtrows .racts button { margin: 0; }
+.wtc .wtrows .racts a { display: inline-flex; align-items: center; min-height: 44px; padding: 9px 16px; border-radius: 8px; border: 1px solid var(--brand); color: var(--fg); text-decoration: none; }
+.wtc .wtrows .racts a:focus-visible { outline: 3px solid var(--focus); outline-offset: 2px; }

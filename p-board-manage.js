@@ -1,6 +1,6 @@
 (function () {
   "use strict";
-  var ask = window.IHCC.ask, errText = window.IHCC.errText;
+  var ask = window.IHCC.ask, errText = window.IHCC.errText, sentence = window.IHCC.sentence, rowItem = window.IHCC.rowItem;
   var URL_ = window.IHCC.URL;
   var KEY = window.IHCC.KEY;
   var CH_WA = /^https:\/\/(www\.)?whatsapp\.com\/channel\/[A-Za-z0-9_-]{10,80}\/?$/;
@@ -78,16 +78,15 @@
     if (!ul.firstChild) ul.appendChild(el("li", "", "Nothing yet."));
     var ol = $("teamList"); ol.textContent = "";
     ((data && data.squad) || []).forEach(function (p) {
-      var li = el("li"); li.appendChild(el("span", "n", String(p.position))).setAttribute("aria-hidden", "true"); li.appendChild(document.createTextNode(" "));
-      var names = el("span", "names"); names.appendChild(el("span", "dn", p.display_name)); names.appendChild(document.createTextNode(" ")); names.appendChild(el("span", "rn", "Real name: " + p.real_name)); li.appendChild(names);
-      var label = p.position + ", Display name, " + p.display_name + ". Real name, " + p.real_name;
+      var tags = [];
       ["t20", "odi", "test"].forEach(function (f) {
         var cp = p.caps && p.caps[f], fn = f === "t20" ? "T20" : f === "odi" ? "ODI" : "Test";
-        if (cp === "captain") { li.appendChild(document.createTextNode(".. ")); li.appendChild(el("span", "tag", fn + " Captain")); label += ".. " + fn + " Captain"; }
-        if (cp === "vice") { li.appendChild(document.createTextNode(".. ")); li.appendChild(el("span", "tag", fn + " Vice Captain")); label += ".. " + fn + " Vice Captain"; }
+        if (cp === "captain") tags.push(fn + " Captain"); if (cp === "vice") tags.push(fn + " Vice Captain");
       });
-      if (p.role) { li.appendChild(document.createTextNode(".. ")); li.appendChild(el("span", "tag", ROLE_NAME[p.role])); label += ".. " + ROLE_NAME[p.role]; }
-      li.setAttribute("aria-label", label); ol.appendChild(li);
+      if (p.role) tags.push(ROLE_NAME[p.role]);
+      var names = el("span", "names"); names.appendChild(el("span", "dn", p.display_name)); names.appendChild(el("span", "rn", "Real name: " + p.real_name));
+      var cells = [["n", String(p.position)], ["names", names]]; tags.forEach(function (t) { cells.push(["tagc", el("span", "tag", t)]); });
+      ol.appendChild(rowItem({ say: sentence([String(p.position), p.display_name, "Real name " + p.real_name].concat(tags)), cells: cells }));
     });
     showOnly("app"); showTab(tab, false); jrLoad(); pjQLoad(); if (window.__tdLoad) window.__tdLoad(sb, data.code, me); if (window.__spLoad) window.__spLoad(sb, data.code, me); if (window.__wtcLoad) window.__wtcLoad(sb, data.code, me);
   }

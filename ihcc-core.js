@@ -49,8 +49,45 @@
     return a.concat(BOARDS.filter(function (b) { return !b.active; }));
   }
 
+  /* Spoken lines (13 Dec 2026). Every fact is its own short sentence that ends in a full stop, so a screen reader pauses between facts:
+     "New Zealand. Group A. 54 points. Played 6, won 5."  Never "..": (share-text excepted) Braille shows the dots and some voices say "dot dot".
+     PAUSE is the one place that decides how a pause is written. */
+  var PAUSE = ". ";
+  function sentence(parts) {
+    var out = [];
+    (parts || []).forEach(function (p) {
+      if (p == null) return;
+      var t = String(p).replace(/\s+/g, " ").trim().replace(/[.,;:\s]+$/, "");
+      if (t) out.push(t);
+    });
+    return out.length ? out.join(PAUSE) + "." : "";
+  }
+  /* One row of a list for a screen reader and for the eye (see rows.css).
+     o.say     the one spoken sentence for the whole row (use sentence([...]))
+     o.cells   what the eye sees: array of [class, text or element]; hidden from screen readers
+     o.href    optional: the whole row is one link (one swipe, one Tab stop)
+     o.actions optional: buttons or links after the sentence (each is its own stop)
+     o.cls     optional extra class for the row */
+  function rowItem(o) {
+    var E = function (tag, text, cls) { var e = document.createElement(tag); if (text != null) e.textContent = text; if (cls) e.className = cls; return e; };
+    var li = E("li", null, "rrow" + (o.cls ? " " + o.cls : ""));
+    var main = E(o.href ? "a" : "div", null, "rmain"); if (o.href) main.href = o.href;
+    main.appendChild(E("span", o.say, "rsay"));
+    var cells = E("div", null, "rcells"); cells.setAttribute("aria-hidden", "true");
+    (o.cells || []).forEach(function (c) {
+      var s = E("span", null, "c " + c[0]);
+      if (c[1] && c[1].nodeType) s.appendChild(c[1]); else s.textContent = c[1] == null ? "" : String(c[1]);
+      cells.appendChild(s);
+    });
+    main.appendChild(cells); li.appendChild(main);
+    if (o.actions && o.actions.length) { var a = E("div", null, "racts"); o.actions.forEach(function (n) { a.appendChild(n); }); li.appendChild(a); }
+    return li;
+  }
+
   window.IHCC = {
     URL: URL,
+    sentence: sentence,
+    rowItem: rowItem,
     KEY: KEY,
     MONTHS: MONTHS,
     timedFetch: timedFetch,
@@ -78,7 +115,8 @@
     /* "21:15:00" becomes "9:15 PM" */
     fmtTime: function (v) { var m = /^(\d{2}):(\d{2})/.exec(v || ""); if (!m) return ""; var h = parseInt(m[1], 10), ap = h >= 12 ? "PM" : "AM"; h = h % 12; if (h === 0) h = 12; return h + ":" + m[2] + " " + ap; },
     /* player line used in series messages */
-    pf: function (p) { return "Display name: " + p.display_name + ".. Real name: " + p.real_name + ".."; },
+    pf: function (p) { return "Display name: " + p.display_name + ". Real name: " + p.real_name + "."; },
+    pfShare: function (p) { return "Display name: " + p.display_name + ".. Real name: " + p.real_name + ".."; }, /* share-text */
     /* yes or no question (uses the page dialog when it is loaded) */
     ask: function (q, yes, no) { return window.IHCCDialog ? window.IHCCDialog.ask(q, yes, no) : Promise.resolve(window.confirm(q)); },
     /* readable text for an error */

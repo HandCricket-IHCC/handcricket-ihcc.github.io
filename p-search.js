@@ -19,12 +19,11 @@
         if (!d.results.length) { stat.textContent = "No player found for " + v + "."; return; }
         stat.textContent = d.total + (d.total === 1 ? " player found." : " players found.") + (d.total > d.results.length ? " Showing the first " + d.results.length + ". Type more letters to narrow it down." : "");
         d.results.forEach(function (p) {
-          var li = document.createElement("li");
-          var n = document.createElement("span"); n.className = "sn"; n.textContent = p.display_name; li.appendChild(n);
-          var m = document.createElement("span"); m.className = "sm"; m.textContent = ". Real name: " + (p.real_name || "not given") + ". Board: "; li.appendChild(m);
-          var a = document.createElement("a"); a.href = "board?board=" + encodeURIComponent(p.code); a.textContent = p.board; li.appendChild(a);
-          var pos = document.createElement("span"); pos.className = "sm"; pos.textContent = ". Place in the squad: " + p.position + "."; li.appendChild(pos);
-          list.appendChild(li);
+          list.appendChild(window.IHCC.rowItem({
+            href: "board?board=" + encodeURIComponent(p.code),
+            say: window.IHCC.sentence([p.display_name, "Real name " + (p.real_name || "not given"), "Board " + p.board, "Place in the squad " + p.position, "Opens the board page"]),
+            cells: [["sn", p.display_name], ["sm", "Real name: " + (p.real_name || "not given")], ["sm", "Board: " + p.board], ["sm", "Squad place: " + p.position]]
+          }));
         });
       })
       .catch(function () { stat.textContent = "The search is not available right now. Please try again in a moment."; })
