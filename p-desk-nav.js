@@ -13,16 +13,20 @@
   sel.id = "deskNavSel";
   var wrap = mk("div", null, "fieldrow"), lab = mk("label", "What do you want to do?");
   lab.setAttribute("for", "deskNavSel");
-  var go = mk("button", "Show this section", "alt"); go.type = "button";
-  var hint = mk("p", "Choose a section from the list, then press the button. Only that section is shown. Your choice is remembered for this visit.", "hint");
-  wrap.appendChild(lab); wrap.appendChild(sel); wrap.appendChild(go); wrap.appendChild(hint);
+  var note = mk("p", "", "hint"); note.setAttribute("role", "status");
+  var hint = mk("p", "Choose a section from the list and it opens at once, just below. Only that section is shown. Your choice is remembered for this visit.", "hint");
+  wrap.appendChild(lab); wrap.appendChild(sel); wrap.appendChild(hint); wrap.appendChild(note);
   panel.insertBefore(wrap, panel.firstChild);
   function show(i, focus) {
     secs.forEach(function (s, k) { s.hidden = k !== i; });
     try { sessionStorage.setItem(key, String(i)); } catch (e) {}
     if (focus) { var h = secs[i].querySelector("h2"); h.tabIndex = -1; h.focus(); }
   }
-  go.addEventListener("click", function () { show(parseInt(sel.value, 10), true); });
+  /* the section opens as soon as it is chosen; focus stays on the list so arrow keys keep working, the next swipe lands on the opened section */
+  sel.addEventListener("change", function () {
+    var i = parseInt(sel.value, 10); show(i, false);
+    note.textContent = ""; setTimeout(function () { note.textContent = names[i] + " section shown."; }, 80);
+  });
   var start = 0;
   try { var v = parseInt(sessionStorage.getItem(key), 10); if (v >= 0 && v < secs.length) start = v; } catch (e) {}
   sel.value = String(start); show(start, false);
