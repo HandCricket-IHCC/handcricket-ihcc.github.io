@@ -85,3 +85,25 @@ main.home { padding-bottom: 10px; }
   .hero.home .wrap.has-next > .nextcard { grid-column: 2; grid-row: 1 / span 4; align-self: center; margin-top: 0; }
 }
 main.home .updated { max-width: none; padding: 0; margin-top: 36px; }
+
+/* Match Centre strip, join strip, shorter hero on phones */
+.mc { margin-top: 8px; }
+.mcgrid { display: grid; gap: 12px; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); }
+.mcc { background: var(--surface); border: 1px solid var(--line); border-top: 4px solid var(--gold); border-radius: 14px; padding: 14px 16px; box-shadow: var(--shadow); }
+.mcc h3 { margin: 0 0 6px; font: 700 15px/1.2 var(--font-display); letter-spacing: .14em; text-transform: uppercase; color: var(--gold-ui); }
+.mcc .mcl { margin: 0 0 2px; font-weight: 700; font-size: 18px; }
+.mcc .mcm { margin: 0 0 8px; color: var(--muted); }
+.mctop { list-style: none; margin: 0 0 8px; padding: 0; display: grid; gap: 4px; counter-reset: r; }
+.mctop li { display: flex; align-items: center; gap: 6px; counter-increment: r; }
+.mctop li::before { content: counter(r); width: 22px; font-weight: 700; color: var(--muted); }
+.mctop .mcn { flex: 1; min-width: 0; }
+.joinstrip { background: var(--brand-soft); border: 1px solid var(--line); border-radius: 14px; padding: 16px 18px; }
+.joinstrip h2 { margin-top: 0; }
+.joinstrip .btn1 { display: inline-flex; align-items: center; min-height: 46px; padding: 0 20px; border-radius: 10px; background: var(--brand); color: var(--brand-fg); font-weight: 700; text-decoration: none; }
+@media (max-width: 600px) {
+  .hero.home { padding: 22px 0 54px; }
+  .hero.home .lede { font-size: 17px; margin: 8px 0 0; }
+  .hero.home .tagline { margin-top: 10px; }
+  .heroacts { margin-top: 16px; gap: 10px; }
+  .hero.home .nextcard { margin-top: 18px; }
+}

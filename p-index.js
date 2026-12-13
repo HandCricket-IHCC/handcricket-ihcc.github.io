@@ -45,3 +45,30 @@
     });
   });
 })();
+
+/* Match Centre: next Test, latest result and the top of the WTC table. Hidden until the data arrives; if it fails the page is unchanged. */
+(function () {
+  var sec = document.getElementById("mc"), grid = document.getElementById("mcgrid");
+  if (!sec || !grid || !window.IHCC) return;
+  var el = window.IHCC.el;
+  function when(t) { try { return new Date(t).toLocaleString(undefined, { weekday: "short", day: "numeric", month: "short", hour: "numeric", minute: "2-digit" }); } catch (e) { return ""; } }
+  function card(title, cls) { var c = el("div", null, "mcc " + (cls || "")); c.appendChild(el("h3", title)); grid.appendChild(c); return c; }
+  function show(j) {
+    var ms = (j && j.matches) || [], tb = (j && j.table) || [];
+    var up = ms.filter(function (m) { return !m.result; }).sort(function (a, b) { return new Date(a.ts) - new Date(b.ts); })[0];
+    var done = ms.filter(function (m) { return !!m.result; }).sort(function (a, b) { return new Date(b.ts) - new Date(a.ts); })[0];
+    if (!up && !done && !tb.length) return;
+    if (up) { var c = card("Next Test"); c.appendChild(el("p", up.a_display + " v " + up.b_display, "mcl")); c.appendChild(el("p", when(up.ts), "mcm")); var a = el("a", "All upcoming Tests"); a.href = "wtc-upcoming"; c.appendChild(a); }
+    if (done) { var d = card("Latest result"); var w = done.winner === done.a ? done.a_display : done.b_display;
+      d.appendChild(el("p", done.a_display + " v " + done.b_display, "mcl"));
+      d.appendChild(el("p", done.result === "win" || done.result === "walkover" ? w + " won" : done.result === "tie" ? "Tied" : "Drawn", "mcm"));
+      var a2 = el("a", "All results"); a2.href = "wtc-results"; d.appendChild(a2); }
+    var any = tb.some(function (r) { return r.played > 0; });
+    if (tb.length && any) { var t = card("WTC top 6", "mcwide"), ol = el("ol", null, "mctop");
+      tb.slice(0, 6).forEach(function (r) { var li = el("li"); var bb = window.IHCC.BOARDS.filter(function (b) { return b.code === r.code; })[0]; var f = window.IHCC.flag(bb ? bb.name : r.display); if (f) li.appendChild(f); li.appendChild(el("span", r.display, "mcn")); li.appendChild(el("b", r.points + " pts")); ol.appendChild(li); });
+      t.appendChild(ol); var a3 = el("a", "Full points table"); a3.href = "wtc-table"; t.appendChild(a3); }
+    sec.hidden = false;
+  }
+  window.IHCC.timedFetch(window.IHCC.rpcUrl("public_wtc"), { method: "POST", headers: { apikey: window.IHCC.KEY, "Content-Type": "application/json" }, body: "{}" })
+    .then(function (r) { return r.json(); }).then(show).catch(function () {});
+}());

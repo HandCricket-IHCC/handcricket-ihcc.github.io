@@ -32,7 +32,7 @@
 <link rel="stylesheet" href="tokens.css?v=ffd2dfb3">
 <link rel="stylesheet" href="chrome.css?v=29cec931">
 <link rel="stylesheet" href="site.css?v=cc1694b0">
-<link rel="stylesheet" href="p-index.css?v=63905770">
+<link rel="stylesheet" href="p-index.css?v=39ff70dd">
 <link rel="stylesheet" href="notice.css?v=f5bb7a62">
 <script src="/clean-url.js?v=fb4331bb"></script>
 </head>
@@ -80,11 +80,22 @@
 </header>
 
 <main id="main" class="wrap home" tabindex="-1">
+  <section id="mc" class="mc" aria-labelledby="mch" hidden>
+    <h2 id="mch">Match Centre</h2>
+    <div class="mcgrid" id="mcgrid"></div>
+  </section>
+
   <div class="stats" role="group" aria-label="IHCC at a glance">
     <div class="stat"><b>12</b><span>Member Boards</span></div>
     <div class="stat" hidden><b id="doneN">Open</b><span id="doneL">squad lists are being filled by the boards</span></div>
     <div class="stat" hidden><b id="playN">Soon</b><span id="playL">players will be counted as the boards report</span></div>
   </div>
+
+  <section class="joinstrip" aria-labelledby="joinh">
+    <h2 id="joinh">Play for your board</h2>
+    <p>Find your board, check its squad and ask to join it.</p>
+    <p class="more"><a class="btn1" href="boards">Find your board and join</a></p>
+  </section>
 
   <section aria-labelledby="about">
     <h2 id="about">About IHCC</h2>
@@ -189,7 +200,7 @@
 
 <script src="news-lib.js?v=833f8283"></script>
 <script src="ihcc-core.js?v=972919b8"></script>
-<script src="p-index.js?v=1e252a7e"></script>
+<script src="p-index.js?v=d74cada2"></script>
 <script src="p-banner.js?v=d94aa8ad"></script>
 <script src="notice.js?v=3186a9d3"></script>
 </body>
