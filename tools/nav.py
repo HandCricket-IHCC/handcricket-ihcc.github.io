@@ -10,10 +10,11 @@ MENU = [
  ('Boards', 'boards', 'B'),
  ('Series', 'series', None),
  ('WTC', 'wtc', None),
+ ('News', 'news', 'N'),
  ('Elections', 'elections', 'V'),
  ('Core Committee', 'core', None),
  ('Rules', [('Constitution', 'constitution', None), ('Rule Book', 'rulebook', None), ('Playing Regulations', 'playing-regulations', None)]),
- ('More', [('News', 'news', 'N'), ('FAQ', 'faq', 'Q'), ('Privacy', 'privacy', 'P')]),
+ ('More', [('FAQ', 'faq', 'Q'), ('Privacy', 'privacy', 'P')]),
 ]
 FOOT_EXTRA = [('Keyboard shortcuts', 'keyboard-shortcuts', 'K'), ('Accessibility', 'accessibility', None), ('Help and contact', 'contact', None)]
 APP = '<li><a href="https://play.google.com/store/apps/details?id=com.csrwithmk.mktournamenthub" rel="noopener">Get the MK Tournament Hub app</a></li>'

@@ -41,3 +41,11 @@ details p.ur { border-left: 3px solid var(--brand); padding-left: 12px; color: v
 .sform input { width: 100%; }
 .sform .go { flex: 0 0 auto; width: auto; margin-top: 0; padding: 0 34px; }
 .wrap.wide { max-width: 960px; }
+
+/* election results: winner cards and vote bars (decorative; the sentences are unchanged) */
+.wcard { list-style: none; margin: 8px 0; padding: 12px 14px; background: var(--surface); border: 1px solid var(--line); border-inline-start: 6px solid var(--gold); border-radius: 12px; font-weight: 600; }
+.vrow { list-style: none; margin: 10px 0; padding: 10px 12px; background: var(--surface); border: 1px solid var(--line); border-radius: 12px; }
+.vrow.vwin { border-color: var(--gold-ui); box-shadow: inset 4px 0 0 var(--gold); }
+.vbar { display: block; height: 10px; margin-top: 8px; border-radius: 10px; background: var(--line); overflow: hidden; }
+.vbar i { display: block; height: 100%; background: var(--brand); border-radius: 10px; }
+.vwin .vbar i { background: linear-gradient(90deg, var(--brand), var(--gold)); }

@@ -100,21 +100,37 @@
     var id = target(); if (!id) return;
     copyText(linkFor(id), function (ok) { say(ok ? T("copied", { num: dn.value.trim() }) : T("copyfail", { link: linkFor(id) })); });
   });
-  /* A Copy link button on every clause */
+  /* One Copy link button, placed on the clause the reader is on (the one in the address, or the last one clicked or focused). Not 250 buttons. */
   var cls = main.querySelectorAll("p.cl");
-  for (var c = 0; c < cls.length; c++) {
-    (function (p) {
-      var num = p.querySelector(".num").textContent;
-      var b = document.createElement("button");
-      b.type = "button"; b.className = "cpy"; b.textContent = T("copy");
-      b.setAttribute("aria-label", T("copyaria", { num: num }));
-      b.addEventListener("click", function () {
-        copyText(linkFor(p.id), function (ok) { say(ok ? T("copied", { num: num }) : T("copyfail", { link: linkFor(p.id) })); });
-      });
-      p.appendChild(document.createTextNode(" "));
-      p.appendChild(b);
-    })(cls[c]);
+  var cpyBtn = document.createElement("button");
+  cpyBtn.type = "button"; cpyBtn.className = "cpy";
+  var cpyFor = null;
+  function placeCopy(p) {
+    if (!p || p === cpyFor) return;
+    cpyFor = p; var num = p.querySelector(".num").textContent;
+    cpyBtn.textContent = T("copy"); cpyBtn.setAttribute("aria-label", T("copyaria", { num: num }));
+    p.appendChild(document.createTextNode(" ")); p.appendChild(cpyBtn);
   }
+  cpyBtn.addEventListener("click", function () {
+    var p = cpyFor; if (!p) return; var num = p.querySelector(".num").textContent;
+    copyText(linkFor(p.id), function (ok) { say(ok ? T("copied", { num: num }) : T("copyfail", { link: linkFor(p.id) })); });
+  });
+  function fromHash() { var id = decodeURIComponent((location.hash || "").slice(1)); var e = id ? document.getElementById(id) : null; if (e && e.classList && e.classList.contains("cl")) placeCopy(e); }
+  fromHash(); window.addEventListener("hashchange", fromHash);
+  main.addEventListener("click", function (e) { var p = e.target.closest && e.target.closest("p.cl"); if (p) placeCopy(p); });
+  main.addEventListener("focusin", function (e) { var p = e.target.closest && e.target.closest("p.cl"); if (p) placeCopy(p); });
+  /* Contents closed by default (a long list of links before Chapter I otherwise) */
+  (function () {
+    var nav = document.querySelector("nav.doctoc"); if (!nav || nav.querySelector("details")) return;
+    var h = document.getElementById("tocH"); if (!h) return;
+    var det = document.createElement("details"), sum = document.createElement("summary"); sum.textContent = h.textContent;
+    det.appendChild(sum);
+    while (h.nextSibling) det.appendChild(h.nextSibling);
+    h.hidden = true; nav.appendChild(det); nav.classList.add("closed");
+    window.addEventListener("hashchange", function () { if (location.hash === "#tocH") det.open = true; });
+    if (location.hash === "#tocH") det.open = true;
+    window.IHCCOpenToc = function () { det.open = true; };
+  }());
   /* Floating shortcuts: Contents and Top, shown after the reader has scrolled down */
   var dock = document.createElement("nav");
   dock.className = "dock"; dock.setAttribute("aria-label", T("dock")); dock.hidden = true;
@@ -122,7 +138,7 @@
     var b = document.createElement("button"); b.type = "button"; b.textContent = label;
     b.addEventListener("click", fn); dock.appendChild(b);
   }
-  dbtn(T("dockToc"), function () { history.pushState(null, "", "#tocH"); focusId("tocH"); });
+  dbtn(T("dockToc"), function () { if (window.IHCCOpenToc) window.IHCCOpenToc(); history.pushState(null, "", "#tocH"); var tn = document.querySelector("nav.doctoc summary"); if (tn) { tn.scrollIntoView(); tn.focus(); } else focusId("tocH"); });
   dbtn(T("dockTop"), function () {
     window.scrollTo(0, 0);
     main.setAttribute("tabindex", "-1");

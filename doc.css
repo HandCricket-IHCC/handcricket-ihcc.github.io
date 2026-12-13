@@ -47,3 +47,8 @@ button.cpy:hover { border-color: var(--brand); }
 .docpage[lang="hi"] { font-family: "Noto Sans Devanagari", "Nirmala UI", "Mangal", sans-serif; line-height: 1.7; }
 .docpage[lang="hi"] h2, .docpage[lang="hi"] h3 { font-family: "Noto Sans Devanagari", "Nirmala UI", "Mangal", sans-serif; line-height: 1.5; letter-spacing: 0; }
 @media print { .dock, .cpy { display: none !important; } .docpage h2, .docpage h3 { break-after: avoid; } .cl, .sub { break-inside: avoid; } }
+
+/* contents drawer, one copy button, clause highlight */
+.doctoc summary { cursor: pointer; font: 700 22px/1.2 var(--font-display); padding: 10px 0; min-height: 44px; }
+p.cl:target { background: var(--gold-soft); outline: 2px solid var(--gold-ui); outline-offset: 2px; border-radius: 6px; }
+main { scroll-padding-bottom: 90px; }

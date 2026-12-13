@@ -6,6 +6,9 @@
   if (!main) return;
   function mk(tag, text, cls) { var n = document.createElement(tag); if (text != null) n.textContent = text; if (cls) n.className = cls; return n; }
   function bn(b) { return BOARDS[b] || b; }
+  /* visual only: a gold winner card and a vote bar; the sentence stays exactly as it was */
+  function wli(li) { li.className = "wcard"; return li; }
+  function bar(li, pct, win) { li.className = "vrow" + (win ? " vwin" : ""); var b = mk("span", null, "vbar"); b.setAttribute("aria-hidden", "true"); var f = mk("i"); f.style.width = Math.max(0, Math.min(100, Number(pct) || 0)) + "%"; b.appendChild(f); li.appendChild(b); return li; }
   function section(title) { var s = mk("section"); s.appendChild(mk("h2", title)); body.appendChild(s); return s; }
   function render(t) {
     if (!t || t.stage !== "closed" || !t.seats) {
@@ -33,7 +36,7 @@
     var w = mk("ul", null, "plain");
     t.seats.forEach(function (s) {
       var c = s.candidates.filter(function (x) { return x.winner; })[0];
-      if (c) w.appendChild(mk("li", s.seat + ": " + c.display_name + ", real name " + c.real_name + ", " + bn(c.board) + ", " + c.votes + " votes."));
+      if (c) w.appendChild(wli(mk("li", s.seat + ": " + c.display_name + ", real name " + c.real_name + ", " + bn(c.board) + ", " + c.votes + " votes.")));
       else if (s.unopposed && s.candidates[0]) w.appendChild(mk("li", s.seat + ", elected without a contest: " + s.candidates[0].display_name + ", real name " + s.candidates[0].real_name + "."));
       else w.appendChild(mk("li", s.seat + ": the votes are equal. The tie rule of Constitution clause 16.15 applies."));
     });
@@ -44,7 +47,7 @@
       sc.appendChild(mk("p", "Valid votes: " + s.valid_votes + ".", "small"));
       var ul = mk("ul", null, "plain");
       s.candidates.forEach(function (c, i) {
-        ul.appendChild(mk("li", (i + 1) + ". " + c.display_name + ", real name " + c.real_name + ", " + bn(c.board) + ". " + c.votes + " votes, " + c.percent_of_all + " percent of all " + t.total + " members, " + c.percent_of_votes + " percent of the votes cast." + (c.winner ? " Winner." : "")));
+        ul.appendChild(bar(mk("li", (i + 1) + ". " + c.display_name + ", real name " + c.real_name + ", " + bn(c.board) + ". " + c.votes + " votes, " + c.percent_of_all + " percent of all " + t.total + " members, " + c.percent_of_votes + " percent of the votes cast." + (c.winner ? " Winner." : "")), c.percent_of_votes, c.winner));
       });
       sc.appendChild(ul);
     });
