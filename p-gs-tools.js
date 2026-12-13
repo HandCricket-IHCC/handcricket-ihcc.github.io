@@ -9,7 +9,7 @@
     var d = r.data || {}, tl = $("badgeTasks"); tl.textContent = "";
     (d.tasks || []).forEach(function (t, n) {
       var c = el("section", null, "card"); c.setAttribute("aria-labelledby", "bt" + n);
-      var h = el("h4", t.player + ", " + t.board); h.id = "bt" + n; c.appendChild(h);
+      var h = el("h3", t.player + ", " + t.board); h.id = "bt" + n; c.appendChild(h);
       c.appendChild(el("p", "Added " + when(t.created_at) + ". " + (t.overdue ? "OVERDUE since " + when(t.due_at) + "." : "Put the name by " + when(t.due_at) + " (" + t.days_left + " days left).")));
       var b = el("button", "The name is on the account", "alt"); b.type = "button"; b.setAttribute("aria-label", "The name is on the account of " + t.player);
       b.addEventListener("click", async function () {
@@ -30,7 +30,7 @@
     $("shortInfo").textContent = rows.length ? rows.length + " board" + (rows.length === 1 ? " has" : "s have") + " fewer than twelve players." : "Every board has at least twelve players.";
     rows.forEach(function (b, n) {
       var c = el("section", null, "card"); c.setAttribute("aria-labelledby", "sh" + n);
-      var h = el("h4", b.board + ": " + b.players + " players, " + b.missing + " missing"); h.id = "sh" + n; c.appendChild(h);
+      var h = el("h3", b.board + ": " + b.players + " players, " + b.missing + " missing"); h.id = "sh" + n; c.appendChild(h);
       c.appendChild(el("p", b.last_kind ? "Last notice: " + (b.last_kind === "shortfall_30" ? "thirty days" : "last fourteen days") + ", given " + when(b.last_at) + ", ends " + when(b.deadline_at) + (b.deadline_passed ? " (PASSED)." : ".") : "No notice has been given yet."));
       function btn(label, kind) {
         var x = el("button", label, "alt"); x.type = "button"; x.setAttribute("aria-label", label + ", " + b.board);
@@ -91,7 +91,7 @@
     if (!rows.length) { box.appendChild(el("p", "No request is waiting.")); return; }
     rows.forEach(function (q, n) {
       var c = el("section", null, "card"); c.setAttribute("aria-labelledby", "br" + n);
-      var h = el("h4", KIND[q.kind] + ", " + q.board); h.id = "br" + n; c.appendChild(h);
+      var h = el("h3", KIND[q.kind] + ", " + q.board); h.id = "br" + n; c.appendChild(h);
       var line = "Sent by the " + (q.by === "director" ? "Team Director" : "Deputy Director") + " on " + when(q.created_at) + ".";
       if (q.due_at) line += (q.overdue ? " OVERDUE since " : " Decide by ") + when(q.due_at) + ".";
       c.appendChild(el("p", line));
@@ -124,7 +124,7 @@
     if (!rows.length) { box.appendChild(el("p", "No meeting is waiting.")); return; }
     rows.forEach(function (m, n) {
       var c = el("section", null, "card"); c.setAttribute("aria-labelledby", "mo" + n);
-      var h = el("h4", "Meeting of the Directors, ordered " + when(m.created_at)); h.id = "mo" + n; c.appendChild(h);
+      var h = el("h3", "Meeting of the Directors, ordered " + when(m.created_at)); h.id = "mo" + n; c.appendChild(h);
       c.appendChild(el("p", "Agenda: " + m.agenda + (m.wanted_for ? ". Wanted for " + when(m.wanted_for) : "") + ". Call it by " + when(m.call_by) + "."));
       var b = el("button", "The notice is in the Main Group", "alt"); b.type = "button"; b.setAttribute("aria-label", "The notice is in the Main Group: " + m.agenda);
       b.addEventListener("click", async function () {

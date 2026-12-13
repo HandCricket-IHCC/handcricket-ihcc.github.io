@@ -155,7 +155,7 @@
     $("emptyNote").hidden = n > 0;
     players.forEach(function (p, i) {
       var li = el("li", { "class": p.position <= 12 ? "voter" : "" });
-      li.appendChild(el("p", { "class": "line", tabindex: "0", id: "line-" + p.id }, lineOf(p)));
+      li.appendChild(el("p", { "class": "line", tabindex: "-1", id: "line-" + p.id }, lineOf(p)));
       if (editable()) {
         var acts = el("div", { "class": "acts" });
         var mk = function (label, act, cls) {

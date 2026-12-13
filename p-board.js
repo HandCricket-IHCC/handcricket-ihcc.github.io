@@ -89,7 +89,7 @@
         var msg = "Assalam o Alaikum, I am contacting you from the IHCC " + data.board + " page.";
         var w = el("a", "wa", "Chat on WhatsApp"); w.href = "https://wa.me/" + encodeURIComponent(L.wa) + "?text=" + encodeURIComponent(msg);
         w.target = "_blank"; w.rel = "noopener noreferrer";
-        w.setAttribute("aria-label", "Chat with " + L.display_name + ", " + ROLE_NAME[L.role] + ", on WhatsApp. Opens WhatsApp."); a.appendChild(w);
+        w.setAttribute("aria-label", "Chat on WhatsApp with " + L.display_name + ", " + ROLE_NAME[L.role] + ". Opens WhatsApp."); a.appendChild(w);
       } else a.appendChild(el("span", "wa-off", "WhatsApp: Not available"));
       box.appendChild(a);
     });

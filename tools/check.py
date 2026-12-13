@@ -171,6 +171,15 @@ try:
         print('WARNING events.json: no notice is current or coming up, so the home page shows no notice')
 except Exception as e:
     err('events.json', 'cannot be read: %s' % e)
+
+# one shortcut letter must not mean both a link and a button on the same page (14 Dec 2026);
+# several buttons with one letter are allowed because only one of them is on screen at a time (sign-in views, tabs)
+for _f in sorted(glob.glob('*.html')):
+    _t = open(_f, encoding='utf-8').read(); _m = {}
+    for _mm in re.finditer(r'<(a|button)\b([^>]*)data-sk="([A-Z])"([^>]*)>', _t):
+        _m.setdefault(_mm.group(3), set()).add(_mm.group(1))
+    for _k, _v in _m.items():
+        if len(_v) > 1: err(_f, 'Alt+%s is used for both a link and a button; give one of them another letter' % _k)
 if errors:
     print('PROBLEMS FOUND (%d):' % len(errors)); print('\n'.join(errors)); sys.exit(1)
 print('All checks passed: %d pages, %d scripts.' % (len(pages), len(glob.glob('*.js'))))
