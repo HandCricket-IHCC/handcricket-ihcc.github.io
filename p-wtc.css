@@ -10,3 +10,5 @@
 .wtc nav li { margin: 6px 0; }
 .wtc a:focus-visible { outline: 3px solid var(--focus); outline-offset: 2px; }
 @media (max-width: 640px) { .wtc .wttable { display: block; overflow-x: auto; } }
+
+.wtc .srlist { position: absolute; width: 1px; height: 1px; margin: -1px; padding: 0; overflow: hidden; clip: rect(0 0 0 0); clip-path: inset(50%); white-space: nowrap; border: 0; }

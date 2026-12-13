@@ -61,6 +61,36 @@
   function backLink() { var p = el("p"); p.appendChild(link("Back to the World Test Championship home", "wtc")); return p; }
   function progress(j) { return j.done + " of " + j.expected_total + " Tests have a result."; }
 
+  var SHORT = { AHCB: "Afghanistan", HCA: "Australia", BHCB: "Bangladesh", EWHCB: "England", BCHCI: "India", HCAN: "Nepal", NZHC: "New Zealand", PHCB: "Pakistan", HCSA: "South Africa", SLHC: "Sri Lanka", EHCB: "UAE", USAHC: "USA" };
+  function shortName(r) { return SHORT[r.code] || r.join || r.display; }
+  function anyPlayed(rows) { return rows.some(function (r) { return r.played > 0; }); }
+  function rankedRows(rows) { var a = rows.slice(), any = anyPlayed(rows); if (any) a.sort(function (x, y) { return (x.rank - y.rank) || (shortName(x) < shortName(y) ? -1 : 1); }); return a; }
+  function lineText(r, any) {
+    var rk = any ? String(r.rank) + (r.shared ? ", shared" : "") : "No rank yet";
+    return rk + ".. " + shortName(r) + ".. Group " + r.grp + ".. " + r.points + " points.. Played " + r.played + ", won " + r.won + ", lost " + r.lost + ", tied " + r.tied + ", drawn " + r.drawn + "..";
+  }
+  function seriesApproved(j) { return (j.pairs || []).filter(function (x) { return x.status && x.status !== "none" && x.status !== "proposed"; }).length; }
+  function shareText(j) {
+    var any = anyPlayed(j.table), L = ["IHCC World Test Championship.. Points Table..", "Tests played: " + j.done + " of " + j.expected_total + "..", "Series approved: " + seriesApproved(j) + " of " + (j.pairs || []).length + ".."];
+    rankedRows(j.table).forEach(function (r) { L.push(lineText(r, any)); });
+    return L.join("\n");
+  }
+  function lineList(j) {
+    var d = el("div", null, "srlist"), any = anyPlayed(j.table); d.setAttribute("role", "group"); d.setAttribute("aria-label", "Points table in rank order, one line for each of the " + j.table.length + " boards");
+    rankedRows(j.table).forEach(function (r) { d.appendChild(el("p", lineText(r, any))); });
+    return d;
+  }
+  async function copyText(text) {
+    try { await navigator.clipboard.writeText(text); return true; } catch (e) {}
+    var ta = document.createElement("textarea"); ta.value = text; ta.setAttribute("aria-hidden", "true"); ta.style.position = "fixed"; ta.style.opacity = "0"; document.body.appendChild(ta); ta.select(); var ok = false; try { ok = document.execCommand("copy"); } catch (e2) {} ta.remove(); return ok;
+  }
+  function copyButton(j) {
+    var p = el("p", null, "sract"), b = el("button", "Copy the points table as text"); b.type = "button";
+    var m = el("p"); m.setAttribute("role", "status"); m.tabIndex = -1; m.hidden = true;
+    b.addEventListener("click", async function () { var ok = await copyText(shareText(j)); m.textContent = ok ? "Copied. You can paste it in WhatsApp now." : "Copying did not work on this phone. Please try again."; m.hidden = false; m.focus(); });
+    p.appendChild(b); var w = el("div"); w.appendChild(p); w.appendChild(m); return w;
+  }
+
   function tableEl(rows, all) {
     var t = el("table", null, "wttable");
     t.appendChild(el("caption", "World Test Championship points table, 12 boards"));
@@ -100,7 +130,9 @@
     box.appendChild(backLink());
     var s = el("section"); s.setAttribute("aria-labelledby", "h-pt"); var h = el("h2", "Points table"); h.id = "h-pt"; s.appendChild(h);
     s.appendChild(el("p", "Win 6 points, tie 3, draw 2, loss 0. Boards are ranked by points, then by Tests won, then by the points they took against each other if both are in the same group. Boards still equal share the rank. " + progress(j)));
-    s.appendChild(tableEl(j.table, j.all_done));
+    var tbl = tableEl(j.table, j.all_done); tbl.setAttribute("aria-hidden", "true");
+    s.appendChild(lineList(j)); s.appendChild(tbl);
+    s.appendChild(copyButton(j));
     s.appendChild(csvButton("Download the points table as CSV", "ihcc-wtc-points-table.csv", function () {
       var any = j.table.some(function (r) { return r.played > 0; });
       return [["Rank", "Board", "Group", "Played", "Won", "Lost", "Drawn", "Tied", "Points"]].concat(j.table.map(function (r) { return [any ? r.rank : "", r.display, r.grp, r.played, r.won, r.lost, r.drawn, r.tied, r.points]; }));
