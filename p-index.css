@@ -107,3 +107,6 @@ main.home .updated { max-width: none; padding: 0; margin-top: 36px; }
   .heroacts { margin-top: 16px; gap: 10px; }
   .hero.home .nextcard { margin-top: 18px; }
 }
+
+.mctop li:nth-child(1)::before { color: var(--gold-text); }
+.mctop li:nth-child(-n+3)::before { font-size: 18px; }

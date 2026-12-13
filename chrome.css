@@ -68,3 +68,15 @@
 :root[data-theme="contrast"] .sitebar, :root[data-theme="contrast"] .sitefoot, :root[data-theme="contrast"] .card, :root[data-theme="contrast"] .bcard { border: 2px solid #fff; }
 
 .flagimg { width: 28px; height: 20px; object-fit: cover; border-radius: 3px; box-shadow: 0 0 0 1px rgba(0,0,0,.25); margin-inline-end: 8px; vertical-align: -3px; flex: none; }
+
+/* gentle fade between pages (browsers without support just ignore it) */
+@view-transition { navigation: auto; }
+@media (prefers-reduced-motion: reduce) { @view-transition { navigation: none; } }
+
+/* visible breadcrumbs */
+.crumbs { max-width: 960px; margin: 0 auto; padding: 10px 16px 0; font-size: 15px; }
+.crumbs ol { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 2px 0; }
+.crumbs li + li::before { content: "\203A"; margin: 0 8px; color: var(--muted); }
+.crumbs a { color: var(--brand); display: inline-flex; align-items: center; min-height: 32px; }
+.crumbs [aria-current] { color: var(--muted); }
+@media print { .crumbs { display: none; } }

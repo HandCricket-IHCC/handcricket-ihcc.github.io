@@ -37,4 +37,21 @@
     });
     p.appendChild(l); p.appendChild(document.createTextNode(" ")); p.appendChild(s); foot.appendChild(p);
   }());
+  /* Visible breadcrumbs, built from the page's own BreadcrumbList data (pages without it get none). */
+  function crumbs() {
+    var main = document.getElementById("main"); if (!main || document.querySelector("nav.crumbs")) return;
+    var list = null, ss = document.querySelectorAll('script[type="application/ld+json"]');
+    for (var i = 0; i < ss.length && !list; i++) { try { var j = JSON.parse(ss[i].textContent); var arr = Array.isArray(j) ? j : (j["@graph"] || [j]); arr.forEach(function (o) { if (o && o["@type"] === "BreadcrumbList") list = o.itemListElement; }); } catch (e) {} }
+    if (!list || list.length < 2) return;
+    var nav = document.createElement("nav"); nav.className = "crumbs"; nav.setAttribute("aria-label", "Breadcrumb");
+    var ol = document.createElement("ol");
+    list.forEach(function (it, k) {
+      var li = document.createElement("li"), name = it.name || (it.item && it.item.name) || "", url = (typeof it.item === "string") ? it.item : (it.item && it.item["@id"]);
+      if (k === list.length - 1 || !url) { li.textContent = name; li.setAttribute("aria-current", "page"); }
+      else { var a = document.createElement("a"); a.href = url.replace(/^https?:\/\/[^\/]+/, "") || "/"; a.textContent = name; li.appendChild(a); }
+      ol.appendChild(li);
+    });
+    nav.appendChild(ol); main.parentNode.insertBefore(nav, main);
+  }
+  if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", crumbs); else crumbs();
 })();
