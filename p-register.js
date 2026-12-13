@@ -54,7 +54,7 @@
     return j;
   }
   function lineOf(p) {
-    return "•" + p.position + ", Display name, " + p.display_name + ".. Real name, " + p.real_name + (p.position <= 12 ? ".. Voter" : ""); /* share-text */
+    return "•" + p.position + ", Display name, " + p.display_name + ".. Real name, " + p.real_name + (p.position <= 12 ? ".. Voter" : "");
   }
   function pkt(d) {
     return new Intl.DateTimeFormat("en-GB", { timeZone: "Asia/Karachi", day: "numeric", month: "long", year: "numeric", hour: "numeric", minute: "2-digit", hour12: true }).format(new Date(d)) + " (Pakistan time)";

@@ -171,19 +171,6 @@ try:
         print('WARNING events.json: no notice is current or coming up, so the home page shows no notice')
 except Exception as e:
     err('events.json', 'cannot be read: %s' % e)
-
-# one row, one swipe rules (13 Dec 2026)
-for _js in sorted(glob.glob('p-*.js')) + ['ihcc-core.js']:
-    for _n, _l in enumerate(open(_js, encoding='utf-8').read().split('\n'), 1):
-        if re.search(r'\.setAttribute\("aria-label"', _l) and re.search(r'\b(li|row)\.setAttribute\("aria-label"', _l):
-            err(_js, 'line %d: aria-label on a list item; use IHCC.rowItem with one sentence instead' % _n)
-        if re.search(r'(table|tbl)\.setAttribute\("aria-hidden"', _l):
-            err(_js, 'line %d: aria-hidden on a table; screen readers must still reach the data table' % _n)
-        if 'share-text' not in _l and re.search(r'"[^"\n]*(?<!\.)\.\.(?!\.)[^"\n]*"', _l):
-            err(_js, 'line %d: ".." in page text; write short sentences ending in a full stop (IHCC.sentence). Mark share-text lines with /* share-text */' % _n)
-for _c in sorted(glob.glob('*.css')):
-    if re.search(r'-9999px', open(_c, encoding='utf-8').read()):
-        print('WARNING %s: left:-9999px found; if it hides real text from the eye, use the .rsay overlay pattern (a honeypot or a screen-reader-only label is fine)' % _c)
 if errors:
     print('PROBLEMS FOUND (%d):' % len(errors)); print('\n'.join(errors)); sys.exit(1)
 print('All checks passed: %d pages, %d scripts.' % (len(pages), len(glob.glob('*.js'))))

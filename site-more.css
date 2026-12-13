@@ -41,7 +41,3 @@ details p.ur { border-left: 3px solid var(--brand); padding-left: 12px; color: v
 .sform input { width: 100%; }
 .sform .go { flex: 0 0 auto; width: auto; margin-top: 0; padding: 0 34px; }
 .wrap.wide { max-width: 960px; }
-
-/* player search rows */
-.sres .rrow { border-top: 1px solid var(--line); }
-.sres .rcells { display: flex; flex-wrap: wrap; gap: 4px 14px; padding: 10px 4px; }

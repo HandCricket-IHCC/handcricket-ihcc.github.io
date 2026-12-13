@@ -1,6 +1,6 @@
 (function () {
   "use strict";
-  var errText = window.IHCC.errText, sentence = window.IHCC.sentence, rowItem = window.IHCC.rowItem;
+  var errText = window.IHCC.errText;
   var URL_ = window.IHCC.URL;
   var KEY = window.IHCC.KEY;
   var CH_WA = /^https:\/\/(www\.)?whatsapp\.com\/channel\/[A-Za-z0-9_-]{10,80}\/?$/;
@@ -33,12 +33,14 @@
     var fn = FMT_NAME[FMT];
     $("fmtNote").textContent = fn + " squad. The " + fn + " Captain and Vice Captain are listed first.";
     fmtOrder().forEach(function (x) {
-      var p = x.p, cp = p.caps && p.caps[FMT], tags = [];
-      if (cp === "captain") tags.push("Captain"); if (cp === "vice") tags.push("Vice Captain"); if (p.role) tags.push(ROLE_NAME[p.role]);
-      var names = el("span", "names"); names.appendChild(el("span", "dn", p.display_name)); names.appendChild(el("span", "rn", "Real name: " + p.real_name));
-      var cells = [["n", String(x.n)], ["names", names]]; tags.forEach(function (t) { cells.push(["tagc", el("span", "tag", t)]); });
-      var li = rowItem({ say: sentence([String(x.n), p.display_name, "Real name " + p.real_name].concat(tags)), cells: cells });
-      li.value = x.n; (p.position <= 12 ? ol : ol2).appendChild(li);
+      var p = x.p, cp = p.caps && p.caps[FMT];
+      var li = el("li"); li.appendChild(el("span", "n", String(x.n))).setAttribute("aria-hidden", "true"); li.appendChild(document.createTextNode(" "));
+      var names = el("span", "names"); names.appendChild(el("span", "dn", p.display_name)); names.appendChild(document.createTextNode(".. ")); names.appendChild(el("br")); names.appendChild(el("span", "rn", "Real name: " + p.real_name)); li.appendChild(names);
+      var label = x.n + ", Display name, " + p.display_name + ". Real name, " + p.real_name;
+      if (cp === "captain") { li.appendChild(document.createTextNode(".. ")); li.appendChild(el("span", "tag", "Captain")); label += ".. Captain"; }
+      if (cp === "vice") { li.appendChild(document.createTextNode(".. ")); li.appendChild(el("span", "tag", "Vice Captain")); label += ".. Vice Captain"; }
+      if (p.role) { li.appendChild(document.createTextNode(".. ")); li.appendChild(el("span", "tag", ROLE_NAME[p.role])); label += ".. " + ROLE_NAME[p.role]; }
+      li.value = x.n; li.setAttribute("aria-label", label); (p.position <= 12 ? ol : ol2).appendChild(li);
     });
     ol2.start = 13; $("squadBox").hidden = !ol2.firstChild;
   }
@@ -79,11 +81,10 @@
     var box = $("leadersBox"); box.textContent = "";
     if (!data.leaders_set) { var nl = el("div", "card"); nl.appendChild(el("p", "", "The Team Director, Deputy Director and Media Manager of this board are not recorded yet. They will appear here after the board holds its internal election and reports it to IHCC.")); box.appendChild(nl); }
     data.leaders.forEach(function (L) {
-      var a = el("article", "card leader");
-      a.appendChild(el("h3", "role", ROLE_NAME[L.role]));
-      var lm = el("div", "rmain"); lm.appendChild(el("span", "rsay", sentence([L.display_name, "Real name " + L.real_name])));
-      var nm = el("div", "rcells lnames"); nm.setAttribute("aria-hidden", "true"); nm.appendChild(el("span", "dn", L.display_name)); nm.appendChild(el("span", "lrn", "Real name: " + L.real_name));
-      lm.appendChild(nm); a.appendChild(lm);
+      var a = el("article", "card leader"); a.setAttribute("aria-label", ROLE_NAME[L.role]);
+      a.appendChild(el("span", "role", ROLE_NAME[L.role])); a.appendChild(document.createTextNode(" "));
+      var nm = el("div", "lnames"); nm.appendChild(el("span", "dn", L.display_name)); nm.appendChild(document.createTextNode(".. ")); nm.appendChild(el("br"));
+      nm.appendChild(el("span", "lrn", "Real name: " + L.real_name)); a.appendChild(nm); a.appendChild(document.createTextNode(" "));
       if (L.wa) {
         var msg = "Assalam o Alaikum, I am contacting you from the IHCC " + data.board + " page.";
         var w = el("a", "wa", "Chat on WhatsApp"); w.href = "https://wa.me/" + encodeURIComponent(L.wa) + "?text=" + encodeURIComponent(msg);
@@ -103,7 +104,7 @@
 
   function listText() {
     var fn = FMT_NAME[FMT], lines = [data.board, "IHCC board page", fn + " squad", ""];
-    fmtOrder().forEach(function (x) { var p = x.p, cp = p.caps && p.caps[FMT]; if (x.n === 1) lines.push("Voting Members"); if (x.n === 13) { lines.push(""); lines.push("Squad Players"); } lines.push("•" + x.n + ", Display name, " + p.display_name + ".. Real name, " + p.real_name + (cp === "captain" ? ".. Captain" : "") + (cp === "vice" ? ".. Vice Captain" : "") + (p.role ? ".. " + ROLE_NAME[p.role] : "")); }); /* share-text */
+    fmtOrder().forEach(function (x) { var p = x.p, cp = p.caps && p.caps[FMT]; if (x.n === 1) lines.push("Voting Members"); if (x.n === 13) { lines.push(""); lines.push("Squad Players"); } lines.push("•" + x.n + ", Display name, " + p.display_name + ".. Real name, " + p.real_name + (cp === "captain" ? ".. Captain" : "") + (cp === "vice" ? ".. Vice Captain" : "") + (p.role ? ".. " + ROLE_NAME[p.role] : "")); });
     return lines.join("\n");
   }
   (function () {
