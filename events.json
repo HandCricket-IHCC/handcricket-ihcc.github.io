@@ -43,5 +43,14 @@
     "text": "The Constitution and the Rule Book come into force, and the first terms of the Core Committee begin.",
     "link": "core",
     "linkText": "See the Core Committee"
+  },
+  {
+    "from": "2026-12-03T00:00:00+05:00",
+    "to": "2027-01-31T00:00:00+05:00",
+    "label": "Now on",
+    "title": "World Test Championship",
+    "text": "The Tests are under way. The points table, the fixtures and the results are on the WTC pages.",
+    "link": "wtc",
+    "linkText": "See the points table"
   }
 ]

@@ -150,6 +150,27 @@ for f, b in before.items():
     if open(f, 'rb').read() != b:
         err(f, 'does not match tools/masters (run: python3 tools/build.py then python3 tools/stamp.py)')
         open(f, 'wb').write(b)
+# freshness (13 Dec 2026): pages that say "Last updated" must not go stale, the format lengths must agree everywhere, and the notice file must not run dry
+import datetime
+_MON = {m: i + 1 for i, m in enumerate(['January','February','March','April','May','June','July','August','September','October','November','December'])}
+for f in ['index.html', 'news.html', 'accessibility.html', 'contact.html', 'core.html']:
+    m = re.search(r'Last updated: (\d{1,2}) ([A-Za-z]+) (\d{4})', open(f, encoding='utf-8').read())
+    if m and m.group(2) in _MON:
+        age = (datetime.date.today() - datetime.date(int(m.group(3)), _MON[m.group(2)], int(m.group(1)))).days
+        if age > 60: err(f, 'Last updated is %d days old: check the page and change the date' % age)
+_home = open('index.html', encoding='utf-8').read()
+_tv = re.search(r'<strong>Test</strong><span>(\d+) overs', _home)
+if _tv:
+    for f in ['feed.xml', 'news.html', 'faq.html']:
+        for m in re.finditer(r'Test is (\d+) overs', open(f, encoding='utf-8').read()):
+            if m.group(1) != _tv.group(1): err(f, 'says Test is %s overs but the home page says %s' % (m.group(1), _tv.group(1)))
+try:
+    _ev = json.load(open('events.json', encoding='utf-8'))
+    _now = datetime.datetime.now(datetime.timezone.utc)
+    if not any(datetime.datetime.fromisoformat(e['to']) > _now for e in _ev):
+        print('WARNING events.json: no notice is current or coming up, so the home page shows no notice')
+except Exception as e:
+    err('events.json', 'cannot be read: %s' % e)
 if errors:
     print('PROBLEMS FOUND (%d):' % len(errors)); print('\n'.join(errors)); sys.exit(1)
 print('All checks passed: %d pages, %d scripts.' % (len(pages), len(glob.glob('*.js'))))

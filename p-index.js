@@ -17,11 +17,11 @@
       }
     });
     if (done > 0) {
-      document.getElementById("doneN").textContent = done;
+      document.getElementById("doneN").textContent = done; document.getElementById("doneN").parentNode.hidden = false;
       document.getElementById("doneL").textContent = done === 1 ? "board has completed its squad list" : "boards have completed their squad list";
     }
     if (total > 0) {
-      document.getElementById("playN").textContent = total;
+      document.getElementById("playN").textContent = total; document.getElementById("playN").parentNode.hidden = false;
       document.getElementById("playL").textContent = total === 1 ? "player registered so far" : "players registered so far";
     }
   }
