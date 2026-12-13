@@ -38,7 +38,7 @@
   function matchLine(m) { return m.a_display + " and " + m.b_display + ", Test " + m.no + " of 3"; }
 
   var PAGES = [
-    ["wtc", "World Test Championship home", "Short information, the top three boards and links to every page."],
+    ["wtc", "World Test Championship home", "Short information about the championship and links to every page."],
     ["wtc-table", "Points table", "All 12 boards: rank, group, played, won, lost, drawn, tied and points."],
     ["wtc-upcoming", "Upcoming matches", "The Tests that are still to be played, with date and time."],
     ["wtc-results", "Completed matches", "Every Test that has a result."],
@@ -49,8 +49,10 @@
   function pageNav(current) {
     var n = el("nav"); n.setAttribute("aria-label", "World Test Championship pages");
     n.appendChild(el("h2", "World Test Championship pages"));
+    var list = PAGES.filter(function (p) { return current !== "wtc" || p[0] !== "wtc"; });
+    if (current === "wtc") n.appendChild(el("p", "There are " + list.length + " pages. The first one is the Points table. All of them: " + list.map(function (p) { return p[1]; }).join(", ") + "."));
     var ul = el("ul");
-    PAGES.forEach(function (p) {
+    list.forEach(function (p) {
       var li = el("li");
       if (p[0] === current) { li.appendChild(el("strong", p[1])); li.appendChild(document.createTextNode(" (this page)")); }
       else { li.appendChild(link(p[1], p[0])); li.appendChild(document.createTextNode(". " + p[2])); }
@@ -114,16 +116,6 @@
     s.appendChild(el("p", "The World Test Championship is played by 12 Member Boards in two groups of six. Every board plays 3 Tests against each of the other five boards of its own group, so 15 Tests for each board and 90 Tests in all. The cycle runs from " + dateOnly(j.config.start) + " to " + dateOnly(j.config.end) + ". The top two boards of the single points table play a final of 5 Tests."));
     s.appendChild(el("p", progress(j)));
     main.querySelector("#wtBox").appendChild(s);
-    var t = el("section"); t.setAttribute("aria-labelledby", "h-top"); var th = el("h2", "Top three boards"); th.id = "h-top"; t.appendChild(th);
-    var played = j.table.some(function (r) { return r.played > 0; });
-    if (!played) t.appendChild(el("p", "No Test has been played yet. The table starts when the first result is entered."));
-    else {
-      var ol = el("ol");
-      j.table.filter(function (r) { return r.rank <= 3; }).slice(0, 4).forEach(function (r) { ol.appendChild(el("li", "Rank " + r.rank + ": " + r.display + " (Group " + r.grp + "), " + r.points + " points from " + r.played + " Tests.")); });
-      t.appendChild(ol);
-      var p = el("p"); p.appendChild(link("See the full points table", "wtc-table")); t.appendChild(p);
-    }
-    box.appendChild(t);
     box.appendChild(pageNav("wtc"));
   }
   function renderTable(j) {
