@@ -202,6 +202,19 @@
   }
   $("jrSend").addEventListener("click", async function () {
     var b = $("jrMsg");
+    var em = $("jrEmail").value.trim(), F = window.IHCC.form;
+    var sum = F.run([
+      { id: "jrDisplay", ok: !!$("jrDisplay").value.trim(), text: "Display name is required." },
+      { id: "jrReal", ok: !!$("jrReal").value.trim(), text: "Real name is required." },
+      { id: "jrCity", ok: !!$("jrCity").value.trim(), text: "City is required." },
+      { id: "jrCountry", ok: !!$("jrCountry").value.trim(), text: "Country is required." },
+      { id: "jrEmail", ok: /^[A-Za-z0-9._%+-]+@gmail\.com$/i.test(em), text: em ? "Enter a valid Gmail address ending in @gmail.com." : "Gmail address is required." },
+      { id: "jrWa", ok: $("jrWa").value.replace(/\D/g, "").length >= 10, text: "Write the WhatsApp number with the country code." },
+      { id: "jrGender", ok: !!$("jrGender").value, text: "Choose the gender." },
+      { id: "jrFinal", ok: $("jrFinal").checked, text: "Tick that the player has submitted the final form." },
+      { id: "jrStmt", ok: $("jrStmt").checked, text: "Tick that the player has given the statement to IHCC." }
+    ]);
+    if (sum) { b.hidden = false; b.className = "msg err"; b.textContent = sum; return; }
     var r = await sb.rpc("jr_submit", { p_board: data.code, p_display: $("jrDisplay").value, p_real: $("jrReal").value, p_city: $("jrCity").value, p_country: $("jrCountry").value,
       p_email: $("jrEmail").value, p_whatsapp: $("jrWa").value, p_gender: $("jrGender").value, p_final: $("jrFinal").checked, p_statement: $("jrStmt").checked });
     if (r.error) { say(b, jrClean(r.error), true); return; }

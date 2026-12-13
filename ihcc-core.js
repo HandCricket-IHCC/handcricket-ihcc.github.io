@@ -79,8 +79,38 @@
     setTimeout(function () { if (!done) { done = true; if (mo) mo.disconnect(); } }, 8000);
   }
 
+
+  /* Form errors tied to their fields (14 Dec 2026): a sentence after the field, aria-invalid and aria-describedby on the field. */
+  var form = {
+    clear: function (ids) {
+      ids.forEach(function (id) {
+        var f = document.getElementById(id), m = document.getElementById("e-" + id); if (m) m.remove(); if (!f) return;
+        f.removeAttribute("aria-invalid");
+        var d = (f.getAttribute("aria-describedby") || "").split(/\s+/).filter(function (x) { return x && x !== "e-" + id; }).join(" ");
+        if (d) f.setAttribute("aria-describedby", d); else f.removeAttribute("aria-describedby");
+      });
+    },
+    error: function (id, text) {
+      var f = document.getElementById(id); if (!f) return;
+      var m = document.createElement("p"); m.className = "ferr"; m.id = "e-" + id; m.textContent = text;
+      var anchor = f.type === "checkbox" && f.parentNode ? f.parentNode : f; anchor.insertAdjacentElement("afterend", m);
+      f.setAttribute("aria-invalid", "true");
+      f.setAttribute("aria-describedby", ((f.getAttribute("aria-describedby") || "") + " e-" + id).trim());
+    },
+    /* rules: [{ id, ok, text }]; shows the sentence after each field that is not ok, puts focus on the first one, returns the summary sentence or "" when all is well */
+    run: function (rules) {
+      form.clear(rules.map(function (r) { return r.id; }));
+      var bad = rules.filter(function (r) { return !r.ok; });
+      bad.forEach(function (r) { form.error(r.id, r.text); });
+      if (!bad.length) return "";
+      var f = document.getElementById(bad[0].id); if (f) f.focus();
+      return bad.length === 1 ? "One thing needs fixing. " + bad[0].text : bad.length + " things need fixing. The first is: " + bad[0].text;
+    }
+  };
+
   window.IHCC = {
     URL: URL,
+    form: form,
     KEY: KEY,
     MONTHS: MONTHS,
     timedFetch: timedFetch,

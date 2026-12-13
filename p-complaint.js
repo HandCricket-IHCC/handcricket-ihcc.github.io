@@ -44,7 +44,15 @@
   }
   $("kind").addEventListener("change", function () { $("officeRow").hidden = $("kind").value !== "officer"; });
   $("send").addEventListener("click", async function () {
-    if (busy) return; busy = true; $("send").disabled = true;
+    if (busy) return;
+    var sum = window.IHCC.form.run([
+      { id: "kind", ok: !!$("kind").value, text: "Choose who the complaint is against." },
+      { id: "office", ok: $("kind").value !== "officer" || !!$("office").value, text: "Choose which office." },
+      { id: "against", ok: !!$("against").value.trim(), text: "Write the name." },
+      { id: "what", ok: !!$("what").value.trim(), text: "Write what happened." }
+    ]);
+    if (sum) { say(sum, true); return; }
+    busy = true; $("send").disabled = true;
     var r = await sb.rpc("cmp_submit", { p_against_kind: $("kind").value, p_against_office: $("office").value, p_against_text: $("against").value, p_what: $("what").value,
       p_proof: $("proof").value, p_incident: $("when").value || null, p_serious: $("serious").checked, p_child: $("child").checked, p_hide: $("hide").checked });
     busy = false; $("send").disabled = false;
