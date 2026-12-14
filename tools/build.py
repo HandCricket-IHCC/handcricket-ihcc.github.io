@@ -119,7 +119,7 @@ def build(doc, lines, title, h1, desc, fname, txtname, draftline, intro, other, 
     head=head.replace('https://handcricket-ihcc.github.io/faq','https://handcricket-ihcc.github.io/'+fname[:-5])
     head=re.sub(r'<meta property="og:description" content="[^"]*">','<meta property="og:description" content="%s">'%esc(desc),head)
     head=re.sub(r'(<link rel="stylesheet" href="notice\.css\?v=[A-Za-z0-9]+">)',r'\1\n<link rel="stylesheet" href="doc.css?v=0">',head,count=1)
-    head=head.replace('<h1>Questions and answers</h1>','<h1>%s</h1>'%esc(h1))
+    head=head.replace('<h1>Questions and answers</h1>','<h1><span class="ic" data-ic="book-open" aria-hidden="true"></span>%s</h1>'%esc(h1))  # 14 Dec 2026: book icon beside the title of each rules document
     head=re.sub(r'<p class="lede">.*?</p>','<p class="lede">%s</p>'%esc(lede or desc),head,flags=re.S)
     head=head.replace('<a href="faq" aria-current="page"','<a href="faq"')
     head=head.replace('<a href="%s"'%fname[:-5],'<a href="%s" aria-current="page"'%fname[:-5],1)

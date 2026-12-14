@@ -42,3 +42,19 @@ Added 14 Dec 2026 (round 2)
   (history details as sentences), IHCC.boardSlug and the SLUG list of board web names.
 - ihcc-cal.js: the "in your calendar" box (WTC home, upcoming matches, each board page).
 - p-404.js: old and common addresses go to the right page; otherwise the page shows the address that was opened.
+
+Added 14 Dec 2026 (round 3)
+- tools/emblem.py: the IHCC emblem (gold hand with a red ball, the same picture as favicon.svg and the app icons) in the site
+  bar, the hero and the footer of every page; the documents follow through faq.html. IHCC_logo.png and share.png use it
+  too, and tools/shareimg.py draws it on every preview picture (the Daily refresh remakes them; DESIGN = 3).
+- tools/icons.py and tools/lucide/: Lucide icons (ISC licence) as CSS in tokens.css. Use <span class="ic" data-ic="name"
+  aria-hidden="true"></span> before words, or IHCC.icon(name) / IHCC.withIcon(element, name) in a script. Never an icon
+  alone, never on the menu group buttons or the format tabs (check.py checks). On the desks, buttons that start with
+  "Approve" or "Reject" get a tick or a cross by themselves (ihcc-core.js). Credits are on the Accessibility page.
+- tools/speed.py: defer for menu.js and shortcuts.js, early fonts (preload), early database connection (preconnect), and
+  a page weight check (check.py runs it; the budget is in the file).
+- tools/ldjson.py: Google structured data (SportsEvent, NewsArticle, SportsTeam), made fresh by tools/daily.py every day.
+- ihcc-load.js: skeleton: { kind: "lines" | "cards", rows: n } shows grey placeholders while a part loads.
+- menu.js: sticky site bar (thin and glass after scrolling, --barh for scroll-padding) in chrome.css.
+- p-index.js: Match Centre "On now" and countdown, count-up numbers, cards that fade up, and the
+  "Get the IHCC app on your phone" install card. p-wtc-page.js: "Road to the final" below the points table.

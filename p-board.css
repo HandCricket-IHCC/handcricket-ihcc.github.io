@@ -88,4 +88,17 @@ fieldset.field .ck { margin:6px 0; }
 /* Board page v2: hero takes the board colour, the on-this-page bar sticks under the site bar */
 .hero { background: repeating-linear-gradient(90deg, rgba(255,255,255,.035) 0 56px, rgba(255,255,255,0) 56px 112px), linear-gradient(160deg, color-mix(in srgb, var(--bc, var(--band2)) 38%, var(--band)), var(--band)); border-bottom: 4px solid var(--bc, var(--gold)); }
 .hero .code .flagimg { margin-inline-end: 8px; }
-nav.jump { position: sticky; top: 0; z-index: 20; background: var(--surface); border-bottom: 1px solid var(--line); }
+nav.jump { position: sticky; top: var(--barh, 0px); z-index: 20; background: var(--surface); border-bottom: 1px solid var(--line); }
+html { scroll-padding-top: calc(var(--barh, 0px) + 72px); } /* round 3: room for the site bar and this sticky bar */
+
+/* Board page hero, round 3 (14 Dec 2026): two soft waves in the board's own colour at the bottom of the hero, and the
+   green-and-gold IHCC edge under it. Decoration only: the words stay on the plain dark part and keep their contrast.
+   The waves do not move, so they look the same when the phone asks for less motion. No waves in High contrast. */
+header.hero { position: relative; overflow: hidden; border-bottom: 0; padding-bottom: 46px; }
+header.hero::before { content: ""; position: absolute; left: 0; right: 0; bottom: 6px; height: 38%; min-height: 64px; pointer-events: none;
+  background: linear-gradient(180deg, color-mix(in srgb, var(--bc, var(--gold)) 70%, var(--band)), color-mix(in srgb, var(--bc, var(--gold)) 85%, var(--band)));
+  opacity: .5; -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1200 200' preserveAspectRatio='none'%3E%3Cpath d='M0 96C170 40 330 150 520 104S880 30 1200 92V200H0Z' fill-opacity='.45'/%3E%3Cpath d='M0 142C220 96 420 196 690 146S1030 104 1200 140V200H0Z'/%3E%3C/svg%3E") bottom / 100% 100% no-repeat; mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1200 200' preserveAspectRatio='none'%3E%3Cpath d='M0 96C170 40 330 150 520 104S880 30 1200 92V200H0Z' fill-opacity='.45'/%3E%3Cpath d='M0 142C220 96 420 196 690 146S1030 104 1200 140V200H0Z'/%3E%3C/svg%3E") bottom / 100% 100% no-repeat; }
+header.hero::after { content: ""; position: absolute; left: 0; right: 0; bottom: 0; height: 6px; background: linear-gradient(90deg, #1b5e43 0%, #2e8b5f 42%, #d4a537 58%, #e8c97a 100%); }
+header.hero > .wrap { position: relative; z-index: 1; }
+:root[data-theme="contrast"] header.hero::before { display: none; }
+@media print { header.hero::before, header.hero::after { display: none; } }

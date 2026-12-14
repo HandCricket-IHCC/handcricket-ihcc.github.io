@@ -1,5 +1,5 @@
 # Daily refresh (14 Dec 2026): WhatsApp share pages of the boards (b/), their preview pictures (share/),
-# the match calendars (calendar/) and the Search IHCC index. See tools/daily.py.
+# the match calendars (calendar/), the Search IHCC index and (round 3) the Google structured data. See tools/daily.py.
 # Runs every day at 00:30 Pakistan time, after a change of the files it reads, and by hand (Actions tab, "Run workflow").
 # It only commits when something really changed. It reads the matches and news with the public key that every page
 # already uses, so it needs no secret.
@@ -14,6 +14,7 @@ on:
       - "tools/daily.py"
       - "tools/shareimg.py"
       - "tools/searchindex.py"
+      - "tools/ldjson.py"
       - "ihcc-core.js"
       - "flags/**"
 permissions:
@@ -37,7 +38,7 @@ jobs:
         run: python tools/daily.py
       - name: Save the changes
         run: |
-          git add -A b share calendar search-index.json tools/news-cache.json
+          git add -A b share share.png calendar search-index.json tools/news-cache.json wtc-upcoming.html wtc-results.html news.html boards.html
           if git diff --cached --quiet; then echo "Nothing changed today."; exit 0; fi
           git config user.name "ihcc-daily"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"

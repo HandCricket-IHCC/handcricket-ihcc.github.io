@@ -101,7 +101,7 @@
     var ta = document.createElement("textarea"); ta.value = text; ta.setAttribute("aria-hidden", "true"); ta.style.position = "fixed"; ta.style.opacity = "0"; document.body.appendChild(ta); ta.select(); var ok = false; try { ok = document.execCommand("copy"); } catch (e2) {} ta.remove(); return ok;
   }
   function copyButton(j) {
-    var p = el("p", null, "sract"), b = el("button", "Copy the points table as text"); b.type = "button";
+    var p = el("p", null, "sract"), b = el("button", "Copy the points table as text"); b.type = "button"; window.IHCC.withIcon(b, "copy");
     var m = el("p"); m.setAttribute("role", "status"); m.tabIndex = -1; m.hidden = true;
     b.addEventListener("click", async function () { var ok = await copyText(shareText(j)); m.textContent = ok ? "Copied. You can paste it in WhatsApp now." : "Copying did not work on this phone. Please try again."; m.hidden = false; m.focus(); });
     p.appendChild(b); var w = el("div"); w.appendChild(p); w.appendChild(m); return w;
@@ -125,6 +125,35 @@
     return t;
   }
 
+
+  /* "Road to the final" (14 Dec 2026, round 3), below the points table on the same page, under its own heading.
+     One line for each board, in table order: points, Tests left, the most points it can still reach (6 for every Test
+     left), and where it stands. Only the top two boards play the final, so:
+     - "Qualified for the final" when at most one other board can still reach its points;
+     - "Cannot reach the final" when two other boards already have more points than it can reach;
+     - otherwise "Still in the race". Boards that could end level are never called qualified (a playoff would decide). */
+  function roadToFinal(j) {
+    var s = el("section"); s.setAttribute("aria-labelledby", "h-road"); var h = el("h2", "Road to the final"); h.id = "h-road"; s.appendChild(h);
+    s.appendChild(el("p", "The top two boards of the points table play the final of 5 Tests. A win is worth 6 points, so the most a board can reach is its points now plus 6 for every Test it has left."));
+    var count = {}; (j.pairs || []).forEach(function (p) { count[p.a_code] = (count[p.a_code] || 0) + 1; count[p.b_code] = (count[p.b_code] || 0) + 1; });
+    var rows = rankedRows(j.table).map(function (r) {
+      var total = count[r.code] ? count[r.code] * 3 : 15, left = Math.max(0, total - (r.played || 0));
+      return { r: r, left: left, max: (r.points || 0) + 6 * left };
+    });
+    var ul = el("ul", null, "roadlist");
+    rows.forEach(function (x) {
+      var others = rows.filter(function (y) { return y !== x; }), st;
+      if (j.all_done) st = (x.r.rank <= 2 && !x.r.final_line_tie) ? "Qualified for the final" : x.r.final_line_tie ? "Tied for a place in the final, a playoff Test decides it" : "Cannot reach the final";
+      else if (others.filter(function (y) { return y.max >= x.r.points; }).length <= 1) st = "Qualified for the final";
+      else if (others.filter(function (y) { return y.r.points > x.max; }).length >= 2) st = "Cannot reach the final";
+      else st = "Still in the race";
+      var li = el("li", shortName(x.r) + ": " + x.r.points + (x.r.points === 1 ? " point, " : " points, ") + x.left + (x.left === 1 ? " Test left, " : " Tests left, ") + "can reach " + x.max + " points. " + st + ".");
+      li.className = st === "Qualified for the final" ? "road-in" : st === "Cannot reach the final" ? "road-out" : "road-race";
+      ul.appendChild(li);
+    });
+    s.appendChild(ul);
+    return s;
+  }
   function renderHub(j) {
     var s = el("section"); s.setAttribute("aria-labelledby", "h-about"); var h = el("h2", "About the championship"); h.id = "h-about"; s.appendChild(h);
     s.appendChild(el("p", "The World Test Championship is played by 12 Member Boards in two groups of six. Every board plays 3 Tests against each of the other five boards of its own group, so 15 Tests for each board and 90 Tests in all. The cycle runs from " + dateOnly(j.config.start) + " to " + dateOnly(j.config.end) + ". The top two boards of the single points table play a final of 5 Tests."));
@@ -148,7 +177,7 @@
     }));
     var tie = j.all_done ? j.table.filter(function (r) { return r.final_line_tie; }) : [];
     if (tie.length) s.appendChild(el("p", "Tied for a place in the final: " + tie.map(function (r) { return r.display; }).join(", ") + ". A playoff Test decides it."));
-    box.appendChild(s); box.appendChild(pageNav("wtc-table"));
+    box.appendChild(s); box.appendChild(roadToFinal(j)); box.appendChild(pageNav("wtc-table"));
   }
   function renderMatches(j, done) {
     box.appendChild(backLink());
@@ -238,6 +267,7 @@
   window.IHCCLoad.run({
     box: document.getElementById("wtMsg"),
     loading: "Loading the World Test Championship.",
+    skeleton: { kind: "lines", rows: page === "table" ? 12 : 6 },
     failed: "The World Test Championship could not be loaded.",
     what: "loading the World Test Championship",
     load: window.IHCCLoad.rpc(API, KEY, {}),

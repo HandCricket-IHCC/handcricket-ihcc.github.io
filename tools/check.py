@@ -232,6 +232,37 @@ for _p in re.findall(r'"([a-z0-9-]+)"', re.search(r'var PAGES = \[(.*?)\];', _nf
 for _p in re.findall(r':\s*"(/[a-z0-9-]*)"', re.search(r'var OLD = \{(.*?)\};', _nf, re.S).group(1)):
     if _p != '/' and not os.path.exists(_p[1:] + '.html'): err('p-404.js', 'OLD sends visitors to a page that does not exist: ' + _p)
 
+# Round 3 of 14 Dec 2026
+# the old round crest is gone everywhere; the new emblem (tools/emblem.py) is in the site bar of every public page
+for _f in sorted(glob.glob('*.html')):
+    _t = open(_f, encoding='utf-8').read()
+    if 'M43 30c9 11 9 31 0 44' in _t: err(_f, 'still has the old IHCC crest (run: python3 tools/emblem.py)')
+    if '<!--SITEBAR-->' in _t and 'class="emblem"' not in _t: err(_f, 'the site bar has no IHCC emblem')
+# icons: up to date in tokens.css, always beside words, never on the menu group buttons or the format tabs
+r = subprocess.run([sys.executable, 'tools/icons.py', '--check'], capture_output=True, text=True)
+if r.returncode != 0: err('tokens.css', r.stdout.strip())
+_known = set(os.path.basename(x)[:-4] for x in glob.glob('tools/lucide/*.svg'))
+for _f in sorted(glob.glob('*.html')) + sorted(glob.glob('*.js')):
+    _t = open(_f, encoding='utf-8').read()
+    for _n in re.findall(r'data-ic="([a-z0-9-]+)"', _t) + re.findall(r'(?:withIcon\([^,()]+, |icon\()"([a-z0-9-]+)"', _t):
+        if _n not in _known: err(_f, 'icon "%s" is not in tools/lucide' % _n)
+    for _m in re.finditer(r'<span class="ic"[^>]*>', _t):
+        if 'aria-hidden="true"' not in _m.group(0): err(_f, 'an icon must have aria-hidden="true"')
+    for _m in re.finditer(r'<button[^>]*class="groupbtn"[^>]*>(.*?)</button>', _t, re.S):
+        if 'class="ic"' in _m.group(1): err(_f, 'no icon on a menu group button')
+for _f in ('p-board.js', 'p-playing.js'):
+    if os.path.exists(_f) and re.search(r'fmt-tabs[^\n]*(withIcon|data-ic)', open(_f, encoding='utf-8').read()): err(_f, 'no icon on the format tabs')
+# speed tags and page weight (tools/speed.py)
+r = subprocess.run([sys.executable, 'tools/speed.py', '--check'], capture_output=True, text=True)
+if r.returncode != 0: err('speed', r.stdout.strip())
+# Google structured data must be valid on every page (tools/ldjson.py)
+sys.path.insert(0, os.path.join(ROOT, 'tools'))
+import ldjson
+for _f in sorted(glob.glob('*.html')):
+    for _p in ldjson.check(_f): err(_f, _p)
+for _f in ('wtc-upcoming.html', 'wtc-results.html', 'news.html', 'boards.html'):
+    if 'id="ld-data"' not in open(_f, encoding='utf-8').read(): err(_f, 'no structured data (run: python3 tools/ldjson.py)')
+
 if errors:
     print('PROBLEMS FOUND (%d):' % len(errors)); print('\n'.join(errors)); sys.exit(1)
 print('All checks passed: %d pages, %d scripts.' % (len(pages), len(glob.glob('*.js'))))

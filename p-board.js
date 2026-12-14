@@ -60,7 +60,7 @@
     $("aboutText").textContent = data.about || (data.board + " is a Member Board of the International Hand Cricket Council. Its players take part in IHCC tournaments, series and elections under the IHCC Constitution.");
     (function () {
       var ch = data.channels || {}, ul = $("chanList"); ul.textContent = "";
-      function add(url, ok, label) { if (!url || !ok.test(url)) return; var li = el("li", ""), a = el("a", "", label); a.href = url; a.rel = "noopener noreferrer"; a.target = "_blank"; a.setAttribute("aria-label", label + " (opens in a new tab)"); li.appendChild(a); ul.appendChild(li); }
+      function add(url, ok, label) { if (!url || !ok.test(url)) return; var li = el("li", ""), a = el("a", "", label); if (ok === CH_WA) window.IHCC.withIcon(a, "message-circle"); a.href = url; a.rel = "noopener noreferrer"; a.target = "_blank"; a.setAttribute("aria-label", label + " (opens in a new tab)"); li.appendChild(a); ul.appendChild(li); }
       add(ch.wa, CH_WA, "Join the WhatsApp channel of the " + data.board); add(ch.yt, CH_YT, "Watch the YouTube channel of the " + data.board);
       $("chanBox").hidden = !ul.firstChild; $("h-chan").textContent = data.board + " channels";
     })();
@@ -87,7 +87,7 @@
       nm.appendChild(el("span", "lrn", "Real name: " + L.real_name)); a.appendChild(nm); a.appendChild(document.createTextNode(" "));
       if (L.wa) {
         var msg = "Assalam o Alaikum, I am contacting you from the IHCC " + data.board + " page.";
-        var w = el("a", "wa", "Chat on WhatsApp"); w.href = "https://wa.me/" + encodeURIComponent(L.wa) + "?text=" + encodeURIComponent(msg);
+        var w = el("a", "wa", "Chat on WhatsApp"); window.IHCC.withIcon(w, "message-circle"); w.href = "https://wa.me/" + encodeURIComponent(L.wa) + "?text=" + encodeURIComponent(msg);
         w.target = "_blank"; w.rel = "noopener noreferrer";
         w.setAttribute("aria-label", "Chat on WhatsApp with " + L.display_name + ", " + ROLE_NAME[L.role] + ". Opens WhatsApp."); a.appendChild(w);
       } else a.appendChild(el("span", "wa-off", "WhatsApp: Not available"));
@@ -370,6 +370,7 @@
     window.IHCCLoad.run({
       box: $("status"),
       loading: "Loading the board page.",
+      skeleton: { kind: "lines", rows: 8 },
       failed: "The board page could not be loaded.",
       what: "loading the board page",
       load: function () { return window.IHCCLoad.withTimeout(Promise.resolve(sb.rpc("public_board_page", { p_board: code }))); },

@@ -25,7 +25,9 @@
   (function () {
     var foot = document.querySelector(".sitefoot .in"); if (!foot || document.getElementById("themeSel")) return;
     var p = document.createElement("p"); p.className = "themebar";
-    var l = document.createElement("label"); l.htmlFor = "themeSel"; l.textContent = "Colour theme";
+    /* round 3: a small Lucide icon before each label (decoration, hidden from screen readers) */
+    function ic(name) { var i = document.createElement("span"); i.className = "ic"; i.setAttribute("data-ic", name); i.setAttribute("aria-hidden", "true"); return i; }
+    var l = document.createElement("label"); l.htmlFor = "themeSel"; l.textContent = "Colour theme"; l.insertBefore(ic("sun-moon"), l.firstChild);
     var s = document.createElement("select"); s.id = "themeSel";
     [["", "System"], ["light", "Light"], ["dark", "Dark"], ["contrast", "High contrast"]].forEach(function (o) { var e = document.createElement("option"); e.value = o[0]; e.textContent = o[1]; s.appendChild(e); });
     var cur = ""; try { cur = localStorage.getItem("ihcc-theme") || ""; } catch (e) {}
@@ -39,7 +41,7 @@
     /* Text size switch (14 Dec 2026), next to Colour theme: Normal, Large, Extra large. The whole site grows with it
        (every text size is in rem, see tokens.css), the page does not scroll sideways, and the choice is remembered on
        this device. After a change the status line says it, for example "Text size: Large." */
-    var l2 = document.createElement("label"); l2.htmlFor = "textSel"; l2.textContent = "Text size";
+    var l2 = document.createElement("label"); l2.htmlFor = "textSel"; l2.textContent = "Text size"; l2.insertBefore(ic("type"), l2.firstChild);
     var s2 = document.createElement("select"); s2.id = "textSel";
     var NAMES = { "": "Normal", large: "Large", xlarge: "Extra large" };
     [["", "Normal"], ["large", "Large"], ["xlarge", "Extra large"]].forEach(function (o) { var e = document.createElement("option"); e.value = o[0]; e.textContent = o[1]; s2.appendChild(e); });
@@ -96,4 +98,28 @@
     if (!("serviceWorker" in navigator)) return;
     if (document.readyState === "complete") register(); else window.addEventListener("load", register);
   } catch (e) {}
+})();
+
+/* Sticky site bar (14 Dec 2026, round 3; styles in chrome.css). After the first screen the bar gets the class
+   bar-scrolled (thinner, glass). --barh holds its height, so scroll-padding keeps focused elements below it. If the bar
+   is taller than a quarter of the screen (very large text on a small phone) it does not stick (bar-nostick). The two
+   scroll points (80 and 24 pixels) are apart on purpose, so the bar never flickers between thick and thin. */
+(function () {
+  var bar = document.querySelector(".sitebar"), root = document.documentElement; if (!bar) return;
+  var thin = false;
+  function measure() {
+    var h = bar.offsetHeight, stick = h <= window.innerHeight * 0.25 || root.classList.contains("bar-scrolled") && h <= window.innerHeight * 0.3;
+    if (bar.querySelector('.sitenav[data-open="true"]')) stick = !root.classList.contains("bar-nostick"); /* the open menu scrolls inside the bar */
+    root.classList.toggle("bar-nostick", !stick);
+    root.style.setProperty("--barh", (stick ? h : 0) + "px");
+  }
+  function onScroll() {
+    var y = window.pageYOffset || document.documentElement.scrollTop || 0;
+    if (!thin && y > 80) { thin = true; root.classList.add("bar-scrolled"); }
+    else if (thin && y < 24) { thin = false; root.classList.remove("bar-scrolled"); }
+  }
+  window.addEventListener("scroll", onScroll, { passive: true });
+  window.addEventListener("resize", measure);
+  if (typeof ResizeObserver !== "undefined") new ResizeObserver(measure).observe(bar);
+  onScroll(); measure();
 })();

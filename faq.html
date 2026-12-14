@@ -5,6 +5,9 @@
 <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data: blob:; font-src 'self'; connect-src 'self' https://krkrpcnovdobnscknfnw.supabase.co; object-src 'none'; base-uri 'self'; form-action 'self'">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<!--speed-->
+<link rel="preload" href="source-sans-3-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="barlow-condensed-latin-700-normal.woff2" as="font" type="font/woff2" crossorigin>
 <meta name="description" content="Answers to common questions about IHCC in English and Roman Urdu: Member Boards, players, swaps, voting, elections, complaints, money and match rules.">
 <meta name="theme-color" content="#0f3324">
 <title>IHCC FAQ: Questions and Answers in English and Roman Urdu</title>
@@ -28,8 +31,8 @@
 <meta name="twitter:card" content="summary_large_image">
 <meta property="og:url" content="https://handcricket-ihcc.github.io/faq">
 <link rel="icon" type="image/svg+xml" href="favicon.svg">
-<link rel="stylesheet" href="tokens.css?v=33b4a218">
-<link rel="stylesheet" href="chrome.css?v=20d76b02">
+<link rel="stylesheet" href="tokens.css?v=2f153deb">
+<link rel="stylesheet" href="chrome.css?v=a144557a">
 <link rel="stylesheet" href="site.css?v=afb59a6b">
 <link rel="stylesheet" href="site-more.css?v=f7acfdf7">
 <link rel="stylesheet" href="notice.css?v=b62f1b7c">
@@ -42,28 +45,19 @@
 <script src="js-flag.js?v=a10be2c6"></script>
 <div class="sitebar">
   <div class="in">
-    <a class="brand" href="/"><svg viewBox="0 0 120 120" aria-hidden="true" focusable="false"><circle cx="60" cy="60" r="57" fill="#0c2e21" stroke="#e8c97a" stroke-width="4"/><circle cx="60" cy="56" r="34" fill="#1b5e43" stroke="#f4e3b0" stroke-width="3"/><path d="M43 30c9 11 9 31 0 44M77 30c-9 11-9 31 0 44" fill="none" stroke="#f4e3b0" stroke-width="3" stroke-linecap="round"/><rect x="26" y="90" width="68" height="20" rx="5" fill="#e8c97a"/></svg><span>IHCC<small>Hand Cricket Council</small></span></a>
+    <a class="brand" href="/"><svg class="emblem" viewBox="0 0 128 128" aria-hidden="true" focusable="false"><circle cx="64" cy="64" r="61" fill="#123826" stroke="#d4a537" stroke-width="4"/><g fill="#e8c97a"><rect x="27" y="50" width="12" height="40" rx="6" transform="rotate(-18 33 90)"/><rect x="40" y="28" width="12" height="62" rx="6"/><rect x="55" y="22" width="12" height="68" rx="6"/><rect x="70" y="26" width="12" height="64" rx="6"/><rect x="85" y="34" width="12" height="56" rx="6" transform="rotate(10 91 90)"/><rect x="32" y="76" width="64" height="32" rx="16"/></g><circle cx="64" cy="70" r="20" fill="#c62828" stroke="#fff" stroke-width="2.5"/><path d="M51 58c6 6 6 16 0 24M77 58c-6 6-6 16 0 24" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round"/></svg><span>IHCC<small>Hand Cricket Council</small></span></a>
     <button class="menubtn" id="menuBtn" type="button" aria-expanded="false" aria-controls="siteNav" data-sk="M" aria-keyshortcuts="Alt+M">Menu</button>
     <nav class="sitenav" id="siteNav" aria-label="Main" data-open="false"><ul><li><a href="/" data-sk="H" aria-keyshortcuts="Alt+H">Home</a></li><li><a href="boards" data-sk="B" aria-keyshortcuts="Alt+B">Boards</a></li><li><a href="series">Series</a></li><li><a href="wtc">WTC</a></li><li><a href="news" data-sk="N" aria-keyshortcuts="Alt+N">News</a></li><li><a href="elections" data-sk="V" aria-keyshortcuts="Alt+V">Elections</a></li><li><a href="core">Core Committee</a></li><li class="navgroup"><button type="button" class="groupbtn" aria-expanded="false" aria-controls="ng-rules">Rules</button><ul id="ng-rules" data-open="false"><li><a href="constitution">Constitution</a></li><li><a href="rulebook">Rule Book</a></li><li><a href="playing-regulations">Playing Regulations</a></li></ul></li><li class="navgroup"><button type="button" class="groupbtn" data-current="true" aria-expanded="false" aria-controls="ng-more">More</button><ul id="ng-more" data-open="false"><li><a href="faq" aria-current="page" data-sk="Q" aria-keyshortcuts="Alt+Q">FAQ</a></li><li><a href="privacy" data-sk="P" aria-keyshortcuts="Alt+P">Privacy</a></li></ul></li></ul></nav>
   </div>
 </div>
-<script src="menu.js?v=93bb14a0"></script>
-<script src="shortcuts.js?v=277ea2db"></script>
+<script defer src="menu.js?v=5e017f6e"></script>
+<script defer src="shortcuts.js?v=277ea2db"></script>
 <!--/SITEBAR-->
 
 <header class="hero">
   <div class="wrap">
     <div class="hero-row">
-      <svg class="ball" viewBox="0 0 120 120" aria-hidden="true" focusable="false">
-        <circle cx="60" cy="60" r="57" fill="#0c2e21" stroke="#e8c97a" stroke-width="3"/>
-        <circle cx="60" cy="60" r="50" fill="none" stroke="#e8c97a" stroke-width="1" stroke-dasharray="2 4"/>
-        <circle cx="60" cy="52" r="31" fill="#1b5e43" stroke="#f4e3b0" stroke-width="2.5"/>
-        <path d="M43 30c9 11 9 31 0 44" fill="none" stroke="#f4e3b0" stroke-width="2.4" stroke-linecap="round"/>
-        <path d="M77 30c-9 11-9 31 0 44" fill="none" stroke="#f4e3b0" stroke-width="2.4" stroke-linecap="round"/>
-        <g stroke="#f4e3b0" stroke-width="1.8" stroke-linecap="round"><path d="M46 38l5-1.5M47 48l6-.5M47 58l6 .5M46 68l5 1.5M74 38l-5-1.5M73 48l-6-.5M73 58l-6 .5M74 68l-5 1.5"/></g>
-        <rect x="26" y="88" width="68" height="20" rx="5" fill="#e8c97a"/>
-        <text x="60" y="103" text-anchor="middle" font-family="Barlow Condensed, Arial Narrow, Arial, sans-serif" font-weight="700" font-size="17" letter-spacing="3" fill="#0c2e21">IHCC</text>
-      </svg>
+      <svg class="ball emblem" viewBox="0 0 128 128" aria-hidden="true" focusable="false"><circle cx="64" cy="64" r="61" fill="#123826" stroke="#d4a537" stroke-width="4"/><g fill="#e8c97a"><rect x="27" y="50" width="12" height="40" rx="6" transform="rotate(-18 33 90)"/><rect x="40" y="28" width="12" height="62" rx="6"/><rect x="55" y="22" width="12" height="68" rx="6"/><rect x="70" y="26" width="12" height="64" rx="6"/><rect x="85" y="34" width="12" height="56" rx="6" transform="rotate(10 91 90)"/><rect x="32" y="76" width="64" height="32" rx="16"/></g><circle cx="64" cy="70" r="20" fill="#c62828" stroke="#fff" stroke-width="2.5"/><path d="M51 58c6 6 6 16 0 24M77 58c-6 6-6 16 0 24" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round"/></svg>
       <div>
         <p class="org">International Hand Cricket Council</p>
         <h1>Questions and answers</h1>
@@ -1153,7 +1147,7 @@
 <footer class="sitefoot">
   <div class="in">
     <div>
-      <p class="fbrand"><svg viewBox="0 0 120 120" aria-hidden="true" focusable="false"><circle cx="60" cy="60" r="57" fill="#0c2e21" stroke="#e8c97a" stroke-width="4"/><circle cx="60" cy="56" r="34" fill="#1b5e43" stroke="#f4e3b0" stroke-width="3"/><path d="M43 30c9 11 9 31 0 44M77 30c-9 11-9 31 0 44" fill="none" stroke="#f4e3b0" stroke-width="3" stroke-linecap="round"/><rect x="26" y="90" width="68" height="20" rx="5" fill="#e8c97a"/></svg><span>International Hand Cricket Council</span></p>
+      <p class="fbrand"><svg class="emblem" viewBox="0 0 128 128" aria-hidden="true" focusable="false"><circle cx="64" cy="64" r="61" fill="#123826" stroke="#d4a537" stroke-width="4"/><g fill="#e8c97a"><rect x="27" y="50" width="12" height="40" rx="6" transform="rotate(-18 33 90)"/><rect x="40" y="28" width="12" height="62" rx="6"/><rect x="55" y="22" width="12" height="68" rx="6"/><rect x="70" y="26" width="12" height="64" rx="6"/><rect x="85" y="34" width="12" height="56" rx="6" transform="rotate(10 91 90)"/><rect x="32" y="76" width="64" height="32" rx="16"/></g><circle cx="64" cy="70" r="20" fill="#c62828" stroke="#fff" stroke-width="2.5"/><path d="M51 58c6 6 6 16 0 24M77 58c-6 6-6 16 0 24" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round"/></svg><span>International Hand Cricket Council</span></p>
       <p>The governing body of Hand Cricket, run by the Hand Cricket community, with equal Member Boards and one written constitution.</p>
     </div>
     <nav aria-label="Footer">

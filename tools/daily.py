@@ -9,6 +9,7 @@ It makes:
   calendar/ihcc-wtc.ics  every World Test Championship match, for a calendar app to subscribe to
   calendar/<name>.ics    the matches of one board
   search-index.json      what the "Search IHCC" box searches (tools/searchindex.py)
+  Google structured data in wtc-upcoming.html, wtc-results.html, news.html and boards.html (tools/ldjson.py, round 3)
 The board list, short names, colours and flags come from ihcc-core.js, so a new board needs no change here.
 The matches come from the public database function public_wtc, read with the public (publishable) key that every
 page already uses; no secret is needed. Offline test:  python3 tools/daily.py --wtc-json saved.json
@@ -186,4 +187,10 @@ def main():
             print('news saved: %s' % write('tools/news-cache.json', json.dumps(items, ensure_ascii=False, indent=1) + '\n'))
     except Exception as e: print('::warning::could not read the news (%s); the saved news was kept' % e)
     print('search index changed: %s' % searchindex.build())
+    # round 3 (14 Dec 2026): Google structured data from the same matches and news
+    import ldjson
+    try: saved = json.load(open(os.path.join(ROOT, 'tools', 'news-cache.json'), encoding='utf-8'))
+    except Exception: saved = []
+    ok = j if (isinstance(j, dict) and isinstance(j.get('matches'), list)) else None
+    print('structured data changed: %d page(s)' % ldjson.build(ok, saved, boards))
 main()

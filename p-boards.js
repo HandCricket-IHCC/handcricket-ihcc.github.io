@@ -47,6 +47,7 @@
   window.IHCCLoad.run({
     box: document.getElementById("summ"),
     loading: "Loading the numbers.",
+    skeleton: { kind: "cards", rows: 12 },
     failed: "The numbers could not be loaded.",
     what: "loading the boards",
     load: function () {

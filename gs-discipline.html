@@ -5,6 +5,10 @@
 <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data: blob:; font-src 'self'; connect-src 'self' https://krkrpcnovdobnscknfnw.supabase.co; object-src 'none'; base-uri 'self'; form-action 'self'">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<!--speed-->
+<link rel="preload" href="source-sans-3-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="barlow-condensed-latin-700-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preconnect" href="https://krkrpcnovdobnscknfnw.supabase.co" crossorigin>
 <meta name="robots" content="noindex, nofollow">
 <meta name="description" content="Discipline pages of the IHCC General Secretary. Not for public use.">
 <meta name="theme-color" content="#0f3324">
@@ -19,7 +23,7 @@
 <meta property="og:image:alt" content="IHCC, the International Hand Cricket Council">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" type="image/svg+xml" href="favicon.svg">
-<link rel="stylesheet" href="tokens.css?v=33b4a218">
+<link rel="stylesheet" href="tokens.css?v=2f153deb">
 <link rel="stylesheet" href="p-admin.css?v=669105fe">
 <link rel="stylesheet" href="dialog.css?v=8ca9550e">
 <link rel="stylesheet" href="desk.css?v=c9242914">
@@ -31,7 +35,7 @@
 <a class="skip" href="#main">Skip to the content</a>
 <header>
   <div class="wrap">
-    <h1>IHCC discipline and records</h1>
+    <h1><span class="ic" data-ic="gavel" aria-hidden="true"></span>IHCC discipline and records</h1>
     <div id="who" aria-live="polite"></div>
     <p class="offnav"><a href="/">IHCC home</a> | <a href="core-signin">Back to the Core Committee sign-in</a> | <a href="gs-desk">General Secretary desk</a></p>
   </div>
@@ -53,7 +57,7 @@
 
   <div id="panel" hidden data-office="General Secretary">
     <section aria-labelledby="sxH">
-      <h2 id="sxH">Sanctions register</h2>
+      <h2 id="sxH"><span class="ic" data-ic="gavel" aria-hidden="true"></span>Sanctions register</h2>
       <p><strong>Record each sanction after it is decided.</strong></p>
       <p>A small sanction is told only to the person and the Core Committee. The record is kept two years for a small sanction, five for a medium one, and always for a large one. The third time for the same offence moves to the next level.</p>
       <div class="fieldrow"><label for="scKind0">Who is sanctioned</label><select id="scKind0"><option value="player">Player</option><option value="officer">Officer</option><option value="board">Member Board</option></select></div>
@@ -111,9 +115,9 @@
   </div>
 </main>
 <script src="supabase-js-2.120.0.min.js"></script>
-<script src="ihcc-core.js?v=b4eb288f"></script>
+<script src="ihcc-core.js?v=8c422aad"></script>
 <script src="ihcc-errors.js?v=d556652b"></script>
-<script src="ihcc-load.js?v=6ce0aa35"></script>
+<script src="ihcc-load.js?v=9a5a08b6"></script>
 <script src="dialog.js?v=0b161543"></script>
 <script src="p-gs-discipline.js?v=7d92b811"></script>
 <script src="p-desk-nav.js?v=f8d9b082"></script>

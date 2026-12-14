@@ -179,8 +179,38 @@
     return ks.map(function (k) { return label(k) + ": " + plainValue(d[k]) + "."; }).join(" ");
   }
 
+  /* Icons (14 Dec 2026, round 3; Lucide, drawn by tokens.css, see tools/icons.py). icon("search") gives
+     <span class="ic" data-ic="search" aria-hidden="true">: decoration next to written words, never read aloud. */
+  function icon(name) { var s = document.createElement("span"); s.className = "ic"; s.setAttribute("data-ic", name); s.setAttribute("aria-hidden", "true"); return s; }
+  /* put an icon in front of the words of an element, once */
+  function withIcon(node, name) {
+    if (node && !(node.firstChild && node.firstChild.nodeType === 1 && node.firstChild.classList && node.firstChild.classList.contains("ic"))) node.insertBefore(icon(name), node.firstChild);
+    return node;
+  }
+  /* On the work desks (a page with #panel), buttons whose words start with "Approve" get a tick and those that start with
+     "Reject" get a cross, wherever a page script makes them. The words stay first for the eye and are all that is read. */
+  (function () {
+    function mark(root) {
+      if (!root || !root.querySelectorAll) return;
+      var bs = root.querySelectorAll("button");
+      for (var i = 0; i < bs.length; i++) {
+        var t = (bs[i].textContent || "").replace(/^\s+/, "");
+        if (/^Approve\b/.test(t)) withIcon(bs[i], "check"); else if (/^Reject\b/.test(t)) withIcon(bs[i], "x");
+      }
+    }
+    function start() {
+      var panel = document.getElementById("panel"); if (!panel || typeof MutationObserver === "undefined") return;
+      mark(panel);
+      new MutationObserver(function (list) { for (var i = 0; i < list.length; i++) for (var j = 0; j < list[i].addedNodes.length; j++) { var n = list[i].addedNodes[j]; if (n.nodeType === 1) { if (n.tagName === "BUTTON") mark(n.parentNode); else mark(n); } } })
+        .observe(panel, { childList: true, subtree: true });
+    }
+    if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", start); else start();
+  }());
+
   window.IHCC = {
     sb: sb,
+    icon: icon,
+    withIcon: withIcon,
     copyText: copyText,
     shareButton: shareButton,
     plainDetail: plainDetail,
@@ -230,7 +260,9 @@
        (the spoken card stays exactly as it was). */
     badge: function (state) {
       var t = { overdue: "Overdue", due: "Due soon", open: "Open" }[state]; if (!t) return null;
-      var b = document.createElement("span"); b.className = "stb " + state; b.textContent = t; b.setAttribute("aria-hidden", "true"); return b;
+      var b = document.createElement("span"); b.className = "stb " + state; b.textContent = t; b.setAttribute("aria-hidden", "true");
+      /* round 3: a shape as well as a colour, for people who do not tell the colours apart */
+      b.insertBefore(icon({ overdue: "triangle-alert", due: "clock", open: "circle" }[state]), b.firstChild); return b;
     },
     /* which badge a deadline gets: overdue when the server says so or the time has passed, due soon within 24 hours, otherwise open */
     dueState: function (due, overdue) {

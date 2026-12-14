@@ -12,7 +12,7 @@ import math
 from PIL import Image, ImageDraw, ImageFont
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 OUT = os.path.join(ROOT, 'share')
-DESIGN = 2  # change this number to make every picture again after a change of the design below
+DESIGN = 3  # change this number to make every picture again after a change of the design below
 W, H, S = 1200, 630, 2  # drawn at double size, then made smaller, for smooth edges
 GOLD, CREAM, DARK, MID = (232, 201, 122), (244, 227, 176), (12, 46, 33), (27, 94, 67)
 
@@ -41,28 +41,12 @@ def background(colour):
     d.rectangle([0, (H - 8) * S, W * S, H * S], fill=GOLD)
     return im
 
-def emblem(d, x, y, r):
-    x, y, r = x * S, y * S, r * S
-    d.ellipse([x - r, y - r, x + r, y + r], fill=DARK, outline=GOLD, width=7 * S)
-    rr = r * .86
-    for a in range(0, 360, 6):  # dotted ring
-        import math
-        px, py = x + rr * math.cos(math.radians(a)), y + rr * math.sin(math.radians(a))
-        d.ellipse([px - 1.6 * S, py - 1.6 * S, px + 1.6 * S, py + 1.6 * S], fill=GOLD)
-    br = r * .55; by = y - r * .08
-    d.ellipse([x - br, by - br, x + br, by + br], fill=MID, outline=CREAM, width=4 * S)
-    for side in (-1, 1):  # the two seams
-        cx = x + side * br * 1.55
-        d.arc([cx - br * 1.1, by - br * .95, cx + br * 1.1, by + br * .95], 180 - 38 if side > 0 else -38, 180 + 38 if side > 0 else 38, fill=CREAM, width=4 * S)
-        for k in range(-3, 4):  # stitches across the seam
-            a = math.radians((180 if side > 0 else 0) + k * 10)
-            sx, sy = cx + br * 1.1 * math.cos(a), by + br * .95 * math.sin(a)
-            d.line([(sx - side * 7 * S, sy), (sx + side * 3 * S, sy)], fill=CREAM, width=3 * S)
-    lw, lh = r * 1.2, r * .34; ly = y + r * .52
-    d.rounded_rectangle([x - lw / 2, ly, x + lw / 2, ly + lh], radius=8 * S, fill=GOLD)
-    f = font(700, int(r / S * .27)); t = 'IHCC'
-    bb = d.textbbox((0, 0), t, font=f)
-    d.text((x - (bb[2] - bb[0]) / 2 - bb[0], ly + (lh - (bb[3] - bb[1])) / 2 - bb[1]), t, font=f, fill=DARK)
+def emblem(im, x, y, r):
+    """The IHCC emblem (round 3, 14 Dec 2026): the hand holding a red ball, taken from the app icon icon-512.png,
+    the same picture as favicon.svg and the site bar, pasted onto the picture im."""
+    x, y, r = int(x * S), int(y * S), int(r * S)
+    icon = Image.open(os.path.join(ROOT, 'icon-512.png')).convert('RGBA').resize((2 * r, 2 * r), Image.LANCZOS)
+    im.paste(icon, (x - r, y - r), icon)
 
 def spaced(d, xy, text, f, fill, gap):
     x, y = xy
@@ -101,7 +85,7 @@ def flag_png(svg):
 
 def card(path, colour, kicker, title, chips, flag=None):
     im = background(colour); d = ImageDraw.Draw(im)
-    emblem(d, 205, 222, 124)
+    emblem(im, 205, 222, 124)
     spaced(d, (388 * S, 102 * S), kicker.upper(), font(600, 30), GOLD, 7)
     f, rows, size = fit(d, title, 700, 88, 740)
     y = 150 * S
@@ -115,6 +99,20 @@ def card(path, colour, kicker, title, chips, flag=None):
         x += frame.width + 24 * S
     cf = font(600, 31)
     for c in chips: x = chip(d, x, cy, c, cf)
+    im = im.resize((W, H), Image.LANCZOS)
+    im.save(path, optimize=True)
+
+def home(path):
+    """share.png, the preview of the home page and every page without its own picture."""
+    im = background((27, 94, 67)); d = ImageDraw.Draw(im)
+    emblem(im, 205, 222, 124)
+    spaced(d, (388 * S, 108 * S), 'WELCOME TO THE', font(600, 30), GOLD, 7)
+    f = font(700, 84); y = 156 * S
+    for r in ('International', 'Hand Cricket Council'):
+        d.text((384 * S, y), r, font=f, fill=(255, 255, 255)); y += int(84 * 1.08 * S)
+    spaced(d, (80 * S, 408 * S), 'Hand Cricket for Everyone.', font(700, 44), GOLD, 2)
+    x, cf = 80 * S, font(600, 31)
+    for c in ('12 Member Boards', 'One Constitution', 'Open elections'): x = chip(d, x, 490 * S, c, cf)
     im = im.resize((W, H), Image.LANCZOS)
     im.save(path, optimize=True)
 
@@ -132,8 +130,9 @@ def make(boards):
                                          flag_png(os.path.join(ROOT, 'flags', b['flag'] + '.svg')) if b.get('flag') else None)))
     jobs.append(('wtc-table.png', {'design': DESIGN}, lambda p: card(p, (212, 165, 55), 'IHCC World Test Championship', 'Points Table', ['12 Member Boards', 'Two groups', 'Updated after every Test'])))
     jobs.append(('constitution.png', {'design': DESIGN}, lambda p: card(p, (27, 94, 67), 'International Hand Cricket Council', 'The IHCC Constitution', ['In force from 3 December 2026', 'Boards, elections, discipline'])))
+    jobs.append(('../share.png', {'design': DESIGN}, lambda p: home(p)))
     for name, want, fn in jobs:
-        p = os.path.join(OUT, name)
+        p = os.path.normpath(os.path.join(OUT, name))
         have = state.get(name)
         # a picture that already has its flag is kept when this computer cannot draw flags
         if os.path.exists(p) and have and (have == want or (have.get('flag') and not want.get('flag') and dict(have, flag=False) == want)): continue

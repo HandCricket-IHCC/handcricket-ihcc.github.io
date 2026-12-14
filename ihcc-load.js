@@ -4,7 +4,11 @@
    - "Try again" loads only that part again, not the whole page. Focus goes to the status line, so it is never lost.
    - When the phone gets internet back, it tries again by itself once.
    Use:  IHCCLoad.run({ box: element, loading: "Loading the series.", failed: "The series could not be loaded.", load: function () { return promise; }, done: function (data) { ... } });
-   done() may return false to say the data was not usable; that counts as a failure. */
+   done() may return false to say the data was not usable; that counts as a failure.
+   Skeleton (14 Dec 2026, round 3): skeleton: { kind: "lines" | "cards", rows: 6 } shows grey placeholder shapes of the
+   coming content just after the status box while it loads. They are hidden from screen readers (the one "Loading" line
+   is still the only thing read), they stand still when the phone asks for less motion, and they go away when the data
+   comes or Try again appears. IHCCLoad.skeleton(o) gives the same shapes to a page that loads in its own way. */
 (function () {
   var TIMEOUT_MS = 15000;
 
@@ -22,8 +26,17 @@
     };
   }
 
+  function skeleton(o) {
+    o = o || {}; var kind = o.kind === "cards" ? "cards" : "lines", n = Math.max(1, Math.min(o.rows || 6, 16));
+    var d = document.createElement("div"); d.className = "skel skel-" + kind; d.setAttribute("aria-hidden", "true");
+    for (var i = 0; i < n; i++) { var b = document.createElement("span"); b.className = "skb"; d.appendChild(b); }
+    return d;
+  }
+
   function run(o) {
-    var box = o.box;
+    var box = o.box, sk = null;
+    function skOn() { if (!o.skeleton || sk) return; sk = skeleton(o.skeleton); box.parentNode.insertBefore(sk, box.nextSibling); }
+    function skOff() { if (sk) { sk.remove(); sk = null; } }
     var base = box.className.replace(/(^|\s)(ihcc-status|err)(?=\s|$)/g, " ").replace(/\s+/g, " ").trim();
     function cls(extra) { return (base + " ihcc-status" + (extra ? " " + extra : "")).trim(); }
     if (!box.hasAttribute("tabindex")) box.setAttribute("tabindex", "-1");
@@ -33,6 +46,7 @@
     var pending = false;
 
     function fail() {
+      skOff();
       failedNow = true;
       box.className = cls("err");
       box.textContent = (o.failed || "This could not be loaded.") + " Please check your internet connection. ";
@@ -50,10 +64,11 @@
       box.hidden = false;
       box.className = cls();
       box.textContent = o.loading || "Loading.";
+      skOn();
       if (fromUser) { try { box.focus(); } catch (e) {} }
       Promise.resolve().then(function () { return o.load(); }).then(function (data) {
         if (my !== gen) return;
-        pending = false;
+        pending = false; skOff();
         var ok = true;
         try { ok = o.done(data) !== false; } catch (e) { ok = false; }
         if (!ok) { fail(); return; }
@@ -110,5 +125,5 @@
     try { h.focus(); } catch (e) {}
   }
 
-  window.IHCCLoad = { focusHeading: focusHeading, run: run, rpc: rpcLoader, withTimeout: withTimeout, isNetwork: isNetwork, failure: failure };
+  window.IHCCLoad = { focusHeading: focusHeading, run: run, skeleton: skeleton, rpc: rpcLoader, withTimeout: withTimeout, isNetwork: isNetwork, failure: failure };
 })();
