@@ -1,5 +1,5 @@
 -- Kaam 4 (14 Dec 2026): limit the public player search to 20 searches a minute for each visitor.
--- NOT YET APPLIED. It is applied only after Moosa Khan says yes.
+-- APPLIED on 14 Dec 2026 (migration kaam4_player_search_rate_limit), after Moosa Khan said yes. Checked: 20 searches pass, the 21st in the minute gets "limited", and with no address the search is not limited.
 -- What it does:
 --   * Before searching, counts the searches of this visitor (by the internet address that Supabase passes on)
 --     in the current minute, with the existing helper _rate_hit (the same one the complaint and join forms use).
