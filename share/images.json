@@ -1,80 +1,83 @@
 {
+ "../share.png": {
+  "design": 3
+ },
  "board-afghanistan.png": {
   "colour": "#b01e2d",
-  "design": 2,
+  "design": 3,
   "flag": true,
   "title": "Afghanistan Hand Cricket Board"
  },
  "board-australia.png": {
   "colour": "#b8860b",
-  "design": 2,
+  "design": 3,
   "flag": true,
   "title": "Hand Cricket Australia"
  },
  "board-bangladesh.png": {
   "colour": "#006a4e",
-  "design": 2,
+  "design": 3,
   "flag": true,
   "title": "Bangladesh Hand Cricket Board"
  },
  "board-england.png": {
   "colour": "#c8102e",
-  "design": 2,
+  "design": 3,
   "flag": true,
   "title": "England and Wales Hand Cricket Board"
  },
  "board-india.png": {
   "colour": "#e07b00",
-  "design": 2,
+  "design": 3,
   "flag": true,
   "title": "Board of Control for Hand Cricket in India"
  },
  "board-nepal.png": {
   "colour": "#dc143c",
-  "design": 2,
+  "design": 3,
   "flag": true,
   "title": "Hand Cricket Association of Nepal"
  },
  "board-new-zealand.png": {
   "colour": "#1d4e89",
-  "design": 2,
+  "design": 3,
   "flag": true,
   "title": "New Zealand Hand Cricket"
  },
  "board-pakistan.png": {
   "colour": "#01411c",
-  "design": 2,
+  "design": 3,
   "flag": true,
   "title": "Pakistan Hand Cricket Board"
  },
  "board-south-africa.png": {
   "colour": "#007749",
-  "design": 2,
+  "design": 3,
   "flag": true,
   "title": "Hand Cricket South Africa"
  },
  "board-sri-lanka.png": {
   "colour": "#8d153a",
-  "design": 2,
+  "design": 3,
   "flag": true,
   "title": "Sri Lanka Hand Cricket"
  },
  "board-uae.png": {
   "colour": "#00732f",
-  "design": 2,
+  "design": 3,
   "flag": true,
   "title": "Emirates Hand Cricket Board"
  },
  "board-usa.png": {
   "colour": "#3c3b6e",
-  "design": 2,
+  "design": 3,
   "flag": true,
   "title": "USA Hand Cricket"
  },
  "constitution.png": {
-  "design": 2
+  "design": 3
  },
  "wtc-table.png": {
-  "design": 2
+  "design": 3
  }
 }
