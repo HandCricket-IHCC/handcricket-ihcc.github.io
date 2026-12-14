@@ -41,6 +41,10 @@
     { name: "UAE Hand Cricket Board", code: "EHCB", display: "Emirates Hand Cricket Board", join: "UAE", active: true },
     { name: "USA Hand Cricket Board", code: "USAHC", display: "USA Hand Cricket", join: "USA", active: true }
   ];
+  /* Short web name of each board (14 Dec 2026), used in the WhatsApp share address (/b/pakistan) and the board
+     calendar (calendar/pakistan.ics). tools/daily.py reads this list too, so a new board needs one line here. */
+  var SLUG = { AHCB: "afghanistan", HCA: "australia", BHCB: "bangladesh", EWHCB: "england", GHCF: "germany", BCHCI: "india", HCAN: "nepal",
+    NZHC: "new-zealand", PHCB: "pakistan", HCSA: "south-africa", SLHC: "sri-lanka", EHCB: "uae", USAHC: "usa" };
   function byName(n) { for (var i = 0; i < BOARDS.length; i++) if (BOARDS[i].name === n) return BOARDS[i]; return null; }
   function byCode(c) { for (var i = 0; i < BOARDS.length; i++) if (BOARDS[i].code === c) return BOARDS[i]; return null; }
   /* active boards sorted by official name, then the inactive ones (the order the series pages always used) */
@@ -121,8 +125,68 @@
     return sbClient;
   }
 
+  /* Share (14 Dec 2026). The phone's own share sheet (WhatsApp, Messenger and so on) opens with only the link and one
+     public line. Where a browser has no share sheet, the link is copied and the status line says "Link copied."
+     Nothing is ever sent by itself: the person picks the app and presses send there. */
+  function copyText(text) {
+    function old() {
+      var ta = document.createElement("textarea"); ta.value = text; ta.setAttribute("aria-hidden", "true"); ta.setAttribute("readonly", "");
+      ta.className = "offscreen"; document.body.appendChild(ta); ta.select(); var ok = false;
+      try { ok = document.execCommand("copy"); } catch (e) {} ta.remove(); return ok;
+    }
+    try { if (navigator.clipboard && navigator.clipboard.writeText) return navigator.clipboard.writeText(text).then(function () { return true; }, old); } catch (e) {}
+    return Promise.resolve(old());
+  }
+  /* shareButton("Share this board", { title, text, url }) gives a <p> with the button and its status line */
+  function shareButton(label, info) {
+    var p = document.createElement("p"); p.className = "sharebar";
+    var b = document.createElement("button"); b.type = "button"; b.className = "sharebtn"; b.textContent = label;
+    var st = document.createElement("span"); st.className = "sharemsg"; st.setAttribute("role", "status"); st.setAttribute("aria-live", "polite");
+    b.addEventListener("click", function () {
+      var d = typeof info === "function" ? info() : info; if (!d || !d.url) return;
+      st.textContent = "";
+      var data = { title: d.title || "", text: d.text || "", url: d.url };
+      if (navigator.share && (!navigator.canShare || navigator.canShare(data))) {
+        navigator.share(data).then(function () {}, function (e) {
+          if (e && e.name === "AbortError") return; /* the person closed the share sheet */
+          copyText(d.url).then(function (ok) { st.textContent = ok ? "Link copied." : "Sharing did not work on this phone. The link is " + d.url; });
+        });
+        return;
+      }
+      copyText(d.url).then(function (ok) { st.textContent = ok ? "Link copied." : "Copying did not work on this phone. The link is " + d.url; });
+    });
+    p.appendChild(b); p.appendChild(document.createTextNode(" ")); p.appendChild(st);
+    return p;
+  }
+
+  /* Plain sentences for the detail of a history line (14 Dec 2026): { old_name: "A", new_name: "B" } becomes
+     "Old name: A. New name: B." Lists are joined with commas, inner groups become "Number 1: before A, after B." */
+  function label(k) { k = String(k).replace(/_/g, " "); return /^\d+$/.test(k) ? "Number " + k : k.charAt(0).toUpperCase() + k.slice(1); }
+  function plainValue(v) {
+    if (v == null || v === "") return "none";
+    if (Array.isArray(v)) return v.length ? v.map(plainValue).join(", ") : "none";
+    if (typeof v === "object") {
+      if ("old" in v || "new" in v) return "before " + plainValue(v.old) + ", after " + plainValue(v["new"]);
+      return Object.keys(v).map(function (k) { return label(k).toLowerCase() + " " + plainValue(v[k]); }).join(", ");
+    }
+    if (v === true) return "yes"; if (v === false) return "no";
+    return String(v).replace(/\s+$/, "").replace(/\.$/, "");
+  }
+  function plainDetail(d) {
+    if (d == null) return "";
+    if (typeof d !== "object") return plainValue(d) + ".";
+    var ks = Object.keys(d); if (!ks.length) return "";
+    return ks.map(function (k) { return label(k) + ": " + plainValue(d[k]) + "."; }).join(" ");
+  }
+
   window.IHCC = {
     sb: sb,
+    copyText: copyText,
+    shareButton: shareButton,
+    plainDetail: plainDetail,
+    /* short web name of a board from its code ("PHCB" gives "pakistan") */
+    boardSlug: function (code) { return SLUG[String(code || "").toUpperCase()] || ""; },
+    SITE: "https://handcricket-ihcc.github.io/",
     URL: URL,
     form: form,
     KEY: KEY,

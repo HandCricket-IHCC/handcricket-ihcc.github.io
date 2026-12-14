@@ -1,6 +1,6 @@
 .fq-lede { margin: 0 0 18px; color: var(--muted); }
 .fq-tools { background: var(--surface); border: 1px solid var(--line); border-radius: 14px; padding: 4px 18px 16px; margin: 0 0 22px; }
-.fq-tools h3 { margin: 14px 0 0; font: 700 24px/1.15 var(--font-display); }
+.fq-tools h3 { margin: 14px 0 0; font: 700 1.5rem/1.15 var(--font-display); }
 .fq-tools select { width: 100%; }
 .fq-tools .sform { align-items: flex-start; }
 .fq-lang { border: 0; padding: 0; margin: 0; flex: 1 1 260px; }
@@ -10,11 +10,11 @@
 .fq-lang label { margin: 0; font-weight: 400; }
 .fq-tools .go { margin: 4px 6px 4px 0; }
 .fq-topics { margin: 0 0 18px; }
-.fq-topics h3 { margin: 0 0 6px; font: 700 22px/1.15 var(--font-display); }
+.fq-topics h3 { margin: 0 0 6px; font: 700 1.375rem/1.15 var(--font-display); }
 .fq-topics ul { margin: 0; padding: 0; list-style: none; display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 6px 14px; }
 .fqt { margin-top: 30px; }
-.fqt h3 { margin: 0 0 6px; font: 700 26px/1.15 var(--font-display); }
-.fqt .tu { color: var(--muted); font-weight: 600; font-size: 20px; }
+.fqt h3 { margin: 0 0 6px; font: 700 1.625rem/1.15 var(--font-display); }
+.fqt .tu { color: var(--muted); font-weight: 600; font-size: 1.25rem; }
 .fq[hidden], .fqt[hidden] { display: none; }
 .fq summary .qe, .fq summary .qu { display: block; }
 .fq summary .qu { font-weight: 600; color: var(--muted); margin-top: 2px; }

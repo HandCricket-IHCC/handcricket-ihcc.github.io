@@ -126,7 +126,7 @@ for _f in sorted(glob.glob('*.html')):
 # every page script must be used by some page (a forgotten script tag leaves a section stuck on "Loading")
 _all_html = ' '.join(open(_f, encoding='utf-8').read() for _f in glob.glob('*.html'))
 for _u in sorted(glob.glob('p-*.js')):
-    if 'src="%s' % _u not in _all_html: err(_u, 'no page loads this script')
+    if 'src="%s' % _u not in _all_html and 'src="/%s' % _u not in _all_html: err(_u, 'no page loads this script')
 # search engine tags on indexable pages
 _titles = {}
 for _f in sorted(glob.glob('*.html')):
@@ -201,6 +201,36 @@ for _css in sorted(glob.glob('*.css')):
                     if _n < 22: err(_css, 'tick box or option smaller than 22 pixels: %s' % _sel)
                 elif _TAP.search(' ' + _last) and _n < 44:
                     err(_css, 'touch target smaller than 44 pixels: %s { %s: %spx }' % (_sel, _p.group(1), _p.group(2)))
+
+# Round 2 of 14 Dec 2026
+# text sizes must be in rem, or the footer "Text size" switch does not reach them
+r = subprocess.run([sys.executable, 'tools/rem.py', '--check'], capture_output=True, text=True)
+if r.returncode != 0: err('text size', r.stdout.strip())
+for _t in ('data-text="large"', 'data-text="xlarge"'):
+    if _t not in open('tokens.css', encoding='utf-8').read(): err('tokens.css', 'the text size rules are missing: ' + _t)
+# the Search IHCC index must match the documents, FAQ, boards and saved news
+_si = open('search-index.json', 'rb').read() if os.path.exists('search-index.json') else b''
+subprocess.run([sys.executable, 'tools/searchindex.py'], check=True, capture_output=True)
+if open('search-index.json', 'rb').read() != _si:
+    err('search-index.json', 'out of date (run: python3 tools/searchindex.py)'); open('search-index.json', 'wb').write(_si)
+# every active board has its WhatsApp share page and its calendar, and the all-matches calendar exists
+_core = open('ihcc-core.js', encoding='utf-8').read()
+_slug = dict(re.findall(r'(\w+): "([a-z-]+)"', re.search(r'var SLUG = \{(.*?)\};', _core, re.S).group(1)))
+for _code, _act in re.findall(r'code: "([A-Z]+)", display: "[^"]+", join: "[^"]+", active: (true|false)', _core):
+    if _act != 'true': continue
+    if _code not in _slug: err('ihcc-core.js', 'board %s has no short web name in SLUG' % _code); continue
+    _bp = os.path.join('b', _slug[_code] + '.html')
+    if not os.path.exists(_bp): err(_bp, 'missing (run: python3 tools/daily.py)'); continue
+    _bs = open(_bp, encoding='utf-8').read()
+    if 'og:image' not in _bs or 'board?board=' + _code not in _bs: err(_bp, 'share page is not right (run: python3 tools/daily.py)')
+    if not os.path.exists(os.path.join('calendar', _slug[_code] + '.ics')): err('calendar', 'missing %s.ics (run: python3 tools/daily.py)' % _slug[_code])
+if not os.path.exists('calendar/ihcc-wtc.ics'): err('calendar', 'missing ihcc-wtc.ics (run: python3 tools/daily.py)')
+# the old-address list of the "Page not found" page must point to real pages
+_nf = open('p-404.js', encoding='utf-8').read()
+for _p in re.findall(r'"([a-z0-9-]+)"', re.search(r'var PAGES = \[(.*?)\];', _nf, re.S).group(1)):
+    if not os.path.exists(_p + '.html'): err('p-404.js', 'PAGES lists a page that does not exist: ' + _p)
+for _p in re.findall(r':\s*"(/[a-z0-9-]*)"', re.search(r'var OLD = \{(.*?)\};', _nf, re.S).group(1)):
+    if _p != '/' and not os.path.exists(_p[1:] + '.html'): err('p-404.js', 'OLD sends visitors to a page that does not exist: ' + _p)
 
 if errors:
     print('PROBLEMS FOUND (%d):' % len(errors)); print('\n'.join(errors)); sys.exit(1)

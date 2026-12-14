@@ -130,6 +130,7 @@
     s.appendChild(el("p", "The World Test Championship is played by 12 Member Boards in two groups of six. Every board plays 3 Tests against each of the other five boards of its own group, so 15 Tests for each board and 90 Tests in all. The cycle runs from " + dateOnly(j.config.start) + " to " + dateOnly(j.config.end) + ". The top two boards of the single points table play a final of 5 Tests."));
     s.appendChild(el("p", progress(j)));
     main.querySelector("#wtBox").appendChild(s);
+    box.appendChild(window.IHCCCal.block("All IHCC matches in your calendar", "h2", "ihcc-wtc", "every World Test Championship match"));
     box.appendChild(pageNav("wtc"));
   }
   function renderTable(j) {
@@ -139,6 +140,8 @@
     var tbl = tableEl(j.table, j.all_done); tbl.setAttribute("aria-hidden", "true");
     s.appendChild(lineList(j)); s.appendChild(tbl);
     s.appendChild(copyButton(j));
+    /* 14 Dec 2026: Share sends only the link and one line, through the phone's own share sheet */
+    s.appendChild(window.IHCC.shareButton("Share the WTC table", { title: "IHCC World Test Championship points table", text: "IHCC World Test Championship points table", url: window.IHCC.SITE + "wtc-table" }));
     s.appendChild(csvButton("Download the points table as CSV", "ihcc-wtc-points-table.csv", function () {
       var any = j.table.some(function (r) { return r.played > 0; });
       return [["Rank", "Board", "Group", "Played", "Won", "Lost", "Drawn", "Tied", "Points"]].concat(j.table.map(function (r) { return [any ? r.rank : "", r.display, r.grp, r.played, r.won, r.lost, r.drawn, r.tied, r.points]; }));
@@ -170,6 +173,7 @@
       ol.appendChild(li);
     });
     s.appendChild(ol);
+    if (!done) s.appendChild(window.IHCCCal.block("All IHCC matches in your calendar", "h3", "ihcc-wtc", "every World Test Championship match"));
     if (done && list.length) s.appendChild(csvButton("Download the results as CSV", "ihcc-wtc-results.csv", function () {
       return [["Group", "Series", "Test", "Board A", "Board B", "Date and time (PKT)", "Result"]].concat(list.map(function (m) { return [m.grp, m.series_name || "", m.no, m.a_display, m.b_display, new Date(m.ts).toLocaleString("en-GB", { timeZone: "Asia/Karachi" }), resultText(m)]; }));
     }));

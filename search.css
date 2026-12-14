@@ -1,0 +1,18 @@
+/* Search IHCC box (14 Dec 2026): home page, Member Boards page and "Page not found" page. */
+.sform { display: flex; flex-wrap: wrap; gap: 10px; align-items: flex-end; margin-top: 10px; }
+.sform label { display: block; font-weight: 700; margin-bottom: 4px; }
+.sform > div { flex: 1 1 260px; }
+.sform input { width: 100%; min-width: 0; }
+.sform button { flex: 0 0 auto; width: auto; margin-top: 0; min-height: 48px; padding: 0 28px; border-radius: 12px; border: 2px solid var(--brand); background: var(--brand); color: var(--brand-fg); font: inherit; font-weight: 700; cursor: pointer; }
+.sform button:focus-visible { outline: 3px solid var(--focus); outline-offset: 2px; }
+.field-hint { color: var(--muted); font-size: 1rem; margin: 6px 0 0; }
+.sres { list-style: none; padding: 0; margin: 8px 0 0; display: grid; gap: 8px; }
+.sres li { background: var(--surface); border: 1px solid var(--line); border-radius: 10px; padding: 10px 14px; }
+.sres .sn { font-weight: 700; }
+.sres .sm { color: var(--muted); }
+/* Search IHCC results (14 Dec 2026): one line per result, grouped under headings */
+.sgroups h3 { margin: 18px 0 6px; font-size: 1.125rem; }
+.sgroups ul { list-style: none; margin: 0; padding: 0; }
+.sgroups li { padding: 6px 0; border-bottom: 1px solid var(--line); }
+.sgroups li a { display: inline-flex; align-items: center; min-height: 44px; font-weight: 600; }
+.sgroups .sm { color: var(--muted); }

@@ -57,3 +57,14 @@
 :where(input[type="checkbox"], input[type="radio"]) { min-width: 24px; min-height: 24px; }
 :where(nav, .crumbs, .offnav, .ql, .toc) a { display: inline-flex; align-items: center; min-height: 44px; }
 :where(nav, .offnav, .ql) a + a { margin-inline-start: 8px; }
+
+/* Text size (14 Dec 2026), chosen in the footer next to Colour theme: Normal, Large, Extra large.
+   js-flag.js puts data-text="large" or "xlarge" on <html> before the page is painted. Every text size in the style files
+   is in rem (tools/rem.py, checked by tools/check.py), so all text grows together. Long words and addresses may break
+   onto the next line, so the page never needs sideways scrolling. Normal leaves the page exactly as before. */
+:root[data-text="large"] { font-size: 118.75%; }
+:root[data-text="xlarge"] { font-size: 137.5%; }
+:root[data-text] body { overflow-wrap: break-word; }
+:root[data-text] :where(main, .sitefoot, .sitebar) :where(p, li, td, th, dd, dt, a, span, strong, h1, h2, h3, h4, label, button) { overflow-wrap: anywhere; }
+:root[data-text] :where(img, svg, video, iframe) { max-width: 100%; }
+:root[data-text] :where(input, select, textarea) { max-width: 100%; }

@@ -1,6 +1,6 @@
 * { box-sizing:border-box; }
 html { -webkit-text-size-adjust:100%; }
-body { margin:0; background:var(--bg); color:var(--fg); font:18px/1.6 system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif; }
+body { margin:0; background:var(--bg); color:var(--fg); font:1.125rem/1.6 system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif; }
 .skip { position:absolute; left:-999px; top:0; background:var(--brand); color:var(--brand-fg); padding:12px 18px; z-index:10; border-radius:0 0 8px 0; }
 .skip:focus { left:0; }
 #testbar { background:var(--testbg); color:var(--testfg); padding:12px 16px; font-weight:700; text-align:center; border-bottom:3px solid var(--testfg); }

@@ -27,3 +27,8 @@ Before any big change: run   python3 tools/check.py   and   python3 tools/smoke.
 
 Database (Supabase) changes are not undone by git. Every database change is a migration; to undo one,
 write a new migration that reverses it. Take a backup note of the old function text before replacing it.
+
+Round 2 of 14 December 2026 (text size, Search IHCC, share pages, calendars, Share buttons, history sentences, Page not found)
+   All of it is one commit on main (its message starts "Round 2 (14 Dec 2026)"). git revert of that commit undoes it.
+   The daily GitHub Action (.github/workflows/daily.yml) may have added "Daily refresh" commits after it; revert those first
+   (newest first), or switch the Action off in the Actions tab.

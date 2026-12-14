@@ -54,6 +54,8 @@ PAGES = {
    'Contact the International Hand Cricket Council (IHCC) by email for questions, complaints, accessibility problems and information about Member Boards.', 'Contact'),
 }
 NOINDEX = ['board-manage', '404']
+OWN_IMAGES = [('wtc-table', 'share/wtc-table.png', 'IHCC World Test Championship points table'), ('constitution', 'share/constitution.png', 'The IHCC Constitution')]
+WORK = ['admin', 'board-manage', 'ceo-desk', 'cfo-desk', 'ch-desk', 'complaint', 'core-signin', 'dc-desk', 'election-admin', 'gs-desk', 'gs-discipline', 'wd-desk']
 def esc(s): return html.escape(s, quote=True)
 def rd(f): return open(os.path.join(ROOT, f + '.html'), encoding='utf-8').read()
 def wr(f, s): open(os.path.join(ROOT, f + '.html'), 'w', encoding='utf-8').write(s)
@@ -83,6 +85,27 @@ def main():
         block = '<script type="application/ld+json" id="ld-bc">\n%s\n</script>\n' % json.dumps(ld, separators=(',', ':'))
         if 'id="ld-bc"' in s: s = re.sub(r'<script type="application/ld\+json" id="ld-bc">.*?</script>\n', lambda m: block, s, count=1, flags=re.S)
         else: s = s.replace('<meta property="og:type"', block + '<meta property="og:type"', 1)
+        wr(f, s)
+    # 14 Dec 2026: own preview pictures for key pages (made by tools/shareimg.py through tools/daily.py)
+    for f, img, alt in OWN_IMAGES:
+        if not os.path.exists(os.path.join(ROOT, img)): continue
+        s = rd(f)
+        r = setmeta(s, 'property', 'og:image', SITE + img); s = r if r is not None else s
+        r = setmeta(s, 'property', 'og:image:alt', alt); s = r if r is not None else s
+        wr(f, s)
+    # 14 Dec 2026: the work pages (desks, admin, complaint) had no share tags, so a link sent on WhatsApp showed nothing.
+    # They get the IHCC picture, their title and description; they stay out of search engines (noindex).
+    for f in WORK:
+        s = rd(f)
+        if 'property="og:title"' in s: continue
+        t = re.search(r'<title>(.*?)</title>', s, re.S).group(1).strip()
+        d = re.search(r'<meta name="description" content="([^"]*)"', s)
+        d = html.unescape(d.group(1)) if d else 'A work page of the International Hand Cricket Council (IHCC). Sign in to use it.'
+        tags = ['<meta property="og:type" content="website">', '<meta property="og:site_name" content="International Hand Cricket Council">',
+                '<meta property="og:title" content="%s">' % esc(html.unescape(t)), '<meta property="og:description" content="%s">' % esc(d),
+                '<meta property="og:image" content="%sshare.png">' % SITE, '<meta property="og:image:width" content="1200">', '<meta property="og:image:height" content="630">',
+                '<meta property="og:image:alt" content="IHCC, the International Hand Cricket Council">', '<meta name="twitter:card" content="summary_large_image">']
+        s = s.replace('</title>\n', '</title>\n' + '\n'.join(tags) + '\n', 1)
         wr(f, s)
     for f in NOINDEX:
         s = rd(f)

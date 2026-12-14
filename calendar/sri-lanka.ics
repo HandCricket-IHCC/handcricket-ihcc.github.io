@@ -1,0 +1,12 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//IHCC//World Test Championship calendar//EN
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+X-WR-CALNAME:Sri Lanka Hand Cricket: IHCC matches
+X-WR-CALDESC:The IHCC World Test Championship matches of Sri Lanka Hand Cri
+ cket. Updated every day by handcricket-ihcc.github.io.
+X-WR-TIMEZONE:Asia/Karachi
+REFRESH-INTERVAL;VALUE=DURATION:PT12H
+X-PUBLISHED-TTL:PT12H
+END:VCALENDAR

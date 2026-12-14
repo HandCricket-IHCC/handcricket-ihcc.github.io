@@ -1,6 +1,6 @@
 .p10dlg { border: 3px solid var(--brand, #14213d); border-radius: 16px; padding: 20px; width: min(94vw, 560px); max-height: 92vh; overflow: auto; box-sizing: border-box; background: var(--surface, Canvas); color: var(--fg, CanvasText); font: inherit; }
 .p10dlg::backdrop { background: rgba(0, 0, 0, .6); }
-.p10dlg h2 { margin: 0 0 14px; font-size: 22px; line-height: 1.3; }
+.p10dlg h2 { margin: 0 0 14px; font-size: 1.375rem; line-height: 1.3; }
 .p10dlg h2:focus { outline: none; }
 .p10dlg .p10f { margin: 12px 0; }
 .p10dlg label { display: block; font-weight: 700; margin-bottom: 6px; }

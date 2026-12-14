@@ -314,11 +314,11 @@
     var rows = await rpc("admin_audit"), body = $("auditBody"); body.textContent = "";
     var list = $("auditList"); list.textContent = "";
     rows.forEach(function (r) {
-      var when = window.IHCC.when(r.at), det = JSON.stringify(r.details || {});
+      var when = window.IHCC.when(r.at), det = window.IHCC.plainDetail(r.details || {}) || "None."; /* 14 Dec 2026: plain sentences, no JSON */
       var tr = document.createElement("tr");
       tr.appendChild(td(when)); tr.appendChild(td(r.actor_email)); tr.appendChild(td(r.action)); tr.appendChild(td(r.target)); tr.appendChild(td(det));
       body.appendChild(tr);
-      rowItem(list, when + ", by " + (r.actor_email || "unknown") + ", action: " + r.action + ", target: " + (r.target || "none") + ", details: " + det + ".");
+      rowItem(list, when + ", by " + (r.actor_email || "unknown") + ", action: " + r.action + ", target: " + (r.target || "none") + ". Details: " + det);
     });
   }
 

@@ -35,7 +35,26 @@
       if (v) document.documentElement.setAttribute("data-theme", v); else document.documentElement.removeAttribute("data-theme");
       try { if (v) localStorage.setItem("ihcc-theme", v); else localStorage.removeItem("ihcc-theme"); } catch (e) {}
     });
-    p.appendChild(l); p.appendChild(document.createTextNode(" ")); p.appendChild(s); foot.appendChild(p);
+    p.appendChild(l); p.appendChild(document.createTextNode(" ")); p.appendChild(s);
+    /* Text size switch (14 Dec 2026), next to Colour theme: Normal, Large, Extra large. The whole site grows with it
+       (every text size is in rem, see tokens.css), the page does not scroll sideways, and the choice is remembered on
+       this device. After a change the status line says it, for example "Text size: Large." */
+    var l2 = document.createElement("label"); l2.htmlFor = "textSel"; l2.textContent = "Text size";
+    var s2 = document.createElement("select"); s2.id = "textSel";
+    var NAMES = { "": "Normal", large: "Large", xlarge: "Extra large" };
+    [["", "Normal"], ["large", "Large"], ["xlarge", "Extra large"]].forEach(function (o) { var e = document.createElement("option"); e.value = o[0]; e.textContent = o[1]; s2.appendChild(e); });
+    var curT = ""; try { curT = localStorage.getItem("ihcc-text") || ""; } catch (e) {}
+    s2.value = NAMES.hasOwnProperty(curT) ? curT : "";
+    var st = document.createElement("span"); st.className = "offscreen"; st.setAttribute("role", "status"); st.setAttribute("aria-live", "polite");
+    s2.addEventListener("change", function () {
+      var v = s2.value;
+      if (v) document.documentElement.setAttribute("data-text", v); else document.documentElement.removeAttribute("data-text");
+      try { if (v) localStorage.setItem("ihcc-text", v); else localStorage.removeItem("ihcc-text"); } catch (e) {}
+      st.textContent = ""; setTimeout(function () { st.textContent = "Text size: " + NAMES[v] + "."; }, 50);
+    });
+    var sep = document.createElement("span"); sep.className = "tsep";
+    p.appendChild(sep); p.appendChild(l2); p.appendChild(document.createTextNode(" ")); p.appendChild(s2); p.appendChild(st);
+    foot.appendChild(p);
   }());
   /* Visible breadcrumbs, built from the page's own BreadcrumbList data (pages without it get none). */
   function crumbs() {

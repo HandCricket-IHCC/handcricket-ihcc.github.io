@@ -70,11 +70,13 @@
     (me.my_posts || []).forEach(function (a) { mp.appendChild(annItem(a)); });
     if (!mp.firstChild) mp.appendChild(el("li", "", "None."));
     var nl = $("notifList"); nl.textContent = "";
-    (me.notifications || []).forEach(function (a) { nl.appendChild(el("li", "", when(a.at) + " · " + ROLE_NAME[a.role] + ": " + a.action)); });
+    /* 14 Dec 2026: each line is a sentence: "14 Dec 2026, 21:15 PKT. Team Director: changed the logo." */
+    function line(a) { var t = String(a.action || "").replace(/\s+$/, ""); return when(a.at) + ". " + (ROLE_NAME[a.role] || a.role) + ": " + t + (/[.!?]$/.test(t) ? "" : "."); }
+    (me.notifications || []).forEach(function (a) { nl.appendChild(el("li", "", line(a))); });
     $("m-notif").hidden = !nl.firstChild;
     if (nl.firstChild && !notifSeen) { notifSeen = true; sb.rpc("board_mark_seen", { p_board: data.code }).then(function () {}); }
     var ul = $("actList"); ul.textContent = "";
-    (me.activity || []).forEach(function (a) { ul.appendChild(el("li", "", when(a.at) + " · " + ROLE_NAME[a.role] + ": " + a.action)); });
+    (me.activity || []).forEach(function (a) { ul.appendChild(el("li", "", line(a))); });
     if (!ul.firstChild) ul.appendChild(el("li", "", "Nothing yet."));
     var ol = $("teamList"); ol.textContent = "";
     ((data && data.squad) || []).forEach(function (p) {
@@ -93,7 +95,7 @@
   }
   function annItem(a) {
     var li = el("li", "card");
-    li.appendChild(el("p", "small muted", when(a.at, true) + " · " + ROLE_NAME[a.role]));
+    li.appendChild(el("p", "small muted", when(a.at, true) + ". " + (ROLE_NAME[a.role] || a.role) + "."));
     li.appendChild(el("p", "", a.body)).style.whiteSpace = "pre-wrap";
     var b = el("button", "secondary", "Delete for everyone"); b.type = "button";
     b.setAttribute("aria-label", "Delete this announcement for everyone: " + a.body.slice(0, 40));

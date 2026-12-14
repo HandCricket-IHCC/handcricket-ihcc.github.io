@@ -28,3 +28,17 @@ Added 14 Dec 2026
 - sw.js: offline copies of home, Constitution, Rule Book, Playing Regulations (4 languages) and FAQ; menu.js registers it and shows the "You are offline" line. Live data pages are never cached.
 - tokens.css "Touch targets" block, and check.py fails when a style file makes a button, field or stand-alone link smaller than 44 pixels.
 - sql/: database changes written down for review. A file there is applied only after the owner says yes.
+
+Added 14 Dec 2026 (round 2)
+- Text size switch in the footer (menu.js, js-flag.js, tokens.css). Every text size in a style file must be in rem:
+  python3 tools/rem.py turns px into rem, and check.py fails when a px text size comes back.
+- Search IHCC (p-search.js, search.css) on the home page, the Member Boards page and the "Page not found" page. It asks the
+  database for players and searches search-index.json for boards, clauses, FAQ, news and pages.
+  tools/searchindex.py makes the index (build.py and daily.py run it; check.py fails when it is out of date).
+- tools/daily.py and the GitHub Action .github/workflows/daily.yml (every day, 00:30 PKT): WhatsApp share pages b/<board>,
+  preview pictures share/*.png (tools/shareimg.py, flags drawn with rsvg-convert on GitHub), match calendars calendar/*.ics,
+  the saved news tools/news-cache.json and the search index. It uses the public key only; no secret.
+- ihcc-core.js: IHCC.shareButton (Share with the phone's share sheet, or "Link copied."), IHCC.copyText, IHCC.plainDetail
+  (history details as sentences), IHCC.boardSlug and the SLUG list of board web names.
+- ihcc-cal.js: the "in your calendar" box (WTC home, upcoming matches, each board page).
+- p-404.js: old and common addresses go to the right page; otherwise the page shows the address that was opened.

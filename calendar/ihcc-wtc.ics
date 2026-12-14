@@ -1,0 +1,118 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//IHCC//World Test Championship calendar//EN
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+X-WR-CALNAME:IHCC World Test Championship
+X-WR-CALDESC:Every match of the IHCC World Test Championship. Times are sho
+ wn in your own time zone\; the description also gives Pakistan time (PKT).
+  Updated every day by handcricket-ihcc.github.io.
+X-WR-TIMEZONE:Asia/Karachi
+REFRESH-INTERVAL;VALUE=DURATION:PT12H
+X-PUBLISHED-TTL:PT12H
+BEGIN:VEVENT
+UID:wtc-5d999144-f7d4-468d-bfb8-6bb70c39f612@ihcc
+DTSTAMP:20261212T151951Z
+DTSTART:20261211T161500Z
+DTEND:20261211T181500Z
+SUMMARY:IHCC World Test Championship: New Zealand Hand Cricket and Emirates
+  Hand Cricket Board\, Test 1 of 3
+DESCRIPTION:Series: New Zealand vs UAE World Test Championship Series (Grou
+ p A). Starts 9:15 PM PKT (Pakistan time)\, Friday 11 December 2026. Result
+ : New Zealand Hand Cricket won. Fixtures and results: https://handcricket-
+ ihcc.github.io/wtc-upcoming
+URL:https://handcricket-ihcc.github.io/wtc-upcoming
+STATUS:CONFIRMED
+TRANSP:OPAQUE
+END:VEVENT
+BEGIN:VEVENT
+UID:wtc-56991bc2-c014-454e-8888-e4b8ee6215f9@ihcc
+DTSTAMP:20261212T203957Z
+DTSTART:20261212T161500Z
+DTEND:20261212T181500Z
+SUMMARY:IHCC World Test Championship: New Zealand Hand Cricket and Emirates
+  Hand Cricket Board\, Test 2 of 3
+DESCRIPTION:Series: New Zealand vs UAE World Test Championship Series (Grou
+ p A). Starts 9:15 PM PKT (Pakistan time)\, Saturday 12 December 2026. Resu
+ lt: New Zealand Hand Cricket won. Fixtures and results: https://handcricke
+ t-ihcc.github.io/wtc-upcoming
+URL:https://handcricket-ihcc.github.io/wtc-upcoming
+STATUS:CONFIRMED
+TRANSP:OPAQUE
+END:VEVENT
+BEGIN:VEVENT
+UID:wtc-cdabf8ce-96c7-49c7-83ba-89e21322ad20@ihcc
+DTSTAMP:20261213T174512Z
+DTSTART:20261213T161500Z
+DTEND:20261213T181500Z
+SUMMARY:IHCC World Test Championship: New Zealand Hand Cricket and Emirates
+  Hand Cricket Board\, Test 3 of 3
+DESCRIPTION:Series: New Zealand vs UAE World Test Championship Series (Grou
+ p A). Starts 9:15 PM PKT (Pakistan time)\, Sunday 13 December 2026. Result
+ : Emirates Hand Cricket Board won. Fixtures and results: https://handcrick
+ et-ihcc.github.io/wtc-upcoming
+URL:https://handcricket-ihcc.github.io/wtc-upcoming
+STATUS:CONFIRMED
+TRANSP:OPAQUE
+END:VEVENT
+BEGIN:VEVENT
+UID:wtc-4113a3ac-1ae1-49f0-9506-809be7cada46@ihcc
+DTSTAMP:20261203T000000Z
+DTSTART:20270101T151500Z
+DTEND:20270101T171500Z
+SUMMARY:IHCC World Test Championship: Emirates Hand Cricket Board and Hand 
+ Cricket Association of Nepal\, Test 1 of 3
+DESCRIPTION:Series: UAE vs Nepal World Test Championship Series (Group A). 
+ Starts 8:15 PM PKT (Pakistan time)\, Friday 1 January 2027. Fixtures and r
+ esults: https://handcricket-ihcc.github.io/wtc-upcoming
+URL:https://handcricket-ihcc.github.io/wtc-upcoming
+STATUS:CONFIRMED
+TRANSP:OPAQUE
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:In 1 hour: Emirates Hand Cricket Board and Hand Cricket Associa
+ tion of Nepal\, Test 1 of 3
+TRIGGER:-PT1H
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:wtc-4c25bbd5-aad3-45aa-aacb-f8ac2b3d5c07@ihcc
+DTSTAMP:20261203T000000Z
+DTSTART:20270102T151500Z
+DTEND:20270102T171500Z
+SUMMARY:IHCC World Test Championship: Emirates Hand Cricket Board and Hand 
+ Cricket Association of Nepal\, Test 2 of 3
+DESCRIPTION:Series: UAE vs Nepal World Test Championship Series (Group A). 
+ Starts 8:15 PM PKT (Pakistan time)\, Saturday 2 January 2027. Fixtures and
+  results: https://handcricket-ihcc.github.io/wtc-upcoming
+URL:https://handcricket-ihcc.github.io/wtc-upcoming
+STATUS:CONFIRMED
+TRANSP:OPAQUE
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:In 1 hour: Emirates Hand Cricket Board and Hand Cricket Associa
+ tion of Nepal\, Test 2 of 3
+TRIGGER:-PT1H
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:wtc-6a126fb7-d01a-4de8-8cc2-c01e1343cba9@ihcc
+DTSTAMP:20261203T000000Z
+DTSTART:20270103T151500Z
+DTEND:20270103T171500Z
+SUMMARY:IHCC World Test Championship: Emirates Hand Cricket Board and Hand 
+ Cricket Association of Nepal\, Test 3 of 3
+DESCRIPTION:Series: UAE vs Nepal World Test Championship Series (Group A). 
+ Starts 8:15 PM PKT (Pakistan time)\, Sunday 3 January 2027. Fixtures and r
+ esults: https://handcricket-ihcc.github.io/wtc-upcoming
+URL:https://handcricket-ihcc.github.io/wtc-upcoming
+STATUS:CONFIRMED
+TRANSP:OPAQUE
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:In 1 hour: Emirates Hand Cricket Board and Hand Cricket Associa
+ tion of Nepal\, Test 3 of 3
+TRIGGER:-PT1H
+END:VALARM
+END:VEVENT
+END:VCALENDAR

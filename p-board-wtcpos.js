@@ -13,7 +13,11 @@
       box.appendChild(el("p", "Group " + me.grp + ". " + (any ? "Rank " + me.rank + (me.shared ? " (shared)" : "") + " of 12. " : "No Test has been played yet. ") + me.points + " points from " + me.played + " Tests: won " + me.won + ", lost " + me.lost + ", drawn " + me.drawn + ", tied " + me.tied + "."));
     }
     var p = el("p"); p.appendChild(link("Open the World Test Championship", "wtc")); p.appendChild(document.createTextNode(". ")); p.appendChild(link("Points table", "wtc-table")); p.appendChild(document.createTextNode(". ")); p.appendChild(link("Upcoming matches", "wtc-upcoming")); p.appendChild(document.createTextNode("."));
-    box.appendChild(p); sec.hidden = false;
+    box.appendChild(p);
+    /* 14 Dec 2026: this board's matches as a calendar the phone can subscribe to (calendar/<board>.ics) */
+    var slug = window.IHCC.boardSlug(code);
+    if (me && slug && window.IHCCCal) box.appendChild(window.IHCCCal.block("This board's matches in your calendar", "h3", slug, "every World Test Championship match of " + (me.display || "this board")));
+    sec.hidden = false;
   }
   function go() {
     var m = /^([A-Za-z0-9]+)\s·\s/.exec(line.textContent || ""); if (!m || done) return; done = true;

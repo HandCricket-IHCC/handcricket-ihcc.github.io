@@ -208,3 +208,4 @@ open(REPO+'doc-str.js','w',encoding='utf-8').write('/* Words for the translated 
 import subprocess as _sp, sys as _sys
 _sp.run([_sys.executable, REPO+'tools/seo.py'], check=True)
 _sp.run([_sys.executable, REPO+'tools/nav.py'], check=True)
+_sp.run([_sys.executable, REPO+'tools/searchindex.py'], check=True)  # 14 Dec 2026: the Search IHCC box follows the documents
