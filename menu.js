@@ -58,6 +58,26 @@
     p.appendChild(sep); p.appendChild(l2); p.appendChild(document.createTextNode(" ")); p.appendChild(s2); p.appendChild(st);
     foot.appendChild(p);
   }());
+  /* "Report a problem on this page" (14 Dec 2026, round 4), in the footer's Contact part, under "Write to us". It opens
+     the phone's own email app with a new email to IHCC: the subject "Problem on: <page title>" and, in the text, the page
+     address, the browser and "What went wrong:". Nothing is sent by itself; the person writes and sends it. */
+  (function () {
+    var mail = document.querySelector('.sitefoot a[href^="mailto:handcricket.ihcc@gmail.com"]'), p0 = mail && mail.closest("p");
+    if (!p0 || document.getElementById("reportPage")) return;
+    function browser() {
+      var u = navigator.userAgent || "", b = /SamsungBrowser/.test(u) ? "Samsung Internet" : /Edg\//.test(u) ? "Microsoft Edge" : /OPR\/|Opera/.test(u) ? "Opera" : /Firefox\//.test(u) ? "Firefox" : /Chrome\//.test(u) ? "Chrome" : /Safari\//.test(u) ? "Safari" : "Other browser";
+      var os = /Android/.test(u) ? "Android" : /iPhone|iPad|iPod/.test(u) ? "iPhone or iPad" : /Windows/.test(u) ? "Windows" : /Mac OS X/.test(u) ? "Mac" : /Linux/.test(u) ? "Linux" : "";
+      return b + (os ? " on " + os : "");
+    }
+    var p = document.createElement("p"), a = document.createElement("a");
+    a.id = "reportPage"; a.textContent = "Report a problem on this page";
+    function fill() {
+      var t = (document.title || "").replace(/\s+/g, " ").trim();
+      a.href = "mailto:handcricket.ihcc@gmail.com?subject=" + encodeURIComponent("Problem on: " + t) + "&body=" + encodeURIComponent("Page address: " + location.href + "\nBrowser: " + browser() + "\n\nWhat went wrong:\n\n");
+    }
+    fill(); a.addEventListener("focus", fill); a.addEventListener("pointerdown", fill); a.addEventListener("click", fill);
+    p.appendChild(a); p0.parentNode.insertBefore(p, p0.nextSibling);
+  }());
   /* Visible breadcrumbs, built from the page's own BreadcrumbList data (pages without it get none). */
   function crumbs() {
     var main = document.getElementById("main"); if (!main || document.querySelector("nav.crumbs")) return;

@@ -10,7 +10,19 @@
     if (!me) { box.appendChild(el("p", "This board is not in the current World Test Championship cycle. A board that joins during a cycle plays from the next cycle.")); }
     else {
       var any = (j.table || []).some(function (r) { return r.played > 0; });
+      /* round 4: when the table last changed (the newest result entered, any board) */
+      box.appendChild(el("p", window.IHCC.wtcLastUpdated(j), "lastupd"));
       box.appendChild(el("p", "Group " + me.grp + ". " + (any ? "Rank " + me.rank + (me.shared ? " (shared)" : "") + " of 12. " : "No Test has been played yet. ") + me.points + " points from " + me.played + " Tests: won " + me.won + ", lost " + me.lost + ", drawn " + me.drawn + ", tied " + me.tied + "."));
+      /* round 4: this board's next Test, last result and form of the last 5 Tests, in full words, and its own lists */
+      var wb = window.IHCC.wtcBoard(j, code);
+      [wb.live, wb.next, wb.last, wb.form].forEach(function (t) { if (t) box.appendChild(el("p", t)); });
+      var slug0 = window.IHCC.boardSlug(code), nm = window.IHCC.wtcShort(code);
+      if (slug0) {
+        var am = el("p"); am.appendChild(document.createTextNode("All matches of " + nm + ": "));
+        am.appendChild(link("Fixtures of " + nm, "wtc-upcoming?board=" + slug0)); am.appendChild(document.createTextNode(". "));
+        am.appendChild(link("Results of " + nm, "wtc-results?board=" + slug0)); am.appendChild(document.createTextNode("."));
+        box.appendChild(am);
+      }
     }
     var p = el("p"); p.appendChild(link("Open the World Test Championship", "wtc")); p.appendChild(document.createTextNode(". ")); p.appendChild(link("Points table", "wtc-table")); p.appendChild(document.createTextNode(". ")); p.appendChild(link("Upcoming matches", "wtc-upcoming")); p.appendChild(document.createTextNode("."));
     box.appendChild(p);

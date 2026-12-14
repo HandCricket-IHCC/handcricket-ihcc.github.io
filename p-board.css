@@ -102,3 +102,13 @@ header.hero::after { content: ""; position: absolute; left: 0; right: 0; bottom:
 header.hero > .wrap { position: relative; z-index: 1; }
 :root[data-theme="contrast"] header.hero::before { display: none; }
 @media print { header.hero::before, header.hero::after { display: none; } }
+
+/* Round 4 (14 Dec 2026). A player opened from Search IHCC: the line glows gold for a moment, then fades.
+   When the phone asks for less motion it only takes the gold colour for a few seconds, without movement. */
+.team li.found { border-radius: 8px; animation: ihcc-found 3.5s ease-out 1; outline: 3px solid var(--gold); outline-offset: 2px; }
+@keyframes ihcc-found { 0%, 35% { background: color-mix(in srgb, var(--gold) 45%, transparent); } 100% { background: transparent; } }
+@media (prefers-reduced-motion: reduce) { .team li.found { animation: none; background: color-mix(in srgb, var(--gold) 35%, transparent); } }
+:root[data-theme="contrast"] .team li.found { animation: none; background: transparent; outline: 3px solid var(--fg); }
+/* "Make this my board" under About this board */
+.myboard { margin: 10px 0 0; display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
+.myboard .small { font-size: .95rem; }

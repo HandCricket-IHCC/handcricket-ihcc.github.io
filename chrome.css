@@ -148,3 +148,37 @@ html { scroll-padding-top: calc(var(--barh, 0px) + 16px); }
 /* Round 3 (14 Dec 2026): the hero text starts at the same left edge as the site bar (same width and side padding)
    on every page; long lines are still kept short by the hero's own max-width on the paragraph. */
 header.hero > .wrap { max-width: 960px; }
+
+/* Print or save as PDF (14 Dec 2026, round 4; ihcc-print.js). On screen only the button is new. The printed sheet:
+   the IHCC emblem and name, the sheet title, "Printed on ... PKT" and the page address on top; page numbers and the
+   site address at the bottom of every page; rows never split across two pages; plain black on white. Menus, the
+   hero, buttons and other screen-only parts are left out. */
+.printhead { display: none; }
+.printbar { margin: 12px 0; }
+@page { margin: 14mm 12mm 16mm; @bottom-left { content: "handcricket-ihcc.github.io"; font-size: .75rem; color: #000; } @bottom-right { content: "Page " counter(page) " of " counter(pages); font-size: .75rem; color: #000; } }
+@media print {
+  html, body { background: #fff !important; color: #000 !important; }
+  body * { color: #000 !important; background: transparent !important; box-shadow: none !important; text-shadow: none !important; }
+  body { font-size: 11pt; }
+  .printhead { display: flex !important; align-items: center; gap: 12px; border-bottom: 2px solid #000; padding: 0 0 8px; margin: 0 0 14px; }
+  .printhead .ph-emblem { width: 52px; height: 52px; flex: none; }
+  .printhead p { margin: 0; }
+  .printhead .ph-org { font-weight: 700; }
+  .printhead .ph-title { font-size: 1.25rem; font-weight: 700; }
+  .printhead .ph-when, .printhead .ph-url { font-size: .85rem; }
+  header.hero, nav.jump, .wtcsub, nav.crumbs, .printbar, .sharebar, .sract, .noprint, .pr-hide, main button, .ihcc-retry, .calsub, .doctools, .crumbs, .leaderbar, .p10bar-top, .fmt-tabs { display: none !important; }
+  main { max-width: none !important; padding: 0 !important; margin: 0 !important; }
+  a { text-decoration: none !important; }
+  table { border-collapse: collapse; width: 100%; }
+  th, td { border: 1px solid #000 !important; }
+  thead { display: table-header-group; }
+  tr, li, p.cl, p.sub, .wtlist li, .card, article { break-inside: avoid; page-break-inside: avoid; }
+  h1, h2, h3, h4 { break-after: avoid; page-break-after: avoid; }
+  .wttable { display: table !important; overflow: visible !important; }
+}
+
+/* Form drafts (14 Dec 2026, round 4; ihcc-draft.js): the line before a form whose unsent text was brought back */
+.draftnote { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 12px; margin: 8px 0 12px; padding: 8px 12px; border-radius: 10px; background: var(--gold-soft); color: var(--gold-fg); border: 1px solid var(--gold); }
+.draftnote button { margin: 0; }
+:root[data-theme="contrast"] .draftnote { background: transparent; color: var(--fg); border-color: var(--fg); }
+@media print { .draftnote { display: none; } }

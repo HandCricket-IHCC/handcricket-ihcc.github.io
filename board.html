@@ -22,9 +22,9 @@
 <meta property="og:image:alt" content="IHCC, the International Hand Cricket Council">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" type="image/svg+xml" href="favicon.svg">
-<link rel="stylesheet" href="tokens.css?v=2f153deb">
-<link rel="stylesheet" href="chrome.css?v=a144557a">
-<link rel="stylesheet" href="p-board.css?v=59eeb4b4">
+<link rel="stylesheet" href="tokens.css?v=32eea3c8">
+<link rel="stylesheet" href="chrome.css?v=65899ee4">
+<link rel="stylesheet" href="p-board.css?v=2cd2447a">
 <link rel="stylesheet" href="p-playing.css?v=475ca095">
 <link rel="stylesheet" href="notice.css?v=b62f1b7c">
 <script src="/clean-url.js?v=fb4331bb"></script>
@@ -41,7 +41,7 @@
     <nav class="sitenav" id="siteNav" aria-label="Main" data-open="false"><ul><li><a href="/" data-sk="H" aria-keyshortcuts="Alt+H">Home</a></li><li><a href="boards" data-sk="B" aria-keyshortcuts="Alt+B">Boards</a></li><li><a href="series">Series</a></li><li><a href="wtc">WTC</a></li><li><a href="news" data-sk="N" aria-keyshortcuts="Alt+N">News</a></li><li><a href="elections" data-sk="V" aria-keyshortcuts="Alt+V">Elections</a></li><li><a href="core">Core Committee</a></li><li class="navgroup"><button type="button" class="groupbtn" aria-expanded="false" aria-controls="ng-rules">Rules</button><ul id="ng-rules" data-open="false"><li><a href="constitution">Constitution</a></li><li><a href="rulebook">Rule Book</a></li><li><a href="playing-regulations">Playing Regulations</a></li></ul></li><li class="navgroup"><button type="button" class="groupbtn" aria-expanded="false" aria-controls="ng-more">More</button><ul id="ng-more" data-open="false"><li><a href="faq" data-sk="Q" aria-keyshortcuts="Alt+Q">FAQ</a></li><li><a href="privacy" data-sk="P" aria-keyshortcuts="Alt+P">Privacy</a></li></ul></li></ul></nav>
   </div>
 </div>
-<script defer src="menu.js?v=5e017f6e"></script>
+<script defer src="menu.js?v=39b934d9"></script>
 <script defer src="shortcuts.js?v=277ea2db"></script>
 <!--/SITEBAR-->
 
@@ -77,6 +77,7 @@
     <section id="about" aria-labelledby="h-about">
       <h2 id="h-about">About this board</h2>
       <div class="card"><p id="aboutText"></p></div>
+      <p class="myboard"><button type="button" id="myBoardBtn" class="secondary"><span class="ic" data-ic="star" aria-hidden="true"></span><span id="myBoardTxt">Make this my board</span></button> <span id="myBoardMsg" class="small" role="status" aria-live="polite"></span></p>
       <div id="chanBox" hidden>
         <h3 id="h-chan" tabindex="-1">Board channels</h3>
         <p class="muted small">These are the channels of this board only, set by its leaders. IHCC does not run them. For IHCC, see the footer.</p>
@@ -112,11 +113,11 @@
       <p class="muted">The whole squad in the order chosen by the board. The first 12 are the Voting Members. Only the display name and the real name are shown. Nothing else about a player is ever shown on this site.</p>
       <button type="button" id="copyBtn">Copy list</button>
       <button type="button" id="dlBtn" class="secondary">Download list</button>
-      <div id="copyMsg" class="msg" role="status" tabindex="-1" hidden></div>
-      <p class="muted small">New players join in two steps: the Team Director or the Deputy Director of the board approves first, then the IHCC General Secretary. Removing and swapping players is done by the board's leaders, from their Management page, from 3 December 2026.</p>
+      <div id="copyMsg" class="msg noprint" role="status" tabindex="-1" hidden></div>
+      <p class="muted small noprint">New players join in two steps: the Team Director or the Deputy Director of the board approves first, then the IHCC General Secretary. Removing and swapping players is done by the board's leaders, from their Management page, from 3 December 2026.</p>
       <button type="button" id="joinBtn" class="secondary">Join</button>
-      <div id="closedMsg" class="msg" role="status" tabindex="-1" hidden></div>
-      <div class="card" id="joinBox" hidden>
+      <div id="closedMsg" class="msg noprint" role="status" tabindex="-1" hidden></div>
+      <div class="card noprint" id="joinBox" hidden>
         <h3 id="joinTitle" tabindex="-1">Join this board</h3>
         <div id="joinSignedOut">
           <p>To join, sign in with the Gmail address you use for Hand Cricket. This proves the address is yours.</p>
@@ -199,13 +200,14 @@
 <!--/SITEFOOT-->
 
 <script src="supabase-js-2.120.0.min.js"></script>
-<script src="ihcc-core.js?v=8c422aad"></script>
+<script src="ihcc-core.js?v=ad790d6f"></script>
 <script src="ihcc-errors.js?v=d556652b"></script>
 <script src="ihcc-load.js?v=9a5a08b6"></script>
-<script src="p-board.js?v=9b3b5be6"></script>
+<script src="ihcc-print.js?v=0e8ba94a"></script>
+<script src="p-board.js?v=b874d8f0"></script>
 <script src="ihcc-cal.js?v=4219c4b3"></script>
 <script src="p-board-share.js?v=c49a28d9"></script>
-<script src="p-board-wtcpos.js?v=25f8d0bf"></script>
+<script src="p-board-wtcpos.js?v=da403261"></script>
 <script src="p-playing.js?v=485980fc"></script>
 <script src="notice.js?v=3186a9d3"></script>
 </body>

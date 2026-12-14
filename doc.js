@@ -131,6 +131,11 @@
     if (location.hash === "#tocH") det.open = true;
     window.IHCCOpenToc = function () { det.open = true; };
   }());
+  /* Print or save as PDF (14 Dec 2026, round 4; ihcc-print.js): the whole document as the official IHCC sheet */
+  (function () {
+    var bx = main.querySelector("section.docbox"); if (!bx || !window.IHCCPrint || bx.querySelector(".printbar")) return;
+    bx.appendChild(window.IHCCPrint.button({}));
+  }());
   /* Floating shortcuts: Contents and Top, shown after the reader has scrolled down */
   var dock = document.createElement("nav");
   dock.className = "dock"; dock.setAttribute("aria-label", T("dock")); dock.hidden = true;

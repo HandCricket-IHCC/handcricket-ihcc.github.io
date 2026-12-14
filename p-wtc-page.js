@@ -167,6 +167,7 @@
     var s = el("section"); s.setAttribute("aria-labelledby", "h-pt"); var h = el("h2", "Points table"); h.id = "h-pt"; s.appendChild(h);
     s.appendChild(el("p", "Win 6 points, tie 3, draw 2, loss 0. Boards are ranked by points, then by Tests won, then by the points they took against each other if both are in the same group. Boards still equal share the rank. " + progress(j)));
     var tbl = tableEl(j.table, j.all_done); tbl.setAttribute("aria-hidden", "true");
+    s.appendChild(el("p", window.IHCC.wtcLastUpdated(j), "lastupd")); /* round 4: when the table last changed */
     s.appendChild(lineList(j)); s.appendChild(tbl);
     s.appendChild(copyButton(j));
     /* 14 Dec 2026: Share sends only the link and one line, through the phone's own share sheet */
@@ -175,37 +176,80 @@
       var any = j.table.some(function (r) { return r.played > 0; });
       return [["Rank", "Board", "Group", "Played", "Won", "Lost", "Drawn", "Tied", "Points"]].concat(j.table.map(function (r) { return [any ? r.rank : "", r.display, r.grp, r.played, r.won, r.lost, r.drawn, r.tied, r.points]; }));
     }));
+    /* round 4: Print or save as PDF (the official sheet: emblem, title, printed-on time, page numbers) */
+    s.appendChild(window.IHCCPrint.button({ title: "World Test Championship points table" }));
     var tie = j.all_done ? j.table.filter(function (r) { return r.final_line_tie; }) : [];
     if (tie.length) s.appendChild(el("p", "Tied for a place in the final: " + tie.map(function (r) { return r.display; }).join(", ") + ". A playoff Test decides it."));
     box.appendChild(s); box.appendChild(roadToFinal(j)); box.appendChild(pageNav("wtc-table"));
   }
+  /* "Show matches of" (14 Dec 2026, round 4) on the Fixtures and Results pages: All boards or one of the 12 boards.
+     Choosing a board shows only its Tests; the status line under the box says how many, for example
+     "Pakistan: 4 Tests shown." The board goes into the page address (?board=pakistan), so a filtered list can be shared.
+     Focus stays on the box. No new page, menu item or tab. */
+  function boardChoices(j) {
+    return (j.table || []).map(function (r) { return { code: String(r.code || "").toUpperCase(), name: shortName(r), slug: window.IHCC.boardSlug(r.code) }; })
+      .filter(function (b) { return b.slug; }).sort(function (a, b) { return a.name < b.name ? -1 : 1; });
+  }
+  function wantedBoard(choices) {
+    var v = ""; try { v = (new URLSearchParams(location.search).get("board") || "").toLowerCase(); } catch (e) {}
+    return choices.filter(function (b) { return b.slug === v || b.code.toLowerCase() === v; })[0] || null;
+  }
   function renderMatches(j, done) {
     box.appendChild(backLink());
-    var list = j.matches.filter(function (m) { return done ? !!m.result : !m.result; });
-    list.sort(function (a, b) { return done ? new Date(b.ts) - new Date(a.ts) : new Date(a.ts) - new Date(b.ts); });
+    var all = j.matches.filter(function (m) { return done ? !!m.result : !m.result; });
+    all.sort(function (a, b) { return done ? new Date(b.ts) - new Date(a.ts) : new Date(a.ts) - new Date(b.ts); });
     var s = el("section"); s.setAttribute("aria-labelledby", "h-ml"); var h = el("h2", done ? "Completed matches" : "Upcoming matches"); h.id = "h-ml"; s.appendChild(h);
     s.appendChild(el("p", done ? "Every Test that has a result, the newest first." : "The approved Tests that are still to be played, the nearest first. Times are in Pakistan time (PKT) and in the time of your own device."));
-    if (!list.length) s.appendChild(el("p", done ? "No Test has a result yet." : "No Test is scheduled now. A series appears here after the Deputy Chairman approves it."));
-    var ol = el("ol", null, "wtlist");
-    list.forEach(function (m) {
-      var li = el("li"); li.appendChild(el("strong", matchLine(m)));
-      if (m.series_name) li.appendChild(el("p", "Series: " + m.series_name + " (Group " + m.grp + ")"));
-      li.appendChild(el("p", pkt(m.ts))); var lt = local(m.ts); if (lt && !done) li.appendChild(el("p", "Your device time: " + lt));
-      if (done) li.appendChild(el("p", "Result: " + resultText(m)));
-      else {
-        var act = el("p", null, "sract");
-        var b1 = el("button", "Add to calendar"); b1.type = "button"; b1.setAttribute("aria-label", "Add to calendar: " + matchLine(m));
-        b1.addEventListener("click", function () { download("ihcc-wtc-test-" + m.no + "-" + m.id.slice(0, 6) + ".ics", icsOne(m), "text/calendar;charset=utf-8"); });
-        var g = el("a", "Google Calendar"); g.href = gcal(m); g.target = "_blank"; g.rel = "noopener noreferrer"; g.setAttribute("aria-label", "Google Calendar, opens in a new tab: " + matchLine(m));
-        act.appendChild(b1); act.appendChild(document.createTextNode(" ")); act.appendChild(g); li.appendChild(act);
-      }
-      ol.appendChild(li);
+    if (done) s.appendChild(el("p", window.IHCC.wtcLastUpdated(j), "lastupd"));
+    var choices = boardChoices(j), pick = wantedBoard(choices);
+    var fw = el("div", null, "wtfilter noprint"), lab = el("label", "Show matches of"), sel = el("select");
+    lab.htmlFor = "wtFilter"; sel.id = "wtFilter";
+    var o0 = el("option", "All boards"); o0.value = ""; sel.appendChild(o0);
+    choices.forEach(function (b) { var o = el("option", b.name); o.value = b.slug; sel.appendChild(o); });
+    sel.value = pick ? pick.slug : "";
+    var st = el("p", null, "wtfilter-st"); st.id = "wtFilterSt"; st.setAttribute("role", "status"); st.setAttribute("aria-live", "polite");
+    fw.appendChild(lab); fw.appendChild(sel); fw.appendChild(st); s.appendChild(fw);
+    var listBox = el("div"); s.appendChild(listBox);
+    var shown = all;
+    function current() { var v = sel.value; return choices.filter(function (b) { return b.slug === v; })[0] || null; }
+    function draw(announce) {
+      var b = current();
+      shown = b ? all.filter(function (m) { return String(m.a_code || "").toUpperCase() === b.code || String(m.b_code || "").toUpperCase() === b.code; }) : all;
+      listBox.textContent = "";
+      var t = (b ? b.name : "All boards") + ": " + shown.length + (shown.length === 1 ? " Test shown." : " Tests shown.");
+      if (announce) { st.textContent = ""; setTimeout(function () { st.textContent = t; }, 60); } else st.textContent = t;
+      if (!shown.length) listBox.appendChild(el("p", b ? (done ? "No Test of " + b.name + " has a result yet." : "No Test of " + b.name + " is scheduled now.") : (done ? "No Test has a result yet." : "No Test is scheduled now. A series appears here after the Deputy Chairman approves it.")));
+      var ol = el("ol", null, "wtlist");
+      shown.forEach(function (m) {
+        var li = el("li"); li.appendChild(el("strong", matchLine(m)));
+        if (m.series_name) li.appendChild(el("p", "Series: " + m.series_name + " (Group " + m.grp + ")"));
+        li.appendChild(el("p", pkt(m.ts))); var lt = local(m.ts); if (lt && !done) li.appendChild(el("p", "Your device time: " + lt));
+        if (done) li.appendChild(el("p", "Result: " + resultText(m)));
+        else {
+          var act = el("p", null, "sract");
+          var b1 = el("button", "Add to calendar"); b1.type = "button"; b1.setAttribute("aria-label", "Add to calendar: " + matchLine(m));
+          b1.addEventListener("click", function () { download("ihcc-wtc-test-" + m.no + "-" + m.id.slice(0, 6) + ".ics", icsOne(m), "text/calendar;charset=utf-8"); });
+          var g = el("a", "Google Calendar"); g.href = gcal(m); g.target = "_blank"; g.rel = "noopener noreferrer"; g.setAttribute("aria-label", "Google Calendar, opens in a new tab: " + matchLine(m));
+          act.appendChild(b1); act.appendChild(document.createTextNode(" ")); act.appendChild(g); li.appendChild(act);
+        }
+        ol.appendChild(li);
+      });
+      if (shown.length) listBox.appendChild(ol);
+    }
+    sel.addEventListener("change", function () {
+      var b = current();
+      try { var u = new URL(location.href); if (b) u.searchParams.set("board", b.slug); else u.searchParams.delete("board"); history.replaceState(history.state, "", u.pathname + u.search + u.hash); } catch (e) {}
+      draw(true);
     });
-    s.appendChild(ol);
+    draw(false);
     if (!done) s.appendChild(window.IHCCCal.block("All IHCC matches in your calendar", "h3", "ihcc-wtc", "every World Test Championship match"));
-    if (done && list.length) s.appendChild(csvButton("Download the results as CSV", "ihcc-wtc-results.csv", function () {
-      return [["Group", "Series", "Test", "Board A", "Board B", "Date and time (PKT)", "Result"]].concat(list.map(function (m) { return [m.grp, m.series_name || "", m.no, m.a_display, m.b_display, new Date(m.ts).toLocaleString("en-GB", { timeZone: "Asia/Karachi" }), resultText(m)]; }));
-    }));
+    if (done && all.length) {
+      s.appendChild(csvButton("Download the results as CSV", "ihcc-wtc-results.csv", function () {
+        return [["Group", "Series", "Test", "Board A", "Board B", "Date and time (PKT)", "Result"]].concat(shown.map(function (m) { return [m.grp, m.series_name || "", m.no, m.a_display, m.b_display, new Date(m.ts).toLocaleString("en-GB", { timeZone: "Asia/Karachi" }), resultText(m)]; }));
+      }));
+      /* round 4: Print or save as PDF (the list as it is shown, with the chosen board) */
+      s.appendChild(window.IHCCPrint.button({ title: function () { var b = current(); return "World Test Championship: completed matches" + (b ? " of " + b.name : ""); } }));
+    }
     box.appendChild(s); box.appendChild(pageNav(done ? "wtc-results" : "wtc-upcoming"));
   }
   function renderSeries(j) {

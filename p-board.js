@@ -40,7 +40,7 @@
       if (cp === "captain") { li.appendChild(document.createTextNode(".. ")); li.appendChild(el("span", "tag", "Captain")); label += ".. Captain"; }
       if (cp === "vice") { li.appendChild(document.createTextNode(".. ")); li.appendChild(el("span", "tag", "Vice Captain")); label += ".. Vice Captain"; }
       if (p.role) { li.appendChild(document.createTextNode(".. ")); li.appendChild(el("span", "tag", ROLE_NAME[p.role])); label += ".. " + ROLE_NAME[p.role]; }
-      li.value = x.n; li.setAttribute("aria-label", label); (p.position <= 12 ? ol : ol2).appendChild(li);
+      li.value = x.n; li.setAttribute("aria-label", label); li.setAttribute("data-pos", String(p.position)); li.setAttribute("data-dn", String(p.display_name || "").toLowerCase()); (p.position <= 12 ? ol : ol2).appendChild(li);
     });
     ol2.start = 13; $("squadBox").hidden = !ol2.firstChild;
   }
@@ -100,6 +100,7 @@
     var body = "Assalam o Alaikum,\n\nBoard page: " + data.board + "\nPage link: " + location.origin + location.pathname + "?board=" + data.code + "\n\nThe problem:\n\n";
     $("reportLink").href = "mailto:handcricket.ihcc@gmail.com?subject=" + encodeURIComponent(subj) + "&body=" + encodeURIComponent(body);
     $("status").hidden = true; $("content").hidden = false; $("jump").hidden = false;
+    myBoardShow();
   }
 
   function listText() {
@@ -141,6 +142,13 @@
       document.body.appendChild(a); a.click(); document.body.removeChild(a); say(box, "The list is downloaded as a text file.", false);
     } catch (e) { say(box, "Could not download. Please use Copy list.", true); }
   });
+
+  /* Print or save as PDF (14 Dec 2026, round 4): only the Team part is printed, in the order of the chosen format */
+  (function () {
+    var d = $("dlBtn"); if (!d || !window.IHCCPrint) return;
+    var pb = window.IHCCPrint.button({ scope: function () { return $("team"); }, title: function () { return (data ? data.board : "Board") + ": " + FMT_NAME[FMT] + " squad"; } });
+    d.parentNode.insertBefore(pb, d.nextSibling);
+  }());
 
   // ---- logo ----
   async function showLogo() {
@@ -363,7 +371,51 @@
     var wantVote = false; try { wantVote = sessionStorage.getItem("ihcc_vote") === "1"; sessionStorage.removeItem("ihcc_vote"); } catch (e) {}
     if (wantVote) { if (!$("vote").hidden) $("h-vote").focus(); else say($("voteMsg"), "No vote is open for you on this board now.", false); $("vote").hidden = false; }
     if (location.hash) { var t = document.getElementById(location.hash.slice(1)); if (t) t.scrollIntoView(); }
+    findPlayer();
   }
+
+  /* From Search IHCC (14 Dec 2026, round 4): board?board=PHCB&player=<display name>&pos=<place in the squad>.
+     Focus moves to that player's line in the Team list (it is read exactly as before) and the line glows gold for a
+     moment (colour only when the phone asks for less motion). If the player is no longer in the squad, the page opens
+     at the top with the line "This player is no longer in the squad." The player part is then taken out of the address. */
+  function findPlayer() {
+    var want = (params.get("player") || "").trim().toLowerCase(), pos = params.get("pos") || "";
+    if (!want && !pos) return;
+    try { var u = new URL(location.href); u.searchParams.delete("player"); u.searchParams.delete("pos"); history.replaceState(history.state, "", u.pathname + u.search + u.hash); } catch (e) {}
+    var lis = Array.prototype.slice.call(document.querySelectorAll("#teamList li, #squadList li"));
+    var hit = lis.filter(function (li) { return want && li.getAttribute("data-dn") === want && (!pos || li.getAttribute("data-pos") === pos); })[0]
+      || lis.filter(function (li) { return want && li.getAttribute("data-dn") === want; })[0];
+    if (!hit) {
+      var m = $("playerMsg");
+      if (!m) { m = el("p", "msg", ""); m.id = "playerMsg"; m.setAttribute("role", "status"); m.tabIndex = -1; $("content").insertBefore(m, $("content").firstChild); }
+      m.hidden = false; m.textContent = "This player is no longer in the squad.";
+      window.scrollTo(0, 0); try { m.focus({ preventScroll: true }); } catch (e) { m.focus(); }
+      return;
+    }
+    hit.tabIndex = -1;
+    try { hit.scrollIntoView({ block: "center" }); } catch (e) { hit.scrollIntoView(); }
+    try { hit.focus({ preventScroll: true }); } catch (e) { hit.focus(); }
+    hit.classList.remove("found"); void hit.offsetWidth; hit.classList.add("found");
+    setTimeout(function () { hit.classList.remove("found"); }, 4000);
+    hit.addEventListener("blur", function () { hit.removeAttribute("tabindex"); }, { once: true });
+  }
+
+  /* "My board" (14 Dec 2026, round 4): kept only on this device (no sign-in). The home page then shows a "My board"
+     card below the Match Centre. The button says what it will do: "Make this my board" or "Remove as my board". */
+  var MYKEY = "ihcc-my-board";
+  function myBoard() { try { return (localStorage.getItem(MYKEY) || "").toUpperCase(); } catch (e) { return ""; } }
+  function myBoardShow() {
+    var b = $("myBoardBtn"); if (!b || !data) return;
+    $("myBoardTxt").textContent = myBoard() === String(data.code).toUpperCase() ? "Remove as my board" : "Make this my board";
+  }
+  if ($("myBoardBtn")) $("myBoardBtn").addEventListener("click", function () {
+    if (!data) return;
+    var c = String(data.code).toUpperCase(), on = myBoard() !== c, msg = $("myBoardMsg"), t;
+    try { if (on) localStorage.setItem(MYKEY, c); else localStorage.removeItem(MYKEY); } catch (e) { msg.textContent = "This phone does not let the site remember it."; return; }
+    myBoardShow();
+    t = on ? data.board + " is now your board. The home page shows it below the Match Centre." : data.board + " is no longer your board.";
+    msg.textContent = ""; setTimeout(function () { msg.textContent = t; }, 60);
+  });
   function start() {
     if (!code) { status("Please open a board from the Boards page.", true); return; }
     if (!sb) { status("The page could not load. Please check your internet and reload.", true); return; }

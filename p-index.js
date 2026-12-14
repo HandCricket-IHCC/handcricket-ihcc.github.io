@@ -165,7 +165,50 @@ function countUp(b, n) {
     if (ok && !timer) timer = setInterval(tick, 60000);
   }
   window.IHCC.timedFetch(window.IHCC.rpcUrl("public_wtc"), { method: "POST", headers: { apikey: window.IHCC.KEY, "Content-Type": "application/json" }, body: "{}" })
-    .then(function (r) { return r.json(); }).then(function (j) { data = j; finish(show(j)); }).catch(function () { finish(false); });
+    .then(function (r) { return r.json(); }).then(function (j) { data = j; finish(show(j)); myBoardCard(j); }).catch(function () { finish(false); myBoardCard(null); });
+}());
+
+/* "My board" (14 Dec 2026, round 4). A person who pressed "Make this my board" on a board page (kept on this device
+   only, no sign-in) sees this card below the Match Centre: "My board: Pakistan", then one line each for the rank and
+   points, the next Test and the last result, and a link to the board page. Nothing changes for anyone else. */
+function myBoardCard(j) {
+  var sec = document.getElementById("myBoard"), box = document.getElementById("myBoardBox"); if (!sec || !box || !window.IHCC) return;
+  var code = ""; try { code = (localStorage.getItem("ihcc-my-board") || "").toUpperCase(); } catch (e) {}
+  var b = code && window.IHCC.BOARDS.filter(function (x) { return x.code === code; })[0];
+  if (!b) { sec.hidden = true; return; }
+  var el = window.IHCC.el, name = window.IHCC.wtcShort(code);
+  document.getElementById("mybName").textContent = "My board: " + name;
+  box.textContent = "";
+  if (j && Array.isArray(j.table)) {
+    var wb = window.IHCC.wtcBoard(j, code);
+    if (!wb.row) box.appendChild(el("p", "Not in the current World Test Championship cycle."));
+    else [wb.rank, wb.live, wb.next, wb.last].forEach(function (t) { if (t) box.appendChild(el("p", t)); });
+  } else box.appendChild(el("p", "The World Test Championship could not be loaded just now."));
+  var a = el("a", "Open the " + b.display + " page"); a.href = "board?board=" + encodeURIComponent(code);
+  var p = el("p", null, "more"); p.appendChild(a); box.appendChild(p);
+  sec.hidden = false;
+}
+
+/* Home "On this page" (14 Dec 2026, round 4): one link for each part of the home page, right after the top part, like
+   the board page. Small round buttons in one row for the eye (the row scrolls sideways on a phone). A link moves the
+   focus to the heading of that part, below the sticky site bar. Links to parts that are hidden (Match Centre before it
+   loads, My board when none is chosen, the app card when IHCC is already installed) are hidden too. */
+(function () {
+  var nav = document.getElementById("homeJump"); if (!nav) return;
+  function sync() {
+    nav.querySelectorAll("li[data-for]").forEach(function (li) { var t = document.getElementById(li.getAttribute("data-for")); li.hidden = !t || t.hidden || t.getAttribute("aria-hidden") === "true"; });
+  }
+  nav.addEventListener("click", function (e) {
+    var a = e.target.closest && e.target.closest("a"); if (!a) return;
+    var id = (a.getAttribute("href") || "").replace(/^#/, ""), h = id && document.getElementById(id); if (!h) return;
+    e.preventDefault();
+    try { history.pushState(null, "", "#" + id); } catch (x) {}
+    h.setAttribute("tabindex", "-1");
+    h.scrollIntoView({ block: "start" });
+    try { h.focus({ preventScroll: true }); } catch (x) { h.focus(); }
+  });
+  sync();
+  if (typeof MutationObserver !== "undefined") new MutationObserver(sync).observe(document.getElementById("main"), { attributes: true, attributeFilter: ["hidden", "aria-hidden"], subtree: true });
 }());
 
 /* "Get the IHCC app on your phone" (14 Dec 2026, round 3). The card is always on the home page, below the Match Centre

@@ -112,7 +112,7 @@ def build(doc, lines, title, h1, desc, fname, txtname, draftline, intro, other, 
     page=open(REPO+'faq.html').read()
     head=page.split('<main id="main"')[0]
     foot='<!--SITEFOOT-->'+page.split('<!--SITEFOOT-->',1)[1]
-    foot=re.sub(r'(<script src="notice\.js\?v=[A-Za-z0-9]+"></script>)',(r'\1\n<script src="doc-str.js?v=0"></script>\n<script src="doc.js?v=0"></script>' if L else r'\1\n<script src="doc.js?v=0"></script>'),foot,count=1)
+    foot=re.sub(r'(<script src="notice\.js\?v=[A-Za-z0-9]+"></script>)',(r'\1\n<script src="doc-str.js?v=0"></script>\n<script src="ihcc-print.js?v=0"></script>\n<script src="doc.js?v=0"></script>' if L else r'\1\n<script src="ihcc-print.js?v=0"></script>\n<script src="doc.js?v=0"></script>'),foot,count=1)
     head=re.sub(r'<meta name="description" content="[^"]*">','<meta name="description" content="%s">'%esc(desc),head)
     head=re.sub(r'\n<link rel="stylesheet" href="faq\.css\?v=[A-Za-z0-9]+">','',head)
     head=head.replace('FAQ - IHCC',title+' - IHCC')

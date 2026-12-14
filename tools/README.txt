@@ -67,3 +67,22 @@ Added 14 Dec 2026 (sign-in welcome audio)
   desk-cfo, desk-womens-director, desk-director, desk-deputy-director, desk-media-manager). No on/off switch. Plays only right after
   a sign-in button press, never on a page reload. If the phone blocks sound, a "Play welcome message" button appears and the first
   touch also starts it. The header of ihcc-welcome.js explains how it works and how to add an office.
+
+Added 14 Dec 2026 (round 4)
+- ihcc-print.js: IHCCPrint.button({ title, scope }) gives "Print or save as PDF" (window.print). The printed sheet is in
+  chrome.css (@media print and @page): emblem, IHCC name, sheet title, "Printed on ... PKT", page address; page numbers
+  and the site address at the bottom; rows not split; black on white. Used on the WTC points table, WTC results, the
+  board page (only the Team part, scope) and the Constitution, Rule Book and Playing Regulations (doc.js; build.py
+  writes the script tag). check.py makes sure ihcc-print.js loads before the page script.
+- p-wtc-page.js: "Show matches of" box on Fixtures and Results (?board=pakistan in the address); "Last updated" line
+  on the points table and Results (IHCC.wtcLastUpdated in ihcc-core.js, from the newest entered_at).
+- ihcc-core.js: wtcShort, pktLong, wtcBoard (next Test, last result, last 5 in words) for the board card and the home
+  "My board" card.
+- ihcc-draft.js: form drafts on register, complaint, nominations, board-manage and the desks (localStorage, 30 days,
+  never passwords, codes, tick boxes or lists); brought back with "Clear the form"; removed when the page empties the
+  sent fields; the browser asks before leaving with unsent text. A field inside [data-nodraft] is never kept.
+- board page: "Make this my board" (localStorage ihcc-my-board); Search IHCC player links open the board at the
+  player's line (?player=<display name>&pos=<place>), gold highlight (.team li.found in p-board.css).
+- index.html: "On this page" (nav#homeJump, p-index.js keeps hidden parts' links hidden) and the "My board" card.
+- menu.js: footer "Report a problem on this page" (mailto with page title, address and browser; nothing sent by itself).
+- New Lucide icons: printer, star.

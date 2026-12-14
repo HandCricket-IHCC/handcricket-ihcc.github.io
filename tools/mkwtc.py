@@ -30,6 +30,6 @@ for name, key, h1, title, lede in PAGES:
 </main>''' % key
     s = re.sub(r'<main id="main".*?</main>', lambda m: main, s, count=1, flags=re.S)
     s = s.replace('<link rel="stylesheet" href="p-series.css?v=d0077602">', '<link rel="stylesheet" href="p-series.css?v=d0077602">\n<link rel="stylesheet" href="p-wtc.css?v=00000000">')
-    s = s.replace('<script src="p-series-page.js?v=40a19b8a"></script>', '<script src="ihcc-cal.js?v=00000000"></script>\n<script src="p-wtc-page.js?v=00000000"></script>')
+    s = s.replace('<script src="p-series-page.js?v=40a19b8a"></script>', '<script src="ihcc-cal.js?v=00000000"></script>\n<script src="ihcc-print.js?v=00000000"></script>\n<script src="p-wtc-page.js?v=00000000"></script>')
     open(os.path.join(ROOT, name + '.html'), 'w', encoding='utf-8').write(s)
 print('wtc: %d pages written' % len(PAGES))

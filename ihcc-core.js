@@ -207,8 +207,71 @@
     if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", start); else start();
   }());
 
+  /* World Test Championship helpers (14 Dec 2026, round 4), used by the WTC pages, the board page and the home page.
+     wtcShort("PHCB") gives "Pakistan" (the short names of the WTC pages). pktLong(time) gives "10 December 2026,
+     9:40 PM PKT". wtcLastUpdated(data of public_wtc) gives the "Last updated" line: the time the newest result was
+     entered and which match it was, or "No result has been entered yet." */
+  var WSHORT = { AHCB: "Afghanistan", HCA: "Australia", BHCB: "Bangladesh", EWHCB: "England", BCHCI: "India", HCAN: "Nepal", NZHC: "New Zealand", PHCB: "Pakistan", HCSA: "South Africa", SLHC: "Sri Lanka", EHCB: "UAE", USAHC: "USA", GHCF: "Germany" };
+  function wtcShort(code) { return WSHORT[String(code || "").toUpperCase()] || String(code || ""); }
+  function pktParts(t) {
+    var x = new Date(t); if (isNaN(x)) return null;
+    var d = new Date(x.getTime() + 5 * 3600000); /* Pakistan time is UTC+5 all year */
+    var h = d.getUTCHours(), m = d.getUTCMinutes(), ap = h >= 12 ? "PM" : "AM"; h = h % 12; if (h === 0) h = 12;
+    return { day: d.getUTCDate(), month: MONTHS[d.getUTCMonth()], year: d.getUTCFullYear(), wd: ["Sunday", "Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday"][d.getUTCDay()], time: h + ":" + (m < 10 ? "0" : "") + m + " " + ap };
+  }
+  function pktLong(t) { var p = pktParts(t); return p ? p.day + " " + p.month + " " + p.year + ", " + p.time + " PKT" : ""; }
+  function wtcLastUpdated(j) {
+    var done = ((j && j.matches) || []).filter(function (m) { return !!m.result; });
+    if (!done.length) return "No result has been entered yet.";
+    done.sort(function (a, b) { return new Date(b.entered_at || b.ts) - new Date(a.entered_at || a.ts); });
+    var m = done[0], what = wtcShort(m.a_code) + " v " + wtcShort(m.b_code);
+    return m.entered_at ? "Last updated on " + pktLong(m.entered_at) + ", after the result of " + what + "." : "Last updated after the result of " + what + ".";
+  }
+
+  /* One board in the World Test Championship (14 Dec 2026, round 4), for the board page card and the home "My board"
+     card. wtcBoard(data of public_wtc, "PHCB") gives sentences, each null when there is nothing to say:
+     rank: "Rank 1 of 12, 12 points." (or "No Test has been played yet, 0 points.");
+     live: "On now: v India, Test 2 of 3.";
+     next: "Next Test: v India, Friday 1 January 2027, 8:15 PM PKT." (or "Next Test: none scheduled yet.");
+     last: "Last result: Won v Australia, 10 December." (or "Last result: no Test played yet.");
+     form: "Last 5 Tests, newest first: won, won, lost, drawn, won." (only after 2 Tests or more).
+     Results are always written in full words, never W, L or D. The year is added only when it is not this year. */
+  function wtcBoard(j, code) {
+    code = String(code || "").toUpperCase();
+    function up(x) { return String(x || "").toUpperCase(); }
+    var table = (j && j.table) || [], me = table.filter(function (r) { return up(r.code) === code; })[0] || null;
+    var ms = ((j && j.matches) || []).filter(function (m) { return up(m.a_code) === code || up(m.b_code) === code; });
+    var now = Date.now(), thisYear = (pktParts(now) || {}).year;
+    function opp(m) { return wtcShort(up(m.a_code) === code ? m.b_code : m.a_code); }
+    function mine(m) { return up(m.a_code) === code ? m.a : m.b; }
+    function day(t, withTime) { var p = pktParts(t); if (!p) return ""; return (withTime ? p.wd + " " : "") + p.day + " " + p.month + (p.year !== thisYear ? " " + p.year : "") + (withTime ? ", " + p.time + " PKT" : ""); }
+    function word(m) {
+      if (m.result === "win") return m.winner === mine(m) ? "won" : "lost";
+      if (m.result === "walkover") return m.winner === mine(m) ? "won by walkover" : "lost by walkover";
+      return m.result === "tie" ? "tied" : m.result === "draw" ? "drawn" : "";
+    }
+    var open = ms.filter(function (m) { return !m.result; }).sort(function (a, b) { return new Date(a.ts) - new Date(b.ts); });
+    var live = open.filter(function (m) { return new Date(m.ts).getTime() <= now; });
+    var next = open.filter(function (m) { return new Date(m.ts).getTime() > now; })[0];
+    var done = ms.filter(function (m) { return !!m.result; }).sort(function (a, b) { return new Date(b.ts) - new Date(a.ts); });
+    var any = table.some(function (r) { return r.played > 0; }), out = { row: me };
+    if (me) out.rank = (any ? "Rank " + me.rank + (me.shared ? " (shared)" : "") + " of " + table.length + ", " : "No Test has been played yet, ") + me.points + (me.points === 1 ? " point." : " points.");
+    out.live = live.length ? live.map(function (m) { return "On now: v " + opp(m) + ", Test " + m.no + " of 3."; }).join(" ") : null;
+    out.next = next ? "Next Test: v " + opp(next) + ", " + day(next.ts, true) + "." : "Next Test: none scheduled yet.";
+    if (done.length) { var w = word(done[0]); out.last = "Last result: " + w.charAt(0).toUpperCase() + w.slice(1) + " v " + opp(done[0]) + ", " + day(done[0].ts, false) + "."; }
+    else out.last = "Last result: no Test played yet.";
+    var five = done.slice(0, 5);
+    out.form = five.length >= 2 ? "Last " + five.length + " Tests, newest first: " + five.map(word).join(", ") + "." : null;
+    return out;
+  }
+
   window.IHCC = {
     sb: sb,
+    wtcShort: wtcShort,
+    pktParts: pktParts,
+    pktLong: pktLong,
+    wtcLastUpdated: wtcLastUpdated,
+    wtcBoard: wtcBoard,
     icon: icon,
     withIcon: withIcon,
     copyText: copyText,

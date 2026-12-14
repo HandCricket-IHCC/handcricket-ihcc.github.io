@@ -263,6 +263,17 @@ for _f in sorted(glob.glob('*.html')):
 for _f in ('wtc-upcoming.html', 'wtc-results.html', 'news.html', 'boards.html'):
     if 'id="ld-data"' not in open(_f, encoding='utf-8').read(): err(_f, 'no structured data (run: python3 tools/ldjson.py)')
 
+# round 4 (14 Dec 2026): Print or save as PDF, form drafts, report link
+for _f in ('wtc-table.html', 'wtc-results.html', 'board.html', 'constitution.html', 'rulebook.html', 'playing-regulations.html', 'playing-regulations-roman-urdu.html', 'playing-regulations-urdu.html', 'playing-regulations-hindi.html'):
+    _t = open(_f, encoding='utf-8').read()
+    _a, _b = _t.find('src="ihcc-print.js'), max(_t.find('src="p-wtc-page.js'), _t.find('src="p-board.js'), _t.find('src="doc.js'))
+    if _a < 0 or _a > _b: err(_f, 'ihcc-print.js must load before the page script (Print or save as PDF)')
+for _f in ('register.html', 'complaint.html', 'nominations.html', 'board-manage.html', 'gs-desk.html', 'dc-desk.html', 'ceo-desk.html', 'cfo-desk.html', 'ch-desk.html', 'wd-desk.html', 'gs-discipline.html'):
+    if 'src="ihcc-draft.js' not in open(_f, encoding='utf-8').read(): err(_f, 'no ihcc-draft.js (form drafts)')
+_d = open('ihcc-draft.js', encoding='utf-8').read()
+if 'pass' not in _d or 'one-time-code' not in _d: err('ihcc-draft.js', 'passwords and sign-in codes must never be kept')
+if 'Report a problem on this page' not in open('menu.js', encoding='utf-8').read(): err('menu.js', 'the footer "Report a problem on this page" link is missing')
+
 if errors:
     print('PROBLEMS FOUND (%d):' % len(errors)); print('\n'.join(errors)); sys.exit(1)
 print('All checks passed: %d pages, %d scripts.' % (len(pages), len(glob.glob('*.js'))))

@@ -78,7 +78,8 @@
     var li = el("li");
     li.appendChild(el("span", p.display_name, "sn"));
     li.appendChild(el("span", ". Real name: " + (p.real_name || "not given") + ". Board: ", "sm"));
-    var a = el("a", p.board); a.href = "/board?board=" + encodeURIComponent(p.code); li.appendChild(a);
+    /* round 4: the link opens the board page at this player's line in the squad */
+    var a = el("a", p.board); a.href = "/board?board=" + encodeURIComponent(p.code) + "&player=" + encodeURIComponent(p.display_name || "") + "&pos=" + encodeURIComponent(p.position || ""); li.appendChild(a);
     li.appendChild(el("span", ". Place in the squad: " + p.position + ".", "sm"));
     return li;
   }

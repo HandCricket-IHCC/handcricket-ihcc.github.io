@@ -134,3 +134,18 @@ main.home .updated { max-width: none; padding: 0; margin-top: 36px; }
 .appcard .appact button:focus-visible { outline: 3px solid var(--focus); outline-offset: 2px; }
 .appcard .appmsg { margin: 6px 0 0; font-weight: 600; }
 .appcard .appmsg:empty { display: none; }
+
+/* Round 4 (14 Dec 2026). Home "On this page": small round buttons in one row, the row scrolls sideways on a phone. */
+.homejump { background: var(--surface); border-bottom: 1px solid var(--line); }
+.homejump ul { max-width: 960px; margin: 0 auto; padding: 8px 16px; list-style: none; display: flex; gap: 8px; overflow-x: auto; scrollbar-width: thin; -webkit-overflow-scrolling: touch; }
+.homejump li { flex: none; }
+.homejump a { display: inline-flex; align-items: center; min-height: 44px; padding: 0 16px; border: 1px solid var(--line); border-radius: 999px; color: var(--fg); text-decoration: none; font-weight: 700; white-space: nowrap; background: var(--bg); }
+.homejump a:hover { background: var(--brand-soft); }
+.homejump a:focus-visible { outline: 3px solid var(--focus); outline-offset: 2px; }
+:root[data-theme="contrast"] .homejump a { border-color: var(--fg); }
+@media print { .homejump { display: none; } }
+/* "My board" card below the Match Centre */
+.myb { margin-top: 16px; }
+.mybbox { background: var(--surface); border: 1px solid var(--line); border-inline-start: 5px solid var(--gold); border-radius: 14px; padding: 12px 16px; box-shadow: var(--shadow); }
+.mybbox p { margin: 0 0 6px; }
+.mybbox .more { margin: 8px 0 0; }

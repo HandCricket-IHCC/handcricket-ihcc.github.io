@@ -46,7 +46,7 @@ button.cpy:hover { border-color: var(--brand); }
 .docpage[lang="ur"] h2, .docpage[lang="ur"] h3 { font-family: "Noto Nastaliq Urdu", "Noto Naskh Arabic", "Segoe UI", Tahoma, sans-serif; line-height: 1.9; }
 .docpage[lang="hi"] { font-family: "Noto Sans Devanagari", "Nirmala UI", "Mangal", sans-serif; line-height: 1.7; }
 .docpage[lang="hi"] h2, .docpage[lang="hi"] h3 { font-family: "Noto Sans Devanagari", "Nirmala UI", "Mangal", sans-serif; line-height: 1.5; letter-spacing: 0; }
-@media print { .dock, .cpy { display: none !important; } .docpage h2, .docpage h3 { break-after: avoid; } .cl, .sub { break-inside: avoid; } }
+@media print { .dock, .cpy, .pn, nav.doctoc { display: none !important; } .docpage h2, .docpage h3 { break-after: avoid; } .cl, .sub { break-inside: avoid; } }
 
 /* contents drawer, one copy button, clause highlight */
 .doctoc summary { cursor: pointer; font: 700 1.375rem/1.2 var(--font-display); padding: 10px 0; min-height: 44px; }
