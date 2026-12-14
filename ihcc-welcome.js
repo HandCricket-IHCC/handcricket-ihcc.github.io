@@ -64,6 +64,7 @@
   function play(deskKey) {
     if (!DESK[deskKey] || running) return;
     running = true;
+    if (window.IHCCSound) { window.IHCCSound.hold(30000); } /* the feedback sounds wait while Zoya speaks */
     var names = ["intro-" + partOfDay(), DESK[deskKey], "outro"];
     var clips = names.map(function (n) { var a = new Audio(BASE + n + ".mp3"); a.preload = "auto"; return a; });
     var i = 0, btn = null, armed = false;
@@ -86,7 +87,7 @@
       host.insertBefore(btn, host.firstChild);
     }
     function next() {
-      if (i >= clips.length) { running = false; return; }
+      if (i >= clips.length) { running = false; if (window.IHCCSound) { window.IHCCSound.release(); } return; }
       var a = clips[i++];
       a.onended = next;
       a.onerror = next; /* a missing or broken clip is skipped, the rest still plays */

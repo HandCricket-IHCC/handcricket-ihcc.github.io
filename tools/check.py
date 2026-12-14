@@ -274,6 +274,12 @@ _d = open('ihcc-draft.js', encoding='utf-8').read()
 if 'pass' not in _d or 'one-time-code' not in _d: err('ihcc-draft.js', 'passwords and sign-in codes must never be kept')
 if 'Report a problem on this page' not in open('menu.js', encoding='utf-8').read(): err('menu.js', 'the footer "Report a problem on this page" link is missing')
 
+# feedback sounds (14 Dec 2026): every page loads ihcc-sound.js and the 13 files exist
+for _f in sorted(glob.glob('*.html')):
+    if 'src="ihcc-sound.js' not in open(_f, encoding='utf-8').read(): err(_f, 'no ihcc-sound.js (feedback sounds)')
+for _n in ('tap', 'success', 'error', 'vote', 'playing10', 'copy', 'loaded', 'bat', 'signin', 'signout', 'warn', 'notify', 'win'):
+    if not os.path.exists('audio/sfx/%s.mp3' % _n): err('audio/sfx', 'missing sound %s.mp3' % _n)
+
 if errors:
     print('PROBLEMS FOUND (%d):' % len(errors)); print('\n'.join(errors)); sys.exit(1)
 print('All checks passed: %d pages, %d scripts.' % (len(pages), len(glob.glob('*.js'))))

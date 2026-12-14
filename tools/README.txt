@@ -86,3 +86,10 @@ Added 14 Dec 2026 (round 4)
 - index.html: "On this page" (nav#homeJump, p-index.js keeps hidden parts' links hidden) and the "My board" card.
 - menu.js: footer "Report a problem on this page" (mailto with page title, address and browser; nothing sent by itself).
 - New Lucide icons: printer, star.
+
+Added 14 Dec 2026 (feedback sounds)
+  ihcc-sound.js plays 13 very short sounds from audio/sfx/ (tap, success, error, vote, playing10, copy, loaded, bat,
+  signin, signout, warn, notify, win). The file header says which event plays which sound. The sounds were made by
+  tools/sfx/make_sounds.py (python3, numpy, scipy; the WAV files it writes were turned into mp3 with ffmpeg, 192k).
+  Every page loads the script just before </body>; check.py tests that and that all 13 files exist.
+  There is no on/off switch (Moosa's decision). The welcome audio (ihcc-welcome.js) holds the sounds while it speaks.
