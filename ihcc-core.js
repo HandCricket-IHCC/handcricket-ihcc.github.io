@@ -108,7 +108,21 @@
     }
   };
 
+  /* One Supabase client for the whole page (14 Dec 2026). Every page script calls IHCC.sb() instead of making its own client,
+     so a page never has two clients fighting over the same sign-in. Google sign-in uses the PKCE flow (the browser keeps a
+     secret and swaps the one-time code for the session itself). The browser's own lock keeps two tabs from refreshing the
+     session at the same moment (the old hand-made "no lock" setting is gone). Returns null when supabase-js is not loaded. */
+  var sbClient = null;
+  function sb() {
+    if (sbClient) return sbClient;
+    if (!window.supabase || !window.supabase.createClient) return null;
+    sbClient = window.supabase.createClient(URL, KEY, { global: { fetch: timedFetch }, auth: { persistSession: true, autoRefreshToken: true, detectSessionInUrl: true, flowType: "pkce" } });
+    if (!window.__ihccSb) window.__ihccSb = sbClient;
+    return sbClient;
+  }
+
   window.IHCC = {
+    sb: sb,
     URL: URL,
     form: form,
     KEY: KEY,

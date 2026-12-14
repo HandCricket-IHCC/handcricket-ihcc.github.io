@@ -1,6 +1,6 @@
 (function () {
   var ask = window.IHCC.ask, errText = window.IHCC.errText;
-  var sb = supabase.createClient(window.IHCC.URL, window.IHCC.KEY, { global: { fetch: window.IHCC.timedFetch } });
+  var sb = window.IHCC.sb();
   var app = document.getElementById('app');
   var msgEl = document.getElementById('msg');
   var ME = null;

@@ -4,7 +4,7 @@
   var KEY = window.IHCC.KEY;
   var FN = URL_ + "/functions/v1/rep-squad";
   var CONSENT = "I confirm that I have permission from every player I add, that the details are correct, and I agree to the data terms of this form. Along with the details I type, IHCC also notes technical details such as my IP address and device, only to keep registration and elections fair.";
-  var sb = window.supabase.createClient(URL_, KEY, { global: { fetch: window.IHCC.timedFetch }, auth: { persistSession: true, autoRefreshToken: true, detectSessionInUrl: true, lock: function (name, timeout, fn) { return fn(); } } });
+  var sb = window.IHCC.sb();
   var $ = function (id) { return document.getElementById(id); };
   var me = null, players = [], editingId = null, busy = false, starting = false;
   var mode = "list", skipPop = 0; /* "list" = squad list page, "form" = add or edit player page */

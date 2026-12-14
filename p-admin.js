@@ -3,7 +3,7 @@
   var URL = window.IHCC.URL;
   var KEY = window.IHCC.KEY;
   var BOARDS = window.IHCC.boardNames();
-  var sb = window.supabase.createClient(URL, KEY, { global: { fetch: window.IHCC.timedFetch }, auth: { persistSession: true, autoRefreshToken: true, detectSessionInUrl: true, lock: function (name, timeout, fn) { return fn(); } } });
+  var sb = window.IHCC.sb();
   var $ = function (id) { return document.getElementById(id); };
   var me = null, entries = [], boardCounts = {};
 

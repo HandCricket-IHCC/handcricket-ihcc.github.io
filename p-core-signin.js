@@ -2,7 +2,7 @@
   var say = window.IHCC.say;
   var URL_ = window.IHCC.URL;
   var KEY = window.IHCC.KEY;
-  var sb = window.supabase.createClient(URL_, KEY, { global: { fetch: window.IHCC.timedFetch }, auth: { persistSession: true, autoRefreshToken: true, detectSessionInUrl: true, lock: function (name, timeout, fn) { return fn(); } } });
+  var sb = window.IHCC.sb();
   var $ = function (id) { return document.getElementById(id); };
   var busy = false;
   function show(id, focusIt) {
