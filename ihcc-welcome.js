@@ -5,8 +5,9 @@
    one clock for everyone): morning 5:00 to 11:59, afternoon 12:00 to 16:59, evening from 17:00; (2) the line of the office; (3) the closing line. 13 clips in audio/welcome/:
    intro-morning, intro-afternoon, intro-evening, outro, desk-chairman, desk-deputy-chairman, desk-general-secretary,
    desk-ceo, desk-cfo, desk-womens-director, desk-director, desk-deputy-director, desk-media-manager (all .mp3).
-   WHEN: only right after the person has pressed a Sign in with Google button on that page and come back (a fresh
-   sign-in). Opening or reloading a page where the person is already signed in plays nothing. A person who is signed in
+   WHEN: (1) every time right after the person has pressed a Sign in with Google button on that page and come back (a
+   fresh sign-in), and (2) the first time on a new day (day changes at midnight Pakistan time) that a person who is
+   already signed in opens one of these pages. Reloading again the same day plays nothing. A person who is signed in
    with the wrong account (not an office holder) hears nothing.
    HOW: the shared Supabase client's signInWithOAuth is wrapped once to leave a small note in localStorage (page name and
    time, valid 15 minutes). Core pages then ask the database (core_my_seat) which office the person holds. The board page
@@ -39,6 +40,19 @@
     catch (e) { return false; }
   }
   function dropNote() { try { localStorage.removeItem(NOTE); } catch (e) { /* nothing to do */ } }
+
+  /* Once a day (day changes at midnight Pakistan time): the first time a signed-in office holder opens a desk on a new
+     day, the welcome plays even without a fresh sign-in. The day number is kept in localStorage, per browser. */
+  var DAYKEY = "ihcc_welcome_day";
+  function pkDay() { return String(Math.floor((Date.now() + 5 * 3600 * 1000) / 86400000)); }
+  function isNewDay() { try { return localStorage.getItem(DAYKEY) !== pkDay(); } catch (e) { return false; } }
+  function markDay() { try { localStorage.setItem(DAYKEY, pkDay()); } catch (e) { /* nothing to do */ } }
+  /* true when a welcome is due now: a fresh sign-in (note) or the first visit of a new day. Uses up the reason. */
+  function due() {
+    if (hasNote()) { dropNote(); markDay(); return true; }
+    if (isNewDay()) { markDay(); return true; }
+    return false;
+  }
 
   function partOfDay() {
     var h = (new Date().getUTCHours() + 5) % 24; /* Pakistan time, UTC+5, no daylight saving */
@@ -100,8 +114,7 @@
 
   /* Board page: p-board-manage.js calls this once the role of the signed-in person is known. */
   function announce(roleKey) {
-    if (!hasNote()) return;
-    dropNote();
+    if (!due()) return;
     play(roleKey);
   }
 
@@ -115,12 +128,12 @@
   /* Core pages: ask for the office, then play. Runs after a fresh sign-in only. */
   var checking = false;
   async function coreCheck() {
-    if (!client || checking || !hasNote()) return;
+    if (!client || checking || !(hasNote() || isNewDay())) return;
     checking = true;
     try {
       var s = await client.auth.getSession();
       if (!s.data || !s.data.session) return; /* not back from Google yet: keep the note */
-      dropNote();
+      due(); /* uses up the note and marks today */
       var r = await client.rpc("core_my_seat");
       var d = r && r.data;
       if (r && !r.error && d && d.ok) { play(officeKey(d.office)); }
