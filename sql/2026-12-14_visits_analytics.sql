@@ -121,3 +121,8 @@ grant execute on function public.track_visit(jsonb) to anon, authenticated;
 grant execute on function public.track_visit_end(bigint, text, integer, integer, jsonb) to anon, authenticated;
 grant execute on function public.admin_visits_summary(integer) to authenticated;
 grant execute on function public.admin_visits_recent(integer) to authenticated;
+
+-- later the same day, after the first real visits:
+revoke execute on function public.admin_visits_summary(integer) from anon;
+revoke execute on function public.admin_visits_recent(integer) from anon;
+-- track_visit also marks Google's crawler (IP 66.249.*) as a robot; track_visit_end accepts repeated updates (see the functions in the database).
