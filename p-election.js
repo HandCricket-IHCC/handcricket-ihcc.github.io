@@ -56,7 +56,7 @@
 
   function signIn(mode) {
     setMode(mode);
-    sb.auth.signInWithOAuth({ provider: 'google', options: { redirectTo: location.origin + (location.pathname === "/" || /\.html$/.test(location.pathname) ? location.pathname : location.pathname + ".html") } })
+    sb.auth.signInWithOAuth({ provider: 'google', options: { redirectTo: location.origin + (location.pathname === "/" || /\.html$/.test(location.pathname) ? location.pathname : location.pathname + ".html") , queryParams: { prompt: "select_account" } } })
       .then(function (r) { if (r.error) msg(errText(r.error), true, true); });
   }
   function signOut() {

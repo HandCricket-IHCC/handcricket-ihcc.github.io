@@ -330,7 +330,7 @@
     } catch (e) { say("Could not save the administrator: " + errMsg(e), true); }
   });
 
-  function csvCell(v) { v = v == null ? "" : String(v); return /[",\n]/.test(v) ? '"' + v.replace(/"/g, '""') + '"' : v; }
+  function csvCell(v) { v = v == null ? "" : String(v); if (/^[=+@\t\r]/.test(v) || /^-[^0-9.]/.test(v)) v = "'" + v; return /[",\n]/.test(v) ? '"' + v.replace(/"/g, '""') + '"' : v; }
   $("csvBtn").addEventListener("click", function () {
     var list = filtered(); if (!list.length) { say("Nothing to download.", true); return; }
     var keys = Object.keys(list[0]).filter(function (k) { return k !== "id"; });

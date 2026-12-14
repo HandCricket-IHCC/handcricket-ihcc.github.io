@@ -30,7 +30,7 @@
     var u = URL.createObjectURL(new Blob([text], { type: type })), a = document.createElement("a");
     a.href = u; a.download = name; document.body.appendChild(a); a.click(); a.remove(); setTimeout(function () { URL.revokeObjectURL(u); }, 4000);
   }
-  function csv(rows) { return rows.map(function (r) { return r.map(function (v) { v = String(v == null ? "" : v); return /[",\n]/.test(v) ? '"' + v.replace(/"/g, '""') + '"' : v; }).join(","); }).join("\r\n") + "\r\n"; }
+  function csv(rows) { return rows.map(function (r) { return r.map(function (v) { v = String(v == null ? "" : v); if (/^[=+@\t\r]/.test(v) || /^-[^0-9.]/.test(v)) v = "'" + v; return /[",\n]/.test(v) ? '"' + v.replace(/"/g, '""') + '"' : v; }).join(","); }).join("\r\n") + "\r\n"; }
   function csvButton(text, name, rowsFn) {
     var b = el("button", text); b.type = "button"; b.addEventListener("click", function () { download(name, "\ufeff" + csv(rowsFn()), "text/csv;charset=utf-8"); });
     var p = el("p", null, "sract"); p.appendChild(b); return p;

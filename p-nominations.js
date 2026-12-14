@@ -57,7 +57,7 @@
   }
   function signIn(mode) {
     setMode(mode);
-    sb.auth.signInWithOAuth({ provider: 'google', options: { redirectTo: location.origin + (location.pathname === "/" || /\.html$/.test(location.pathname) ? location.pathname : location.pathname + ".html") } })
+    sb.auth.signInWithOAuth({ provider: 'google', options: { redirectTo: location.origin + (location.pathname === "/" || /\.html$/.test(location.pathname) ? location.pathname : location.pathname + ".html") , queryParams: { prompt: "select_account" } } })
       .then(function (r) { if (r.error) msg(errText(r.error), true, true); });
   }
   function signOut() { sb.auth.signOut().then(function () { SESSION = null; renderSignedOut(); }); }
@@ -173,10 +173,10 @@
         app.appendChild(box);
       } else if (used < 2 && open) {
         app.appendChild(el('h3', { text: 'Start a nomination' }));
-        var seatSel = el('select'); seatSel.appendChild(el('option', { value: '', text: 'Choose the office' }));
+        var seatSel = el('select', { id: 'nmSeat' }); seatSel.appendChild(el('option', { value: '', text: 'Choose the office' }));
         d.seats.forEach(function (s) { seatSel.appendChild(el('option', { value: s, text: s })); });
-        var nomSel = el('select'); nomSel.appendChild(el('option', { value: '', text: 'Choose the nominee (a Voting Member of your board)' }));
-        var secSel = el('select'); secSel.appendChild(el('option', { value: '', text: 'Choose the seconder (a Voting Member of another board)' }));
+        var nomSel = el('select', { id: 'nmNominee' }); nomSel.appendChild(el('option', { value: '', text: 'Choose the nominee (a Voting Member of your board)' }));
+        var secSel = el('select', { id: 'nmSeconder' }); secSel.appendChild(el('option', { value: '', text: 'Choose the seconder (a Voting Member of another board)' }));
         var groups = {};
         d.voters.forEach(function (v) {
           var label = v.display_name + (v.real_name ? ' (' + v.real_name + ')' : '');
@@ -191,7 +191,8 @@
         app.appendChild(field('Seconder', secSel));
         app.appendChild(el('p', { class: 'muted', text: 'After you start, the nominee confirms first, then a proposer of your board, then the seconder you named. IHCC sends no email, so please tell them yourself.' }));
         app.appendChild(el('button', { type: 'button', text: T('Start nomination'), onclick: async function () {
-          if (!seatSel.value || !nomSel.value || !secSel.value) { msg('Please choose the office, the nominee and the seconder.', true, true); return; }
+          var sum = window.IHCC.form.run([{ id: 'nmSeat', ok: !!seatSel.value, text: 'Choose the office.' }, { id: 'nmNominee', ok: !!nomSel.value, text: 'Choose the nominee.' }, { id: 'nmSeconder', ok: !!secSel.value, text: 'Choose the seconder.' }]);
+          if (sum) { msg(sum, true, true); return; }
           if (!(await ask(T('Start this nomination?'), T('Yes, start it'), T('No, go back')))) return;
           var r = await call('nom_start', { p_election: e.id, p_seat: seatSel.value, p_nominee: nomSel.value, p_seconder: secSel.value });
           if (r) { await load(); msg(T('The nomination is started. Now the nominee must confirm.'), false, true); }

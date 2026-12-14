@@ -280,6 +280,15 @@ for _f in sorted(glob.glob('*.html')):
 for _n in ('tap', 'success', 'error', 'vote', 'playing10', 'copy', 'loaded', 'bat', 'signin', 'signout', 'warn', 'notify', 'win'):
     if not os.path.exists('audio/sfx/%s.mp3' % _n): err('audio/sfx', 'missing sound %s.mp3' % _n)
 
+# 14 Dec 2026: every page that loads supabase-js must also load frame-guard.js (clickjacking guard); Playing Regulations pages carry hreflang
+for _f in sorted(__import__('glob').glob('*.html')):
+    _t = open(_f, encoding='utf-8').read()
+    if 'supabase-js' in _t and 'frame-guard.js' not in _t:
+        err(_f, 'loads supabase-js but not frame-guard.js')
+for _f in ('playing-regulations', 'playing-regulations-roman-urdu', 'playing-regulations-urdu', 'playing-regulations-hindi'):
+    if 'hreflang="hi"' not in open(_f + '.html', encoding='utf-8').read():
+        err(_f + '.html', 'has no hreflang links')
+
 if errors:
     print('PROBLEMS FOUND (%d):' % len(errors)); print('\n'.join(errors)); sys.exit(1)
 print('All checks passed: %d pages, %d scripts.' % (len(pages), len(glob.glob('*.js'))))

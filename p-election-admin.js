@@ -54,13 +54,13 @@
     a.href = URL.createObjectURL(new Blob([text], { type: 'text/csv;charset=utf-8' }));
     a.download = name; document.body.appendChild(a); a.click(); a.remove();
   }
-  function csvCell(x) { x = (x === null || x === undefined) ? '' : String(x); return '"' + x.replace(/"/g, '""') + '"'; }
+  function csvCell(x) { x = (x === null || x === undefined) ? '' : String(x); if (/^[=+@\t\r]/.test(x) || /^-[^0-9.]/.test(x)) x = "'" + x; return '"' + x.replace(/"/g, '""') + '"'; }
 
   function renderSignedOut() {
     app.innerHTML = '';
     msg('Sign in with your admin Google account.');
     app.appendChild(el('button', { type: 'button', text: 'Sign in with Google', onclick: function () {
-      sb.auth.signInWithOAuth({ provider: 'google', options: { redirectTo: location.origin + (location.pathname === "/" || /\.html$/.test(location.pathname) ? location.pathname : location.pathname + ".html") } });
+      sb.auth.signInWithOAuth({ provider: 'google', options: { redirectTo: location.origin + (location.pathname === "/" || /\.html$/.test(location.pathname) ? location.pathname : location.pathname + ".html") , queryParams: { prompt: "select_account" } } });
     } }));
   }
 

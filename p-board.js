@@ -227,6 +227,15 @@
   $("pjOut").addEventListener("click", async function () { try { await sb.auth.signOut({ scope: "global" }); } catch (e) {} await pjLoad(false); say($("joinMsg"), "You are signed out.", false); });
   $("pjSend").addEventListener("click", async function () {
     var g = document.querySelector("input[name=pjGender]:checked");
+    var need = function (id, t) { return { id: id, ok: !!$(id).value.trim(), text: t }; };
+    var sum = window.IHCC.form.run([
+      need("pjDisplay", "Write the display name."), need("pjReal", "Write your real name."), need("pjCity", "Write your city."), need("pjCountry", "Write your country."),
+      need("pjWa", "Write your WhatsApp number with the country code."), need("pjEmail", "Write the Gmail address of the player."),
+      { id: "pjMale", ok: !!g, text: "Choose Male or Female." },
+      { id: "pjFinal", ok: $("pjFinal").checked, text: "Tick the box to submit the final form." },
+      { id: "pjStmt", ok: $("pjStmt").checked, text: "Tick the box to confirm your statement was given." }
+    ]);
+    if (sum) { say($("joinMsg"), sum, true); return; }
     var r = await sb.rpc("pj_submit", { p_board: data.code, p_display: $("pjDisplay").value, p_real: $("pjReal").value, p_city: $("pjCity").value, p_country: $("pjCountry").value, p_email: $("pjEmail").value,
       p_whatsapp: $("pjWa").value, p_gender: g ? g.value : "", p_final: $("pjFinal").checked, p_statement: $("pjStmt").checked });
     if (r.error) { say($("joinMsg"), pjClean(r.error), true); return; }

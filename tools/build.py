@@ -205,6 +205,18 @@ open(REPO+CSVNAME,'w',encoding='utf-8',newline='').write(langs.build_csv(pl,cols
 import json as _json
 open(REPO+'doc-str.js','w',encoding='utf-8').write('/* Words for the translated Playing Regulations pages. Written by tools/build.py from tools/langs.py; do not edit by hand. */\nwindow.DOCSTR = '+_json.dumps({L['slug']:L['strings'] for L in langs.LANGS.values()},ensure_ascii=False,indent=1)+';\n')
 
+# 14 Dec 2026: hreflang links, so search engines know the four Playing Regulations pages are the same document in four languages
+_HL=[('en','playing-regulations'),('ur-Latn','playing-regulations-roman-urdu'),('ur','playing-regulations-urdu'),('hi','playing-regulations-hindi')]
+_alt=''.join('<link rel="alternate" hreflang="%s" href="https://handcricket-ihcc.github.io/%s">\n'%(c,p) for c,p in _HL)+'<link rel="alternate" hreflang="x-default" href="https://handcricket-ihcc.github.io/playing-regulations">\n'
+for _c,_p in _HL:
+    _t=open(REPO+_p+'.html',encoding='utf-8').read()
+    _t=re.sub(r'<link rel="alternate" hreflang="[^"]*" href="[^"]*">\n','',_t)
+    _m=re.search(r'<link rel="canonical"[^>]*>\n?',_t)
+    if _m:
+        _g=_m.group(0) if _m.group(0).endswith('\n') else _m.group(0)+'\n'
+        _t=_t[:_m.start()]+_g+_alt+_t[_m.end():]
+        open(REPO+_p+'.html','w',encoding='utf-8').write(_t)
+
 import subprocess as _sp, sys as _sys
 _sp.run([_sys.executable, REPO+'tools/seo.py'], check=True)
 _sp.run([_sys.executable, REPO+'tools/nav.py'], check=True)

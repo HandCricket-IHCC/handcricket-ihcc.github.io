@@ -17,7 +17,7 @@
   function dayName(v) { var a = /^(\d{4})-(\d{2})-(\d{2})$/.exec(v || ""); return a ? DAYS[new Date(Date.UTC(+a[1], +a[2] - 1, +a[3])).getUTCDay()] : ""; }
   function two(n) { return (n < 10 ? "0" : "") + n; }
   function icsStamp(ms) { var d = new Date(ms); return d.getUTCFullYear() + two(d.getUTCMonth() + 1) + two(d.getUTCDate()) + "T" + two(d.getUTCHours()) + two(d.getUTCMinutes()) + "00Z"; }
-  function icsText(t) { return String(t).replace(/\\/g, "\\\\").replace(/;/g, "\;").replace(/,/g, "\\,").replace(/\r?\n/g, "\\n"); }
+  function icsText(t) { return String(t).replace(/\\/g, "\\\\").replace(/;/g, "\\;").replace(/,/g, "\\,").replace(/\r?\n/g, "\\n"); }
   function localText(ms) {
     try { return new Date(ms).toLocaleString(undefined, { weekday: "long", day: "numeric", month: "long", year: "numeric", hour: "numeric", minute: "2-digit", timeZoneName: "short" }); } catch (e) { return ""; }
   }
