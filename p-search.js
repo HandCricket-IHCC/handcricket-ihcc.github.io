@@ -16,6 +16,8 @@
       .then(function (d) {
         if (!d || !Array.isArray(d.results)) throw new Error("bad");
         if (d.short) { stat.textContent = "Please type at least 3 letters."; return; }
+        /* 14 Dec 2026: the search allows about 20 searches a minute for each visitor */
+        if (d.limited) { stat.textContent = "Too many searches. Please try again in a minute."; return; }
         if (!d.results.length) { stat.textContent = "No player found for " + v + "."; return; }
         stat.textContent = d.total + (d.total === 1 ? " player found." : " players found.") + (d.total > d.results.length ? " Showing the first " + d.results.length + ". Type more letters to narrow it down." : "");
         d.results.forEach(function (p) {

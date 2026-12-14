@@ -47,3 +47,13 @@
   --error: #ff9a90; --warn: #ffd166; --warn-soft: #2a1000; --focus: #ffd166;
   --wa: #7dffc0; --wa-fg: #000000; --testbg: #2a2200; --testfg: #ffe9a8; --shadow: none; color-scheme: dark;
 }
+
+/* Touch targets (14 Dec 2026): every button, field, menu entry and link that stands on its own is at least 44 pixels
+   tall, and links that sit next to each other have room between them, so a finger (or a TalkBack double tap after
+   exploring by touch) does not hit the wrong one. :where() keeps these rules weak, so a page style can make a target
+   bigger but tools/check.py fails if any style file makes one smaller than 44 pixels. Links inside a sentence are left
+   as they are. Nothing here changes what a screen reader says. */
+:where(button, select, summary, [role="button"], input:not([type="checkbox"]):not([type="radio"]):not([type="hidden"])) { min-height: 44px; }
+:where(input[type="checkbox"], input[type="radio"]) { min-width: 24px; min-height: 24px; }
+:where(nav, .crumbs, .offnav, .ql, .toc) a { display: inline-flex; align-items: center; min-height: 44px; }
+:where(nav, .offnav, .ql) a + a { margin-inline-start: 8px; }

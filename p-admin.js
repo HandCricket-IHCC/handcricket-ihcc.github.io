@@ -19,6 +19,8 @@
     var all = document.querySelectorAll("button, select, input, a, [tabindex]");
     for (var i = 0; i < all.length; i++) {
       var c = all[i];
+      /* skip copies of the button in the view that is switched off (rows view or data table view) */
+      if (!(c.offsetWidth || c.offsetHeight || c.getClientRects().length)) continue;
       if (c.id === key || c.getAttribute("aria-label") === key || (c.tagName === "BUTTON" && c.textContent.trim() === key)) return c;
     }
     return null;
@@ -45,6 +47,39 @@
   function td(text) { var c = document.createElement("td"); c.textContent = text == null ? "" : String(text); return c; }
   function th(text) { var c = document.createElement("th"); c.scope = "row"; c.textContent = text; return c; }
 
+  /* ---- Rows view: every table is also a list of one-line rows (one full sentence per row, read in one swipe by TalkBack).
+     The "Data table view" switch shows the real tables instead. One choice for the whole admin page. ---- */
+  var TV_KEY = "ihcc-admin-table-view";
+  function tvOn() { try { return window.localStorage.getItem(TV_KEY) === "1"; } catch (_) { return false; } }
+  function tvApply() {
+    var on = tvOn();
+    Array.prototype.forEach.call(document.querySelectorAll("[data-tv-switch]"), function (b) { b.setAttribute("aria-pressed", on ? "true" : "false"); });
+    Array.prototype.forEach.call(document.querySelectorAll("[data-tv-table]"), function (n) { n.hidden = !on; });
+    Array.prototype.forEach.call(document.querySelectorAll("ul.rows"), function (n) { n.hidden = on; });
+  }
+  document.addEventListener("click", function (ev) {
+    var b = ev.target && ev.target.closest ? ev.target.closest("[data-tv-switch]") : null;
+    if (!b) return;
+    var on = !tvOn();
+    try { window.localStorage.setItem(TV_KEY, on ? "1" : "0"); } catch (_) {}
+    tvApply();
+    sayLive(on ? "Data table view on." : "Data table view off.");
+  });
+  /* one row: a paragraph with the whole sentence, then the buttons of the row */
+  function rowItem(list, sentence, buttons) {
+    var li = document.createElement("li"), p = document.createElement("p");
+    p.className = "rowline"; p.textContent = sentence; li.appendChild(p);
+    var bs = (buttons || []).filter(function (x) { return !!x; });
+    if (bs.length) {
+      var d = document.createElement("div"); d.className = "rowbtns";
+      bs.forEach(function (x) { d.appendChild(x); });
+      li.appendChild(d);
+    }
+    list.appendChild(li);
+    return li;
+  }
+  tvApply();
+
   BOARDS.forEach(function (b) {
     [$("fBoard"), $("aBoard")].forEach(function (sel) { var o = document.createElement("option"); o.value = b; o.textContent = b; sel.appendChild(o); });
   });
@@ -69,7 +104,7 @@
       $("deniedText").textContent = "The account " + email + " is not an IHCC administrator. Sign out and sign in with the correct Google account, or ask the IHCC Owner to add you.";
       show("deniedView"); return;
     }
-    $("who").textContent = me.email + " (" + me.role + (me.board_name ? ", " + me.board_name : "") + ")";
+    $("who").textContent = "Signed in as " + me.email + " (" + me.role + (me.board_name ? ", " + me.board_name : "") + ")";
     show("panel");
     var vs = $("viewSel");
     Array.prototype.forEach.call(vs.options, function (o) {
@@ -143,11 +178,13 @@
     var rows = await rpc("admin_summary"), by = {};
     rows.forEach(function (r) { by[r.board_name] = r; }); boardCounts = by; boardLine();
     var body = $("sumBody"); body.textContent = "";
+    var list = $("sumList"); list.textContent = "";
     BOARDS.forEach(function (b) {
       var r = by[b] || { total: 0, verified: 0, pending: 0, rejected: 0, has_12: false };
       var tr = document.createElement("tr");
       tr.appendChild(th(b)); tr.appendChild(td(r.total)); tr.appendChild(td(r.verified)); tr.appendChild(td(r.pending)); tr.appendChild(td(r.rejected)); tr.appendChild(td(r.has_12 ? "Yes" : "No"));
       body.appendChild(tr);
+      rowItem(list, b + ", " + r.total + " in total, " + r.verified + " verified, " + r.pending + " pending, " + r.rejected + " rejected, 12 complete: " + (r.has_12 ? "yes" : "no") + ".");
     });
   }
 
@@ -196,7 +233,7 @@
       ORDER.forEach(function (k) {
         if (e[k] === undefined || e[k] === null || e[k] === "") return;
         var dt = document.createElement("dt"); dt.textContent = LABELS[k] || k;
-        var dd = document.createElement("dd"); dd.textContent = k === "created_at" ? new Date(e[k]).toLocaleString() : e[k];
+        var dd = document.createElement("dd"); dd.textContent = k === "created_at" ? window.IHCC.when(e[k]) : e[k];
         dl.appendChild(dt); dl.appendChild(dd);
       });
       body.appendChild(dl);
@@ -260,21 +297,28 @@
 
   async function loadAdmins() {
     var rows = await rpc("admin_list_admins"), box = $("admins"); box.textContent = "";
-    var wrap = document.createElement("div"); wrap.className = "scroll";
+    var list = document.createElement("ul"); list.className = "rows"; list.setAttribute("aria-label", "Administrators");
+    var wrap = document.createElement("div"); wrap.className = "scroll"; wrap.setAttribute("data-tv-table", "");
     var t = document.createElement("table");
     t.innerHTML = "<thead><tr><th scope='col'>Email</th><th scope='col'>Name</th><th scope='col'>Role</th><th scope='col'>Board</th><th scope='col'>Active</th></tr></thead>";
     var tb = document.createElement("tbody");
-    rows.forEach(function (r) { var tr = document.createElement("tr"); tr.appendChild(th(r.email)); tr.appendChild(td(r.display_name)); tr.appendChild(td(r.role)); tr.appendChild(td(r.board_name)); tr.appendChild(td(r.active ? "Yes" : "No")); tb.appendChild(tr); });
-    t.appendChild(tb); wrap.appendChild(t); box.appendChild(wrap);
+    rows.forEach(function (r) {
+      var tr = document.createElement("tr"); tr.appendChild(th(r.email)); tr.appendChild(td(r.display_name)); tr.appendChild(td(r.role)); tr.appendChild(td(r.board_name)); tr.appendChild(td(r.active ? "Yes" : "No")); tb.appendChild(tr);
+      rowItem(list, r.email + ", name: " + (r.display_name || "none") + ", role: " + r.role + ", board: " + (r.board_name || "none") + ", active: " + (r.active ? "yes" : "no") + ".");
+    });
+    t.appendChild(tb); wrap.appendChild(t); box.appendChild(list); box.appendChild(wrap); tvApply();
   }
 
   async function loadAudit() {
     if (!(me.role === "owner" || me.role === "auditor")) return;
     var rows = await rpc("admin_audit"), body = $("auditBody"); body.textContent = "";
+    var list = $("auditList"); list.textContent = "";
     rows.forEach(function (r) {
+      var when = window.IHCC.when(r.at), det = JSON.stringify(r.details || {});
       var tr = document.createElement("tr");
-      tr.appendChild(td(new Date(r.at).toLocaleString())); tr.appendChild(td(r.actor_email)); tr.appendChild(td(r.action)); tr.appendChild(td(r.target)); tr.appendChild(td(JSON.stringify(r.details || {})));
+      tr.appendChild(td(when)); tr.appendChild(td(r.actor_email)); tr.appendChild(td(r.action)); tr.appendChild(td(r.target)); tr.appendChild(td(det));
       body.appendChild(tr);
+      rowItem(list, when + ", by " + (r.actor_email || "unknown") + ", action: " + r.action + ", target: " + (r.target || "none") + ", details: " + det + ".");
     });
   }
 
@@ -362,7 +406,7 @@
   $("signOut").addEventListener("click", out); $("signOut2").addEventListener("click", out);
 
   var M = {};
-  window.__adm = { URL: URL, KEY: KEY, BOARDS: BOARDS, sb: sb, $: $, say: say, sayLive: sayLive, td: td, th: th, rpc: rpc, show: show, setView: setView, fmt: fmt, errMsg: errMsg, btn: btn, callFn: callFn, csvCell: csvCell, downloadCsv: downloadCsv, el: el, plural: plural, isOC: isOC, isOwner: isOwner, guard: guard, loadAll: loadAll, render: render, out: out, me: function () { return me; }, m: M };
+  window.__adm = { URL: URL, KEY: KEY, BOARDS: BOARDS, sb: sb, $: $, say: say, sayLive: sayLive, td: td, th: th, rpc: rpc, show: show, setView: setView, fmt: fmt, errMsg: errMsg, btn: btn, callFn: callFn, csvCell: csvCell, downloadCsv: downloadCsv, el: el, plural: plural, isOC: isOC, isOwner: isOwner, guard: guard, loadAll: loadAll, rowItem: rowItem, tvApply: tvApply, render: render, out: out, me: function () { return me; }, m: M };
   sb.auth.onAuthStateChange(function (evt) { if (evt === "SIGNED_IN" && !me) start(); });
   if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", start); else start();
 })();

@@ -13,9 +13,19 @@
   }
 
   var KIND = { tournament: "Tournament or series", official: "Officials or commentators", broadcast: "Broadcast", prize: "Prizes", unfinished_match: "Match not completed", sponsor_contact: "Sponsor contact" };
-  function act(fn, args, done, reset) {
+  /* confirm (14 Dec 2026): { q, yes, danger } asks first, safe button first, for a step that cannot be undone.
+     busy stops a double tap from saving twice; light steps (a note, a report) stay one tap. */
+  async function act(fn, args, done, reset, confirm) {
+    if (busy) return;
+    if (confirm && !(await window.IHCC.ask(confirm.q, confirm.yes, "No, go back", { danger: !!confirm.danger }))) return;
     if (busy) return; busy = true;
-    sb.rpc(fn, args).then(function (r) { busy = false; if (r.error) { say(cleanErr(r.error.message), true); return; } (reset || []).forEach(function (i) { $(i).value = ""; }); say(done); load(true); });
+    var r;
+    try { r = await sb.rpc(fn, args); }
+    catch (e) { say(cleanErr(e), true); return; }
+    finally { busy = false; }
+    if (r.error) { say(cleanErr(r.error.message), true); return; }
+    (reset || []).forEach(function (i) { var e = $(i); if (e.type === "checkbox") e.checked = false; else e.value = ""; });
+    say(done); load(true);
   }
   function renderWork(rows) {
     var box = $("cwList"); box.textContent = "";
@@ -23,12 +33,14 @@
     rows.forEach(function (w, n) {
       var card = el("section", null, "card"); card.setAttribute("aria-labelledby", "cw" + n);
       var h = el("h3", KIND[w.kind] + ": " + w.title + " (" + w.status + ")"); h.id = "cw" + n; card.appendChild(h);
+      if (w.status === "open") card.appendChild(window.IHCC.badge(w.date ? window.IHCC.dueState(w.date + "T23:59:59+05:00", false) : "open"));
       card.appendChild(el("p", (w.board ? "Board: " + w.board + ". " : "") + (w.date ? "Date: " + w.date + ". " : "") + (w.note ? "Note: " + w.note : "")));
       if (w.status === "open") {
         var p = el("p");
         [["Done", "done"], ["Cancelled", "cancelled"]].forEach(function (x) {
           var b = el("button", x[0], "alt"); b.type = "button"; b.setAttribute("aria-label", x[0] + ": " + w.title);
-          b.addEventListener("click", function () { act("ceo_set", { p_id: w.id, p_status: x[1], p_note: null }, "Saved."); });
+          b.addEventListener("click", function () { window.IHCC.guard(b, function () { return act("ceo_set", { p_id: w.id, p_status: x[1], p_note: null }, "Saved.", null,
+            x[1] === "done" ? { q: "Mark " + w.title + " as done? It leaves the open list and cannot be opened again.", yes: "Yes, mark as done" } : { q: "Mark " + w.title + " as cancelled? It leaves the open list and cannot be opened again.", yes: "Yes, mark as cancelled", danger: true }); }); });
           p.appendChild(b); p.appendChild(document.createTextNode(" "));
         });
         card.appendChild(p);
@@ -69,7 +81,7 @@
     try {
       var s = await sb.auth.getSession();
       if (!s.data.session) { show("loginView"); return; }
-      $("who").textContent = "Signed in as " + s.data.session.user.email;
+      $("who").textContent = window.IHCC.signedIn(s.data.session.user.email);
       var ok;
       try { ok = await load(false); }
       catch (e) { if (window.IHCCLoad.isNetwork(e)) { netFail(start); return; } throw e; }

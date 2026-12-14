@@ -55,3 +55,26 @@
   }
   if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", crumbs); else crumbs();
 })();
+/* Offline reading (14 Dec 2026). sw.js keeps a saved copy of the home page, Constitution, Rule Book,
+   Playing Regulations (4 languages) and FAQ so they open without internet. Here the phone is asked to use
+   sw.js, and when the page shown is a saved copy (sw.js adds <meta name="ihcc-offline">) a line at the top
+   of the main content says so: "You are offline. This is the saved copy from 14 December 2026." (Pakistan time). */
+(function () {
+  var MONTHS = ["January", "February", "March", "April", "May", "June", "July", "August", "September", "October", "November", "December"];
+  function offlineLine() {
+    var m = document.querySelector('meta[name="ihcc-offline"]'), main = document.querySelector("main");
+    if (!m || !main || main.querySelector(".offline-line")) return;
+    var t = Date.parse(m.getAttribute("content") || ""), txt = "You are offline. This is the saved copy";
+    if (!isNaN(t)) { var d = new Date(t + 5 * 3600000); /* Pakistan time is UTC+5 all year */ txt += " from " + d.getUTCDate() + " " + MONTHS[d.getUTCMonth()] + " " + d.getUTCFullYear(); }
+    var p = document.createElement("p"); p.className = "offline-line"; p.setAttribute("role", "status"); p.textContent = txt + ".";
+    main.insertBefore(p, main.firstChild);
+  }
+  if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", offlineLine); else offlineLine();
+  function register() {
+    try { navigator.serviceWorker.register("/sw.js").catch(function () {}); } catch (e) {}
+  }
+  try {
+    if (!("serviceWorker" in navigator)) return;
+    if (document.readyState === "complete") register(); else window.addEventListener("load", register);
+  } catch (e) {}
+})();

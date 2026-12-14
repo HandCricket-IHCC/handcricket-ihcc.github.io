@@ -1,0 +1,14 @@
+/* Admin page: one-line rows.
+   Every data table of the admin page is also shown as a list. Each row is one full sentence in one
+   paragraph, so one swipe in TalkBack or Jieshuo reads the whole row. The buttons of the row follow it.
+   The "Data table view" switch shows the real tables instead (for NVDA table navigation).
+   Colours come from tokens.css, so dark mode and the high contrast theme work by themselves. */
+.tvrow { margin: 8px 0; }
+[data-tv-switch][aria-pressed="true"] { background: var(--brand); color: var(--brand-fg); border-color: var(--brand); }
+ul.rows { list-style: none; margin: 8px 0 16px; padding: 0; display: grid; gap: 8px; }
+ul.rows > li { background: var(--surface); color: var(--fg); border: 1px solid var(--line); border-radius: 10px; padding: 12px; }
+ul.rows .rowline { margin: 0; line-height: 1.5; overflow-wrap: anywhere; }
+ul.rows .rowbtns { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 8px; align-items: center; }
+ul.rows .rowbtns button { min-height: 44px; }
+ul.rows .rowbtns input { min-height: 44px; flex: 1 1 220px; max-width: 100%; padding: 0 10px; border-radius: 8px; border: 2px solid var(--line); background: var(--surface); color: var(--fg); }
+ul.rows button:focus-visible, ul.rows input:focus-visible, [data-tv-switch]:focus-visible { outline: 3px solid var(--focus); outline-offset: 2px; }

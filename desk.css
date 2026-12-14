@@ -1,0 +1,56 @@
+/* desk.css (14 Dec 2026): ONE design system for the work pages: the Core Committee desks, the discipline page,
+   the Core Committee sign-in, the main admin panel, election admin and nominations.
+   Load it LAST, after the page's own stylesheet. It only uses the colours of tokens.css, so dark mode and
+   high contrast follow by themselves. Do not copy these rules into a page style.
+
+   Button types (use the class, nothing else):
+     <button>                 primary: the main action of a card or form (green, filled)
+     <button class="alt">     secondary: another action (outline). class="secondary" means the same.
+     <button class="quiet">   quiet: a small helper action such as Show more or Copy (no box, underlined)
+     <button class="danger">  danger: an action that removes, refuses or ends something (red outline)
+   Status badges (IHCC.badge makes them, always with words, never colour alone):
+     Overdue (red), Due soon (yellow), Open (blue). */
+
+:root { --font: var(--font-body); --info: #1d4ed8; --info-soft: #e5edff; --info-fg: #ffffff; }
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) { --info: #8fb4ff; --info-soft: #142446; --info-fg: #07140d; } }
+:root[data-theme="dark"] { --info: #8fb4ff; --info-soft: #142446; --info-fg: #07140d; }
+:root[data-theme="contrast"] { --info: #9cc3ff; --info-soft: #000000; --info-fg: #000000; }
+
+body { font-family: var(--font-body); }
+
+/* compact site header with the gold line of the public pages */
+body > header { padding: 10px 16px; border-bottom: 3px solid var(--gold); }
+body > header h1 { font: 700 26px/1.1 var(--font-display); letter-spacing: .02em; }
+body > header #who { flex-basis: 100%; order: 3; color: var(--band-muted); font-size: 15px; font-weight: 600; }
+body > header #who:empty { display: none; }
+body > header .offnav, body > header p { margin: 0; }
+body > header a { display: inline-flex; align-items: center; min-height: 44px; padding: 0 4px; }
+body > header a:focus-visible { outline: 3px solid #fff; outline-offset: 2px; }
+main > h1 { font: 700 30px/1.1 var(--font-display); letter-spacing: .02em; }
+
+/* the four button types */
+button { min-height: 44px; padding: 8px 18px; border-radius: 10px; border: 2px solid var(--brand); background: var(--brand); color: var(--brand-fg); font: inherit; font-weight: 700; cursor: pointer; }
+button.alt, button.secondary { background: transparent; color: var(--brand); border-color: var(--brand); }
+button.quiet { background: transparent; color: var(--brand); border-color: transparent; text-decoration: underline; text-underline-offset: 3px; padding: 8px 10px; }
+button.danger { background: transparent; color: var(--error); border-color: var(--error); }
+button:hover { filter: brightness(1.08); }
+button.alt:hover, button.secondary:hover, button.quiet:hover { background: var(--brand-soft); filter: none; }
+button.danger:hover { background: var(--warn-soft); filter: none; }
+button[disabled], button[aria-disabled="true"] { opacity: .55; cursor: progress; }
+:root[data-theme="contrast"] button.quiet { border-color: transparent; }
+
+/* buttons in a card sit in a row with room between them */
+.card > button, .card p > button + button, .rowbtns > button { margin: 6px 8px 0 0; }
+
+/* status badges: words first, colour only helps */
+.stb { display: inline-block; margin: 0 8px 4px 0; padding: 2px 10px; border-radius: 999px; border: 2px solid currentColor; font-size: 14px; font-weight: 700; line-height: 1.5; vertical-align: middle; }
+.stb.overdue { background: var(--error); border-color: var(--error); color: var(--brand-fg); }
+.stb.due { background: var(--gold-soft); border-color: var(--gold-ui); color: var(--gold-fg); }
+.stb.open { background: var(--info-soft); border-color: var(--info); color: var(--info); }
+:root[data-theme="contrast"] .stb.overdue { background: #000; color: var(--error); }
+.card h3 .stb, .card h4 .stb { margin-left: 8px; }
+
+/* cards and messages */
+.card { border-radius: 16px; box-shadow: var(--shadow); }
+.msg { border-left: 6px solid var(--brand); border-radius: 10px; }
+.msg.err { border-left-width: 6px; }

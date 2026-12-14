@@ -1,10 +1,14 @@
-/* IHCC shared dialog styles (moved out of dialog.js so the page CSP does not need unsafe-inline for styles). Load with dialog.js. */
-.ihcc-dlg{border:3px solid #14213d;border-radius:16px;padding:20px;width:min(92vw,520px);box-sizing:border-box;background:Canvas;color:CanvasText;font:16px/1.5 system-ui,-apple-system,Segoe UI,Roboto,Arial,sans-serif}
-.ihcc-dlg.bad{border-color:#b00020}
+/* IHCC shared dialog styles (14 Dec 2026: on the site colours of tokens.css, so dark mode and high contrast follow).
+   Load with dialog.js. The safe button comes first; the button that acts is filled (or red for "danger"). */
+.ihcc-dlg{border:2px solid var(--line-strong,#77897f);border-top:5px solid var(--gold,#d4a537);border-radius:16px;padding:20px;width:min(92vw,520px);box-sizing:border-box;background:var(--surface,Canvas);color:var(--fg,CanvasText);font:17px/1.5 var(--font-body,system-ui,sans-serif);box-shadow:var(--shadow,none)}
+.ihcc-dlg.bad{border-color:var(--error,#b00020);border-top-color:var(--error,#b00020)}
 .ihcc-dlg::backdrop{background:rgba(0,0,0,.55)}
 .ihcc-wrap{position:fixed;inset:0;background:rgba(0,0,0,.55);display:flex;align-items:center;justify-content:center;z-index:99999}
 .ihcc-dlg h2{margin:0 0 16px;font-size:20px;line-height:1.35;font-weight:700}
 .ihcc-dlg h2:focus{outline:none}
-.ihcc-dlg button{display:block;width:100%;box-sizing:border-box;min-height:48px;margin:8px 0 0;padding:12px 14px;font:inherit;font-weight:600;text-align:center;border-radius:10px;border:2px solid #14213d;background:#14213d;color:#fff;cursor:pointer}
-.ihcc-dlg button.alt{background:Canvas;color:CanvasText}
-.ihcc-dlg button:focus-visible{outline:3px solid #e8c97a;outline-offset:2px}
+.ihcc-dlg button{display:block;width:100%;box-sizing:border-box;min-height:48px;margin:10px 0 0;padding:12px 14px;font:inherit;font-weight:700;text-align:center;border-radius:10px;border:2px solid var(--brand,#1b5e43);background:var(--brand,#1b5e43);color:var(--brand-fg,#fff);cursor:pointer}
+.ihcc-dlg button.alt{background:transparent;color:var(--brand,#1b5e43)}
+.ihcc-dlg button.danger{background:var(--error,#b3261e);border-color:var(--error,#b3261e);color:var(--brand-fg,#fff)}
+.ihcc-dlg button.quiet{background:transparent;border-color:transparent;color:var(--brand,#1b5e43);text-decoration:underline}
+.ihcc-dlg button:focus-visible{outline:3px solid var(--focus,#0b57d0);outline-offset:2px}
+:root[data-theme="contrast"] .ihcc-dlg button.danger{background:#000;color:var(--error)}

@@ -29,36 +29,51 @@
     try {
       var d = await rpc("admin_mail_list"); mSentToday = d.sent_today || 0; mBudgetLine();
       var body = $("mHist"); body.textContent = "";
-      if (!d.campaigns.length) { var tr0 = document.createElement("tr"); var c0 = td("No emails have been created yet."); c0.colSpan = 8; tr0.appendChild(c0); body.appendChild(tr0); }
+      var list = $("mHistList"); list.textContent = "";
+      if (!d.campaigns.length) { var tr0 = document.createElement("tr"); var c0 = td("No emails have been created yet."); c0.colSpan = 8; tr0.appendChild(c0); body.appendChild(tr0); adm.rowItem(list, "No emails have been created yet."); }
       d.campaigns.forEach(function (c) {
         var tr = document.createElement("tr");
         tr.appendChild(td(fmt(c.created_at))); tr.appendChild(td(c.detail)); tr.appendChild(td(c.subject));
         tr.appendChild(td(c.total)); tr.appendChild(td(c.sent)); tr.appendChild(td(c.failed));
         tr.appendChild(td(c.status === "cancelled" ? "Stopped" : c.pending));
-        var a = document.createElement("td");
-        a.appendChild(btn("Details", function () { showMailDetail(c); }, "alt", "Details of the email " + c.subject));
-        if (c.failed > 0 && c.status !== "cancelled") a.appendChild(btn("Send failed again", async function () {
+        async function retryFailed() {
           try { say("Sending again."); var j = await callMail("retry", { campaign_id: c.id }); say("Tried again: " + j.sent + " sent, " + j.failed + " failed, " + j.pending + " waiting."); loadMail(); }
           catch (e) { say(errMsg(e), true); }
-        }, "alt", "Send the failed emails of " + c.subject + " again"));
-        if (c.pending > 0 && c.status !== "cancelled") {
-          a.appendChild(btn("Send waiting now", async function () {
-            try { var j = await callMail("send", { campaign_id: c.id }); say("Sent " + j.sent + ", failed " + j.failed + ", still waiting " + j.pending + (j.pending && j.budget_left === 0 ? ". Today's limit is used. The rest goes tomorrow automatically." : ".")); loadMail(); }
-            catch (e) { say(errMsg(e), true); }
-          }, "alt", "Send the waiting emails of " + c.subject + " now"));
-          a.appendChild(btn("Stop remaining", async function () {
-            try { var j = await rpc("admin_mail_cancel", { p_campaign: c.id }); say("Stopped. " + j.stopped + " waiting " + (j.stopped === 1 ? "email" : "emails") + " will not be sent."); loadMail(); }
-            catch (e) { say(errMsg(e), true); }
-          }, "danger", "Stop the waiting emails of " + c.subject));
+        }
+        async function sendWaiting() {
+          try { var j = await callMail("send", { campaign_id: c.id }); say("Sent " + j.sent + ", failed " + j.failed + ", still waiting " + j.pending + (j.pending && j.budget_left === 0 ? ". Today's limit is used. The rest goes tomorrow automatically." : ".")); loadMail(); }
+          catch (e) { say(errMsg(e), true); }
+        }
+        async function stopWaiting() {
+          try { var j = await rpc("admin_mail_cancel", { p_campaign: c.id }); say("Stopped. " + j.stopped + " waiting " + (j.stopped === 1 ? "email" : "emails") + " will not be sent."); loadMail(); }
+          catch (e) { say(errMsg(e), true); }
+        }
+        var canRetry = c.failed > 0 && c.status !== "cancelled", canSend = c.pending > 0 && c.status !== "cancelled";
+        var a = document.createElement("td");
+        a.appendChild(btn("Details", function () { showMailDetail(c); }, "alt", "Details of the email " + c.subject));
+        if (canRetry) a.appendChild(btn("Send failed again", retryFailed, "alt", "Send the failed emails of " + c.subject + " again"));
+        if (canSend) {
+          a.appendChild(btn("Send waiting now", sendWaiting, "alt", "Send the waiting emails of " + c.subject + " now"));
+          a.appendChild(btn("Stop remaining", stopWaiting, "danger", "Stop the waiting emails of " + c.subject));
         }
         tr.appendChild(a); body.appendChild(tr);
+        /* one-line row: when, to, subject, people, sent, failed, waiting; then the buttons */
+        adm.rowItem(list, fmt(c.created_at) + ", to " + c.detail + ", subject: " + c.subject + ", " + plural(c.total, "person", "people") + ", " + c.sent + " sent, " + c.failed + " failed, " + (c.status === "cancelled" ? "waiting: stopped" : c.pending + " waiting") + ".",
+          [btn("Details of the email " + c.subject, function () { showMailDetail(c); }, "alt"),
+           canRetry ? btn("Send the failed emails of " + c.subject + " again", retryFailed, "alt") : null,
+           canSend ? btn("Send the waiting emails of " + c.subject + " now", sendWaiting, "alt") : null,
+           canSend ? btn("Stop the waiting emails of " + c.subject, stopWaiting, "danger") : null]);
       });
     } catch (e) { say("Error: " + errMsg(e), true); }
   }
   async function showMailDetail(c) {
     try {
       var rows = await rpc("admin_mail_recipients", { p_campaign: c.id }), b = $("mDetailBody"); b.textContent = "";
-      rows.forEach(function (r) { var tr = document.createElement("tr"); tr.appendChild(td(r.email)); tr.appendChild(td(r.board)); tr.appendChild(td(r.status)); tr.appendChild(td(r.error)); b.appendChild(tr); });
+      var list = $("mDetailList"); list.textContent = "";
+      rows.forEach(function (r) {
+        var tr = document.createElement("tr"); tr.appendChild(td(r.email)); tr.appendChild(td(r.board)); tr.appendChild(td(r.status)); tr.appendChild(td(r.error)); b.appendChild(tr);
+        adm.rowItem(list, r.email + ", board: " + (r.board || "none") + ", status: " + r.status + ", problem: " + (r.error || "none") + ".");
+      });
       $("mDetail").hidden = false; var h = $("mDetailH"); h.textContent = "People of the email " + c.subject + ": " + rows.length; h.focus();
     } catch (e) { say(errMsg(e), true); }
   }
@@ -77,7 +92,11 @@
       var d = await rpc("admin_mail_list"); mSentToday = d.sent_today || 0; mBudgetLine();
       var left = Math.max(0, DAILY - mSentToday), now = Math.min(left, list.length);
       var b = $("mReviewBody2"); b.textContent = "";
-      list.forEach(function (r) { var tr = document.createElement("tr"); tr.appendChild(td(r.email)); tr.appendChild(td(r.board)); tr.appendChild(td(r.name)); b.appendChild(tr); });
+      var rl = $("mReviewList"); rl.textContent = "";
+      list.forEach(function (r) {
+        var tr = document.createElement("tr"); tr.appendChild(td(r.email)); tr.appendChild(td(r.board)); tr.appendChild(td(r.name)); b.appendChild(tr);
+        adm.rowItem(rl, r.email + ", board: " + (r.board || "none") + ", name: " + (r.name || "none") + ".");
+      });
       $("mReviewH").textContent = "Review: this email goes to " + list.length + " " + (list.length === 1 ? "person" : "people");
       $("mReviewInfo").textContent = now >= list.length ? "All of them are sent now." : now + " are sent now and " + (list.length - now) + " tomorrow, because of the daily limit.";
       $("mReviewSubj").textContent = ($("mSubject").value.trim().indexOf("[IHCC]") === 0 ? "" : "[IHCC] ") + $("mSubject").value.trim();

@@ -12,9 +12,19 @@
     if (hid) { $(hid).setAttribute("tabindex", "-1"); $(hid).focus(); }
   }
 
-  function act(fn, args, done, reset) {
+  /* confirm (14 Dec 2026): { q, yes, danger } asks first, safe button first, for a step that cannot be undone.
+     busy stops a double tap from saving twice; light steps (a note, a report) stay one tap. */
+  async function act(fn, args, done, reset, confirm) {
+    if (busy) return;
+    if (confirm && !(await window.IHCC.ask(confirm.q, confirm.yes, "No, go back", { danger: !!confirm.danger }))) return;
     if (busy) return; busy = true;
-    sb.rpc(fn, args).then(function (r) { busy = false; if (r.error) { say(cleanErr(r.error.message), true); return; } (reset || []).forEach(function (i) { var e = $(i); if (e.type === "checkbox") e.checked = false; else e.value = ""; }); say(done); load(true); });
+    var r;
+    try { r = await sb.rpc(fn, args); }
+    catch (e) { say(cleanErr(e), true); return; }
+    finally { busy = false; }
+    if (r.error) { say(cleanErr(r.error.message), true); return; }
+    (reset || []).forEach(function (i) { var e = $(i); if (e.type === "checkbox") e.checked = false; else e.value = ""; });
+    say(done); load(true);
   }
   function pkr(n) { return Number(n).toLocaleString("en-GB") + " PKR"; }
   function renderFin(d) {
@@ -27,14 +37,15 @@
     d.fines.forEach(function (f, n) {
       var card = el("section", null, "card"); card.setAttribute("aria-labelledby", "fi" + n);
       var h = el("h3", (f.board || "Fine") + ", " + pkr(f.amount) + ", " + (f.status === "given" ? "given in charity" : "waiting")); h.id = "fi" + n; card.appendChild(h);
-      card.appendChild(el("p", "Received " + f.received_on + ". Due by " + f.due_on + (f.overdue ? ". OVERDUE." : ".") + (f.status === "given" ? " Given to " + f.charity + " on " + f.given_on + "." : "") + (f.note ? " Note: " + f.note : "")));
+      if (f.status === "pending") { var bg = window.IHCC.badge(window.IHCC.dueState(f.due_on + "T23:59:59+05:00", f.overdue)); if (bg) card.appendChild(bg); }
+      card.appendChild(el("p", "Received " + f.received_on + ". Due by " + f.due_on + (f.overdue ? ". Overdue." : ".") + (f.status === "given" ? " Given to " + f.charity + " on " + f.given_on + "." : "") + (f.note ? " Note: " + f.note : "")));
       if (f.status === "pending") {
         var l1 = el("label", "Charity"); l1.htmlFor = "ch" + n; card.appendChild(l1);
         var i1 = document.createElement("input"); i1.type = "text"; i1.id = "ch" + n; i1.maxLength = 120; i1.autocomplete = "off"; card.appendChild(i1);
         var row = el("div", null, "opt"); var cb = document.createElement("input"); cb.type = "checkbox"; cb.id = "cc" + n; row.appendChild(cb);
         var l2 = el("label", "The Chairman agreed to this charity."); l2.htmlFor = "cc" + n; row.appendChild(l2); card.appendChild(row);
         var p = el("p"); var b = el("button", "Mark as given in charity"); b.type = "button"; b.setAttribute("aria-label", "Mark as given in charity, " + (f.board || "fine") + " " + pkr(f.amount));
-        b.addEventListener("click", function () { act("fin_fine_give", { p_id: f.id, p_charity: i1.value, p_chairman: cb.checked, p_given: null, p_note: null }, "Saved. The fine is given in charity."); });
+        b.addEventListener("click", function () { var me = this; window.IHCC.guard(me, function () { return act("fin_fine_give", { p_id: f.id, p_charity: i1.value, p_chairman: cb.checked, p_given: null, p_note: null }, "Saved. The fine is given in charity.", null, { q: "Mark the fine of " + pkr(f.amount) + (f.board ? " from " + f.board : "") + " as given in charity" + (i1.value.trim() ? " to " + i1.value.trim() : "") + "? This cannot be undone.", yes: "Yes, mark as given" }); }); });
         p.appendChild(b); card.appendChild(p);
       }
       fb.appendChild(card);
@@ -45,8 +56,8 @@
     rows.forEach(function (r) { ul.appendChild(el("li", when(r.created_at) + ", " + r.office + ", " + r.kind + ": " + r.body)); });
     box.appendChild(ul); if (!rows.length) box.appendChild(el("p", "No report has been saved."));
   }
-  $("fnAdd").addEventListener("click", function () { act("fin_add", { p_direction: $("fnDir").value, p_date: $("fnDate").value || null, p_amount: $("fnAmt").value ? Number($("fnAmt").value) : null, p_category: $("fnCat").value, p_note: $("fnNote").value }, "The entry is saved.", ["fnDate", "fnAmt", "fnCat", "fnNote"]); });
-  $("fiAdd").addEventListener("click", function () { act("fin_fine_add", { p_board: $("fiBoard").value, p_amount: $("fiAmt").value ? Number($("fiAmt").value) : null, p_received: $("fiDate").value || null, p_note: $("fiNote").value }, "The fine is recorded. It must be given in charity within thirty days.", ["fiBoard", "fiAmt", "fiDate", "fiNote"]); });
+  $("fnAdd").addEventListener("click", function () { var me = this, amt = $("fnAmt").value; window.IHCC.guard(me, function () { return act("fin_add", { p_direction: $("fnDir").value, p_date: $("fnDate").value || null, p_amount: $("fnAmt").value ? Number($("fnAmt").value) : null, p_category: $("fnCat").value, p_note: $("fnNote").value }, "The entry is saved.", ["fnDate", "fnAmt", "fnCat", "fnNote"], { q: "Save this entry in the accounts: " + ($("fnDir").value === "in" ? "came in " : "went out ") + (amt ? pkr(amt) : "no amount") + "? An entry cannot be changed later.", yes: "Yes, save the entry" }); }); });
+  $("fiAdd").addEventListener("click", function () { var me = this, amt = $("fiAmt").value, bd = $("fiBoard").value.trim(); window.IHCC.guard(me, function () { return act("fin_fine_add", { p_board: $("fiBoard").value, p_amount: $("fiAmt").value ? Number($("fiAmt").value) : null, p_received: $("fiDate").value || null, p_note: $("fiNote").value }, "The fine is recorded. It must be given in charity within thirty days.", ["fiBoard", "fiAmt", "fiDate", "fiNote"], { q: "Record a fine of " + (amt ? pkr(amt) : "no amount") + (bd ? " from " + bd : "") + "? It must then be given in charity within thirty days.", yes: "Yes, record the fine" }); }); });
   $("rpSend").addEventListener("click", function () { act("report_add", { p_office: "CFO", p_kind: $("rpKind").value, p_body: $("rpBody").value }, "Saved for the Board of Directors.", ["rpBody"]); });
   function renderBp(rows) {
     var box = $("bpList"); box.textContent = "";
@@ -57,7 +68,7 @@
       card.appendChild(el("p", (q.kind === "left" ? "Left or removed on " : "Accepted on ") + q.owed_since + (q.status === "owed" ? (q.eligible ? ". May be paid now." : ". May be paid from " + q.eligible_from + ".") : ". Paid on " + q.paid_on + ".")));
       if (q.status === "owed") {
         var p = el("p"); var b = el("button", "Mark as paid in full"); b.type = "button"; b.setAttribute("aria-label", "Mark as paid in full: " + q.player + ", " + q.board);
-        b.addEventListener("click", function () { act("cfo_badge_paid", { p_id: q.id, p_paid: null, p_note: null }, "Saved. Remember to write it in the accounts."); });
+        b.addEventListener("click", function () { var me = this; window.IHCC.guard(me, function () { return act("cfo_badge_paid", { p_id: q.id, p_paid: null, p_note: null }, "Saved. Remember to write it in the accounts.", null, { q: "Mark the badge price of " + pkr(q.price) + " for " + q.player + ", " + q.board + ", as paid in full? This cannot be undone.", yes: "Yes, mark as paid" }); }); });
         p.appendChild(b); card.appendChild(p);
       }
       box.appendChild(card);
@@ -93,7 +104,7 @@
     try {
       var s = await sb.auth.getSession();
       if (!s.data.session) { show("loginView"); return; }
-      $("who").textContent = "Signed in as " + s.data.session.user.email;
+      $("who").textContent = window.IHCC.signedIn(s.data.session.user.email);
       var ok;
       try { ok = await load(false); }
       catch (e) { if (window.IHCCLoad.isNetwork(e)) { netFail(start); return; } throw e; }

@@ -10,7 +10,7 @@ button.danger { background:var(--error); border-color:var(--error); color:var(--
 button:focus-visible, input:focus-visible, select:focus-visible, textarea:focus-visible { outline:3px solid var(--focus); outline-offset:2px; }
 label { display:block; margin:10px 0 2px; font-weight:600; }
 select, input[type=text], input[type=number] { font:inherit; width:100%; padding:10px; border:1px solid var(--field); border-radius:8px; background:transparent; color:var(--fg); }
-input[type=checkbox] { width:22px; height:22px; vertical-align:middle; margin-right:8px; }
+input[type=checkbox] { width:26px; height:26px; vertical-align:middle; margin-right:8px; }
 #msg { margin:12px 0; padding:10px 14px; border-left:5px solid var(--brand); background:rgba(127,127,127,.12); border-radius:6px; min-height:1.5em; }
 #msg.err { border-left-color:var(--error); color:var(--error); }
 .muted { color:var(--muted); }

@@ -10,7 +10,8 @@
     (d.tasks || []).forEach(function (t, n) {
       var c = el("section", null, "card"); c.setAttribute("aria-labelledby", "bt" + n);
       var h = el("h3", t.player + ", " + t.board); h.id = "bt" + n; c.appendChild(h);
-      c.appendChild(el("p", "Added " + when(t.created_at) + ". " + (t.overdue ? "OVERDUE since " + when(t.due_at) + "." : "Put the name by " + when(t.due_at) + " (" + t.days_left + " days left).")));
+      c.appendChild(window.IHCC.badge(window.IHCC.dueState(t.due_at, t.overdue)));
+      c.appendChild(el("p", "Added " + when(t.created_at) + ". " + (t.overdue ? "Overdue since " + when(t.due_at) + "." : "Put the name by " + when(t.due_at) + " (" + t.days_left + " days left).")));
       var b = el("button", "The name is on the account", "alt"); b.type = "button"; b.setAttribute("aria-label", "The name is on the account of " + t.player);
       b.addEventListener("click", async function () {
         var x = await sb().rpc("gs_badge_done", { p_task: t.id, p_note: null });
@@ -93,7 +94,7 @@
       var c = el("section", null, "card"); c.setAttribute("aria-labelledby", "br" + n);
       var h = el("h3", KIND[q.kind] + ", " + q.board); h.id = "br" + n; c.appendChild(h);
       var line = "Sent by the " + (q.by === "director" ? "Team Director" : "Deputy Director") + " on " + when(q.created_at) + ".";
-      if (q.due_at) line += (q.overdue ? " OVERDUE since " : " Decide by ") + when(q.due_at) + ".";
+      if (q.due_at) line += (q.overdue ? " Overdue since " : " Decide by ") + when(q.due_at) + ".";
       c.appendChild(el("p", line));
       if (q.kind === "first12_move" && q.player && q.player2) c.appendChild(el("p", "Comes in: " + q.player.display_name + " (" + q.player.real_name + "), now place " + q.player.position + ". Goes down: " + q.player2.display_name + " (" + q.player2.real_name + "), now place " + q.player2.position + "."));
       if (q.kind === "player_leaves" && q.player) c.appendChild(el("p", "Player: " + q.player.display_name + " (" + q.player.real_name + "), place " + q.player.position + "."));

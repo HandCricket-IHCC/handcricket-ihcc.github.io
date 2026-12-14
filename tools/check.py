@@ -180,6 +180,28 @@ for _f in sorted(glob.glob('*.html')):
         _m.setdefault(_mm.group(3), set()).add(_mm.group(1))
     for _k, _v in _m.items():
         if len(_v) > 1: err(_f, 'Alt+%s is used for both a link and a button; give one of them another letter' % _k)
+# touch targets (14 Dec 2026): nothing a finger presses may be made smaller than 44 pixels tall in any style file,
+# and a tick box or round option must stay at least 22 pixels. tokens.css holds the rules that make them 44 pixels.
+if 'Touch targets (14 Dec 2026)' not in open('tokens.css', encoding='utf-8').read(): err('tokens.css', 'the touch target rules are missing')
+_TAP = re.compile(r'(^|[\s>+~(,])(a|button|select|summary)(?=$|[.:\[#\s)])|\[role="?button"?\]|input(?![^\s]*(checkbox|radio|hidden))')
+_TICK = re.compile(r'checkbox|radio|\.opt input|\.ck input|\.consent input')
+for _css in sorted(glob.glob('*.css')):
+    _t = re.sub(r'/\*.*?\*/', '', open(_css, encoding='utf-8').read(), flags=re.S)
+    for _m in re.finditer(r'([^{}]+)\{([^{}]*)\}', _t):
+        _sels = [x.strip() for x in _m.group(1).split(',') if x.strip()]
+        _body = _m.group(2)
+        for _sel in _sels:
+            if _sel.startswith('@') or '::' in _sel: continue
+            _last = re.split(r'\s+|>|\+|~', _sel.strip())[-1]
+            for _p in re.finditer(r'(?<![-\w])(min-height|height)\s*:\s*(\d+(?:\.\d+)?)px', _body):
+                _n = float(_p.group(2))
+                _w = re.search(r'(?<![-\w])width\s*:\s*(\d+(?:\.\d+)?)px', _body)
+                _square = _last.startswith('input') and _w and float(_w.group(1)) == _n  # a square input is a tick box
+                if _TICK.search(_sel) or _square:
+                    if _n < 22: err(_css, 'tick box or option smaller than 22 pixels: %s' % _sel)
+                elif _TAP.search(' ' + _last) and _n < 44:
+                    err(_css, 'touch target smaller than 44 pixels: %s { %s: %spx }' % (_sel, _p.group(1), _p.group(2)))
+
 if errors:
     print('PROBLEMS FOUND (%d):' % len(errors)); print('\n'.join(errors)); sys.exit(1)
 print('All checks passed: %d pages, %d scripts.' % (len(pages), len(glob.glob('*.js'))))

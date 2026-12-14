@@ -111,6 +111,7 @@
     else if (so === "recent") shown.sort(function (a, b) { return (new Date(b.last_activity || 0)) - (new Date(a.last_activity || 0)); });
     else if (so === "name") shown.sort(function (a, b) { return a.board.localeCompare(b.board); });
     var body = $("sqRows"); body.textContent = "";
+    var list = $("sqList"); list.textContent = "";
     shown.forEach(function (b) {
       var tr = document.createElement("tr");
       tr.appendChild(th(b.board));
@@ -122,6 +123,9 @@
       var ob = btn("Open", function (ev) { openBoard(b.board, ev.currentTarget); }, "alt", "Open " + b.board); ob.setAttribute("data-board", b.board);
       o.appendChild(ob); tr.appendChild(o);
       body.appendChild(tr);
+      /* one-line row: team, players, minimum, status, last activity; then Open */
+      var mt = minText(b), ob2 = btn("Open " + b.board, function (ev) { openBoard(b.board, ev.currentTarget); }, "alt"); ob2.setAttribute("data-board", b.board);
+      adm.rowItem(list, b.board + ", " + b.count + " of " + MAXP + " players, minimum of " + MINP + ": " + mt.charAt(0).toLowerCase() + mt.slice(1) + ", status: " + b.status + ", last activity: " + (b.last_activity ? fmt(b.last_activity) : "none") + ".", [ob2]);
     });
     $("sqTeamsNote").textContent = "Showing " + shown.length + " of " + B.length + " teams.";
   }
@@ -161,20 +165,29 @@
     } else lk.hidden = true;
     $("sbPlayer").hidden = true;
     var body = $("sbRows"); body.textContent = "";
-    if (!n) { var tr0 = document.createElement("tr"), c0 = td("No players yet."); c0.colSpan = 5; tr0.appendChild(c0); body.appendChild(tr0); }
+    var list = $("sbList"); list.textContent = "";
+    if (!n) { var tr0 = document.createElement("tr"), c0 = td("No players yet."); c0.colSpan = 5; tr0.appendChild(c0); body.appendChild(tr0); adm.rowItem(list, "No players yet."); }
     (d.players || []).forEach(function (p) {
       var tr = document.createElement("tr");
+      var ms = p.mail_status === "sent" ? "Sent" : (p.mail_status === "failed" ? "Failed" : "Not sent");
       tr.appendChild(td(p.number + (p.number <= MINP ? " (voter)" : " (not a voter)")));
       tr.appendChild(td(p.display_name)); tr.appendChild(td(p.real_name));
-      tr.appendChild(td(p.mail_status === "sent" ? "Sent" : (p.mail_status === "failed" ? "Failed" : "Not sent")));
+      tr.appendChild(td(ms));
       var c = document.createElement("td");
       var b = btn("Details", function (ev) { showPlayer(p, ev.currentTarget); }, "alt", "Details of player " + p.number + ", " + p.display_name);
       c.appendChild(b); tr.appendChild(c); body.appendChild(tr);
+      /* one-line row: number, voter, names, confirmation email; then Details */
+      adm.rowItem(list, "Player " + p.number + (p.number <= MINP ? ", voter" : ", not a voter") + ", display name: " + p.display_name + ", real name: " + p.real_name + ", confirmation email: " + ms.toLowerCase() + ".",
+        [btn("Details of player " + p.number + ", " + p.display_name, function (ev) { showPlayer(p, ev.currentTarget); }, "alt")]);
     });
   }
   function backToTeams() {
     var d = SQ.board; showSquadHome();
-    var b = d && document.querySelector('#sqRows [data-board="' + d.board.replace(/"/g, '\\"') + '"]');
+    var b = null;
+    if (d) {
+      var q = '[data-board="' + d.board.replace(/"/g, '\\"') + '"]', cands = document.querySelectorAll("#sqRows " + q + ", #sqList " + q);
+      for (var i = 0; i < cands.length; i++) { if (cands[i].offsetParent !== null) { b = cands[i]; break; } }
+    }
     var ob = SQ.openBtn;
     if (ob && document.body.contains(ob) && ob.offsetParent !== null) ob.focus();
     else if (b && !$("sqTeamsWrap").hidden) b.focus(); else if (!$("sqTeamsWrap").hidden) $("sqTeamsH").focus(); else $("sqListSel").focus();

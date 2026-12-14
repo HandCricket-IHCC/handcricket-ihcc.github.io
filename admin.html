@@ -10,10 +10,12 @@
 <meta name="theme-color" content="#0f3324">
 <title>Admin - IHCC</title>
 <link rel="icon" type="image/svg+xml" href="favicon.svg">
-<link rel="stylesheet" href="tokens.css?v=a9b74c92">
-<link rel="stylesheet" href="p-admin.css?v=f8f32035">
-<link rel="stylesheet" href="dialog.css?v=b4c49b53">
+<link rel="stylesheet" href="tokens.css?v=de33c2f0">
+<link rel="stylesheet" href="p-admin.css?v=e6d77ff5">
+<link rel="stylesheet" href="p-admin-rows.css?v=2ea0a995">
+<link rel="stylesheet" href="dialog.css?v=3a1dee45">
 <link rel="stylesheet" href="notice.css?v=f5bb7a62">
+<link rel="stylesheet" href="desk.css?v=c56a4283">
 <script src="frame-guard.js?v=2af19751"></script>
 <script src="/clean-url.js?v=fb4331bb"></script>
 </head>
@@ -24,7 +26,7 @@
   <div class="wrap">
     <h1>IHCC Admin</h1>
     <div id="who" aria-live="polite"></div>
-    <p class="offnav"><a href="/">IHCC home</a> | <a href="core-signin">Core Committee sign-in</a> | <a href="keyboard-shortcuts#admin" data-sk="K" aria-keyshortcuts="Alt+K">Keyboard shortcuts</a></p></p>
+    <p class="offnav"><a href="/">IHCC home</a> | <a href="core-signin">Core Committee sign-in</a> | <a href="keyboard-shortcuts#admin" data-sk="K" aria-keyshortcuts="Alt+K">Keyboard shortcuts</a></p>
   </div>
 </header>
 
@@ -73,7 +75,9 @@
     <section id="sumSec" aria-labelledby="sumH" hidden>
       <h2 id="sumH">Old boards summary (closed)</h2>
       <p>This is the record of the old public registration form, which is now closed. New squad lists are in "Squads of all boards".</p>
-      <div class="scroll">
+      <p class="tvrow"><button type="button" class="alt" data-tv-switch aria-pressed="false">Data table view</button></p>
+      <ul class="rows" id="sumList" aria-label="Number of players per board"></ul>
+      <div class="scroll" data-tv-table hidden>
         <table>
           <caption class="sr th-left">Number of players per board</caption>
           <thead><tr><th scope="col">Board</th><th scope="col">Total</th><th scope="col">Verified</th><th scope="col">Pending</th><th scope="col">Rejected</th><th scope="col">12 complete</th></tr></thead>
@@ -100,6 +104,7 @@
 
     <section id="adminsSec" aria-labelledby="admH" hidden data-ownerview="1">
       <h2 id="admH">Administrators</h2>
+      <p class="tvrow"><button type="button" class="alt" data-tv-switch aria-pressed="false">Data table view</button></p>
       <div id="admins"></div>
       <div class="card">
         <h3>Add or change an administrator</h3>
@@ -126,7 +131,9 @@
     <section id="repsSec" aria-labelledby="repsH" hidden>
       <h2 id="repsH">Board representatives</h2>
       <p>Add one Gmail address for each board. Only that Gmail can open the squad list page of the board. After saving, send the invitation email.</p>
-      <div class="scroll"><table>
+      <p class="tvrow"><button type="button" class="alt" data-tv-switch aria-pressed="false">Data table view</button></p>
+      <ul class="rows" id="repsList" aria-label="Representative Gmail for each board"></ul>
+      <div class="scroll" data-tv-table hidden><table>
         <caption class="sr th-left">Representative Gmail for each board</caption>
         <thead><tr><th scope="col">Board</th><th scope="col">Representative Gmail</th><th scope="col">Invitation</th><th scope="col">Actions</th></tr></thead>
         <tbody id="repsBody"></tbody>
@@ -187,7 +194,9 @@
             </label>
           </div>
           <p id="sqTeamsNote" role="status"></p>
-          <div class="scroll"><table>
+          <p class="tvrow"><button type="button" class="alt" data-tv-switch aria-pressed="false">Data table view</button></p>
+          <ul class="rows" id="sqList" aria-label="Progress of every team. Each team can have up to 30 players. At least 12 are needed."></ul>
+          <div class="scroll" data-tv-table hidden><table>
             <caption class="sr th-left">Progress of every team. Each team can have up to 30 players. At least 12 are needed.</caption>
             <thead><tr><th scope="col">Team</th><th scope="col">Players</th><th scope="col">Minimum of 12</th><th scope="col">Status</th><th scope="col">Last activity</th><th scope="col">Open</th></tr></thead>
             <tbody id="sqRows"></tbody>
@@ -227,7 +236,9 @@
           </div>
         </div>
         <h3 id="sbPlayersH" tabindex="-1">Players</h3>
-        <div class="scroll"><table>
+        <p class="tvrow"><button type="button" class="alt" data-tv-switch aria-pressed="false">Data table view</button></p>
+        <ul class="rows" id="sbList" aria-label="Players of this team. Numbers 1 to 12 are voters."></ul>
+        <div class="scroll" data-tv-table hidden><table>
           <caption class="sr th-left">Players of this team. Numbers 1 to 12 are voters.</caption>
           <thead><tr><th scope="col">No.</th><th scope="col">Display name</th><th scope="col">Real name</th><th scope="col">Confirmation email</th><th scope="col">Details</th></tr></thead>
           <tbody id="sbRows"></tbody>
@@ -263,14 +274,18 @@
         <button id="ntReadClose" type="button" class="alt">Close note</button>
       </div>
       <h3 id="ntListH" tabindex="-1">Received notes</h3>
-      <div class="scroll"><table>
+      <p class="tvrow"><button type="button" class="alt" data-tv-switch aria-pressed="false">Data table view</button></p>
+      <ul class="rows" id="ntList" aria-label="Received notes, newest first"></ul>
+      <div class="scroll" data-tv-table hidden><table>
         <caption class="sr th-left">Received notes, newest first</caption>
         <thead><tr><th scope="col">From</th><th scope="col">Time</th><th scope="col">Note</th><th scope="col">Status</th><th scope="col">Open</th></tr></thead>
         <tbody id="ntRows"></tbody>
       </table></div>
       <div id="ntSentWrap" hidden>
         <h3 id="ntSentH" tabindex="-1">Sent notes</h3>
-        <div class="scroll"><table>
+        <p class="tvrow"><button type="button" class="alt" data-tv-switch aria-pressed="false">Data table view</button></p>
+        <ul class="rows" id="ntSentList" aria-label="Notes you sent, newest first"></ul>
+        <div class="scroll" data-tv-table hidden><table>
           <caption class="sr th-left">Notes you sent, newest first</caption>
           <thead><tr><th scope="col">Time</th><th scope="col">To</th><th scope="col">Note</th></tr></thead>
           <tbody id="ntSentRows"></tbody>
@@ -289,7 +304,9 @@
         <p class="mt12"><button type="submit" id="nwSave">Save the news item</button> <button type="button" id="nwClear" class="alt">Clear the form</button></p>
       </form>
       <h3 class="mt26">All news items</h3>
-      <div class="scroll"><table>
+      <p class="tvrow"><button type="button" class="alt" data-tv-switch aria-pressed="false">Data table view</button></p>
+      <ul class="rows" id="nwList" aria-label="All news items"></ul>
+      <div class="scroll" data-tv-table hidden><table>
         <thead><tr><th scope="col">Date</th><th scope="col">Title</th><th scope="col">Status</th><th scope="col">Actions</th></tr></thead>
         <tbody id="nwRows"></tbody>
       </table></div>
@@ -341,7 +358,9 @@
         <p id="mReviewInfo"></p>
         <p><strong>Subject:</strong> <span id="mReviewSubj"></span></p>
         <p class="mb0"><strong>Message:</strong></p><pre class="mailpre" id="mReviewBody"></pre>
-        <div class="scroll"><table>
+        <p class="tvrow"><button type="button" class="alt" data-tv-switch aria-pressed="false">Data table view</button></p>
+        <ul class="rows" id="mReviewList" aria-label="People who will get this email"></ul>
+        <div class="scroll" data-tv-table hidden><table>
           <caption class="sr th-left">People who will get this email</caption>
           <thead><tr><th scope="col">Email</th><th scope="col">Board</th><th scope="col">Name</th></tr></thead>
           <tbody id="mReviewBody2"></tbody>
@@ -355,14 +374,18 @@
       <p id="mProgress" role="status"></p>
       <h3 class="mt26" id="mHistH" tabindex="-1">Sent and waiting emails</h3>
       <div class="row"><button id="mReload" type="button" class="alt" data-sk="U" aria-keyshortcuts="Alt+U">Reload</button></div>
-      <div class="scroll"><table>
+      <p class="tvrow"><button type="button" class="alt" data-tv-switch aria-pressed="false">Data table view</button></p>
+      <ul class="rows" id="mHistList" aria-label="Email campaigns, newest first"></ul>
+      <div class="scroll" data-tv-table hidden><table>
         <caption class="sr th-left">Email campaigns, newest first</caption>
         <thead><tr><th scope="col">When</th><th scope="col">To</th><th scope="col">Subject</th><th scope="col">People</th><th scope="col">Sent</th><th scope="col">Failed</th><th scope="col">Waiting</th><th scope="col">Actions</th></tr></thead>
         <tbody id="mHist"></tbody>
       </table></div>
       <div id="mDetail" class="card" hidden>
         <h3 id="mDetailH" tabindex="-1"></h3>
-        <div class="scroll"><table>
+        <p class="tvrow"><button type="button" class="alt" data-tv-switch aria-pressed="false">Data table view</button></p>
+        <ul class="rows" id="mDetailList" aria-label="People of this email campaign"></ul>
+        <div class="scroll" data-tv-table hidden><table>
           <caption class="sr th-left">People of this email campaign</caption>
           <thead><tr><th scope="col">Email</th><th scope="col">Board</th><th scope="col">Status</th><th scope="col">Problem</th></tr></thead>
           <tbody id="mDetailBody"></tbody>
@@ -425,7 +448,9 @@
 
     <section id="auditSec" aria-labelledby="audH" hidden>
       <h2 id="audH">Audit log</h2>
-      <div class="scroll"><table>
+      <p class="tvrow"><button type="button" class="alt" data-tv-switch aria-pressed="false">Data table view</button></p>
+      <ul class="rows" id="auditList" aria-label="Audit log"></ul>
+      <div class="scroll" data-tv-table hidden><table>
         <thead><tr><th scope="col">When</th><th scope="col">Who</th><th scope="col">Action</th><th scope="col">Target</th><th scope="col">Details</th></tr></thead>
         <tbody id="auditBody"></tbody>
       </table></div>
@@ -435,17 +460,17 @@
   </div>
 </main>
 
-<script src="dialog.js?v=6c3eb771"></script>
+<script src="dialog.js?v=0b161543"></script>
 <script src="supabase-js-2.120.0.min.js"></script>
-<script src="ihcc-core.js?v=e6462d83"></script>
+<script src="ihcc-core.js?v=f9656b42"></script>
 <script src="ihcc-errors.js?v=d556652b"></script>
 <script src="ihcc-load.js?v=6ce0aa35"></script>
-<script src="p-admin.js?v=4bbc76d1"></script>
-<script src="p-admin-news.js?v=47810e6e"></script>
-<script src="p-admin-reps.js?v=9e9aa403"></script>
-<script src="p-admin-squads.js?v=3f57af0b"></script>
-<script src="p-admin-notes.js?v=265bc9b6"></script>
-<script src="p-admin-mail.js?v=253e2b8a"></script>
+<script src="p-admin.js?v=b7845191"></script>
+<script src="p-admin-news.js?v=7cc3537f"></script>
+<script src="p-admin-reps.js?v=5d6122cc"></script>
+<script src="p-admin-squads.js?v=69279c67"></script>
+<script src="p-admin-notes.js?v=d20c4f39"></script>
+<script src="p-admin-mail.js?v=4ed99ebd"></script>
 <script src="p-admin-boards.js?v=4369d101"></script>
 <script src="notice.js?v=3186a9d3"></script>
 </body>

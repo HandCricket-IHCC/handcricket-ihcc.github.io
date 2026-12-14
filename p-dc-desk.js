@@ -19,7 +19,8 @@
     items.forEach(function (c, n) {
       var card = el("section", null, "card"); card.setAttribute("aria-labelledby", "ch" + n);
       var h = el("h3", c.receipt + ": against " + (c.against_office ? c.against_office + " " : "") + c.against + (c.child_safety ? " (CHILD SAFETY)" : "") + (c.serious ? " (serious)" : "")); h.id = "ch" + n; card.appendChild(h);
-      card.appendChild(el("p", "Status: " + c.status + ". Received " + when(c.created_at) + (c.ack_at ? ". Acknowledged " + when(c.ack_at) + "." : ". Acknowledge by " + when(c.ack_due_at) + (c.ack_overdue ? ". OVERDUE." : "."))));
+      if (!c.ack_at && c.ack_due_at) card.appendChild(window.IHCC.badge(window.IHCC.dueState(c.ack_due_at, c.ack_overdue)));
+      card.appendChild(el("p", "Status: " + c.status + ". Received " + when(c.created_at) + (c.ack_at ? ". Acknowledged " + when(c.ack_at) + "." : ". Acknowledge by " + when(c.ack_due_at) + (c.ack_overdue ? ". Overdue." : "."))));
       card.appendChild(el("p", "By: " + c.complainant + " (" + c.complainant_kind + (c.complainant_board ? ", " + c.complainant_board : "") + "), " + c.complainant_email + (c.hide_name ? ". THE COMPLAINANT ASKS THAT HIS NAME IS NOT SHOWN TO THE ACCUSED. Do not tell the accused the name." : ".")));
       card.appendChild(el("p", "Date of the act: " + c.incident_date + "."));
       card.appendChild(el("p", c.what, "prewrap"));
@@ -62,7 +63,9 @@
     rows.forEach(function (s, n) {
       var card = el("section", null, "card"); card.setAttribute("aria-labelledby", "sh" + n);
       var h = el("h3", SIL[s.status] + ", notice of " + when(s.created_at)); h.id = "sh" + n; card.appendChild(h);
-      var t = "Answer due " + when(s.answer_due_at) + "."; if (s.declared_at) t += " Declared " + when(s.declared_at) + ". Directors confirm by " + when(s.confirm_due_at) + (s.confirm_overdue ? ". OVERDUE." : ".");
+      var t = "Answer due " + when(s.answer_due_at) + "."; if (s.declared_at) t += " Declared " + when(s.declared_at) + ". Directors confirm by " + when(s.confirm_due_at) + (s.confirm_overdue ? ". Overdue." : ".");
+      if (s.status === "notice" && s.answer_due_at) card.appendChild(window.IHCC.badge(window.IHCC.dueState(s.answer_due_at, false)));
+      else if (s.status === "declared" && s.confirm_due_at) card.appendChild(window.IHCC.badge(window.IHCC.dueState(s.confirm_due_at, s.confirm_overdue)));
       card.appendChild(el("p", t)); if (s.note) card.appendChild(el("p", "Note: " + s.note)); if (s.decision_note) card.appendChild(el("p", "Result: " + s.decision_note));
       var nl = el("label", "Note (optional)"); nl.htmlFor = "sn" + n; card.appendChild(nl);
       var inp = document.createElement("input"); inp.type = "text"; inp.id = "sn" + n; inp.maxLength = 300; inp.autocomplete = "off"; card.appendChild(inp);
@@ -137,7 +140,7 @@
     try {
       var s = await sb.auth.getSession();
       if (!s.data.session) { show("loginView"); return; }
-      $("who").textContent = "Signed in as " + s.data.session.user.email;
+      $("who").textContent = window.IHCC.signedIn(s.data.session.user.email);
       var ok;
       try { ok = await load(false); }
       catch (e) { if (window.IHCCLoad.isNetwork(e)) { netFail(start); return; } throw e; }

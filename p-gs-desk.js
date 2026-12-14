@@ -25,7 +25,8 @@
       var card = el("section", null, "card"); card.setAttribute("aria-labelledby", "h" + n);
       var h = el("h3", it.display_name + " (" + it.real_name + "), " + it.board); h.id = "h" + n; card.appendChild(h);
       if (it.sent_by === "player") card.appendChild(el("p", "This request came from the public Join form. The Team Director or Deputy Director of the board has already approved it." + (it.other_filler ? " WARNING: the form was filled by another Gmail address: " + it.filled_by + ". Check carefully that the player is real." : " The player filled the form with his or her own Gmail address.")));
-      card.appendChild(el("p", "Sent " + when(it.created_at) + ". Decide by " + when(it.due_at) + (it.overdue ? ". OVERDUE." : ". About " + it.hours_left + " hours left.")));
+      card.appendChild(window.IHCC.badge(window.IHCC.dueState(it.due_at, it.overdue)));
+      card.appendChild(el("p", "Sent " + when(it.created_at) + ". Decide by " + when(it.due_at) + (it.overdue ? ". Overdue." : ". About " + it.hours_left + " hours left.")));
       card.appendChild(el("p", "City: " + it.city + ". Country: " + it.country + ". Gender: " + it.gender + ". Gmail: " + it.email + ". WhatsApp: " + it.whatsapp + "."));
       var a = it.auto || {};
       var notes = [];
@@ -67,7 +68,8 @@
     items.forEach(function (c, n) {
       var card = el("section", null, "card"); card.setAttribute("aria-labelledby", "ch" + n);
       var h = el("h3", c.receipt + ": against " + (c.against_office ? c.against_office + " " : "") + c.against + (c.child_safety ? " (CHILD SAFETY)" : "") + (c.serious ? " (serious)" : "")); h.id = "ch" + n; card.appendChild(h);
-      card.appendChild(el("p", "Status: " + c.status + ". Received " + when(c.created_at) + (c.ack_at ? ". Acknowledged " + when(c.ack_at) + "." : ". Acknowledge by " + when(c.ack_due_at) + (c.ack_overdue ? ". OVERDUE." : "."))));
+      if (!c.ack_at && c.ack_due_at) card.appendChild(window.IHCC.badge(window.IHCC.dueState(c.ack_due_at, c.ack_overdue)));
+      card.appendChild(el("p", "Status: " + c.status + ". Received " + when(c.created_at) + (c.ack_at ? ". Acknowledged " + when(c.ack_at) + "." : ". Acknowledge by " + when(c.ack_due_at) + (c.ack_overdue ? ". Overdue." : "."))));
       card.appendChild(el("p", "By: " + c.complainant + " (" + c.complainant_kind + (c.complainant_board ? ", " + c.complainant_board : "") + "), " + c.complainant_email + (c.hide_name ? ". THE COMPLAINANT ASKS THAT HIS NAME IS NOT SHOWN TO THE ACCUSED. Do not tell the accused the name." : ".")));
       card.appendChild(el("p", "Date of the act: " + c.incident_date + "."));
       card.appendChild(el("p", c.what, "prewrap"));
@@ -114,7 +116,7 @@
     if (!wq.error) {
       var wl = $("waitList"); wl.textContent = "";
       var wr = wq.data || [];
-      wr.forEach(function (x) { wl.appendChild(el("li", x.display_name + ", " + x.board + ". Sent " + when(x.created_at) + ". Director must decide by " + when(x.due_at) + (x.overdue ? ". LATE." : "."))); });
+      wr.forEach(function (x) { wl.appendChild(el("li", x.display_name + ", " + x.board + ". Sent " + when(x.created_at) + ". Director must decide by " + when(x.due_at) + (x.overdue ? ". Late." : "."))); });
       if (!wr.length) wl.appendChild(el("li", "None."));
     }
     var r = await sb.rpc("gs_join_queue"); netCheck(r);
@@ -136,7 +138,7 @@
     try {
       var s = await sb.auth.getSession();
       if (!s.data.session) { show("loginView"); return; }
-      $("who").textContent = "Signed in as " + s.data.session.user.email;
+      $("who").textContent = window.IHCC.signedIn(s.data.session.user.email);
       var ok;
       try { ok = await load(false); }
       catch (e) { if (window.IHCCLoad.isNetwork(e)) { netFail(start); return; } throw e; }

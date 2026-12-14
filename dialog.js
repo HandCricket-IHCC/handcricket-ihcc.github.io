@@ -12,7 +12,8 @@
      });
    - Focus goes to the title, so TalkBack, Jieshuo and NVDA read it by themselves.
    - Swiping stays inside the dialog (the page behind is not reachable).
-   - Escape works like the LAST button (normally Close), including its onClick function.
+   - Escape works like the button marked cancel: true, or else the LAST button (normally Close), including its onClick function.
+   - A button may carry cls: "alt" | "danger" | "quiet" | "" to choose its look (default: first filled, the rest outline).
    - After a button is pressed, the dialog is removed and focus goes to the element returned by that
      button's focus() function. It is looked up AFTER a short delay, so the page can redraw first.
      If it cannot be found, focus goes back to the button that opened the dialog, then to <main>. */
@@ -87,14 +88,15 @@
     buttons.forEach(function (b, i) {
       var btn = document.createElement("button");
       btn.type = "button"; btn.textContent = b.label;
-      if (i > 0) btn.className = "alt";
+      if (b.cls != null) { if (b.cls) btn.className = b.cls; } else if (i > 0) btn.className = "alt";
       btn.addEventListener("click", function () {
         if (b.onClick) { try { b.onClick(); } catch (e) {} }
         closeCurrent(b.focus, opener);
       });
       dlg.appendChild(btn); btnEls.push(btn);
     });
-    var last = buttons[buttons.length - 1];
+    /* Escape works like the button marked cancel: true (the safe one), or else the last button */
+    var last = buttons.filter(function (b) { return b.cancel; })[0] || buttons[buttons.length - 1];
     function escape() {
       if (last.onClick) { try { last.onClick(); } catch (e) {} }
       closeCurrent(last.focus, opener);
@@ -123,15 +125,18 @@
 
   /* Ask a yes or no question. Returns a Promise that is true for yes and false for no or Escape.
      if (!(await IHCCDialog.ask("Cancel this series?", "Yes, cancel the series", "No, keep it"))) return;
-     The focus starts on the question, so a stray Enter cannot answer it. */
-  function ask(question, yes, no) {
+     The focus starts on the question, so a stray Enter cannot answer it.
+     14 Dec 2026: the safe button ("No, go back") comes FIRST, so the first swipe after the question lands on it,
+     and Escape means no. Pass { danger: true } as the 4th value when yes removes, refuses or ends something (red button). */
+  function ask(question, yes, no, o) {
+    o = o || {};
     return new Promise(function (resolve) {
-      show({ title: question, buttons: [
-        { label: yes || "Yes", onClick: function () { resolve(true); } },
-        { label: no || "No, go back", onClick: function () { resolve(false); } }
+      show({ title: question, bad: false, buttons: [
+        { label: no || "No, go back", cls: "alt", cancel: true, onClick: function () { resolve(false); } },
+        { label: yes || "Yes", cls: o.danger ? "danger" : "", onClick: function () { resolve(true); } }
       ] });
     });
   }
 
-  window.IHCCDialog = { show: show, ask: ask, version: 2 };
+  window.IHCCDialog = { show: show, ask: ask, version: 3 };
 })();

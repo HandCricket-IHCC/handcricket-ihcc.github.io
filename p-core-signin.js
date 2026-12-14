@@ -21,7 +21,7 @@
     try {
       var s = await sb.auth.getSession();
       if (!s.data.session) { show("loginView"); return; }
-      $("who").textContent = "Signed in as " + s.data.session.user.email;
+      $("who").textContent = window.IHCC.signedIn(s.data.session.user.email);
       var r;
       try { r = await sb.rpc("core_my_seat"); }
       catch (e) { if (window.IHCCLoad.isNetwork(e)) { netFail(start); return; } throw e; }
@@ -44,7 +44,7 @@
           var dl = await sb.rpc("core_due_list"); var box = $("dueList"); box.textContent = "";
           var rows = (dl && dl.data) || [];
           if (!rows.length) { var pp = document.createElement("p"); pp.textContent = "Nothing is due in the next fourteen days."; box.appendChild(pp); }
-          else { var ul = document.createElement("ul"); rows.forEach(function (x) { var li = document.createElement("li"); var dt = new Date(x.due); li.textContent = (x.overdue ? "LATE. " : "") + x.office + ": " + x.what + ", by " + (isNaN(dt) ? "" : dt.toLocaleString("en-GB", { dateStyle: "medium", timeStyle: "short" })) + "."; ul.appendChild(li); }); box.appendChild(ul); }
+          else { var ul = document.createElement("ul"); rows.forEach(function (x) { var li = document.createElement("li"); var dt = new Date(x.due); li.textContent = (x.overdue ? "Late. " : "") + x.office + ": " + x.what + ", by " + (isNaN(dt) ? "" : dt.toLocaleString("en-GB", { dateStyle: "medium", timeStyle: "short", timeZone: "Asia/Karachi" }) + " PKT") + "."; ul.appendChild(li); }); box.appendChild(ul); }
         } catch (e) { /* the list is only a help */ }
       } else {
         var t = d.reason === "not_open" ? "Sign-in for the Core Committee opens on " + fmt(d.access_from) + "." : "This Google account does not hold a Core Committee office.";

@@ -1,5 +1,6 @@
 (function () {
-  var say = window.IHCC.say, el = window.IHCC.el, cleanErr = window.IHCC.errText, when = window.IHCC.when, netCheck = window.IHCC.netCheck;
+  var say = window.IHCC.say, el = window.IHCC.el, cleanErr = window.IHCC.errText, when = window.IHCC.when, netCheck = window.IHCC.netCheck, ask = window.IHCC.ask;
+  var badge = window.IHCC.badge, dueState = window.IHCC.dueState;
   var URL_ = window.IHCC.URL;
   var KEY = window.IHCC.KEY;
   var sb = window.IHCC.sb();
@@ -13,16 +14,23 @@
   }
 
   var busy2 = false;
-  function act(fn, args, done, reset) {
+  /* confirm (14 Dec 2026): { q: question, yes: label of the yes button, danger: true for a red yes } asks first, with the safe
+     button first; an action that cannot be undone never happens on one tap. busy stops a double tap from saving twice. */
+  async function act(fn, args, done, reset, confirm) {
+    if (busy) return;
+    if (confirm && !(await ask(confirm.q, confirm.yes, "No, go back", { danger: !!confirm.danger }))) return;
     if (busy) return; busy = true;
-    sb.rpc(fn, args).then(function (r) {
-      busy = false; if (r.error) { say(cleanErr(r.error.message), true); return; }
-      (reset || []).forEach(function (i) { var e = $(i); if (e.type === "checkbox") e.checked = false; else e.value = ""; });
-      var extra = r.data && r.data.third_time ? " This is the third time for the same offence, so it should move to the next level." : "";
-      say(done + extra); load(true);
-    });
+    var r;
+    try { r = await sb.rpc(fn, args); }
+    catch (e) { say(cleanErr(e), true); return; }
+    finally { busy = false; }
+    if (r.error) { say(cleanErr(r.error.message), true); return; }
+    (reset || []).forEach(function (i) { var e = $(i); if (e.type === "checkbox") e.checked = false; else e.value = ""; });
+    var extra = r.data && r.data.third_time ? " This is the third time for the same offence, so it should move to the next level." : "";
+    say(done + extra); load(true);
   }
-  function mkBtn(p, label, aria, cls, fn) { var b = el("button", label, cls); b.type = "button"; b.setAttribute("aria-label", aria); b.addEventListener("click", fn); p.appendChild(b); p.appendChild(document.createTextNode(" ")); return b; }
+  function mkBtn(p, label, aria, cls, fn) { var b = el("button", label, cls); b.type = "button"; b.setAttribute("aria-label", aria); b.addEventListener("click", function () { window.IHCC.guard(b, fn); }); p.appendChild(b); p.appendChild(document.createTextNode(" ")); return b; }
+  function addBadge(card, due, overdue) { var b = badge(dueState(due, overdue)); if (b) card.appendChild(b); }
   function mkField(card, id, label, tag, opts) {
     var l = el("label", label); l.htmlFor = id; card.appendChild(l);
     var f;
@@ -58,7 +66,7 @@
       if (s.status === "active" || s.status === "reduced") {
         var p = el("p");
         mkBtn(p, "Mark as ended", "Mark as ended: " + s.ref, "alt", function () { act("gs_sanction_set", { p_id: s.id, p_status: "ended", p_note: null }, "Saved."); });
-        mkBtn(p, "Cancel the sanction", "Cancel the sanction: " + s.ref, "danger", function () { act("gs_sanction_set", { p_id: s.id, p_status: "cancelled", p_note: null }, "Saved."); });
+        mkBtn(p, "Cancel the sanction", "Cancel the sanction: " + s.ref, "danger", function () { return act("gs_sanction_set", { p_id: s.id, p_status: "cancelled", p_note: null }, "Saved.", null, { q: "Cancel the sanction " + s.ref + " against " + s.target + "? It stops at once and this cannot be undone.", yes: "Yes, cancel the sanction", danger: true }); });
         card.appendChild(p);
       }
       box.appendChild(card);
@@ -73,11 +81,12 @@
       var card = el("section", null, "card"); card.setAttribute("aria-labelledby", "ap" + n);
       var h = el("h3", a.ref + ", " + a.target + ": " + AS[a.status] + (a.outcome ? ", " + a.outcome : "")); h.id = "ap" + n; card.appendChild(h);
       var t = "Goes to " + (a.kind === "full_board" ? "the full Board of Directors" : "five Directors by lot") + ". Ground: " + a.ground + ". Filed " + a.filed_on + ". Reason: " + a.reason + ".";
-      if (a.status === "filed") t += " Check by " + when(a.check_due) + (a.check_overdue ? ". OVERDUE." : ".");
+      if (a.status === "filed") { t += " Check by " + when(a.check_due) + (a.check_overdue ? ". Overdue." : "."); addBadge(card, a.check_due, a.check_overdue); }
+      else if (a.decide_due && a.status !== "decided") addBadge(card, a.decide_due, a.decide_overdue);
       if (a.refused_note) t += " Refused: " + a.refused_note + ".";
       if (a.objection_at) t += " Objection received " + when(a.objection_at) + ".";
       if (a.committee) t += " Committee (boards of the Directors): " + a.committee.join(", ") + ".";
-      if (a.decide_due && a.status !== "decided") t += " Decision due " + when(a.decide_due) + (a.decide_overdue ? ". OVERDUE." : ".");
+      if (a.decide_due && a.status !== "decided") t += " Decision due " + when(a.decide_due) + (a.decide_overdue ? ". Overdue." : ".");
       card.appendChild(el("p", t));
       var p = el("p");
       if (a.status === "filed" || (a.status === "refused" && a.objection_at)) {
@@ -112,7 +121,8 @@
     rows.forEach(function (c, n) {
       var card = el("section", null, "card"); card.setAttribute("aria-labelledby", "nc" + n);
       var h = el("h3", c.board + ", " + c.office + ": " + NS[c.status]); h.id = "nc" + n; card.appendChild(h);
-      card.appendChild(el("p", c.signatories + " of 12 said it in writing, on " + c.recorded_on + ". The board elects a new holder by " + c.due + (c.overdue ? ". OVERDUE." : ".") + (c.note ? " Note: " + c.note : "")));
+      if (c.status === "open") addBadge(card, c.due + "T23:59:59+05:00", c.overdue);
+      card.appendChild(el("p", c.signatories + " of 12 said it in writing, on " + c.recorded_on + ". The board elects a new holder by " + c.due + (c.overdue ? ". Overdue." : ".") + (c.note ? " Note: " + c.note : "")));
       if (c.status === "open") { var p = el("p"); mkBtn(p, "New holder chosen", "New holder chosen for " + c.board + ", " + c.office, "alt", function () { act("gs_noconf_done", { p_id: c.id, p_note: null }, "Saved."); }); card.appendChild(p); }
       box.appendChild(card);
     });
@@ -125,10 +135,17 @@
     rows.forEach(function (m, n) {
       var card = el("section", null, "card"); card.setAttribute("aria-labelledby", "im" + n);
       var h = el("h3", m.target + ": " + IS[m.status] + (m.outcome ? ", " + m.outcome : "")); h.id = "im" + n; card.appendChild(h);
+      if (m.status === "proposed") card.appendChild(badge("open")); else if (m.status === "active" && m.confirm_due) addBadge(card, m.confirm_due, false);
       card.appendChild(el("p", "Offence: " + m.offence + ". Reason: " + m.reason + "." + (m.confirm_due && (m.status === "active") ? " Directors confirm by " + when(m.confirm_due) + "." : "") + (m.ends_at && (m.status === "active" || m.status === "confirmed") ? " Ends at the latest " + when(m.ends_at) + "." : "") + (m.objection_at ? " The accused objected " + when(m.objection_at) + "." : "")));
       var p = el("p");
-      function step(label, s, cls) { mkBtn(p, label, label + ": " + m.target, cls, function () { act("gs_interim_step", { p_id: m.id, p_step: s, p_note: null }, "Saved."); }); }
-      if (m.status === "proposed") { mkBtn(p, "Approve with the Chairman", "Approve the interim measure: " + m.target, null, function () { act("gs_interim_approve", { p_id: m.id }, "Approved. The Directors must confirm within seven days."); }); step("Withdraw", "withdraw", "alt"); }
+      /* steps that cannot be undone ask first (14 Dec 2026); the others stay one tap */
+      var SURE = {
+        withdraw: { q: "Withdraw the interim measure against " + m.target + "? This cannot be undone.", yes: "Yes, withdraw it", danger: true },
+        guilty: { q: "Record that " + m.target + " was found guilty and the inquiry is finished? This cannot be undone.", yes: "Yes, found guilty", danger: true },
+        innocent: { q: "Record that " + m.target + " was found innocent? What was lost is given back and the inquiry ends. This cannot be undone.", yes: "Yes, found innocent" }
+      };
+      function step(label, s, cls) { mkBtn(p, label, label + ": " + m.target, cls, function () { return act("gs_interim_step", { p_id: m.id, p_step: s, p_note: null }, "Saved.", null, SURE[s]); }); }
+      if (m.status === "proposed") { mkBtn(p, "Approve with the Chairman", "Approve the interim measure: " + m.target, null, function () { return act("gs_interim_approve", { p_id: m.id }, "Approved. The Directors must confirm within seven days.", null, { q: "Approve the interim measure against " + m.target + " with the Chairman? It starts at once, and the Directors must confirm within seven days.", yes: "Yes, approve it" }); }); step("Withdraw", "withdraw", "alt"); }
       if (m.status === "active") { step("Directors confirmed", "directors_confirmed"); step("Accused objected in writing", "objection", "alt"); step("Withdraw", "withdraw", "alt"); }
       if (m.status === "confirmed") { step("Accused objected in writing", "objection", "alt"); step("Found innocent, restore what he lost", "innocent", "alt"); step("Found guilty, inquiry finished", "guilty", "alt"); }
       if (m.status === "lapsed") { step("Found innocent, restore what he lost", "innocent", "alt"); }
@@ -141,7 +158,11 @@
     act("gs_sanction_add", { p_target_kind: $("scKind0").value, p_target: $("scTarget").value, p_board: $("scBoard").value, p_offence: $("scOffence").value, p_kind: $("scKind").value, p_level: $("scLevel").value, p_by: $("scBy").value, p_decided: $("scDecided").value || null, p_ends: $("scEnds").value || null, p_permanent: $("scPerm").checked, p_fine: $("scFine").value ? Number($("scFine").value) : null, p_receipt: $("scReceipt").value, p_note: $("scNote").value }, "The sanction is recorded.", ["scTarget", "scBoard", "scOffence", "scDecided", "scEnds", "scPerm", "scFine", "scReceipt", "scNote"]);
   });
   $("ncAdd").addEventListener("click", function () {
-    act("gs_noconf_record", { p_board: $("ncBoard").value, p_office: $("ncOffice").value, p_signatories: $("ncCount").value ? parseInt($("ncCount").value, 10) : null, p_note: $("ncNote").value }, "Recorded. The office ends and the board has thirty days to elect a new holder.", ["ncBoard", "ncCount", "ncNote"]);
+    var ob = $("ncBoard").value.trim(), oo = $("ncOffice").options[$("ncOffice").selectedIndex] ? $("ncOffice").options[$("ncOffice").selectedIndex].text : $("ncOffice").value;
+    window.IHCC.guard(this, function () {
+      return act("gs_noconf_record", { p_board: $("ncBoard").value, p_office: $("ncOffice").value, p_signatories: $("ncCount").value ? parseInt($("ncCount").value, 10) : null, p_note: $("ncNote").value }, "Recorded. The office ends and the board has thirty days to elect a new holder.", ["ncBoard", "ncCount", "ncNote"],
+        { q: "Record no-confidence against this office" + (ob ? " (" + ob + ", " + oo + ")" : "") + "? The office ends at once.", yes: "Yes, record it", danger: true });
+    });
   });
   function renderPd(rows) {
     var box = $("pdList"); box.textContent = "";
@@ -149,7 +170,8 @@
     rows.forEach(function (p, n) {
       var card = el("section", null, "card"); card.setAttribute("aria-labelledby", "pd" + n);
       var h = el("h3", p.ref + ", " + p.target + (p.board ? " (" + p.board + ")" : "") + ": " + (p.status === "requested" ? "waiting for the Directors" : p.outcome)); h.id = "pd" + n; card.appendChild(h);
-      card.appendChild(el("p", "Asked on " + p.requested_on + ". Reason: " + p.reason + "." + (p.status === "requested" ? " Decision due " + when(p.decide_due) + (p.overdue ? ". OVERDUE." : ".") : "") + (p.new_ends_on ? " New last day: " + p.new_ends_on + "." : "") + (p.ask_again_on ? " He may ask again from " + p.ask_again_on + "." : "") + (p.note ? " Note: " + p.note : "")));
+      if (p.status === "requested") addBadge(card, p.decide_due, p.overdue);
+      card.appendChild(el("p", "Asked on " + p.requested_on + ". Reason: " + p.reason + "." + (p.status === "requested" ? " Decision due " + when(p.decide_due) + (p.overdue ? ". Overdue." : ".") : "") + (p.new_ends_on ? " New last day: " + p.new_ends_on + "." : "") + (p.ask_again_on ? " He may ask again from " + p.ask_again_on + "." : "") + (p.note ? " Note: " + p.note : "")));
       if (p.status === "requested") {
         var oc = mkField(card, "pc" + n, "Decision of the Directors", "select", [["forgiven", "Forgiven"], ["reduced", "Reduced"], ["refused", "Refused"]]);
         var ne = mkField(card, "pe" + n, "New last day (only if reduced)", "date");
@@ -191,7 +213,7 @@
     try {
       var s = await sb.auth.getSession();
       if (!s.data.session) { show("loginView"); return; }
-      $("who").textContent = "Signed in as " + s.data.session.user.email;
+      $("who").textContent = window.IHCC.signedIn(s.data.session.user.email);
       var ok;
       try { ok = await load(false); }
       catch (e) { if (window.IHCCLoad.isNetwork(e)) { netFail(start); return; } throw e; }

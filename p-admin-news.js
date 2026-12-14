@@ -13,21 +13,28 @@
       NEWS.items = await rpc("admin_news_list") || [];
       if (!NEWS.editing && !$("nwDate").value) $("nwDate").value = todayIso();
       var body = $("nwRows"); body.textContent = "";
-      if (!NEWS.items.length) { var tr0 = document.createElement("tr"), c0 = td("No news items."); c0.colSpan = 4; tr0.appendChild(c0); body.appendChild(tr0); }
+      var list = $("nwList"); list.textContent = "";
+      if (!NEWS.items.length) { var tr0 = document.createElement("tr"), c0 = td("No news items."); c0.colSpan = 4; tr0.appendChild(c0); body.appendChild(tr0); adm.rowItem(list, "No news items."); }
       NEWS.items.forEach(function (n) {
         var tr = document.createElement("tr");
         tr.appendChild(th(n.published_on)); tr.appendChild(td(n.title)); tr.appendChild(td(n.hidden ? "Hidden" : "Shown"));
-        var c = document.createElement("td");
-        c.appendChild(btn("Edit", function () {
+        function editNews() {
           NEWS.editing = n.id; $("nwDate").value = n.published_on; $("nwTitle").value = n.title; $("nwBody").value = n.body;
           $("newsFormH").textContent = "Edit the news item"; $("nwSave").textContent = "Save the changes"; $("newsFormH").focus();
-        }, "alt", "Edit the news item " + n.title));
-        c.appendChild(document.createTextNode(" "));
-        c.appendChild(btn(n.hidden ? "Show" : "Hide", async function () {
+        }
+        async function hideNews() {
           try { await rpc("admin_news_hide", { p_id: n.id, p_hidden: !n.hidden }); await loadNews(); say(n.hidden ? "The news item is shown again." : "The news item is hidden.", false); }
           catch (e) { say("Error: " + errMsg(e), true); }
-        }, n.hidden ? "alt" : "danger", (n.hidden ? "Show the news item " : "Hide the news item ") + n.title));
+        }
+        var hideName = (n.hidden ? "Show the news item " : "Hide the news item ") + n.title;
+        var c = document.createElement("td");
+        c.appendChild(btn("Edit", editNews, "alt", "Edit the news item " + n.title));
+        c.appendChild(document.createTextNode(" "));
+        c.appendChild(btn(n.hidden ? "Show" : "Hide", hideNews, n.hidden ? "alt" : "danger", hideName));
         tr.appendChild(c); body.appendChild(tr);
+        /* one-line row: date, title, status */
+        adm.rowItem(list, n.published_on + ", title: " + n.title + ", status: " + (n.hidden ? "hidden" : "shown") + ".",
+          [btn("Edit the news item " + n.title, editNews, "alt"), btn(hideName, hideNews, n.hidden ? "alt" : "danger")]);
       });
     } catch (e) { say("Error: " + errMsg(e), true); }
   }

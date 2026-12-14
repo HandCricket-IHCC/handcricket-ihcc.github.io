@@ -159,8 +159,36 @@
     rpcUrl: function (name) { return URL + "/rest/v1/rpc/" + name; },
     /* make an element: el("p", "text", "class") */
     el: function (tag, text, cls) { var e = document.createElement(tag); if (text != null) e.textContent = text; if (cls) e.className = cls; return e; },
-    /* "5 Dec 2026, 21:15" style date and time for a timestamp */
-    when: function (d) { var x = new Date(d); return isNaN(x) ? "" : x.toLocaleString("en-GB", { dateStyle: "medium", timeStyle: "short" }); },
+    /* "5 Dec 2026, 21:15 PKT": date and time of a timestamp, always in Pakistan time (14 Dec 2026; it used the phone's own zone before) */
+    when: function (d) { var x = new Date(d); return isNaN(x) ? "" : x.toLocaleString("en-GB", { dateStyle: "medium", timeStyle: "short", timeZone: "Asia/Karachi" }) + " PKT"; },
+    /* Status badge for a desk card (14 Dec 2026): state is "overdue", "due" (due soon) or "open". The words are on the badge,
+       colour only helps. The card sentence already says the same thing, so the badge is hidden from screen readers
+       (the spoken card stays exactly as it was). */
+    badge: function (state) {
+      var t = { overdue: "Overdue", due: "Due soon", open: "Open" }[state]; if (!t) return null;
+      var b = document.createElement("span"); b.className = "stb " + state; b.textContent = t; b.setAttribute("aria-hidden", "true"); return b;
+    },
+    /* which badge a deadline gets: overdue when the server says so or the time has passed, due soon within 24 hours, otherwise open */
+    dueState: function (due, overdue) {
+      if (overdue) return "overdue";
+      var t = new Date(due).getTime(); if (isNaN(t)) return "open";
+      var left = t - Date.now(); return left < 0 ? "overdue" : left < 24 * 3600 * 1000 ? "due" : "open";
+    },
+    /* the "Signed in as" line of a desk: the office (from data-office on the panel) and the Google account */
+    signedIn: function (email) {
+      var OFF = { "CEO": "Chief Executive Officer", "CFO": "Chief Financial Officer", "Chairman": "Chairman", "Deputy Chairman": "Deputy Chairman", "General Secretary": "General Secretary", "Women's Director": "Women's Director" };
+      var p = document.getElementById("panel"), o = p && p.getAttribute("data-office");
+      return "Signed in as " + (o ? (OFF[o] || o) + ", " : "") + email;
+    },
+    /* Busy guard (14 Dec 2026): run an action once. While it runs the button says it is busy and a second tap does nothing,
+       so a double tap cannot save twice. guard(button, async function () { ... }) */
+    guard: function (btn, fn) {
+      if (!btn || btn.getAttribute("aria-disabled") === "true") return Promise.resolve();
+      btn.setAttribute("aria-disabled", "true"); btn.setAttribute("aria-busy", "true");
+      function done() { if (btn.isConnected) { btn.removeAttribute("aria-disabled"); btn.removeAttribute("aria-busy"); } }
+      var p; try { p = Promise.resolve(fn()); } catch (e) { done(); return Promise.reject(e); }
+      return p.then(function (v) { done(); return v; }, function (e) { done(); throw e; });
+    },
     /* "2026-12-05" becomes "5 December 2026" */
     fmtDate: function (v) { var m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(v || ""); return m ? (parseInt(m[3], 10) + " " + MONTHS[parseInt(m[2], 10) - 1] + " " + m[1]) : ""; },
     /* "21:15:00" becomes "9:15 PM" */
@@ -168,7 +196,7 @@
     /* player line used in series messages */
     pf: function (p) { return "Display name: " + p.display_name + ".. Real name: " + p.real_name + ".."; },
     /* yes or no question (uses the page dialog when it is loaded) */
-    ask: function (q, yes, no) { return window.IHCCDialog ? window.IHCCDialog.ask(q, yes, no) : Promise.resolve(window.confirm(q)); },
+    ask: function (q, yes, no, o) { return window.IHCCDialog ? window.IHCCDialog.ask(q, yes, no, o) : Promise.resolve(window.confirm(q)); },
     /* readable text for an error */
     errText: function (e) { return window.IHCCErr.text(e); },
     /* throw when a result failed only because of the network, so the page can show Try again */

@@ -25,7 +25,7 @@
       try { var j = await rpc("gs_join_queue"); jn = (j && j.items) || []; } catch (e) { lost(e); jn = null; }
     }
     var mine = due.filter(function (x) { return x.office === office; }), others = due.filter(function (x) { return x.office !== office; });
-    function line(x) { return (x.overdue ? "LATE. " : "") + x.what + ", by " + when(x.due) + "."; }
+    function line(x) { return (x.overdue ? "Late. " : "") + x.what + ", by " + when(x.due) + "."; }
     out.appendChild(el("h3", "For your office, in the next fourteen days"));
     out.appendChild(list(mine.map(line), "Nothing is due for your office in the next fourteen days."));
     var pend = ser.filter(function (x) { return x.status === "with_gs" && x.first_match_ts; });
