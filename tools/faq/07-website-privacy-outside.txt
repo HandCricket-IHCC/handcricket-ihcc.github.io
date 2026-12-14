@@ -97,8 +97,8 @@ K: google sign in permission gmail read emails contacts safe
 @q cookies
 Q: Does the website use cookies or tracking?
 QU: Kya website cookies ya tracking istemal karti hai?
-A: No advertising or tracking cookies and no analytics. The website saves only a few small items in your own browser to make it work, such as your sign-in if you are a leader or administrator, and your language choice on this FAQ. You can clear them in your browser at any time (Privacy page).
-AU: Ishtihari ya tracking cookies nahi, na analytics. Website sirf kuch chhoti cheezen aap ke apne browser mein mehfooz karti hai taake kaam kare, maslan agar aap leader ya administrator hain to aap ka sign in, aur is FAQ par aap ki zubaan ka intikhab. Aap inhein kabhi bhi browser se saaf kar sakte hain.
+A: No advertising or tracking cookies. We collect basic visit data, such as IP address, location, device and browser, to improve the website. The website also saves a few small items in your own browser to make it work, such as your sign-in if you are a leader or administrator, and your language choice on this FAQ. You can clear them in your browser at any time (Privacy page).
+AU: Ishtihari ya tracking cookies nahi. Hum website behtar banane ke liye visit ka buniyadi data jama karte hain, jaise IP, jagah, device aur browser. Website kuch chhoti cheezen aap ke apne browser mein mehfooz karti hai taake kaam kare, maslan agar aap leader ya administrator hain to aap ka sign in, aur is FAQ par aap ki zubaan ka intikhab. Aap inhein kabhi bhi browser se saaf kar sakte hain.
 K: cookies tracking analytics ads browser storage
 
 @q delete-my-data

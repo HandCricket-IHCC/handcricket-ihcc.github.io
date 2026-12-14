@@ -289,6 +289,13 @@ for _f in ('playing-regulations', 'playing-regulations-roman-urdu', 'playing-reg
     if 'hreflang="hi"' not in open(_f + '.html', encoding='utf-8').read():
         err(_f + '.html', 'has no hreflang links')
 
+# visit record and board welcome (14 Dec 2026): every page loads ihcc-visit.js; the board page loads the welcome; the 12 board welcome files exist
+for _f in pages:
+    if 'src="ihcc-visit.js' not in open(_f, encoding='utf-8').read(): err(_f, 'no ihcc-visit.js (visit record)')
+if 'src="ihcc-board-welcome.js' not in open('board.html', encoding='utf-8').read(): err('board.html', 'no ihcc-board-welcome.js')
+for _s in ('afghanistan', 'australia', 'bangladesh', 'england', 'india', 'nepal', 'new-zealand', 'pakistan', 'south-africa', 'sri-lanka', 'uae', 'usa'):
+    if not os.path.exists('audio/board/%s.mp3' % _s): err('audio/board', 'missing %s.mp3' % _s)
+
 if errors:
     print('PROBLEMS FOUND (%d):' % len(errors)); print('\n'.join(errors)); sys.exit(1)
 print('All checks passed: %d pages, %d scripts.' % (len(pages), len(glob.glob('*.js'))))

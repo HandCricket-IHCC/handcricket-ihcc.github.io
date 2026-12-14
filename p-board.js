@@ -50,6 +50,7 @@
     document.title = data.board + " - IHCC";
     $("boardTitle").textContent = data.board; (function () { var bc = window.IHCC.boardColour(data.board), h = document.querySelector("header.hero"); if (bc && h) h.style.setProperty("--bc", bc); var f = window.IHCC.flag(data.board), cl = $("codeLine"); if (f && cl && !cl.querySelector("img")) cl.insertBefore(f, cl.firstChild); }());
     $("codeLine").textContent = data.code + " · Member Board";
+    if (window.IHCCBoardWelcome) window.IHCCBoardWelcome.start(data.code);
     $("ini").textContent = data.code.slice(0, 5);
     $("joinBtn").textContent = "Join " + (data.join_label || data.board);
     $("joinTop").textContent = $("joinBtn").textContent; $("joinTop").hidden = false;
