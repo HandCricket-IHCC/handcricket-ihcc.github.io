@@ -1,8 +1,8 @@
 /* Welcome audio (14 Dec 2026). Zoya greets an office holder by voice, every time the person signs in with Google.
    WHO: the 6 Core Committee officers (Chairman, Deputy Chairman, General Secretary, CEO, CFO, Women's Director) on
    core-signin and on their desks, and the Team Director, Deputy Director and Media Manager of a board on board-manage.
-   WHAT PLAYS: three clips, one after the other: (1) intro by the person's own clock: morning 5:00 to 11:59, afternoon
-   12:00 to 16:59, evening from 17:00; (2) the line of the office; (3) the closing line. 13 clips in audio/welcome/:
+   WHAT PLAYS: three clips, one after the other: (1) intro by PAKISTAN time (all office holders are in Pakistan or India, so
+   one clock for everyone): morning 5:00 to 11:59, afternoon 12:00 to 16:59, evening from 17:00; (2) the line of the office; (3) the closing line. 13 clips in audio/welcome/:
    intro-morning, intro-afternoon, intro-evening, outro, desk-chairman, desk-deputy-chairman, desk-general-secretary,
    desk-ceo, desk-cfo, desk-womens-director, desk-director, desk-deputy-director, desk-media-manager (all .mp3).
    WHEN: only right after the person has pressed a Sign in with Google button on that page and come back (a fresh
@@ -41,7 +41,7 @@
   function dropNote() { try { localStorage.removeItem(NOTE); } catch (e) { /* nothing to do */ } }
 
   function partOfDay() {
-    var h = new Date().getHours();
+    var h = (new Date().getUTCHours() + 5) % 24; /* Pakistan time, UTC+5, no daylight saving */
     return h >= 5 && h < 12 ? "morning" : (h >= 12 && h < 17 ? "afternoon" : "evening");
   }
 
