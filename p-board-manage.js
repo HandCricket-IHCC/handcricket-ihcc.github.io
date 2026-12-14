@@ -117,6 +117,7 @@
     if (r.error) { me = null; $("signMsg").dataset.err = errText(r.error); return "error"; }
     me = r.data;
     if (!me.role) return "notleader";
+    if (window.IHCCWelcome) { window.IHCCWelcome.announce({ director: "director", deputy: "deputy-director", media: "media-manager" }[me.role]); }
     return "app";
   }
   function showLogin(kind) {

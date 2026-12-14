@@ -58,3 +58,12 @@ Added 14 Dec 2026 (round 3)
 - menu.js: sticky site bar (thin and glass after scrolling, --barh for scroll-padding) in chrome.css.
 - p-index.js: Match Centre "On now" and countdown, count-up numbers, cards that fade up, and the
   "Get the IHCC app on your phone" install card. p-wtc-page.js: "Road to the final" below the points table.
+
+Added 14 Dec 2026 (sign-in welcome audio)
+- ihcc-welcome.js: Zoya's voice greeting after a fresh Google sign-in of an office holder (6 Core Committee officers on core-signin and
+  their desks; Team Director, Deputy Director and Media Manager on board-manage). Three clips play one after the other: intro by the
+  person's own clock (morning / afternoon / evening), the line of the office, the closing line. The 13 clips are in audio/welcome/
+  (intro-morning, intro-afternoon, intro-evening, outro, desk-chairman, desk-deputy-chairman, desk-general-secretary, desk-ceo,
+  desk-cfo, desk-womens-director, desk-director, desk-deputy-director, desk-media-manager). No on/off switch. Plays only right after
+  a sign-in button press, never on a page reload. If the phone blocks sound, a "Play welcome message" button appears and the first
+  touch also starts it. The header of ihcc-welcome.js explains how it works and how to add an office.
