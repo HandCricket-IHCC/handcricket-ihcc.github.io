@@ -1,6 +1,6 @@
 /* Board page welcome (14 Dec 2026). When a visitor opens a board page, Zoya (Nimra voice) says a short welcome with the board's name.
    Files: audio/board/<short web name>.mp3 (12 boards; Germany is not active and has none). The short web name comes from IHCC.boardSlug(code).
-   Behaviour: it starts about 2.5 seconds after the board has loaded, so that the screen reader has finished saying the page title.
+   Behaviour: it starts right away when the board has loaded (Moosa's choice, 14 Dec 2026; earlier it waited 2.5 seconds).
    It plays by itself once per board in a browser session; the button "Play the board welcome" plays it again at any time.
    If the phone does not allow sound yet, the first touch or key press on the page starts it. While it plays, the feedback sounds wait. */
 (function () {
@@ -44,7 +44,7 @@
       if (!slug || !FILES[slug]) return;
       addButton(slug);
       if (seen(slug)) return;
-      setTimeout(function () {
+      (function () {
         function go() {
           if (document.visibilityState !== "visible") { document.addEventListener("visibilitychange", function once() { if (document.visibilityState === "visible") { document.removeEventListener("visibilitychange", once); go(); } }); return; }
           play(slug, "auto").then(function (ok) {
@@ -54,7 +54,7 @@
           });
         }
         go();
-      }, 2500);
+      })();
     }
   };
 })();
