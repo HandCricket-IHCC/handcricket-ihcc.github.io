@@ -9,4 +9,64 @@ X-WR-CALDESC:The IHCC World Test Championship matches of Afghanistan Hand C
 X-WR-TIMEZONE:Asia/Karachi
 REFRESH-INTERVAL;VALUE=DURATION:PT12H
 X-PUBLISHED-TTL:PT12H
+BEGIN:VEVENT
+UID:wtc-791fe1cb-994b-482d-ac71-d6492c765a15@ihcc
+DTSTAMP:20261203T000000Z
+DTSTART:20261219T153000Z
+DTEND:20261219T173000Z
+SUMMARY:IHCC World Test Championship: Pakistan Hand Cricket Board and Afgha
+ nistan Hand Cricket Board\, Test 1 of 3
+DESCRIPTION:Series: Pakistan vs Afghanistan World Test Championship Series 
+ (Group B). Starts 8:30 PM PKT (Pakistan time)\, Saturday 19 December 2026.
+  Fixtures and results: https://handcricket-ihcc.github.io/wtc-upcoming
+URL:https://handcricket-ihcc.github.io/wtc-upcoming
+STATUS:CONFIRMED
+TRANSP:OPAQUE
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:In 1 hour: Pakistan Hand Cricket Board and Afghanistan Hand Cri
+ cket Board\, Test 1 of 3
+TRIGGER:-PT1H
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:wtc-00c89cb5-cbc1-4c43-ad90-d3bdd5deb87a@ihcc
+DTSTAMP:20261203T000000Z
+DTSTART:20261220T153000Z
+DTEND:20261220T173000Z
+SUMMARY:IHCC World Test Championship: Pakistan Hand Cricket Board and Afgha
+ nistan Hand Cricket Board\, Test 2 of 3
+DESCRIPTION:Series: Pakistan vs Afghanistan World Test Championship Series 
+ (Group B). Starts 8:30 PM PKT (Pakistan time)\, Sunday 20 December 2026. F
+ ixtures and results: https://handcricket-ihcc.github.io/wtc-upcoming
+URL:https://handcricket-ihcc.github.io/wtc-upcoming
+STATUS:CONFIRMED
+TRANSP:OPAQUE
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:In 1 hour: Pakistan Hand Cricket Board and Afghanistan Hand Cri
+ cket Board\, Test 2 of 3
+TRIGGER:-PT1H
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:wtc-7dec2aa1-6125-43a9-b203-9502beaad77b@ihcc
+DTSTAMP:20261203T000000Z
+DTSTART:20261221T153000Z
+DTEND:20261221T173000Z
+SUMMARY:IHCC World Test Championship: Pakistan Hand Cricket Board and Afgha
+ nistan Hand Cricket Board\, Test 3 of 3
+DESCRIPTION:Series: Pakistan vs Afghanistan World Test Championship Series 
+ (Group B). Starts 8:30 PM PKT (Pakistan time)\, Monday 21 December 2026. F
+ ixtures and results: https://handcricket-ihcc.github.io/wtc-upcoming
+URL:https://handcricket-ihcc.github.io/wtc-upcoming
+STATUS:CONFIRMED
+TRANSP:OPAQUE
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:In 1 hour: Pakistan Hand Cricket Board and Afghanistan Hand Cri
+ cket Board\, Test 3 of 3
+TRIGGER:-PT1H
+END:VALARM
+END:VEVENT
 END:VCALENDAR
