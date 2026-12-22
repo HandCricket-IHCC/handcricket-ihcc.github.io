@@ -9,4 +9,64 @@ X-WR-CALDESC:The IHCC World Test Championship matches of Hand Cricket South
 X-WR-TIMEZONE:Asia/Karachi
 REFRESH-INTERVAL;VALUE=DURATION:PT12H
 X-PUBLISHED-TTL:PT12H
+BEGIN:VEVENT
+UID:wtc-e17f5608-edea-49d5-beda-ee3309204dae@ihcc
+DTSTAMP:20261203T000000Z
+DTSTART:20261226T090000Z
+DTEND:20261226T110000Z
+SUMMARY:IHCC World Test Championship: Hand Cricket South Africa and Emirate
+ s Hand Cricket Board\, Test 1 of 3
+DESCRIPTION:Series: South Africa vs UAE World Test Championship Series (Gro
+ up A). Starts 2:00 PM PKT (Pakistan time)\, Saturday 26 December 2026. Fix
+ tures and results: https://handcricket-ihcc.github.io/wtc-upcoming
+URL:https://handcricket-ihcc.github.io/wtc-upcoming
+STATUS:CONFIRMED
+TRANSP:OPAQUE
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:In 1 hour: Hand Cricket South Africa and Emirates Hand Cricket 
+ Board\, Test 1 of 3
+TRIGGER:-PT1H
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:wtc-dedf5eae-5821-4610-b504-5e310d32578d@ihcc
+DTSTAMP:20261203T000000Z
+DTSTART:20261227T090000Z
+DTEND:20261227T110000Z
+SUMMARY:IHCC World Test Championship: Hand Cricket South Africa and Emirate
+ s Hand Cricket Board\, Test 2 of 3
+DESCRIPTION:Series: South Africa vs UAE World Test Championship Series (Gro
+ up A). Starts 2:00 PM PKT (Pakistan time)\, Sunday 27 December 2026. Fixtu
+ res and results: https://handcricket-ihcc.github.io/wtc-upcoming
+URL:https://handcricket-ihcc.github.io/wtc-upcoming
+STATUS:CONFIRMED
+TRANSP:OPAQUE
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:In 1 hour: Hand Cricket South Africa and Emirates Hand Cricket 
+ Board\, Test 2 of 3
+TRIGGER:-PT1H
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:wtc-1364ad99-a990-4f83-ba4a-e9c31acfcadc@ihcc
+DTSTAMP:20261203T000000Z
+DTSTART:20261228T143000Z
+DTEND:20261228T163000Z
+SUMMARY:IHCC World Test Championship: Hand Cricket South Africa and Emirate
+ s Hand Cricket Board\, Test 3 of 3
+DESCRIPTION:Series: South Africa vs UAE World Test Championship Series (Gro
+ up A). Starts 7:30 PM PKT (Pakistan time)\, Monday 28 December 2026. Fixtu
+ res and results: https://handcricket-ihcc.github.io/wtc-upcoming
+URL:https://handcricket-ihcc.github.io/wtc-upcoming
+STATUS:CONFIRMED
+TRANSP:OPAQUE
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:In 1 hour: Hand Cricket South Africa and Emirates Hand Cricket 
+ Board\, Test 3 of 3
+TRIGGER:-PT1H
+END:VALARM
+END:VEVENT
 END:VCALENDAR
