@@ -26,23 +26,18 @@ TRANSP:OPAQUE
 END:VEVENT
 BEGIN:VEVENT
 UID:wtc-dedf5eae-5821-4610-b504-5e310d32578d@ihcc
-DTSTAMP:20261203T000000Z
+DTSTAMP:20261227T183205Z
 DTSTART:20261227T090000Z
 DTEND:20261227T110000Z
 SUMMARY:IHCC World Test Championship: Hand Cricket South Africa and Emirate
  s Hand Cricket Board\, Test 2 of 3
 DESCRIPTION:Series: South Africa vs UAE World Test Championship Series (Gro
- up A). Starts 2:00 PM PKT (Pakistan time)\, Sunday 27 December 2026. Fixtu
- res and results: https://handcricket-ihcc.github.io/wtc-upcoming
+ up A). Starts 2:00 PM PKT (Pakistan time)\, Sunday 27 December 2026. Resul
+ t: Hand Cricket South Africa won. Fixtures and results: https://handcricke
+ t-ihcc.github.io/wtc-upcoming
 URL:https://handcricket-ihcc.github.io/wtc-upcoming
 STATUS:CONFIRMED
 TRANSP:OPAQUE
-BEGIN:VALARM
-ACTION:DISPLAY
-DESCRIPTION:In 1 hour: Hand Cricket South Africa and Emirates Hand Cricket 
- Board\, Test 2 of 3
-TRIGGER:-PT1H
-END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:wtc-1364ad99-a990-4f83-ba4a-e9c31acfcadc@ihcc
