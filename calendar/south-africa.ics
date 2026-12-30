@@ -54,4 +54,64 @@ URL:https://handcricket-ihcc.github.io/wtc-upcoming
 STATUS:CONFIRMED
 TRANSP:OPAQUE
 END:VEVENT
+BEGIN:VEVENT
+UID:wtc-cb44a781-b93e-40a6-a31e-6149956145a4@ihcc
+DTSTAMP:20261203T000000Z
+DTSTART:20270102T160000Z
+DTEND:20270102T180000Z
+SUMMARY:IHCC World Test Championship: Hand Cricket South Africa and Banglad
+ esh Hand Cricket Board\, Test 1 of 3
+DESCRIPTION:Series: South Africa vs Bangladesh World Test Championship Seri
+ es (Group A). Starts 9:00 PM PKT (Pakistan time)\, Saturday 2 January 2027
+ . Fixtures and results: https://handcricket-ihcc.github.io/wtc-upcoming
+URL:https://handcricket-ihcc.github.io/wtc-upcoming
+STATUS:CONFIRMED
+TRANSP:OPAQUE
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:In 1 hour: Hand Cricket South Africa and Bangladesh Hand Cricke
+ t Board\, Test 1 of 3
+TRIGGER:-PT1H
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:wtc-62aff249-8647-42b4-ae63-2f1f74c871d1@ihcc
+DTSTAMP:20261203T000000Z
+DTSTART:20270104T160000Z
+DTEND:20270104T180000Z
+SUMMARY:IHCC World Test Championship: Hand Cricket South Africa and Banglad
+ esh Hand Cricket Board\, Test 2 of 3
+DESCRIPTION:Series: South Africa vs Bangladesh World Test Championship Seri
+ es (Group A). Starts 9:00 PM PKT (Pakistan time)\, Monday 4 January 2027. 
+ Fixtures and results: https://handcricket-ihcc.github.io/wtc-upcoming
+URL:https://handcricket-ihcc.github.io/wtc-upcoming
+STATUS:CONFIRMED
+TRANSP:OPAQUE
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:In 1 hour: Hand Cricket South Africa and Bangladesh Hand Cricke
+ t Board\, Test 2 of 3
+TRIGGER:-PT1H
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:wtc-71b20119-1f14-41b9-ab4e-43685264a17c@ihcc
+DTSTAMP:20261203T000000Z
+DTSTART:20270106T160000Z
+DTEND:20270106T180000Z
+SUMMARY:IHCC World Test Championship: Hand Cricket South Africa and Banglad
+ esh Hand Cricket Board\, Test 3 of 3
+DESCRIPTION:Series: South Africa vs Bangladesh World Test Championship Seri
+ es (Group A). Starts 9:00 PM PKT (Pakistan time)\, Wednesday 6 January 202
+ 7. Fixtures and results: https://handcricket-ihcc.github.io/wtc-upcoming
+URL:https://handcricket-ihcc.github.io/wtc-upcoming
+STATUS:CONFIRMED
+TRANSP:OPAQUE
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:In 1 hour: Hand Cricket South Africa and Bangladesh Hand Cricke
+ t Board\, Test 3 of 3
+TRIGGER:-PT1H
+END:VALARM
+END:VEVENT
 END:VCALENDAR
