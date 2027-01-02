@@ -147,23 +147,18 @@ TRANSP:OPAQUE
 END:VEVENT
 BEGIN:VEVENT
 UID:wtc-4113a3ac-1ae1-49f0-9506-809be7cada46@ihcc
-DTSTAMP:20261203T000000Z
+DTSTAMP:20270101T170849Z
 DTSTART:20270101T151500Z
 DTEND:20270101T171500Z
 SUMMARY:IHCC World Test Championship: Emirates Hand Cricket Board and Hand 
  Cricket Association of Nepal\, Test 1 of 3
 DESCRIPTION:Series: UAE vs Nepal World Test Championship Series (Group A). 
- Starts 8:15 PM PKT (Pakistan time)\, Friday 1 January 2027. Fixtures and r
- esults: https://handcricket-ihcc.github.io/wtc-upcoming
+ Starts 8:15 PM PKT (Pakistan time)\, Friday 1 January 2027. Result: Hand C
+ ricket Association of Nepal won. Fixtures and results: https://handcricket
+ -ihcc.github.io/wtc-upcoming
 URL:https://handcricket-ihcc.github.io/wtc-upcoming
 STATUS:CONFIRMED
 TRANSP:OPAQUE
-BEGIN:VALARM
-ACTION:DISPLAY
-DESCRIPTION:In 1 hour: Emirates Hand Cricket Board and Hand Cricket Associa
- tion of Nepal\, Test 1 of 3
-TRIGGER:-PT1H
-END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:wtc-4c25bbd5-aad3-45aa-aacb-f8ac2b3d5c07@ihcc
@@ -262,6 +257,66 @@ BEGIN:VALARM
 ACTION:DISPLAY
 DESCRIPTION:In 1 hour: Hand Cricket South Africa and Bangladesh Hand Cricke
  t Board\, Test 3 of 3
+TRIGGER:-PT1H
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:wtc-71b505b0-b980-4562-a6af-364cc49eeb83@ihcc
+DTSTAMP:20261203T000000Z
+DTSTART:20270113T150000Z
+DTEND:20270113T170000Z
+SUMMARY:IHCC World Test Championship: USA Hand Cricket and Pakistan Hand Cr
+ icket Board\, Test 1 of 3
+DESCRIPTION:Series: USA vs Pakistan World Test Championship Series (Group B
+ ). Starts 8:00 PM PKT (Pakistan time)\, Wednesday 13 January 2027. Fixture
+ s and results: https://handcricket-ihcc.github.io/wtc-upcoming
+URL:https://handcricket-ihcc.github.io/wtc-upcoming
+STATUS:CONFIRMED
+TRANSP:OPAQUE
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:In 1 hour: USA Hand Cricket and Pakistan Hand Cricket Board\, T
+ est 1 of 3
+TRIGGER:-PT1H
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:wtc-a7311339-a4f0-4536-996b-f9e2651c78f1@ihcc
+DTSTAMP:20261203T000000Z
+DTSTART:20270114T150000Z
+DTEND:20270114T170000Z
+SUMMARY:IHCC World Test Championship: USA Hand Cricket and Pakistan Hand Cr
+ icket Board\, Test 2 of 3
+DESCRIPTION:Series: USA vs Pakistan World Test Championship Series (Group B
+ ). Starts 8:00 PM PKT (Pakistan time)\, Thursday 14 January 2027. Fixtures
+  and results: https://handcricket-ihcc.github.io/wtc-upcoming
+URL:https://handcricket-ihcc.github.io/wtc-upcoming
+STATUS:CONFIRMED
+TRANSP:OPAQUE
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:In 1 hour: USA Hand Cricket and Pakistan Hand Cricket Board\, T
+ est 2 of 3
+TRIGGER:-PT1H
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:wtc-a18e83bb-65a8-4019-840f-435cabc54900@ihcc
+DTSTAMP:20261203T000000Z
+DTSTART:20270115T150000Z
+DTEND:20270115T170000Z
+SUMMARY:IHCC World Test Championship: USA Hand Cricket and Pakistan Hand Cr
+ icket Board\, Test 3 of 3
+DESCRIPTION:Series: USA vs Pakistan World Test Championship Series (Group B
+ ). Starts 8:00 PM PKT (Pakistan time)\, Friday 15 January 2027. Fixtures a
+ nd results: https://handcricket-ihcc.github.io/wtc-upcoming
+URL:https://handcricket-ihcc.github.io/wtc-upcoming
+STATUS:CONFIRMED
+TRANSP:OPAQUE
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:In 1 hour: USA Hand Cricket and Pakistan Hand Cricket Board\, T
+ est 3 of 3
 TRIGGER:-PT1H
 END:VALARM
 END:VEVENT

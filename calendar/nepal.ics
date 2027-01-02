@@ -11,23 +11,18 @@ REFRESH-INTERVAL;VALUE=DURATION:PT12H
 X-PUBLISHED-TTL:PT12H
 BEGIN:VEVENT
 UID:wtc-4113a3ac-1ae1-49f0-9506-809be7cada46@ihcc
-DTSTAMP:20261203T000000Z
+DTSTAMP:20270101T170849Z
 DTSTART:20270101T151500Z
 DTEND:20270101T171500Z
 SUMMARY:IHCC World Test Championship: Emirates Hand Cricket Board and Hand 
  Cricket Association of Nepal\, Test 1 of 3
 DESCRIPTION:Series: UAE vs Nepal World Test Championship Series (Group A). 
- Starts 8:15 PM PKT (Pakistan time)\, Friday 1 January 2027. Fixtures and r
- esults: https://handcricket-ihcc.github.io/wtc-upcoming
+ Starts 8:15 PM PKT (Pakistan time)\, Friday 1 January 2027. Result: Hand C
+ ricket Association of Nepal won. Fixtures and results: https://handcricket
+ -ihcc.github.io/wtc-upcoming
 URL:https://handcricket-ihcc.github.io/wtc-upcoming
 STATUS:CONFIRMED
 TRANSP:OPAQUE
-BEGIN:VALARM
-ACTION:DISPLAY
-DESCRIPTION:In 1 hour: Emirates Hand Cricket Board and Hand Cricket Associa
- tion of Nepal\, Test 1 of 3
-TRIGGER:-PT1H
-END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:wtc-4c25bbd5-aad3-45aa-aacb-f8ac2b3d5c07@ihcc
